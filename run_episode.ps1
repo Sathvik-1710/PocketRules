@@ -100,7 +100,10 @@ if ($Offline) {
 } else {
     $tts = Invoke-Native $VENV_PY @("manual_run\build_timing_v2.py")
     Write-Host $tts.Text
-    Fail-IfBad "build_timing_v2.py" $tts
+    if ($tts.Code -ne 0) {
+        Write-Warning "edge-tts failed (code $($tts.Code)) — auto-switching to local Kokoro fallback..."
+        Fail-IfBad "build_timing_kokoro.py" (Invoke-Native $VENV_PY @("manual_run\build_timing_kokoro.py"))
+    }
 }
 foreach ($f in "data\narration.wav", "data\lines.json", "data\words.json") { if (-not (Test-Path $f)) { throw "missing $f after the audio stage" } }
 $expected = [double]((Get-Content "data\lines.json" -Raw | ConvertFrom-Json).duration)

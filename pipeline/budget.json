@@ -1,0 +1,23 @@
+{
+  "_note": "Fill prices_usd_per_mtok from console.anthropic.com/settings/billing or claude.com/pricing before running any paid API call. budget.py stops and asks if any needed price is null.",
+  "inr_cap": 1000,
+  "inr_per_usd": 86.0,
+  "hard_cap_usd": 11.62,
+  "soft_ceiling_pct": 0.87,
+  "episode_caps_usd": {
+    "short": 0.30,
+    "long_form": 1.50
+  },
+  "models": {
+    "draft": "claude-opus-5-5",
+    "fact_check": "claude-opus-5-5",
+    "beat_tags": "claude-haiku-5-5",
+    "long_form": "claude-sonnet-5-5",
+    "downgrade_opus_to": "claude-sonnet-5-5"
+  },
+  "prices_usd_per_mtok": {
+    "claude-opus-5-5": { "input": null, "output": null },
+    "claude-sonnet-5-5": { "input": null, "output": null },
+    "claude-haiku-5-5": { "input": null, "output": null }
+  }
+}

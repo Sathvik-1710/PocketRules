@@ -7,7 +7,7 @@
 ## Channel Identity
 - **Name:** Pocket Rules
 - **Format:** Faceless YouTube Shorts (`1080×1920`, `30fps`): **Single-Concept Breakdown** `25–45s` (`75–125` words, `10` beats)
-- **Default Publish Slot:** **11:11 PM IST** (`12:41 PM EST` / `5:41 PM GMT` — test `6:30–8:30 AM IST` US evening once baseline data lands)
+- **Default Publish Slot:** **11:11 PM IST** (`12:41 PM ET` / `5:41 PM GMT` baseline) — A/B test **7:30 AM IST** (`9:00 PM ET` / `6:00 PM PT` US prime-time evening) for 7 days on next batch
 - **Character:** Bill — stickman with \$100-bill (Benjamin Franklin) head, black tie, paper-grid backdrop (8 centered transparent sprites in `assets/brand/poses/`)
 - **Style:** Zach D. Films 10-beat storytelling structure + indra.frames editorial-collage visuals
 
@@ -42,8 +42,12 @@ D:\Roshan\PocketRules\
 │   ├── build_timing_v2.py     ← PRIMARY TTS: edge-tts 7.3.1 (true Andrew + VTT word sync, BypassSandbox: true)
 │   └── build_timing_kokoro.py ← OFFLINE FALLBACK TTS (Kokoro local 24kHz, no network)
 ├── pipeline/
+│   ├── budget.json           ← ₹1,000/mo API cap, 87% soft ceiling, model routing & prices
+│   ├── budget.py             ← preflight estimator, degrade ladder & ledger guard
 │   ├── build_script.py       ← schema bridge: beats[] -> script.json (v1.3.0)
 │   ├── yt_research.py        ← YouTube Analytics retention + Data API v3 outlier brief
+│   ├── data/api_ledger.json  ← append-only API call & spend ledger
+│   ├── upload/               ← yt_upload.py, affiliate.json, update_existing_affiliates.py, fb/ig skeletons
 │   └── gate/
 │       ├── data/
 │       │   ├── competitors.json ← watchlist handles & queries for outlier scanning
@@ -304,8 +308,17 @@ The file replaces the need to read director.js, kit.js, mix.py, style.lock.json 
 
 ---
 
+## API Budget & Model Rules (`pipeline/budget.py` + `pipeline/budget.json`)
+- **Monthly Hard Cap:** `₹1,000/mo` (~`$11.62` in `budget.json`), `87%` soft ceiling, reset on the 1st.
+- **Per-Episode Caps:** Short `$0.30` | Long-form `$1.50`.
+- **Models:** Opus (`claude-opus-5-5`) for Short draft + max 2 beat-only rewrites + fresh fact-check; Haiku (`claude-haiku-5-5`) for beat tags/cheap checks; Sonnet (`claude-sonnet-5-5`) for long-form & downgrade fallback.
+- **Degrade Ladder:** `>60%` before day 15 pauses long-form & downgrades Opus→Sonnet; `>80%` Shorts only + 1 rewrite; `>90%` stops all paid calls.
+- **Report:** `python pipeline/budget.py --report` (or `python pipeline/gate/write_script.py --report`).
+
+---
+
 ## Future Roadmap (Phase 2 — Do NOT Build Until User Requests)
 - **Current mode (`$0` API):** Semi-automated Shorts via chat scripting + `.\run_episode.ps1 -Name <slug>` + manual parallel upload to YouTube Shorts & Facebook Page Reels.
 - **When budget / API is ready:**
   1. Cloud-based script automation via `write_script.py` + `yt_research.py` (`data/research_brief.json` pre-sourcing) + YouTube/Meta auto-uploaders.
-  2. **Weekend Long-Form 16:9 Videos** (1/weekend): driven by competitor outlier insights, MrBeast-style high-retention pacing/stakes + genuinely educational depth, deterministic animated story setups/props/backgrounds/captions, auto-chapters, and crisp high-CTR thumbnails.
+  2. **Bi-Weekly Long-Form 16:9 Videos (2/month, YT-only):** gated until 3 Shorts hold `65%+` Viewed; driven by competitor outlier insights, MrBeast-style high-retention pacing/stakes + genuinely educational depth, deterministic animated story setups/props/backgrounds/captions, auto-chapters, crisp high-CTR thumbnails, and clickable affiliate links (YT Shorts remain affiliate-free; affiliates run on YT Long-Form + FB + IG only).

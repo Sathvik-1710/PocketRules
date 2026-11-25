@@ -2,14 +2,16 @@
 """Pocket Rules script writer.
 
 Picks the next source and the variety settings, asks Claude to write a script,
-runs the script gate, retries with the gate's complaints, then fact-checks.
+runs the free local gate (rewriting only failing beats), then runs a fresh fact-check.
 
 Usage:
     python write_script.py --dry-run          # no API, uses a mock (free test)
-    python write_script.py                    # real run, needs ANTHROPIC_API_KEY
+    python write_script.py --report           # print monthly budget report
+    python write_script.py                    # real run, needs ANTHROPIC_API_KEY + budget.json prices
     python write_script.py --source "Enchiridion by Epictetus"
 
-Safety: a hard budget cap per run (--max-usd, default 0.40) and max 3 tries.
+Safety: pipeline/budget.py enforces ₹1,000/mo cap, 87% soft ceiling, degrade ladder,
+        per-episode caps ($0.30 Short / $1.50 Long-Form), and api_ledger.json.
 Output: queue/<slug>.json
 """
 import argparse
@@ -24,27 +26,21 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+PIPE_DIR = HERE.parent
+
 _spec = importlib.util.spec_from_file_location("script_gate", HERE / "script_gate.py")
 assert _spec and _spec.loader
 gate = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gate)
 
+_bspec = importlib.util.spec_from_file_location("budget", PIPE_DIR / "budget.py")
+assert _bspec and _bspec.loader
+budget = importlib.util.module_from_spec(_bspec)
+_bspec.loader.exec_module(budget)
+
 LOCK = gate.LOCK
 E = LOCK["enums"]
 G = LOCK["gate"]
-
-MODELS = {
-    "draft": os.environ.get("ANTHROPIC_DRAFT_MODEL", "claude-opus-5-5"),
-    "check": os.environ.get("ANTHROPIC_CHECK_MODEL", "claude-sonnet-5-5"),
-}
-# USD per million tokens (input, output). Verify at claude.com/pricing before relying on it.
-PRICE = {
-    "claude-opus-5-5": (4.0, 20.0),
-    "claude-sonnet-5-5": (2.0, 10.0),
-    "claude-haiku-5-5": (0.10, 0.50),
-    "claude-opus-4-6": (5.0, 25.0),
-    "claude-sonnet-4-6": (3.0, 15.0),
-}
 
 SYSTEM = f"""You write scripts for Pocket Rules, a faceless YouTube Shorts channel about money and human psychology.
 The narrator is Bill, a stickman with a $100-bill face: sarcastic, observant, slightly greedy, and an expert on human behavior.
@@ -98,15 +94,6 @@ WRITING RULES:
 """
 
 
-def cost_of(model, usage):
-    pin, pout = PRICE.get(model, (4.0, 20.0))
-    inp = usage.get("input_tokens", 0) or 0
-    out = usage.get("output_tokens", 0) or 0
-    cread = usage.get("cache_read_input_tokens", 0) or 0
-    cwrite = usage.get("cache_creation_input_tokens", 0) or 0
-    return (inp * pin + cread * pin * 0.1 + cwrite * pin * 1.25 + out * pout) / 1_000_000
-
-
 def extract_json(text):
     text = text.strip()
     text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.M).strip()
@@ -116,17 +103,10 @@ def extract_json(text):
     return json.loads(text[start:end + 1])
 
 
-class Spend:
-    def __init__(self, cap):
-        self.total, self.cap = 0.0, cap
+def call_claude(api_key, model, system, user, slug, purpose, max_tokens=1200, kind="short"):
+    est_input_tokens = max(1, (len(system) + len(user)) // 4)
+    budget.preflight(slug, purpose, model, est_input_tokens, max_tokens, kind=kind)
 
-    def add(self, amount):
-        self.total += amount
-        if self.total > self.cap:
-            raise RuntimeError(f"budget cap ${self.cap:.2f} reached (spent ${self.total:.3f}); stopping")
-
-
-def call_claude(api_key, model, system, user, spend, max_tokens=1500):
     payload = json.dumps({
         "model": model,
         "max_tokens": max_tokens,
@@ -148,9 +128,15 @@ def call_claude(api_key, model, system, user, spend, max_tokens=1500):
             data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", errors="replace")[:300]
+        budget.record_call(slug, purpose, model, {}, status=f"http_{e.code}")
         raise RuntimeError(f"Anthropic API {e.code} ({model}): {body}") from e
-    spend.add(cost_of(model, data.get("usage", {})))
-    return "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+    except Exception as e:
+        budget.record_call(slug, purpose, model, {}, status="network_error")
+        raise
+
+    entry = budget.record_call(slug, purpose, model, data.get("usage", {}), status="ok")
+    text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+    return text, entry["cost_usd"]
 
 
 def mock_script(task):
@@ -193,45 +179,91 @@ def task_prompt(task, errors):
     return msg
 
 
-def fact_check(api_key, script, task, spend):
+def rewrite_prompt(candidate, errors):
+    """Ask Claude to rewrite ONLY the failing beats, not the whole script."""
+    return (
+        "Fix ONLY the failing items below. Return JSON with ONLY changed beats or top-level fields:\n"
+        '{"beats": [{"id": "...", "text": "...", "pose": "...", "vis": "..."}]}\n'
+        f"Current script JSON:\n{json.dumps(candidate)}\n\nGate errors:\n- " + "\n- ".join(errors)
+    )
+
+
+def patch_script(candidate, patch_obj):
+    if "beats" in patch_obj and isinstance(patch_obj["beats"], list):
+        by_id = {b["id"]: b for b in patch_obj["beats"] if isinstance(b, dict) and "id" in b}
+        for i, orig in enumerate(candidate.get("beats", [])):
+            if orig.get("id") in by_id:
+                candidate["beats"][i] = by_id[orig["id"]]
+    for k in ("title", "hook_title", "persona_line", "rule_line", "description"):
+        if k in patch_obj:
+            candidate[k] = patch_obj[k]
+    return candidate
+
+
+def fact_check(api_key, model, script, task, slug):
+    """Fresh call: send ONLY final narration + source excerpt, no draft history."""
     narration = " ".join(b["text"] for b in script["beats"])
     prompt = (
-        f"Source: {task['source']['name']}\nNotes: {task['source']['notes']}\n\nNarration:\n{narration}\n\n"
-        "List any factual claims in the narration that the notes or well-established knowledge do not support, "
-        "or that misstate the source. The anecdote is dramatized and may be invented; only the real-world idea, "
-        "science, and source attribution must be accurate. Reply with JSON only: "
-        '{"ok": true|false, "problems": ["..."]}'
+        f"Source: {task['source']['name']}\nSource excerpt/notes: {task['source']['notes']}\n\n"
+        f"Final narration:\n{narration}\n\n"
+        "Check every factual claim in the narration against the source excerpt. "
+        "The anecdote is dramatized; only real-world claims and source attribution must be accurate. "
+        'Output JSON only: {"ok": true|false, "claims": [{"claim": "...", "pass": true|false, "reason": "..."}]}'
     )
-    out = call_claude(api_key, MODELS["check"], "You are a strict fact-checker. Output JSON only.", prompt, spend, 600)
-    return extract_json(out)
+    out, cost = call_claude(api_key, model, "You are a strict fact-checker. Output JSON only.", prompt, slug, "fact_check", max_tokens=600)
+    return extract_json(out), cost
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--report", action="store_true", help="Print budget report and exit")
     ap.add_argument("--source")
-    ap.add_argument("--max-tries", type=int, default=3)
-    ap.add_argument("--max-usd", type=float, default=0.40)
     args = ap.parse_args()
+
+    if args.report:
+        budget.print_report()
+        return 0
 
     hist_path = HERE / "data" / "history.json"
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
     sources = json.loads((HERE / "data" / "sources.json").read_text(encoding="utf-8"))
     task = choose_task(history, sources, args.source)
+    slug = re.sub(r"[^a-z0-9]+", "-", task["source"]["name"].lower()).strip("-")[:50] or "episode"
     print(f"source={task['source']['name']} arc={task['arc']} setting={task['setting']} hook={task['hook_formula']}")
 
-    spend = Spend(args.max_usd)
     api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not args.dry_run and not api_key:
         raise SystemExit("ANTHROPIC_API_KEY is not set. Run setx, then open a NEW PowerShell window.")
 
-    errors, script = [], None
-    for attempt in range(1, args.max_tries + 1):
+    run_cost = 0.0
+    max_rewrites = 2
+    draft_model = "dry-run"
+    check_model = "dry-run"
+    if not args.dry_run:
+        cfg = budget.load_budget()
+        ladder = budget.evaluate_ladder(cfg, budget.load_ledger(), kind="short")
+        max_rewrites = ladder["max_rewrites"]
+        draft_model = budget.resolve_model(cfg, "draft", ladder)
+        check_model = budget.resolve_model(cfg, "fact_check", ladder)
+
+    errors, script, candidate = [], None, None
+    for attempt in range(1, max_rewrites + 2):
         try:
             if args.dry_run:
                 candidate = mock_script(task)
+            elif attempt == 1 or candidate is None:
+                out, c = call_claude(api_key, draft_model, SYSTEM, task_prompt(task, errors), slug, "draft", max_tokens=1200)
+                run_cost += c
+                candidate = extract_json(out)
             else:
-                candidate = extract_json(call_claude(api_key, MODELS["draft"], SYSTEM, task_prompt(task, errors), spend))
+                out, c = call_claude(api_key, draft_model, SYSTEM, rewrite_prompt(candidate, errors), slug, f"rewrite_{attempt - 1}", max_tokens=700)
+                run_cost += c
+                candidate = patch_script(candidate, extract_json(out))
+        except budget.BudgetBlocked as e:
+            print(str(e))
+            budget.print_report(run_cost)
+            return 1
         except RuntimeError as e:
             raise SystemExit(str(e))
         except Exception as e:  # noqa: BLE001
@@ -251,30 +283,39 @@ def main():
         break
 
     if not script:
-        print(f"SKIPPED after {args.max_tries} tries. Spent ${spend.total:.3f}. Nothing queued.")
+        print(f"SKIPPED after {max_rewrites + 1} tries. Nothing queued.")
+        budget.print_report(run_cost)
         return 1
 
     if not args.dry_run:
         try:
-            fc = fact_check(api_key, script, task, spend)
+            fc, c = fact_check(api_key, check_model, script, task, slug)
+            run_cost += c
+        except budget.BudgetBlocked as e:
+            print(str(e))
+            budget.print_report(run_cost)
+            return 1
         except Exception as e:  # noqa: BLE001
             print(f"fact-check failed to run ({e}); NOT queued.")
+            budget.print_report(run_cost)
             return 1
         if not fc.get("ok"):
             print("fact-check FAIL, not queued:")
-            for p in fc.get("problems", []):
-                print("   -", p)
-            print(f"Spent ${spend.total:.3f}.")
+            for cl in fc.get("claims", []):
+                if not cl.get("pass"):
+                    print("   -", cl.get("claim"), "->", cl.get("reason"))
+            budget.print_report(run_cost)
             return 1
         print("fact-check PASS")
 
-    slug = re.sub(r"[^a-z0-9]+", "-", script["title"].lower()).strip("-")[:50] or "episode"
+    ep_slug = re.sub(r"[^a-z0-9]+", "-", script["title"].lower()).strip("-")[:50] or "episode"
     out_dir = HERE / "queue"
     out_dir.mkdir(exist_ok=True)
-    out = out_dir / f"{slug}{'.DRYRUN' if args.dry_run else ''}.json"
-    script["meta"] = {"cost_usd": round(spend.total, 4), "dry_run": args.dry_run, "style_lock": LOCK["version"]}
+    out = out_dir / f"{ep_slug}{'.DRYRUN' if args.dry_run else ''}.json"
+    script["meta"] = {"cost_usd": round(run_cost, 4), "dry_run": args.dry_run, "style_lock": LOCK["version"]}
     out.write_text(json.dumps(script, indent=2), encoding="utf-8")
-    print(f"queued: {out}  (spent ${spend.total:.3f})")
+    print(f"queued: {out}")
+    budget.print_report(run_cost)
     print("After you approve it, record it for variety checks:  python script_gate.py <file> --record")
     return 0
 
