@@ -1,0 +1,16 @@
+.secrets/
+.env
+manual_run/tmp/
+renders/
+review/
+models/*.onnx
+models/*.bin
+data/*.wav
+data/*.vtt
+node_modules/
+pipeline/.venv/
+__pycache__/
+*.pyc
+*.bak
+*.bak2
+*.bak3

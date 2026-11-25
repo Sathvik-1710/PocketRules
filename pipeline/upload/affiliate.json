@@ -1,0 +1,44 @@
+{
+  "_note": "International topic-matched affiliate catalog (US/UK/CA/AU/Global). Only items listed in an episode's queue JSON (`affiliate_keys`) are included — nothing is forced onto unrelated videos.",
+
+  "catalog": {
+    "book_predictably_irrational": {
+      "label": "Predictably Irrational (Dan Ariely) — Amazon.com / OneLink",
+      "short_cta": "📖 Read the psychology behind fake discounts → Predictably Irrational",
+      "url": "https://link.amazon/B04ZidqR3",
+      "fits": ["pricing", "discounts", "anchoring", "marketing_tricks"]
+    },
+    "book_psychology_of_money": {
+      "label": "The Psychology of Money (Morgan Housel) — Amazon.com / OneLink",
+      "short_cta": "📖 The book that explains this mindset → The Psychology of Money",
+      "url": "https://link.amazon/B02FwAWl6",
+      "fits": ["patience", "compounding", "wealth", "fomo"]
+    },
+    "book_thinking_fast_slow": {
+      "label": "Thinking, Fast and Slow (Daniel Kahneman) — Amazon.com / OneLink",
+      "short_cta": "📖 Deep dive on this brain bias → Thinking, Fast and Slow",
+      "url": "https://link.amazon/B03qj3cW6",
+      "fits": ["cognitive_bias", "decision_making", "brain_tricks"]
+    },
+    "audible_trial": {
+      "label": "Audible Free Trial (Global bounty — great for book-related Shorts)",
+      "short_cta": "🎧 Listen to this audiobook free with Audible trial",
+      "url": "YOUR_AUDIBLE_AFFILIATE_LINK",
+      "fits": ["books", "audiobooks", "psychology", "money_mindset"]
+    },
+    "blinkist": {
+      "label": "Blinkist (Global book-summary app — high Shorts conversion)",
+      "short_cta": "⚡ Read/listen to top finance books in 15 mins on Blinkist",
+      "url": "YOUR_BLINKIST_AFFILIATE_LINK",
+      "fits": ["learning", "books", "habits", "self_improvement"]
+    },
+    "ynab": {
+      "label": "YNAB (You Need A Budget — budgeting & overspending videos)",
+      "short_cta": "💰 Stop impulse leaks with a real budget → Try YNAB free",
+      "url": "YOUR_YNAB_AFFILIATE_LINK",
+      "fits": ["budgeting", "spending_traps", "saving", "black_friday"]
+    }
+  },
+
+  "disclosure": "As an Amazon Associate I earn from qualifying purchases."
+}

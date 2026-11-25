@@ -1,0 +1,230 @@
+[
+  {
+    "name": "Influence by Robert Cialdini",
+    "type": "book",
+    "culture": "modern_west",
+    "notes": "Reciprocity: people feel obliged to return favors, even small unrequested ones such as free samples, and this raises the chance they agree to a later request. Sellers and charities use small gifts first on purpose."
+  },
+  {
+    "name": "Thinking, Fast and Slow by Daniel Kahneman",
+    "type": "book",
+    "culture": "modern_west",
+    "notes": "Anchoring: a number seen first pulls later estimates toward it, even when it is random. In an experiment by Tversky and Kahneman, a rigged wheel stopped on 10 or 65, and people who saw 65 guessed a higher share of African countries in the United Nations."
+  },
+  {
+    "name": "Think and Grow Rich by Napoleon Hill",
+    "type": "book",
+    "culture": "modern_west",
+    "notes": "Definiteness of purpose: wanting 'more money' fails because the brain cannot build a plan around a vague wish. Picking an exact dollar amount, writing it down, and setting a clear deadline turns passive wishing into active problem-solving."
+  },
+  {
+    "name": "Predictably Irrational by Dan Ariely",
+    "type": "book",
+    "culture": "modern_west",
+    "notes": "Decoy effect (asymmetric dominance): when given three subscription tiers where the middle option costs the same as the premium bundle without one feature, buyers overwhelmingly upgrade to the expensive bundle instead of picking the cheap basic tier."
+  },
+  {
+    "name": "Nudge by Richard Thaler and Cass Sunstein",
+    "type": "book",
+    "culture": "modern_west",
+    "notes": "Default bias: switching a workplace retirement plan from opt-in to automatic enrollment causes participation to surge even though employees still have full freedom to opt out, because human inertia keeps people on whichever path is pre-selected."
+  },
+  {
+    "name": "The Psychology of Money by Morgan Housel",
+    "type": "book",
+    "culture": "modern_west",
+    "notes": "Compounding and time horizon: most of Warren Buffett's net worth arrived after his 65th birthday, not because he chased higher annual returns than everyone else, but because he started young and never interrupted compounding for decades."
+  },
+  {
+    "name": "The Stanford Marshmallow Experiment by Walter Mischel",
+    "type": "study",
+    "culture": "modern_west",
+    "notes": "Delayed gratification: children offered one treat immediately or two if they waited alone in a room failed mostly when they stared directly at the treat; the children who waited redirected their attention away from the temptation."
+  },
+  {
+    "name": "Prospect Theory and Loss Aversion by Kahneman and Tversky",
+    "type": "study",
+    "culture": "modern_west",
+    "notes": "Loss aversion: losing a sum of money hurts psychologically roughly twice as much as winning the same sum feels good. That asymmetry makes investors hold losing bets too long while cashing out winners too early."
+  },
+  {
+    "name": "The Dunning-Kruger Study by Dunning and Kruger",
+    "type": "study",
+    "culture": "modern_west",
+    "notes": "Illusory superiority: the lowest-performing participants in logic and skill tests rated themselves near the top, because the exact knowledge required to perform well is the same knowledge needed to recognize one's own mistakes."
+  },
+  {
+    "name": "The Jam Choice Overload Study by Iyengar and Lepper",
+    "type": "study",
+    "culture": "modern_west",
+    "notes": "Choice overload: a grocery tasting booth displaying 24 jams drew more curious stoppers, while a booth displaying only 6 jams produced a far higher actual purchase rate because too many options trigger decision paralysis."
+  },
+  {
+    "name": "The Paradox of Choice by Barry Schwartz",
+    "type": "talk",
+    "culture": "modern_west",
+    "notes": "Maximizing vs satisficing: adding endless financial choices raises expectations and post-decision regret, leaving people less satisfied with good outcomes because they keep imagining the unchosen alternatives."
+  },
+  {
+    "name": "Naval Ravikant Podcast — Ep 1: Lumberjack vs Coder (Renting Time)",
+    "type": "podcast",
+    "culture": "modern_west",
+    "notes": "Transcript 00:24:24-00:29:16: You will not get rich renting out your time. Even high-paid doctors or lawyers earn zero while sleeping or on vacation. Like a bare-hand lumberjack, inputs cap linearly (~3x max), whereas a coder ships software once that serves customers around the clock via equity/ownership."
+  },
+  {
+    "name": "Naval Ravikant Podcast — Ep 2: Heroin and a Monthly Salary (Lifestyle Creep)",
+    "type": "podcast",
+    "culture": "modern_west",
+    "notes": "Transcript 00:29:17-00:31:26: Gradual raises from $20/hr to $1,000/hr trick you into upgrading your house and lifestyle at every step, locking you in golden handcuffs ('heroin and a monthly salary'). Living below your means preserves freedom; lump-sum business equity avoids rapid lifestyle adaptation."
+  },
+  {
+    "name": "Naval Ravikant Podcast — Ep 3: Wealth vs Status Games (Monkey Tribes)",
+    "type": "podcast",
+    "culture": "modern_west",
+    "notes": "Transcript 00:01:33-00:07:18: Wealth is assets earning while you sleep and a positive-sum game (building houses makes building easier for everyone). Status is a zero-sum monkey-tribe hierarchy where #3 only rises if #2 drops, turning status players combative and hostile toward wealth creation."
+  },
+  {
+    "name": "Naval Ravikant Podcast — Ep 4: The Deep-Sea Diver (4 Kinds of Luck)",
+    "type": "podcast",
+    "culture": "modern_west",
+    "notes": "Transcript 00:15:12-00:21:50: Goal is getting wealthy in 999 of 1,000 parallel universes. Four kinds of luck: (1) blind luck, (2) hustle stirring the petri dish, (3) prepared mind spotting breaks, (4) destiny luck—being the world's best deep-sea diver so anyone who finds sunken treasure must split half with you."
+  },
+  {
+    "name": "Naval Ravikant Podcast — Ep 5: The Italian Fishing Village (Specific Knowledge)",
+    "type": "podcast",
+    "culture": "modern_west",
+    "notes": "Transcript 00:34:15-00:39:03 & 02:23:17: Pre-internet, a weird obsession in a small fishing village starved; post-internet connects you to 50,000 passionate fans anywhere. Escape competition through authenticity—nobody can compete with you on being you, and replaceable taught skills lose to AI/cheaper labor."
+  },
+  {
+    "name": "Naval Ravikant Podcast — Ep 6: The $5,000/Hour Rule (Valuing Time)",
+    "type": "podcast",
+    "culture": "modern_west",
+    "notes": "Transcript 02:07:52-02:11:39: Long before having real money, Naval valued his time at $5,000/hr and refused to spend an hour returning a broken speaker or arguing with an electrician, throwing items away or hiring help instead so scarce high-output hours went strictly to building wealth."
+  },
+  {
+    "name": "Naval Ravikant Podcast — Ep 7: Steering the Ocean Liner (Leverage & Judgment)",
+    "type": "podcast",
+    "culture": "modern_west",
+    "notes": "Transcript 02:01:20-02:06:02: Code and media are permissionless leverage (unlike capital/labor). Once you have huge leverage, you shift from steering a sailboat to an ocean liner where 10-20% better judgment compounds into massive upside—and investors would hand Warren Buffett $100B tomorrow purely for his track record."
+  },
+  {
+    "name": "Naval Ravikant Podcast — Ep 8: The Comparison-Shopping Trap (Epinions Story)",
+    "type": "podcast",
+    "culture": "modern_west",
+    "notes": "Transcript 02:29:49-02:31:04: Naval's early startup Epinions had an opening toward local reviews (like Yelp/TripAdvisor), but got pulled into fierce peer rivalry with comparison-shopping engines (DealTime, Shopzilla, PriceGrabber)—only for Amazon to crush the entire category to zero."
+  },
+  {
+    "name": "Mandeville vs Adam Smith on Luxury and Thrift",
+    "type": "debate",
+    "culture": "modern_west",
+    "notes": "Consumer vanity vs productive capital: Mandeville argued private status spending keeps trade moving, whereas Adam Smith replied that true national wealth grows from parsimony and capital reinvested into tools, not status display."
+  },
+  {
+    "name": "Enchiridion by Epictetus",
+    "type": "ancient_text",
+    "culture": "greek_roman",
+    "notes": "Dichotomy of control: Epictetus separates what is up to us (opinions, choices, effort) from what is not (wealth, reputation, market swings). Anxiety strikes when we tie peace of mind to outcomes we cannot fully control."
+  },
+  {
+    "name": "Letters from a Stoic by Seneca",
+    "type": "ancient_text",
+    "culture": "greek_roman",
+    "notes": "Voluntary discomfort: Seneca recommended spending a few days eating plain food and wearing rough clothes so you prove to yourself that losing luxury is survivable, removing fear from financial decisions."
+  },
+  {
+    "name": "Nicomachean Ethics by Aristotle",
+    "type": "ancient_text",
+    "culture": "greek_roman",
+    "notes": "Money as an instrument: Aristotle observed that wealth is only useful as a means to something else, so treating pure money accumulation as the final goal guarantees an endless chase with no resting point."
+  },
+  {
+    "name": "The Art of War by Sun Tzu",
+    "type": "ancient_text",
+    "culture": "chinese",
+    "notes": "Resource attrition: Sun Tzu warns that prolonged campaigns empty a state's treasury and exhaust soldiers before victory arrives, so disciplined strategy preserves reserves instead of fighting expensive ego battles."
+  },
+  {
+    "name": "Tao Te Ching by Laozi",
+    "type": "ancient_text",
+    "culture": "chinese",
+    "notes": "Knowing enough: Laozi states there is no greater misfortune than not knowing when you have enough, because unchecked craving turns wealth into permanent poverty."
+  },
+  {
+    "name": "Records of the Grand Historian (Fan Li) by Sima Qian",
+    "type": "ancient_text",
+    "culture": "chinese",
+    "notes": "Contrarian cycles: merchant strategist Fan Li taught buying goods when the crowd rejects them as cheap, selling when crowds chase them at peak scarcity, and refusing to hold overvalued inventory."
+  },
+  {
+    "name": "Arthashastra by Kautilya (Chanakya)",
+    "type": "ancient_text",
+    "culture": "indian",
+    "notes": "Silent treasury leaks: Kautilya warned that just as no one can avoid tasting honey resting on the tip of the tongue, unmonitored small expenses and leaks quietly empty even large treasuries."
+  },
+  {
+    "name": "Chanakya Niti by Chanakya",
+    "type": "ancient_text",
+    "culture": "indian",
+    "notes": "Silent strategy and reserves: Chanakya advised keeping emergency wealth protected for unexpected crises and hiding major financial plans until execution is complete, because premature boasting invites interference."
+  },
+  {
+    "name": "Panchatantra by Vishnu Sharma",
+    "type": "ancient_text",
+    "culture": "indian",
+    "notes": "The Trap of Unfamiliar Greed: fables such as the monkey pulling the carpenter's wedge warn that chasing easy rewards inside mechanisms you do not understand leads straight to self-inflicted loss."
+  },
+  {
+    "name": "Muqaddimah by Ibn Khaldun",
+    "type": "ancient_text",
+    "culture": "middle_eastern",
+    "notes": "Incentive and tax curve: Ibn Khaldun observed that modest tax rates encourage merchants to trade harder and expand total tax revenue, while excessive extraction kills effort and shrinks total output."
+  },
+  {
+    "name": "Gulistan (The Rose Garden) by Saadi Shirazi",
+    "type": "ancient_text",
+    "culture": "middle_eastern",
+    "notes": "Greed vs sufficiency: Saadi wrote about merchants risking everything they already own on one last dangerous sea voyage, showing how greed blinds people right when safety is already in hand."
+  },
+  {
+    "name": "The Richest Man in Babylon by George S. Clason",
+    "type": "book",
+    "culture": "middle_eastern",
+    "notes": "Pay yourself first: Arkad's first rule puts at least one-tenth of every coin earned aside before paying bills or luxuries, letting savings compound while daily spending naturally adapts to the remaining nine-tenths."
+  },
+  {
+    "name": "Akan Oral Proverbs (Ghana)",
+    "type": "ancient_text",
+    "culture": "african",
+    "notes": "Steady craft and shared risk: Akan wisdom teaches that one hand alone cannot lift a roof and small steady leaks sink big efforts, rewarding patient alliance-building over flashy solo gambles."
+  },
+  {
+    "name": "Yoruba Proverbs on Wealth and Debt",
+    "type": "ancient_text",
+    "culture": "african",
+    "notes": "Future-eating debt: Yoruba proverbs warn that someone who borrows to throw a grand feast eats his tomorrow today—buying brief public applause in exchange for long hidden bondage."
+  },
+  {
+    "name": "The Book of Five Rings by Miyamoto Musashi",
+    "type": "ancient_text",
+    "culture": "other",
+    "notes": "Timing and avoiding wasted motion: Musashi taught never swinging blindly at the crowd's rhythm; wait calmly while rivals overextend their position, then move decisively once the opening appears."
+  },
+  {
+    "name": "Kakeibo by Fumiko Chiba",
+    "type": "book",
+    "culture": "other",
+    "notes": "Friction ledger: Japan's century-old paper budgeting method sorts spending by hand into survival, optional wants, culture, and unexpected costs, forcing a deliberate pause that cuts impulse spending."
+  },
+  {
+    "name": "Mental Accounting and Consumer Choice",
+    "type": "study",
+    "culture": "modern_west",
+    "notes": "Richard Thaler (1985): Transaction Utility — consumers judge deals not by absolute value but by the gap between the posted price and an internal reference price. A $45 calculator feels like a great deal when 'marked down from $65' but feels expensive when it was always $45, even though the actual cost is identical. Retailers exploit this by inflating reference prices before sales."
+  },
+  {
+    "name": "Judgment Under Uncertainty: Heuristics and Biases",
+    "type": "study",
+    "culture": "modern_west",
+    "notes": "Tversky & Kahneman (1974): Anchoring Effect — the first number shown dominates all later estimates. In pricing, the original crossed-out price acts as an anchor, making the sale price feel dramatically lower regardless of whether the anchor was real or artificially inflated."
+  }
+]

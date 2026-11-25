@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""
+Pocket Rules — build_script.py
+Bridges the gate's beats[] format → the renderer's lines[] format.
+
+Usage (two modes):
+
+  MODE A — From gate queue (automated pipeline):
+    python build_script.py queue/my-episode.json
+    # Reads a gate-approved beats[] script, writes script.json for the renderer.
+
+  MODE B — From manual script.json (manual pipeline, default):
+    python build_script.py
+    # Validates that script.json is in renderer format and prints a summary.
+    # Does NOT overwrite; use to confirm the file is correct before running.
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PIPE = pathlib.Path(__file__).resolve().parent
+SCRIPT_OUT = ROOT / "script.json"
+
+STOPWORDS = {
+    "a", "an", "the", "to", "of", "in", "on", "at", "is", "it", "for",
+    "and", "or", "but", "if", "so", "as", "by", "be", "are", "was", "that",
+    "this", "with", "from", "your", "you", "its", "into", "about", "not", "no",
+    "me", "my", "we", "our", "they", "them", "he", "she", "his", "her", "which"
+}
+
+# Maps gate beat id -> renderer caps emphasis hint (which word to bias toward red)
+BEAT_DANGER_HINTS = {
+    "hook": False,
+    "stakes": False,
+    "escalation": True,   # escalation often has twist/risk words → use ! for emphasis
+    "payoff": False,
+    "loop": False,
+}
+
+
+def make_caps(text: str, prefer_danger: bool = False) -> str:
+    """
+    Convert spoken text to caps markup:
+      | = caption break (every 1-2 words for Shorts)
+      * = kraft highlight chip
+      ! = red danger chip
+
+    Strategy:
+    - Split into 1-2 word caption chunks (tight for Shorts readability)
+    - Pick the most significant word per chunk to highlight
+    - Numbers/currency get kraft (*); danger words get red (!)
+    """
+    DANGER_WORDS = {
+        "trap", "risk", "lose", "loss", "losing", "broke", "debt", "panic",
+        "miss", "missing", "fear", "wrong", "myth", "scam", "stop", "quit",
+        "break", "breaks", "fail", "fails", "failed", "danger", "rush", "urgency"
+    }
+
+    clean = re.sub(r"[^\w\s'$%.-]", " ", text)
+    words = [w for w in clean.split() if w]
+    chunks = []
+    i = 0
+    while i < len(words):
+        # 1-2 word chunks for tight Shorts captions
+        rem = len(words) - i
+        size = 1 if rem == 1 else 2
+        chunk = words[i: i + size]
+        i += size
+
+        # Score each word in chunk
+        best_idx, best_score = 0, -1
+        for idx, w in enumerate(chunk):
+            low = w.lower().strip("'.,")
+            if any(ch.isdigit() or ch in "$%" for ch in w):
+                score = 100
+            elif low in DANGER_WORDS:
+                score = 90
+            elif low not in STOPWORDS and len(low) > 3:
+                score = 20 + len(low)
+            else:
+                score = len(low)
+            if score > best_score:
+                best_score = score
+                best_idx = idx
+
+        formatted = []
+        for idx, w in enumerate(chunk):
+            upper = w.upper()
+            if idx == best_idx:
+                low = w.lower().strip("'.,")
+                # Use ! for danger words when prefer_danger is on and word is risky
+                if prefer_danger and low in DANGER_WORDS:
+                    formatted.append(f"!{upper}")
+                elif any(ch.isdigit() or ch in "$%" for ch in w):
+                    formatted.append(f"*{upper}")
+                else:
+                    formatted.append(f"*{upper}")
+            else:
+                formatted.append(upper)
+        chunks.append(" ".join(formatted))
+
+    return " | ".join(chunks)
+
+
+def beats_to_lines(script: dict) -> dict:
+    """
+    Convert gate-format beats[] script → renderer-format lines[] script.json.
+
+    Gate format per beat:
+      { "id": "hook|stakes|escalation|payoff|loop", "text": str, "pose": str, "prop": str }
+
+    Renderer format per line:
+      { "text": str, "caps": str, "vis": str, "pose": str }
+
+    pose mapping: gate poses match style.lock.json exactly → pass through.
+    prop → vis: convert prop description to known LEX ids where possible,
+                otherwise use the prop text as a label overlay.
+    """
+    PROP_TO_VIS = {
+        # direct 1-prop mappings across all 33 kit props
+        "cookie": "wallet", "price tag": "tag", "growing receipt": "receipt",
+        "bakery counter": "wallet", "cookie with price tag": "tag", "supermarket": "cart",
+        "receipt": "receipt", "wallet": "wallet", "coin": "coin", "meter": "meter",
+        "clock": "clock", "timer": "timer", "countdown": "timer", "calendar": "calendar",
+        "brain": "brain", "phone": "phone", "cart": "cart", "shopping cart": "cart",
+        "alert": "alert", "heart": "heart", "bill": "bill", "box": "box", "tag": "tag",
+        "piggy": "piggy", "card": "card", "balance": "balance", "hourglass": "hourglass",
+        "fire": "fire", "house": "house", "handshake": "handshake", "lock": "lock",
+        "bulb": "bulb", "target": "target", "notepad": "notepad", "question": "question",
+        "trap": "trap", "key": "key", "anchor": "anchor", "chart": "chart",
+        "compass": "compass", "eye": "eye",
+    }
+
+    beat_vis_defaults = {
+        "climax_hook": "wallet", "context": "calendar", "trigger": "question",
+        "internal_shift": "brain", "chain_reaction": "compass", "no_return": "clock",
+        "peak_tension": "eye", "turning_point": "notepad", "resolution": "target",
+        "punchline_loop": "bulb",
+        # legacy 5-beat fallback (still single prop)
+        "hook": "clock", "stakes": "wallet", "escalation": "alert", "payoff": "brain", "loop": "bulb",
+    }
+
+    lines = []
+    beats = script.get("beats", [])
+    for idx, beat in enumerate(beats):
+        bid = beat.get("id", "climax_hook")
+        text = beat.get("text", "").strip()
+        pose = beat.get("pose", "hip")
+        vis_raw = (beat.get("vis") or "").strip().lower()
+        prop_raw = (beat.get("prop") or "").strip().lower()
+
+        # Resolve single prop ID
+        vis = None
+        if vis_raw and "," not in vis_raw and " " not in vis_raw:
+            vis = vis_raw
+        if vis is None:
+            for key, val in PROP_TO_VIS.items():
+                if key in prop_raw:
+                    vis = val
+                    break
+        if vis is None:
+            vis = beat_vis_defaults.get(bid, "coin")
+
+        caps = make_caps(text, prefer_danger=(bid in ("escalation", "chain_reaction", "no_return", "peak_tension")))
+        lines.append({
+            "text": text,
+            "caps": caps,
+            "vis": vis,
+            "pose": pose,
+            "speed": 1.02,
+            "gap": 0.0 if idx == len(beats) - 1 else 0.14,
+        })
+
+    # Build renderer script
+    out = {
+        "title": script.get("title", "Untitled"),
+        "hook_title": script.get("hook_title", "The trap nobody sees"),
+        "voice": "en-US-AndrewNeural",
+        "speed": 1.0,
+        "lead": 0.02,
+        "outro": 0.02,
+        "gap": 0.14,
+        "loop": True,
+        "music": "bed",
+        "cta": "FOLLOW FOR THE NEXT RULE",
+        "sources": [
+            f"{script['source']['name']} — {script['source'].get('type', 'book').replace('_', ' ').title()}"
+        ] if script.get("source", {}).get("name") else [],
+        "lines": lines,
+        # keep gate metadata for traceability
+        "_gate_meta": {
+            "arc": script.get("arc"),
+            "setting": script.get("setting"),
+            "hook_formula": script.get("hook_formula"),
+            "rule_line": script.get("rule_line"),
+            "persona_line": script.get("persona_line"),
+            "description": script.get("description", {}),
+        }
+    }
+    return out
+
+
+def validate_renderer_format(script: dict) -> list:
+    """Check that a script is already in renderer lines[] format."""
+    errs = []
+    if "lines" not in script:
+        errs.append("Missing 'lines' array — not in renderer format")
+        return errs
+    for i, ln in enumerate(script["lines"]):
+        if "text" not in ln:
+            errs.append(f"Line {i}: missing 'text'")
+        if "caps" not in ln:
+            errs.append(f"Line {i}: missing 'caps' — run make_caps() to generate")
+        if "vis" not in ln:
+            errs.append(f"Line {i}: missing 'vis' — add vis tags (e.g. 'coin,clock')")
+    return errs
+
+
+def main():
+    if len(sys.argv) >= 2:
+        # MODE A: convert gate queue file → script.json
+        src = pathlib.Path(sys.argv[1])
+        if not src.exists():
+            print(f"ERROR: {src} not found")
+            return 1
+
+        raw = json.loads(src.read_text(encoding="utf-8"))
+
+        if "beats" not in raw:
+            print(f"ERROR: {src} has no 'beats' key — is it a gate-format script?")
+            return 1
+
+        out = beats_to_lines(raw)
+        SCRIPT_OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"✓ Converted {src.name} → script.json")
+        print(f"  Title : {out['title']}")
+        print(f"  Lines : {len(out['lines'])}")
+        for i, ln in enumerate(out["lines"]):
+            print(f"  [{i}] {ln['text'][:60]}...")
+            print(f"       caps: {ln['caps']}")
+            print(f"       vis:  {ln['vis']}  pose: {ln['pose']}")
+        print(f"\nNext: python tools/check_props.py ; python manual_run/build_timing_kokoro.py")
+        return 0
+
+    else:
+        # MODE B: validate existing script.json
+        if not SCRIPT_OUT.exists():
+            print("ERROR: script.json not found at project root")
+            return 1
+
+        raw = json.loads(SCRIPT_OUT.read_text(encoding="utf-8"))
+
+        if "beats" in raw and "lines" not in raw:
+            print("script.json is in gate format (beats[]), not renderer format.")
+            print("Run:  python pipeline/build_script.py <path-to-beats-file.json>")
+            print("  to convert it to renderer format and write script.json.")
+            return 1
+
+        errs = validate_renderer_format(raw)
+        if errs:
+            print("FAIL — script.json has issues:")
+            for e in errs:
+                print(f"  - {e}")
+            return 1
+
+        print(f"OK — script.json is in renderer format")
+        print(f"  Title : {raw.get('title', '?')}")
+        print(f"  Lines : {len(raw.get('lines', []))}")
+        total_words = sum(len(ln['text'].split()) for ln in raw.get('lines', []))
+        print(f"  Words : ~{total_words} (~{total_words / 2.8:.0f}s estimated)")
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

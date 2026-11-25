@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""
+Pocket Rules — prop checker.
+
+Run BEFORE every render. Reads script.json and checks that every 'vis' prop ID
+actually exists as an exported function in src/core/kit.js.
+
+If any prop is missing:
+  - EXIT 1 and list what needs to be built
+  - DO NOT proceed to render until all props are added to kit.js
+
+Usage:
+    python tools/check_props.py                  # checks script.json
+    python tools/check_props.py path/to/script.json
+
+RULE: If a script needs a visual that none of the existing props convey well,
+      build a new prop in kit.js first. Never reuse a wrong-meaning prop just
+      because it exists. The prop must SILENTLY and SUBTLY echo the spoken concept.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+KIT = ROOT / 'src' / 'core' / 'kit.js'
+SCRIPT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'script.json'
+
+# Extract all exported function names from kit.js
+kit_text = KIT.read_text(encoding='utf-8')
+exported_fns = set(re.findall(r'^export function (\w+)', kit_text, re.MULTILINE))
+
+script = json.loads(SCRIPT.read_text(encoding='utf-8'))
+
+missing = []
+all_vis = []
+KNOWN_PROPS = {'timer','clock','tag','cart','wallet','phone','alertSign','calendar','brain','heart','box','coin','bill','meter','receipt','piggy','card','balance','hourglass','fire','house','handshake','lock','bulb','target','notepad','question','trap','key','anchor','chart','compass','eye','axe','chain','bed','wall','laptop','moon_coins','trash_can','speaker','bags','slash_tag'}
+# In kit.js, snake_case prop IDs export as camelCase (moonCoins, trashCan)
+# 'alert' maps to alertSign in kit.js (because alert() is a reserved JS global)
+ALIASES = {'alert': 'alertSign'}
+exported_norm = exported_fns | {re.sub(r'_([a-z])', lambda m: m.group(1).upper(), fn) for fn in exported_fns}
+for i, ln in enumerate(script.get('lines', [])):
+    vis = ln.get('vis', '')
+    if not vis:
+        continue
+    ids = [v.strip() for v in str(vis).split(',') if v.strip()]
+    for pid in ids:
+        all_vis.append((i, pid))
+        camel = re.sub(r'_([a-z])', lambda m: m.group(1).upper(), pid)
+        alias = ALIASES.get(pid, pid)
+        alias_camel = re.sub(r'_([a-z])', lambda m: m.group(1).upper(), alias)
+        if pid not in exported_fns and camel not in exported_fns and alias not in exported_fns and alias_camel not in exported_fns:
+            missing.append((i, pid))
+
+print(f"Script: {SCRIPT.name}  |  {len(all_vis)} prop assignments across {len(script.get('lines', []))} lines")
+print(f"Kit props available: {sum(1 for f in exported_fns if f not in ('prop','badge','paper','disc','arch','slab','tape','marker','stamp','redX','check','arrow','burst','serif','pill','man','manHand','manHead','coins') and f not in KNOWN_PROPS and f not in ('moonCoins','trashCan'))} helpers + {len(KNOWN_PROPS)} props")
+
+if missing:
+    print(f"\n❌  MISSING PROPS — build these in kit.js before rendering:\n")
+    for line_i, pid in missing:
+        print(f"   Line {line_i}: '{pid}' — not found in kit.js exports")
+    print(f"\n   Add export function {missing[0][1]}(x, y, s=1, o={{}}) {{ ... }} to kit.js")
+    print("   Then add it to the prop() dispatcher switch statement.")
+    print("   Then add it to the director LEX table and SIZE dict.")
+    print("   Then update CODEBASE.md prop table.")
+    sys.exit(1)
+else:
+    print(f"\n✅  All props verified. Safe to render.")
+    sys.exit(0)

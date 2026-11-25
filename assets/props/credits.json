@@ -1,0 +1,26 @@
+{
+  "countdown-clock": {
+    "prop": "countdown clock",
+    "source": "local_fallback",
+    "license": "Original",
+    "note": "No image match across ['countdown clock', 'alarm clock']"
+  },
+  "shopping-cart": {
+    "prop": "shopping cart",
+    "source": "local_fallback",
+    "license": "Original",
+    "note": "No image match across ['shopping cart', 'shopping cart']"
+  },
+  "price-tag": {
+    "prop": "price tag",
+    "source": "local_fallback",
+    "license": "Original",
+    "note": "No image match across ['price tag', 'price tag']"
+  },
+  "smartphone": {
+    "prop": "smartphone",
+    "source": "local_fallback",
+    "license": "Original",
+    "note": "No image match across ['smartphone', 'smartphone']"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "channel": "Pocket Rules",
+  "topic_id": "countdown-scarcity",
+  "rule_number": 1,
+  "title": "Why Countdown Timers Force Impulse Buys",
+  "gate_passed": true,
+  "min_verdict": 70,
+  "selected_hook": "What happens to your brain 3 seconds before a 3-hour countdown timer costs you $47?",
+  "selected_score": 77,
+  "selected_verdict": "STRONG",
+  "props": [
+    "countdown clock",
+    "shopping cart",
+    "price tag",
+    "smartphone"
+  ],
+  "outro_line": "Subscribe to Pocket Rules for the next money rule.",
+  "scored_candidates": [
+    {
+      "hook": "What happens to your brain 3 seconds before a 3-hour countdown timer costs you $47?",
+      "score": 77,
+      "verdict": "STRONG",
+      "formula": "The Question  (2 patterns matched)",
+      "weakest": "STAKES - name what it costs them to keep doing it the current way",
+      "raw": "What happens to your brain 3 seconds before a 3-hour countdown timer costs you $47?\n  ------------------------------------------------------------------------\n    SPECIFICITY  100  ####################\n    ADDRESS       96  ###################\n    STAKES        62  ############\n    CURIOSITY     76  ###############\n    BREVITY      100  ####################\n    VERDICT       77  STRONG\n    formula      The Question  (2 patterns matched)\n    weakest      STAKES - name what it costs them to keep doing it the current way"
+    },
+    {
+      "hook": "You lose $47 to a 3-hour countdown timer\u2014and it's not why you think.",
+      "score": 62,
+      "verdict": "WORKABLE",
+      "formula": "Unclassified  (no formula matched - that is usually a summary, not a hook)",
+      "weakest": "CURIOSITY - cut the half of the sentence that answers itself",
+      "raw": "You lose $47 to a 3-hour countdown timer\u2014and it's not why you think.\n  --------------------------------------------------------------------\n    SPECIFICITY   78  ###############\n    ADDRESS       96  ###################\n    STAKES        62  ############\n    CURIOSITY     41  ########\n    BREVITY      100  ####################\n    VERDICT       62  WORKABLE\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      CURIOSITY - cut the half of the sentence that answers itself"
+    },
+    {
+      "hook": "If you trust a 3-hour countdown timer, you're quietly losing $47\u2014here's how.",
+      "score": 57,
+      "verdict": "WORKABLE",
+      "formula": "The Direct Address  (1 pattern matched)",
+      "weakest": "STAKES - name what it costs them to keep doing it the current way",
+      "raw": "If you trust a 3-hour countdown timer, you're quietly losing $47\u2014here's how.\n  ------------------------------------------------------------------------\n    SPECIFICITY   78  ###############\n    ADDRESS       96  ###################\n    STAKES        36  #######\n    CURIOSITY     41  ########\n    BREVITY      100  ####################\n    VERDICT       57  WORKABLE\n    formula      The Direct Address  (1 pattern matched)\n    weakest      STAKES - name what it costs them to keep doing it the current way"
+    },
+    {
+      "hook": "Why are you still losing $47 to a 3-hour countdown timer?",
+      "score": 56,
+      "verdict": "WORKABLE",
+      "formula": "The Question  (2 patterns matched)",
+      "weakest": "STAKES - name what it costs them to keep doing it the current way",
+      "raw": "Why are you still losing $47 to a 3-hour countdown timer?\n  ---------------------------------------------------------\n    SPECIFICITY   78  ###############\n    ADDRESS       76  ###############\n    STAKES        36  #######\n    CURIOSITY     59  ###########\n    BREVITY      100  ####################\n    VERDICT       56  WORKABLE\n    formula      The Question  (2 patterns matched)\n    weakest      STAKES - name what it costs them to keep doing it the current way"
+    },
+    {
+      "hook": "You're losing $47 to fake 3-hour countdown timers, and almost nobody spots the trick.",
+      "score": 56,
+      "verdict": "WORKABLE",
+      "formula": "Unclassified  (no formula matched - that is usually a summary, not a hook)",
+      "weakest": "STAKES - name what it costs them to keep doing it the current way",
+      "raw": "You're losing $47 to fake 3-hour countdown timers, and almost nobody spots the trick.\n  ------------------------------------------------------------------------\n    SPECIFICITY   78  ###############\n    ADDRESS       76  ###############\n    STAKES        36  #######\n    CURIOSITY     58  ###########\n    BREVITY      100  ####################\n    VERDICT       56  WORKABLE\n    formula      Unclassified  (no formula matched - that is usually a summary, not a hook)\n    weakest      STAKES - name what it costs them to keep doing it the current way"
+    }
+  ]
+}

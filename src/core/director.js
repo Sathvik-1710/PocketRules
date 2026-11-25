@@ -1,0 +1,359 @@
+// Auto-director for Pocket Rules. Reads ANY script.json (+ the narration timing) and builds the whole shot list:
+// which props, which layout, which colours, which sound cues. Nothing is hand-placed per video.
+// Optional per-line override in script.json:  "vis": "clock"  (single prop id)   ·   "pose": "left" | "right"
+import { ctx, W, H, clamp, lerp, seg, eo, eio, eob, rnd } from './lib.js';
+import { L, Le, T, lineWords } from './timing.js';
+import * as K from './kit.js';
+const P = K.P;
+
+const NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const LEX = [
+  { id: 'brain', p: 8, re: /^(brain|mind|psycholog|think|thought|bias|habit|instinct|decid|decision|mental|rational|logic|memory|subconscious)/ },
+  { id: 'timer', p: 9, re: /^(countdown|timer|deadline|ticking|expir|limited|flash|hurry|ends?$|ending)/ },
+  { id: 'alert', p: 8, re: /^(fear|panic|danger|risk|warning|rush|urgent|scarc|trap|scam|lose|loss|losing|missing|anxiety|pressure|stress|regret|trick|manipulat|pressur|break|breaks|freeze|stuck|broke)/ },
+  { id: 'cart', p: 7, re: /^(cart|checkout|shop|store|buy|bought|purchas|order|impulse|retail|mall|chase|chasing|extra)/ },
+  { id: 'wallet', p: 7, re: /^(wallet|spend|spent|money|cash|save|saving|saved|budget|afford|bank|income|salary|pocket|broke|rich|wealth|paycheck|need)/ },
+  { id: 'phone', p: 7, re: /^(phone|app$|apps|notification|scroll|online|banner|email|social|ads?$|website|screen|swipe|subscription|stream)/ },
+  { id: 'tag', p: 6, re: /^(price|cost|sale|discount|deal|offer|cheap|expensive|pay|paid|bargain|anchor|coupon|premium|fee|charge|dollar|exact|specific|amount)/ },
+  { id: 'box', p: 6, re: /^(product|item|thing|package|gadget|brand|stuff|goods|purchase$|more$|vague|wish)/ },
+  { id: 'clock', p: 6, re: /^(minute|second|hour|wait|later|patience|pause|delay|overnight|sleep|time|stay|staying|quit|spot|same)/ },
+  { id: 'heart', p: 5, re: /^(desire|want|love|craving|crave|emotion|feel|excit|joy|fomo|happy|happiness|envy|jealous)/ },
+  { id: 'calendar', p: 5, re: /^(day|week|month|year|daily|monthly|weekly|tomorrow|yesterday|decade|season|date)/ },
+  { id: 'coin', p: 5, re: /^(coin|cent|penny|pennies|dollar|buck|invest|interest|profit|loan|debt|credit|compound|return|enough|target|everything|change)/ },
+  { id: 'meter', p: 4, re: /^(value|valuable|worth|rate|more$|less$|higher|lower|increase|rise|score|percent|bigger|smaller|boost|grow|growth|measure|plan|action|target)/ },
+  { id: 'bill', p: 4, re: /^(bill$|bills|note$|notes|payment|salary)/ },
+  // ── extended props ──
+  { id: 'receipt', p: 6, re: /^(receipt|invoice|statement|track|record|total|subscript|monthly|annual|tracked|write|wrote|written|purpose|definiteness|fix)/ },
+  { id: 'piggy', p: 7, re: /^(piggy|retire|retirement|nest|accumulate|hoard|stash|abundance|endgame)/ },
+  { id: 'card', p: 7, re: /^(card|credit|debit|borrow|owe|minimum|instalment|installment|overdraft)/ },
+  { id: 'balance', p: 6, re: /^(balance|weigh|compar|equal|fair|versus|tradeoff|choice|pick|option)/ },
+  { id: 'hourglass', p: 6, re: /^(hourglass|draining|dwindl|slipping|running|sand|slipping)/ },
+  { id: 'fire', p: 7, re: /^(fire|burn|burning|destroy|crash|collapse|blow|blown|melt|explod|scorched)/ },
+  { id: 'house', p: 7, re: /^(house|home|mortgag|property|rent(ing)?|landlord|own(ing)?|apartment|flat|realt)/ },
+  { id: 'handshake', p: 6, re: /^(handshake|reciproc|courtesy|goodwill|gesture|deal|agreement|favor|favour)/ },
+  { id: 'lock', p: 6, re: /^(lock|vault|guard|protect|secur|hidden|secret|private|safety|safe)/ },
+  // batch 2 — concept props
+  { id: 'bulb', p: 8, re: /^(idea|insight|realiz|eureka|discover|understand|click|spark|solution|answer|think|concept|strategy|reveals?|found|knew|knows?|clarity|aha)/ },
+  { id: 'target', p: 9, re: /^(target|goal|specific|exact|aim|focus|bullseye|hit|reach|achieve|definite|definiteness|purpose|precise|number|amount)/ },
+  { id: 'notepad', p: 8, re: /^(write|written|wrote|note|notes?|list|record|commit|commitment|plan|paper|jot|down|track|deadline|fix)/ },
+  { id: 'question', p: 7, re: /^(question|ask|wonder|unsure|vague|unclear|more$|what|freeze|froze|blank|nothing|hesitat|stuck|confused|dont|dont know)/ },
+  { id: 'chart', p: 6, re: /^(chart|graph|rise|fall|up$|down$|increase|decrease|trend|performance|return|grow|growth|loss|gain|track)/ },
+  { id: 'trap', p: 8, re: /^(trap|caught|snap|bait|hook|lure|scheme|trick|manipulat|psychological|psych|exploit|prey|prey|abuse)/ },
+  { id: 'key', p: 6, re: /^(key|unlock|access|open|solve|master|essential|core|secret|hidden|crucial|critical)/ },
+  { id: 'anchor', p: 6, re: /^(anchor|anchored|bias|reference|benchmark|compare|baseline|first|initial|prime|primed|original|start)/ },
+  // batch 3 — story props
+  { id: 'compass', p: 8, re: /^(compass|direction|scatter|scatters|drift|drifting|wandering|lost|focus|aimless)/ },
+  { id: 'eye', p: 8, re: /^(eye|unseen|blind|overlook|missed|spot|spots|invisible|watch|see|saw)/ },
+  // batch 4 — visual storytelling props
+  { id: 'axe', p: 9, re: /^(axe|chop|chops|chopping|lumberjack|wood|swing|swings|manual|labor)/ },
+  { id: 'chain', p: 8, re: /^(chain|chained|tied|trapped|stuck|slave|shackle|locked)/ },
+  { id: 'bed', p: 8, re: /^(bed|sick|ill|rest|resting|sleep|sleeps|sleeping|nap|fever)/ },
+  { id: 'wall', p: 8, re: /^(wall|ceiling|limit|cap|capped|barrier|blocked|brick)/ },
+  { id: 'laptop', p: 9, re: /^(laptop|app|software|code|coder|program|computer|tool|website)/ },
+  { id: 'moon_coins', p: 9, re: /^(overnight|sleep|sleeps|sleeping|night|asleep)/ },
+  // batch 5 — $5,000/hr speaker story
+  { id: 'trash_can', p: 9, re: /^(trash|trashing|trashed|garbage|bin|throw|throws|threw|dump)/ },
+  { id: 'speaker', p: 9, re: /^(speaker|audio|broken|gadget|device|appliance)/ },
+  // batch 6 — Black Friday story
+  { id: 'bags', p: 9, re: /^(bag|bags|shopping|haul|pile|piling|carry|carrying|load|loaded)/ },
+  { id: 'slash_tag', p: 10, re: /^(crossed|slash|markdown|marked|off$)/ },
+];
+const NEG_STAMP = { myth: 'MYTH', wrong: 'WRONG', false: 'FALSE', nope: 'NOPE', stop: 'STOP', scam: 'SCAM' };
+const NEG_X = /^(not|no|never|isn't|didn't|won't|don't|doesn't|can't|wasn't|aren't|nobody|without|nor)$/;
+const TWIST = /^(but|however|yet|except|unless|instead|otherwise)$/;
+const DANGER = /^(fear|panic|danger|risk|warning|rush|urgent|scarc|trap|scam|lose|loss|losing|missing|anxiety|pressure|stress|regret|trick|expir|myth|wrong|false)/;
+const norm = (w) => String(w).toLowerCase().replace(/[^a-z0-9'%$]+/g, '');
+
+function analyze(ln, i, N, script, prev) {
+  const ws = lineWords(i).map((w) => ({ w: w.w, n: norm(w.w), s: w.s, e: w.e }));
+  const text = ln.text || '', t0 = L(i);
+  const tOf = (re) => { const h = ws.find((w) => re.test(w.n)); return h ? h.s : null; };
+  const out = { i, text, pose: ln.pose || 'hip', ws, kind: 'focus', concepts: [], amount: null, time: null, neg: null, twist: false, danger: false };
+
+  const seen = new Set(), hits = [];
+  for (const w of ws) for (const c of LEX) if (!seen.has(c.id) && c.re.test(w.n)) { seen.add(c.id); hits.push({ id: c.id, p: c.p, t: w.s, word: w.w.replace(/[^A-Za-z0-9$%']/g, '') }); }
+
+  const money = text.match(/\$\s?\d[\d,.]*/) || text.match(/\b(\d[\d,.]*)\\s?(dollars|rupees|bucks|usd|inr)\b/i);
+  let spoken = null;
+  {
+    const m = text.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:\s+(hundred|thousand))?(?:\s+(?:and\s+)?(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty))?[\s-]+(?:dollars?|bucks)\b/i);
+    if (m) {
+      const f = (x) => (/^\d+$/.test(x) ? +x : NUMW[x.toLowerCase()]);
+      let n = f(m[1]);
+      if (m[2]) n *= m[2].toLowerCase() === 'hundred' ? 100 : 1000;
+      if (m[3]) n += f(m[3]);
+      spoken = '$' + n.toLocaleString('en-US');
+    }
+  }
+  const pct = text.match(/(\d+)\s?%/) || text.match(/\b(\d+)\s?percent\b/i);
+  if (!money && spoken) {
+    out.amount = spoken;
+    if (!seen.has('tag')) { seen.add('tag'); hits.push({ id: 'tag', p: 9, t: tOf(/^dollar|^buck/) ?? t0 + 0.3, word: spoken }); }
+    else { hits.find((x) => x.id === 'tag').p = 9; }
+  } else if (money) {
+    out.amount = money[0].startsWith('$') ? money[0].replace(/\s/g, '') : '$' + money[1];
+    if (!seen.has('tag')) { seen.add('tag'); hits.push({ id: 'tag', p: 9, t: tOf(/^\$?\d/) ?? t0 + 0.3, word: out.amount }); }
+    else { const h = hits.find((x) => x.id === 'tag'); h.p = 9; }
+  } else if (pct) {
+    out.amount = pct[1] + '% OFF';
+    if (!seen.has('tag')) { seen.add('tag'); hits.push({ id: 'tag', p: 8, t: tOf(/^\d/) ?? t0 + 0.3, word: out.amount }); }
+  }
+
+  const tms = [...text.matchAll(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|sixty)[\s-]+(hour|minute|second|day|week|month|year)s?\b/gi)];
+  const tm = (/countdown|timer|deadline|expire|left/i.test(text) && tms.find((m) => /hour|minute/i.test(m[2]))) || tms[0] || null;
+  if (tm) {
+    const n = /^\d/.test(tm[1]) ? +tm[1] : NUMW[tm[1].toLowerCase()], unit = tm[2].toLowerCase();
+    out.time = { n, unit };
+    const id = unit === 'day' || unit === 'week' || unit === 'month' || unit === 'year' ? 'calendar' : (unit === 'hour' || unit === 'second') && /countdown|timer|left|ends?|expire|deadline/i.test(text) ? 'timer' : 'clock';
+    const old = hits.find((x) => x.id === id);
+    if (old) old.p = Math.max(old.p, 9);
+    else { hits.push({ id, p: 9, t: tOf(new RegExp('^' + tm[2].toLowerCase())) ?? t0 + 0.3, word: tm[0] }); seen.add(id); }
+  }
+
+  hits.sort((a, b) => b.p - a.p || a.t - b.t);
+  out.concepts = hits.slice(0, 2);
+
+  // ── SINGLE PROP per line from "vis" override (the new default) ──
+  if (ln.vis) {
+    const ids = Array.isArray(ln.vis) ? ln.vis : String(ln.vis).split(',');
+    out.concepts = ids.slice(0, 1).map((s, k) => ({ id: s.trim(), p: 9, t: t0 + 0.25, word: '' }));
+  }
+  if (!out.concepts.length) {
+    out.weak = true;
+    out.concepts = prev ? prev.concepts.slice(0, 1).map((c) => ({ ...c, t: t0 + 0.3, word: '' })) : [{ id: 'clock', p: 1, t: t0 + 0.3, word: '' }];
+  }
+
+  for (let k = 0; k < ws.length; k++) {
+    const w = ws[k];
+    if (NEG_STAMP[w.n]) { out.neg = { kind: 'stamp', label: NEG_STAMP[w.n], t: w.s }; break; }
+    if (w.n === 'no' && ws[k + 1] && /^[a-z]{3,10}$/.test(ws[k + 1].n)) { out.neg = { kind: 'stamp', label: 'NO ' + ws[k + 1].n.toUpperCase(), t: ws[k + 1].s }; break; }
+    if (NEG_X.test(w.n)) { out.neg = { kind: 'x', t: w.s }; break; }
+  }
+  if (out.neg && out.neg.kind === 'x') {
+    const target = out.concepts.find((c) => c.t >= out.neg.t - 0.05) || out.concepts[0];
+    out.concepts = [target, ...out.concepts.filter((c) => c !== target)];
+  }
+  out.contrast = ws.length > 0 && (TWIST.test(ws[0].n) || /^(but|however)\b/i.test(text));
+  const hasDanger = ws.some((w) => DANGER.test(w.n));
+  out.twist = out.contrast && hasDanger;
+  out.danger = hasDanger || !!(out.neg && out.neg.kind === 'stamp');
+
+  const last = i === N - 1, cta = /subscribe|follow|channel|comment|share|next (money )?rule|see you/i.test(text);
+  if (i === 0) out.kind = 'hook';
+  else if (last && (cta || /pocket rules/i.test(text))) out.kind = 'outro';
+  else if (out.twist) out.kind = 'twist';
+  else if (out.neg) out.kind = 'slam';
+  else if (out.amount || out.time) out.kind = 'number';
+  else out.kind = i % 2 === 0 ? 'center' : 'focus';
+  return out;
+}
+
+const SIZE = {
+  timer: 0.82, clock: 1.15, tag: 1.0, cart: 0.9, wallet: 0.95, phone: 0.92,
+  alert: 1.2, calendar: 1.05, brain: 1.0, heart: 0.85, box: 1.1,
+  coin: 1.25, bill: 1.15, meter: 1.05,
+  receipt: 0.88, piggy: 0.95, card: 0.92, balance: 0.78, hourglass: 0.90,
+  fire: 1.05, house: 0.80, handshake: 0.85, lock: 1.0,
+  // batch 2
+  bulb: 1.1, target: 1.0, notepad: 1.05, question: 1.0,
+  trap: 0.95, key: 1.0, anchor: 0.90, chart: 0.85,
+  // batch 3
+  compass: 1.05, eye: 1.05,
+  // batch 4
+  axe: 1.05, chain: 1.05, bed: 1.0, wall: 1.0, laptop: 1.0, moon_coins: 1.05,
+  // batch 5
+  trash_can: 1.05, speaker: 1.0,
+  // batch 6
+  bags: 1.0, slash_tag: 1.0,
+};
+const THEMES = [{ fill: P.teal, dots: P.green }, { fill: P.kraft, dots: P.kraftDark }, { fill: P.tealLight, dots: P.teal }, { fill: P.green, dots: P.greenDeep }];
+const SHAPES = ['disc', 'arch', 'disc', 'slab', 'arch', 'disc'];
+const sz = (id, m = 1) => (SIZE[id] ?? 1) * m;
+
+function labelFor(id, p, lt) {
+  if (id === 'tag') return p.amount || (p.time ? '' : '');
+  if (id === 'timer') {
+    const tm = p.time, base = tm ? (tm.unit === 'hour' ? tm.n * 3600 : tm.unit === 'minute' ? tm.n * 60 : tm.unit === 'second' ? tm.n : 3599) : 3599;
+    return K.fmtTime(base - 1 - Math.floor(Math.max(0, lt) * 3));
+  }
+  if (id === 'phone') return /sale|deal|off/i.test(p.text) ? 'ALERT' : 'NEW!';
+  if (id === 'box') return '?';
+  if (id === 'card') return p.amount || 'DEBT';
+  if (id === 'receipt') return p.amount || '';
+  if (id === 'lock') return /secur|safe|protect/i.test(p.text) ? 'SAFE' : '';
+  if (id === 'calendar') return calLab(p);
+  return '';
+}
+const calNum = (p) => (p.time && ['day', 'week', 'month', 'year'].includes(p.time.unit) ? String(p.time.n) : '10');
+const calLab = (p) => (p.time && ['day', 'week', 'month', 'year'].includes(p.time.unit) ? p.time.unit.toUpperCase() + (p.time.n === 1 ? '' : 'S') : 'YEARS');
+
+export function direct(script) {
+  const S = [], CUES = [], N = script.lines.length;
+  const cue = (t, type, o = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...o });
+  const seed = (script.title || '').length;
+  const plan = [];
+  script.lines.forEach((ln, i) => {
+    const a = analyze(ln, i, N, script, plan[i - 1]);
+    if (a.kind === 'slam' && plan[i - 1] && plan[i - 1].kind === 'slam') a.kind = 'focus';
+    plan.push(a);
+  });
+  const cutT = (i) => (i === 0 ? 0 : L(i) - 0.08);
+  let shotNo = 0;
+
+  plan.forEach((p, i) => {
+    const st = cutT(i), en = i < N - 1 ? cutT(i + 1) : T.dur, len = en - st;
+    shotNo++;
+    S.push(makeShot(p, i, 0, 1, st, seed + shotNo));
+
+    const first = st;
+    // ── varied transition SFX ──
+    const transSfx = ['inhale', 'whoosh', 'zip', 'slide', 'whoosh', 'inhale', 'zip', 'slide'];
+    const transFx = p.kind === 'hook' ? 'inhale' : p.kind === 'twist' ? 'zip' : p.kind === 'outro' ? 'slide' : transSfx[i % transSfx.length];
+    cue(first, transFx, { gain: 0.70 });
+
+    const prim = p.concepts[0];
+    const sidePan = (i % 2 === 0) ? 0.22 : -0.22;
+
+    // ── varied prop SFX: each prop type maps to a unique sound ──
+    const propFx = (id) => {
+      if (id === 'fire') return 'sizzle';
+      if (id === 'coin' || id === 'bill' || id === 'piggy') return 'plop';
+      if (id === 'wallet') return 'gulp';
+      if (id === 'heart' || id === 'brain') return p.danger ? 'heartbeat' : 'boing';
+      if (id === 'timer' || id === 'clock' || id === 'hourglass' || id === 'calendar') return 'tock';
+      if (id === 'meter' || id === 'balance') return 'sparkle';
+      if (id === 'alert') return 'alarm';
+      if (id === 'receipt') return 'slide';
+      if (id === 'tag') return 'thud';
+      if (id === 'lock') return 'tock';
+      if (id === 'box') return 'boing';
+      if (id === 'cart') return 'pop';
+      if (id === 'phone') return 'bubbles';
+      if (id === 'handshake') return 'plop';
+      if (id === 'house') return 'slam';
+      if (id === 'card') return 'zip';
+      // batch 2
+      if (id === 'bulb') return 'sparkle';
+      if (id === 'target') return 'thud';
+      if (id === 'notepad') return 'slide';
+      if (id === 'question') return 'boing';
+      if (id === 'trap') return 'slam';
+      if (id === 'key') return 'tock';
+      if (id === 'anchor') return 'thud';
+      if (id === 'chart') return 'sparkle';
+      // batch 3
+      if (id === 'compass') return 'tock';
+      if (id === 'eye') return 'sparkle';
+      // batch 4
+      if (id === 'axe') return 'slam';
+      if (id === 'chain') return 'thud';
+      if (id === 'bed') return 'gulp';
+      if (id === 'wall') return 'slam';
+      if (id === 'laptop') return 'pop';
+      if (id === 'moon_coins') return 'sparkle';
+      // batch 5
+      if (id === 'trash_can') return 'slam';
+      if (id === 'speaker') return 'boing';
+      // batch 6
+      if (id === 'bags') return 'plop';
+      if (id === 'slash_tag') return 'thud';
+      return 'pop';
+    };
+    if (p.kind === 'outro') {
+      cue(first + 0.4, 'slide', { dur: 0.5, gain: 0.7 });
+      cue(first + 1.1, 'sparkle', { dur: 0.7, gain: 0.5 });
+    } else {
+      const fx1 = propFx(prim.id);
+      cue(prim.t - 0.05, fx1, { gain: fx1 === 'heartbeat' ? 0.7 : 0.55, pan: sidePan, ...(fx1 === 'sizzle' || fx1 === 'sparkle' || fx1 === 'slide' ? { dur: 0.65 } : {}), ...(fx1 === 'alarm' ? { dur: 0.45 } : {}) });
+      if (p.neg) cue(p.neg.t, p.neg.kind === 'stamp' ? 'slam' : 'thud', { gain: 0.8 });
+      if (p.twist) cue(first + 0.2, 'alarm', { dur: 0.7, gain: 0.4 });
+      if (p.amount) cue((p.concepts.find((c) => c.id === 'tag') || prim).t, 'thud', { gain: 0.55 });
+    }
+  });
+  return { shots: S, cues: CUES };
+
+  function makeShot(p, i, j, parts, st, k) {
+    const theme = p.danger ? { fill: P.red, dots: P.redDark } : THEMES[(i + seed) % THEMES.length];
+    const shape = SHAPES[(i * 5 + j * 3 + seed) % SHAPES.length];
+    const side = (i + (p.kind === 'outro' ? 1 : 0)) % 2 === 0 ? 'L' : 'R';
+    const flip = side === 'R';
+    const hx = side === 'L' ? 300 : 790, zx = side === 'L' ? 760 : 320;
+    const pri = p.concepts[0];
+    const tp = Math.max(0.2, pri.t - st);
+    const tpop = Math.min(tp, 0.4);
+    const tn = p.neg ? Math.max(0.25, p.neg.t - st) : 0.8;
+    return {
+      id: 'S' + String(k - seed).padStart(2, '0'),
+      at: st,
+      cam: [side === 'L' ? 620 : 460, 760],
+      zoom: p.kind === 'hook' ? 0.1 : 0.06,
+      note: `${p.kind}: ${pri.id}${p.neg ? ' !' + (p.neg.label || 'x') : ''}`,
+      draw(lt, d, t) {
+        K.paper();
+        const isHook = p.kind === 'hook';
+        const pc = (a, b = 0.32) => eob(seg(lt, a, a + b));
+        // Hook (Frame 0) starts visible immediately (0.85->1.0) so Shorts feed scrollers never see a blank frame
+        const bgIn = isHook ? (0.85 + 0.15 * eo(seg(lt, 0, 0.22))) : eo(seg(lt, 0, 0.35));
+
+        // ── background shape: subtle, varies per shot ──
+        if (shape === 'disc') K.disc(zx, 700, 380 * bgIn, theme.fill, { dotCol: theme.dots, dir: [side === 'L' ? 0.7 : -0.7, 0.7], dotMax: 0.6, a: 0.65 });
+        else if (shape === 'arch') K.arch(zx, 1060, 400 * bgIn, { cols: p.danger ? [P.red, P.redLight, P.paper] : [theme.fill, P.kraftLight, P.tealLight], a: 0.55 });
+        else K.slab(540, 1010, 960 * bgIn, 65, side === 'L' ? -0.03 : 0.03, theme.fill === P.red ? P.red : P.kraft, 0.55);
+
+        const hero = (o = {}) => {
+          const enter = isHook ? (0.9 + 0.1 * eob(seg(lt, 0, 0.22))) : eob(seg(lt, 0, 0.4));
+          const slideX = isHook ? 0 : (flip ? 1 : -1) * 260 * (1 - eo(seg(lt, 0, 0.4)));
+          const hop = Math.max(0, lt - tp) < 0.5 ? -Math.abs(Math.sin((lt - tp) * 9)) * 26 * Math.exp(-(lt - tp) * 5) * (lt > tp ? 1 : 0) : 0;
+          const shk = (p.twist || (p.neg && p.neg.kind === 'stamp')) && lt > tn && lt < tn + 0.6 ? Math.sin(lt * 70) * 7 * (1 - (lt - tn) / 0.6) : 0;
+          K.man({ x: (o.x ?? hx) + slideX, y: 1230, s: (o.s ?? 0.9) * Math.min(1, 0.7 + 0.3 * enter), flip, pose: p.pose || 'hip', bob: hop + Math.sin(t * 3.1) * 4, t, shake: shk, a: o.a ?? 1 });
+        };
+        const kind = p.kind;
+        const curveVal = lerp(0.15, 0.9, eio(seg(lt, tp, tp + 1.3)));
+
+        if (kind === 'hook') {
+          // Hook: headline + Bill + hero prop ALL visible at t=0.00s to stop Shorts swipe in 0-1.5s
+          const words = (script.hook_title || p.text).split(' '); let best = 1, bd = 1e9;
+          for (let q = 1; q < words.length; q++) { const dd = Math.abs(words.slice(0, q).join(' ').length - words.slice(q).join(' ').length); if (dd < bd) { bd = dd; best = q; } }
+          const l1 = words.slice(0, best).join(' '), l2 = words.slice(best).join(' ');
+          const hookPop = 0.9 + 0.1 * eob(seg(lt, 0, 0.2));
+          K.slab(540, 392, 1010 * (0.88 + 0.12 * eo(seg(lt, 0, 0.18))), 250, -0.012, '#FFFFFF', 0.94);
+          K.serif(l1, 540, 330, 96, { a: 1, s: hookPop });
+          K.serif(l2, 540, 450, 120, { a: 1, s: hookPop, bar: P.kraft });
+          hero({ s: 0.8 });
+          K.prop(pri.id, { x: zx, y: 840, s: sz(pri.id, 0.95) * (0.85 + 0.15 * eob(seg(lt, 0, 0.24))), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, glow: 0, v: curveVal });
+        } else if (kind === 'outro') {
+          hero({ s: 0.85 });
+          const slide = eob(seg(lt, 0.15, 0.7));
+          K.badge(lerp(1350, side === 'L' ? 700 : 380, slide), 700, 1.0, -0.05, 1);
+          K.arrow(side === 'L' ? 560 : 520, 1090, 190, side === 'L' ? -0.55 : -2.6, eo(seg(lt, 0.8, 1.0)));
+          K.pill(script.cta || 'FOLLOW FOR THE NEXT RULE', 540, 1150, 40, P.ink, '#FFFFFF', { a: eo(seg(lt, 0.8, 1.0)), rot: -0.02 });
+        } else if (kind === 'slam') {
+          // Single prop, big, with X or stamp
+          K.prop(pri.id, { x: zx, y: 700, s: sz(pri.id, 1.4) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal });
+          hero({ s: 0.8 });
+          if (p.neg.kind === 'x') K.redX(zx, 700, lerp(1.9, 1.15, eo(seg(lt, tn, tn + 0.2))), lt > tn ? 1 : 0, ['heart', 'alert', 'timer', 'phone'].includes(pri.id) ? P.ink : P.red);
+          else K.stamp(p.neg.label, zx, 700, { rot: -0.12, s: lt > tn ? lerp(2.0, 1, eo(seg(lt, tn, tn + 0.18))) : 0, a: lt > tn ? 1 : 0 });
+          if (lt > tn && lt < tn + 0.3) K.burst(zx, 700, 1.1, 1 - (lt - tn) / 0.3, P.red);
+        } else if (kind === 'twist') {
+          K.tape(540, 300, 560, -0.04, P.red, 'BUT WAIT…', 52, eo(seg(lt, 0.05, 0.25)));
+          K.prop(pri.id, { x: zx, y: 700, s: sz(pri.id, 1.3) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 3, glow: eo(seg(lt, tp, tp + 0.4)), v: curveVal, shake: lt > tp ? lt : 0, pulse: 1 });
+          hero({ s: 0.8 });
+          K.alertSign(side === 'L' ? 520 : 560, 560, 0.55 * pc(0.1), { shake: lt > 0.3 ? lt : 0 });
+        } else if (kind === 'number') {
+          const big = p.amount || (p.time ? `${p.time.n} ${p.time.unit}${p.time.n === 1 ? '' : 's'}` : '');
+          K.serif(big, 540, 430, 200, { a: eo(seg(lt, 0, 0.25)), s: lerp(1.25, 1, eo(seg(lt, 0, 0.3))), bar: P.kraft });
+          K.prop(pri.id, { x: zx, y: 860, s: sz(pri.id, 0.95) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal });
+          hero({ s: 0.78 });
+        } else if (kind === 'center') {
+          // Single big prop centered, Bill small to the side
+          K.prop(pri.id, { x: 540, y: 690, s: sz(pri.id, 1.3) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
+          hero({ s: 0.55, x: side === 'L' ? 160 : 920 });
+        } else {
+          // Focus: single prop at side zone, Bill on opposite side
+          K.prop(pri.id, { x: zx, y: 700, s: sz(pri.id, 1.2) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
+          hero({ s: 0.9 });
+        }
+      },
+    };
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "title": "The Crossed-Out Price Lie",
+  "hook_title": "She saved $300 and went broke",
+  "voice": "en-US-AndrewNeural",
+  "speed": 1.0,
+  "lead": 0.02,
+  "outro": 0.02,
+  "gap": 0.14,
+  "loop": true,
+  "music": "bed",
+  "cta": "FOLLOW FOR THE NEXT RULE",
+  "sources": [
+    "Richard Thaler — 'Mental Accounting and Consumer Choice' (1985): Transaction Utility — consumers evaluate deals by how much they 'save' vs the reference price, not by absolute value.",
+    "Tversky & Kahneman — 'Judgment Under Uncertainty: Heuristics and Biases' (1974): Anchoring Effect — the first number shown dominates all later judgments."
+  ],
+  "lines": [
+    {
+      "text": "A smart woman saves three hundred dollars and goes completely broke.",
+      "caps": "A SMART WOMAN | SAVES *THREE HUNDRED DOLLARS | AND GOES | COMPLETELY !BROKE",
+      "vis": "tag",
+      "pose": "facepalm",
+      "speed": 1.02,
+      "gap": 0.14
+    },
+    {
+      "text": "Friday morning, her bank account sits safe, full, and healthy.",
+      "caps": "FRIDAY *MORNING | HER BANK ACCOUNT | SITS SAFE | FULL AND *HEALTHY",
+      "vis": "wallet",
+      "pose": "hip",
+      "speed": 1.02,
+      "gap": 0.14
+    },
+    {
+      "text": "A crossed out price tag screams fifty percent off everything.",
+      "caps": "A !CROSSED OUT | *PRICE TAG | SCREAMS *FIFTY PERCENT | OFF EVERYTHING",
+      "vis": "slash_tag",
+      "pose": "think",
+      "speed": 1.02,
+      "gap": 0.14
+    },
+    {
+      "text": "Her brain stops counting money spent and starts counting money saved.",
+      "caps": "HER *BRAIN | STOPS COUNTING | MONEY *SPENT | AND STARTS COUNTING MONEY *SAVED",
+      "vis": "brain",
+      "pose": "point_up",
+      "speed": 1.02,
+      "gap": 0.16
+    },
+    {
+      "text": "Every new deal feels like free cash falling from the sky.",
+      "caps": "EVERY NEW *DEAL | FEELS LIKE | *FREE CASH | FALLING FROM THE SKY",
+      "vis": "cart",
+      "pose": "rub_hands_side",
+      "speed": 1.02,
+      "gap": 0.14
+    },
+    {
+      "text": "Six heavy bags pile up while her willpower melts away.",
+      "caps": "SIX HEAVY *BAGS | PILE UP | WHILE HER *WILLPOWER | MELTS AWAY",
+      "vis": "bags",
+      "pose": "hands_up",
+      "speed": 1.02,
+      "gap": 0.14
+    },
+    {
+      "text": "Her bank app flashes red at nine hundred dollars gone.",
+      "caps": "HER BANK *APP | FLASHES !RED | AT *NINE HUNDRED DOLLARS | GONE",
+      "vis": "alert",
+      "pose": "facepalm",
+      "speed": 1.02,
+      "gap": 0.16
+    },
+    {
+      "text": "Stores quietly raised every price two weeks before Black Friday.",
+      "caps": "STORES QUIETLY | *RAISED EVERY PRICE | *TWO WEEKS | BEFORE BLACK FRIDAY",
+      "vis": "calendar",
+      "pose": "arms_cross",
+      "speed": 1.02,
+      "gap": 0.16
+    },
+    {
+      "text": "That fake discount turns cheap traps into big store profits.",
+      "caps": "THAT !FAKE DISCOUNT | TURNS CHEAP *TRAPS | INTO BIG | STORE *PROFITS",
+      "vis": "trap",
+      "pose": "shrug",
+      "speed": 1.02,
+      "gap": 0.14
+    },
+    {
+      "text": "Chasing fake savings with real cash is the reason why",
+      "caps": "CHASING !FAKE SAVINGS | WITH *REAL CASH | IS THE | REASON *WHY",
+      "vis": "bulb",
+      "pose": "hip",
+      "speed": 1.03,
+      "gap": 0.0
+    }
+  ]
+}

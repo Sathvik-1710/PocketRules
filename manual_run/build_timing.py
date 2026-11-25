@@ -1,0 +1,88 @@
+import json, re, subprocess, wave
+
+with open("script.json", "r", encoding="utf-8") as f:
+    script = json.load(f)
+
+lead = float(script.get("lead", 0.15))
+outro = float(script.get("outro", 0.15))
+SAMPLE_RATE = 44100
+
+mp3_in = "manual_run/audio/voice_house_trap.mp3"
+vtt_in = "manual_run/audio/voice_house_trap.vtt"
+wav_tmp = "manual_run/tmp/voice_raw.wav"
+
+subprocess.run(
+    ["ffmpeg", "-y", "-i", mp3_in, "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", wav_tmp],
+    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True
+)
+
+with wave.open(wav_tmp, "rb") as w:
+    audio_dur = w.getnframes() / float(w.getframerate())
+    audio_frames = w.readframes(w.getnframes())
+
+def ts_to_sec(ts):
+    parts = ts.replace(",", ".").split(":")
+    if len(parts) == 3:
+        return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+    return int(parts[0]) * 60 + float(parts[1])
+
+raw_words = []
+with open(vtt_in, "r", encoding="utf-8-sig") as f:
+    blocks = re.split(r"\r?\n\r?\n", f.read().strip())
+
+for b in blocks:
+    m = re.search(r"(\d{2}:\d{2}:\d{2}[.,]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[.,]\d{3})", b)
+    if not m:
+        continue
+    cs, ce = ts_to_sec(m.group(1)), ts_to_sec(m.group(2))
+    text_lines = [ln.strip() for ln in b.splitlines() if ln.strip() and "-->" not in ln and not ln.strip().isdigit() and ln.strip() != "WEBVTT"]
+    cue_text = " ".join(text_lines)
+    toks = cue_text.split()
+    if not toks:
+        continue
+    step = max(0.01, (ce - cs) / len(toks))
+    for k, tok in enumerate(toks):
+        raw_words.append({"w": tok, "s": cs + k * step, "e": cs + (k + 1) * step})
+
+if not raw_words:
+    all_toks = " ".join(l["text"] for l in script["lines"]).split()
+    step = audio_dur / max(1, len(all_toks))
+    raw_words = [{"w": t, "s": i * step, "e": (i + 1) * step} for i, t in enumerate(all_toks)]
+
+lines_out = []
+words_out = []
+idx = 0
+total_raw = len(raw_words)
+
+for i, item in enumerate(script["lines"]):
+    count = max(1, len(item["text"].split()))
+    slice_w = raw_words[idx : min(total_raw, idx + count)] if i < len(script["lines"]) - 1 else raw_words[idx:]
+    idx += len(slice_w)
+    if not slice_w:
+        prev_e = lines_out[-1]["end"] - lead if lines_out else 0.0
+        slice_w = [{"w": t, "s": prev_e, "e": prev_e + 0.1} for t in item["text"].split()]
+    start_t = round(lead + slice_w[0]["s"], 4)
+    end_t = round(lead + slice_w[-1]["e"], 4)
+    lines_out.append({"i": i, "text": item["text"], "start": start_t, "end": end_t})
+    for w in slice_w:
+        words_out.append({"w": w["w"], "line": i, "s": round(lead + w["s"], 4), "e": round(lead + w["e"], 4)})
+
+total_dur = round(lead + audio_dur + outro, 4)
+all_frames = bytearray()
+all_frames.extend(b"\x00\x00" * int(lead * SAMPLE_RATE))
+all_frames.extend(audio_frames)
+all_frames.extend(b"\x00\x00" * int(outro * SAMPLE_RATE))
+
+with wave.open("data/narration.wav", "wb") as out_w:
+    out_w.setnchannels(1)
+    out_w.setsampwidth(2)
+    out_w.setframerate(SAMPLE_RATE)
+    out_w.writeframes(all_frames)
+
+with open("data/lines.json", "w", encoding="utf-8") as f:
+    json.dump({"duration": total_dur, "lines": lines_out}, f, indent=2)
+
+with open("data/words.json", "w", encoding="utf-8") as f:
+    json.dump(words_out, f, indent=2)
+
+print(f"Rebuilt narration.wav ({total_dur:.2f}s), lines.json ({len(lines_out)} lines), words.json ({len(words_out)} words)")

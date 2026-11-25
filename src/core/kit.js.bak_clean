@@ -1,0 +1,270 @@
+// Pocket Rules kit: paper-collage + ink look. Everything is drawn in code except 3 brand images
+// (assets/brand/paper_grid.png, stickman.png, logo.png). Missing images fall back to code, so a render never fails.
+// All props are drawn at scale 1 around (0,0) and placed with x, y, s (and optional rot / alpha).
+import { ctx, W, H, clamp, lerp, seg, eo, eio, eob, rnd, TAU } from './lib.js';
+
+export const P = {
+  paper: '#F2F2F0', grid: '#9AA0A6', ink: '#111111', kraft: '#D9A441', kraftDark: '#B8862F', kraftLight: '#EBC878',
+  green: '#2F6B1E', teal: '#2E8B6A', tealLight: '#9ED3BC', red: '#C62828', greenDeep: '#0B4F2F', redDark: '#9E1B1B', redLight: '#E8837F',
+  white: '#FFFFFF', pink: '#E9A5A8', bill: '#A8C79A', shadow: 'rgba(17,17,17,0.14)',
+};
+export const FONT = { display: '"Archivo Black", Inter, sans-serif', serif: '"DM Serif Display", Georgia, serif', label: 'Inter, sans-serif' };
+// kind: 'display' (Archivo Black: titles, stamps, banners) · 'label' (Inter Black: small labels, numbers, timers) · 'serif' (DM Serif: hook headline)
+const F = (size, kind = 'display') => (kind === 'label' ? `900 ${size}px ${FONT.label}` : kind === 'serif' ? `400 ${size}px ${FONT.serif}` : `400 ${size}px ${FONT.display}`);
+
+// ───────── assets ─────────
+const A = { paper: null, man: null, logo: null };
+const load = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { console.warn('asset missing: ' + src); res(null); }; im.src = src; });
+export async function loadAssets() {
+  [A.paper, A.man, A.logo] = await Promise.all([load('assets/brand/paper_grid.png'), load('assets/brand/stickman.png'), load('assets/brand/logo.png')]);
+  try { await Promise.all([document.fonts.load('400 60px "Archivo Black"'), document.fonts.load('400 60px "DM Serif Display"')]); } catch (e) { /* fonts fall back */ }
+}
+
+// ───────── helpers ─────────
+const ink = (w = 8) => { ctx.strokeStyle = P.ink; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; };
+const at = (x, y, s = 1, rot = 0, a = 1) => { ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot); if (s !== 1) ctx.scale(s, s); ctx.globalAlpha *= a; };
+const end = () => ctx.restore();
+const fillStroke = (fill, w = 8) => { ctx.fillStyle = fill; ctx.fill(); ink(w); ctx.stroke(); };
+const text = (t, x, y, size, col = P.ink, kind = 'display', align = 'center') => {
+  ctx.font = F(size, kind); ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.fillText(t, x, y);
+};
+export const textW = (t, size, kind = 'display') => { ctx.font = F(size, kind); return ctx.measureText(t).width; };
+export const fmtTime = (sec) => { sec = Math.max(0, Math.floor(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, s = sec % 60; const p = (n) => String(n).padStart(2, '0'); return h ? `${p(h)}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`; };
+
+// ───────── background ─────────
+const MARKS = [[98, 181], [982, 181], [98, 1741], [982, 1741], [98, 961], [982, 961]];
+export function paper() {
+  ctx.fillStyle = P.paper; ctx.fillRect(-300, -300, W + 600, H + 600);
+  if (A.paper) ctx.drawImage(A.paper, 0, 0, W, H);
+  else {
+    ctx.strokeStyle = P.grid; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (let x = 46; x < W; x += 52) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (let y = 25; y < H; y += 52) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  ctx.strokeStyle = 'rgba(40,40,40,0.55)'; ctx.lineWidth = 3; ctx.lineCap = 'butt'; ctx.beginPath();
+  for (const [x, y] of MARKS) { ctx.moveTo(x - 14, y); ctx.lineTo(x + 14, y); ctx.moveTo(x, y - 14); ctx.lineTo(x, y + 14); }
+  ctx.stroke();
+}
+
+// ───────── big shapes (one per shot gives the collage look) ─────────
+export function disc(x, y, r, col = P.teal, o = {}) {
+  const { dots = true, dotCol = P.green, a = 1, dir = [-0.7, 0.7], step = 24, dotMax = 0.8 } = o;
+  ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+  if (dots) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.clip(); ctx.fillStyle = dotCol;
+    for (let gy = y - r, row = 0; gy < y + r; gy += step * 0.866, row++) for (let gx = x - r + (row % 2) * step / 2; gx < x + r; gx += step) {
+      const k = ((gx - x) * dir[0] + (gy - y) * dir[1]) / (r * 1.1) + 0.3, rad = step * 0.5 * clamp(k, 0, 1) * dotMax;
+      if (rad > 0.8) { ctx.beginPath(); ctx.arc(gx, gy, rad, 0, TAU); ctx.fill(); }
+    }
+  }
+  ctx.restore();
+}
+export function arch(x, y, r, o = {}) {
+  const cols = o.cols || [P.kraft, P.kraftLight, P.tealLight]; ctx.save(); ctx.globalAlpha *= o.a ?? 1;
+  cols.forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r * (1 - i * 0.27), Math.PI, 0); ctx.closePath(); ctx.fill(); });
+  ctx.restore();
+}
+export function slab(x, y, w, h = 46, rot = 0, col = P.kraft, a = 1) {
+  at(x, y, 1, rot, a); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); const n = 16;
+  for (let i = 1; i <= n; i++) ctx.lineTo(-w / 2 + w * i / n, -h / 2 + (rnd(i * 2.3) - 0.5) * 9);
+  ctx.lineTo(w / 2, h / 2 - 4);
+  for (let i = n; i >= 0; i--) ctx.lineTo(-w / 2 + w * i / n, h / 2 + (rnd(i * 7.1 + 3) - 0.5) * 16);
+  ctx.closePath(); ctx.fill(); end();
+}
+export function tape(x, y, w, rot = -0.08, col = P.red, label = '', size = 34, a = 1) {
+  at(x, y, 1, rot, a); const h = size * 2.1; ctx.fillStyle = col; ctx.globalAlpha *= 0.94; ctx.beginPath();
+  ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2 - 8, -h / 4); ctx.lineTo(w / 2, 0); ctx.lineTo(w / 2 - 8, h / 4); ctx.lineTo(w / 2, h / 2);
+  ctx.lineTo(-w / 2, h / 2); ctx.lineTo(-w / 2 + 8, h / 4); ctx.lineTo(-w / 2, 0); ctx.lineTo(-w / 2 + 8, -h / 4); ctx.closePath(); ctx.fill();
+  if (label) text(label, 0, 3, size, '#FFFFFF', 'label'); end();
+}
+export function marker(x, y, w, h, rot = -0.02, col = P.kraft, a = 1) { at(x, y, 1, rot, a); ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 6); ctx.fill(); end(); }
+
+// ───────── marks, stamps, text ─────────
+export function stamp(label, x, y, o = {}) {
+  const { rot = -0.1, col = P.red, size = 96, s = 1, a = 1 } = o;
+  at(x, y, s, rot, a); ctx.font = F(size, 'display');
+  const w = ctx.measureText(label).width + 80, h = size * 1.4;
+  ctx.fillStyle = 'rgba(242,242,240,0.92)'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 16); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 16); ctx.stroke();
+  ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(-w / 2 + 15, -h / 2 + 15, w - 30, h - 30, 8); ctx.stroke();
+  text(label, 0, 5, size, col); end();
+}
+export function redX(x, y, s = 1, a = 1, col = P.red) {
+  at(x, y, s, 0, a); ctx.strokeStyle = col; ctx.lineWidth = 34; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-120, -120); ctx.lineTo(120, 118); ctx.moveTo(122, -118); ctx.lineTo(-118, 122); ctx.stroke(); end();
+}
+export function check(x, y, s = 1, a = 1, col = P.green) {
+  at(x, y, s, 0, a); ctx.strokeStyle = col; ctx.lineWidth = 36; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-110, 10); ctx.lineTo(-30, 90); ctx.lineTo(120, -90); ctx.stroke(); end();
+}
+export function arrow(x, y, len = 200, ang = 0, a = 1, col = P.ink) {
+  at(x, y, 1, ang, a); ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * 0.5, -len * 0.25, len, 0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(len - 42, -32); ctx.lineTo(len + 4, 0); ctx.lineTo(len - 36, 36); ctx.stroke(); end();
+}
+export function burst(x, y, s = 1, a = 1, col = P.ink) {
+  at(x, y, s, 0, a); ctx.strokeStyle = col; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath();
+  for (let i = 0; i < 12; i++) { const an = i / 12 * TAU, r0 = 150 + (i % 2) * 20, r1 = r0 + 60 + (i % 3) * 18; ctx.moveTo(Math.cos(an) * r0, Math.sin(an) * r0); ctx.lineTo(Math.cos(an) * r1, Math.sin(an) * r1); }
+  ctx.stroke(); end();
+}
+export function serif(label, x, y, size = 110, o = {}) {
+  const { col = P.ink, a = 1, s = 1, bar = null, maxW = 900 } = o;
+  ctx.save(); ctx.globalAlpha *= a; ctx.font = F(size, 'serif'); const w = ctx.measureText(label).width, fit = Math.min(1, maxW / w) * s;
+  ctx.translate(x, y); ctx.scale(fit, fit); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (bar) { ctx.fillStyle = bar; ctx.beginPath(); ctx.roundRect(-w / 2 - 12, size * 0.16, w + 24, size * 0.27, 6); ctx.fill(); }
+  ctx.fillStyle = col; ctx.fillText(label, 0, 0); ctx.restore();
+}
+export function pill(label, x, y, size = 42, bg = P.ink, fg = '#FFFFFF', o = {}) {
+  at(x, y, o.s ?? 1, o.rot ?? 0, o.a ?? 1); ctx.font = F(size, 'label'); const w = ctx.measureText(label).width + size * 1.4, h = size * 1.8;
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); text(label, 0, 3, size, fg, 'label'); end();
+}
+
+// ───────── the hero (the user's own stickman art; code fallback so renders never fail) ─────────
+const MAN_H = 850, SP = { w: 267, h: 635, hand: [258, 296], face: [81, 120] };
+export function man(o = {}) {
+  const { x = 540, y = 1230, s = 1, flip = false, rot = 0, bob = 0, t = 0, shake = 0, a = 1, sway = 0.018 } = o;
+  const h = MAN_H * s, w = A.man ? h * A.man.width / A.man.height : h * 0.42;
+  const jx = (rnd(Math.floor(t * 8) * 3.1) - 0.5) * 2.2, jy = (rnd(Math.floor(t * 8) * 5.7) - 0.5) * 2.2;   // hand-drawn "boil"
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + jx + shake, y + bob + jy);
+  ctx.fillStyle = P.shadow; ctx.beginPath(); ctx.ellipse(0, 8, w * 0.42, 14 * Math.max(0.4, s), 0, 0, TAU); ctx.fill();
+  ctx.rotate(rot + Math.sin(t * 2.2) * sway); if (flip) ctx.scale(-1, 1);
+  if (A.man) ctx.drawImage(A.man, -w / 2, -h, w, h);
+  else { ink(7); ctx.beginPath(); ctx.moveTo(0, -h * 0.62); ctx.lineTo(0, -h * 0.28); ctx.moveTo(0, -h * 0.28); ctx.lineTo(-w * 0.2, 0); ctx.moveTo(0, -h * 0.28); ctx.lineTo(w * 0.2, 0); ctx.moveTo(0, -h * 0.55); ctx.lineTo(w * 0.4, -h * 0.5); ctx.stroke(); ctx.fillStyle = P.bill; ctx.fillRect(-w * 0.3, -h, w * 0.6, h * 0.36); }
+  ctx.restore();
+}
+export const manHand = (o = {}) => { const { x = 540, y = 1230, s = 1, flip = false } = o, k = MAN_H * s / SP.h, dx = (SP.hand[0] - SP.w / 2) * k * (flip ? -1 : 1); return [x + dx, y - (SP.h - SP.hand[1]) * k]; };
+export const manHead = (o = {}) => { const { x = 540, y = 1230, s = 1, flip = false } = o, k = MAN_H * s / SP.h, dx = (SP.face[0] - SP.w / 2) * k * (flip ? -1 : 1); return [x + dx, y - (SP.h - SP.face[1]) * k]; };
+
+// ───────── props (ink outline + flat fills) ─────────
+export function timer(x, y, s = 1, label = '02:59:59', o = {}) {
+  const { pulse = 0, a = 1, rot = 0, cap = 'SALE ENDS IN' } = o; at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.roundRect(-250, -125, 500, 250, 28); fillStroke(P.white, 10);
+  if (pulse > 0) { ctx.strokeStyle = P.red; ctx.globalAlpha *= pulse; ctx.lineWidth = 16; ctx.beginPath(); ctx.roundRect(-262, -137, 524, 274, 34); ctx.stroke(); ctx.globalAlpha /= (pulse || 1); }
+  text(cap, 0, -80, 32, P.ink, 'label'); const tw = textW(label, 120, 'label'); text(label, 0, 26, 120 * Math.min(1, 400 / Math.max(1, tw)), P.red, 'label'); end();
+}
+export function clock(x, y, s = 1, ang = 0, o = {}) {
+  const { a = 1, rot = 0, ring = P.white } = o; at(x, y, s, rot, a);
+  ink(10); ctx.fillStyle = P.ink; ctx.beginPath(); ctx.arc(-95, -150, 38, 0, TAU); ctx.arc(95, -150, 38, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 150, 0, TAU); fillStroke(ring, 12);
+  ctx.beginPath(); ctx.arc(0, 0, 118, 0, TAU); ctx.fillStyle = P.paper; ctx.fill();
+  ink(7); ctx.beginPath(); for (let i = 0; i < 12; i++) { const an = i / 12 * TAU; ctx.moveTo(Math.cos(an) * 96, Math.sin(an) * 96); ctx.lineTo(Math.cos(an) * 112, Math.sin(an) * 112); } ctx.stroke();
+  const hand = (an, len, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(an) * len, -Math.cos(an) * len); ctx.stroke(); };
+  hand(ang / 12, 62, 12, P.ink); hand(ang, 96, 8, P.ink); ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(0, 0, 12, 0, TAU); ctx.fill();
+  ink(10); ctx.beginPath(); ctx.moveTo(-100, 140); ctx.lineTo(-125, 178); ctx.moveTo(100, 140); ctx.lineTo(125, 178); ctx.stroke(); end();
+}
+export function tag(x, y, s = 1, label = '$47', o = {}) {
+  const { rot = -0.12, strike = 0, a = 1, col = P.kraft, size = 92 } = o; at(x, y, s, rot, a);
+  ink(8); ctx.beginPath(); ctx.moveTo(-170, 0); ctx.lineTo(-115, -100); ctx.lineTo(170, -100); ctx.lineTo(170, 100); ctx.lineTo(-115, 100); ctx.closePath(); fillStroke(col, 9);
+  ctx.beginPath(); ctx.arc(-112, 0, 15, 0, TAU); ctx.fillStyle = P.paper; ctx.fill(); ink(7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-112, 0); ctx.bezierCurveTo(-190, -60, -230, -40, -250, -120); ink(5); ctx.stroke();
+  const fit = Math.min(1, 250 / Math.max(1, textW(label, size, 'label'))); text(label, 30, 8, size * fit, P.ink, 'label');
+  if (strike > 0) { ctx.strokeStyle = P.red; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-90, 56 - 100 * 0 + 10); ctx.lineTo(-90 + 280 * strike, -40 + 10 - 90 * 0); ctx.stroke(); }
+  end();
+}
+export function cart(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, items = 2, bounce = 0 } = o; at(x, y, s, rot, a); ink(11);
+  ctx.beginPath(); ctx.moveTo(-210, -150); ctx.lineTo(-150, -150); ctx.lineTo(-100, 70); ctx.lineTo(150, 70); ctx.stroke();
+  for (let i = 0; i < items; i++) { const ix = -50 + i * 95, iy = -108 - Math.abs(Math.sin(bounce * 5 + i * 1.3)) * 18 * (bounce ? 1 : 0); ctx.beginPath(); ctx.roundRect(ix - 40, iy - 52, 80, 70, 8); fillStroke([P.red, P.kraft, P.teal][i % 3], 8); }
+  ctx.beginPath(); ctx.moveTo(-130, -60); ctx.lineTo(210, -60); ctx.lineTo(160, 40); ctx.lineTo(-100, 40); ctx.closePath(); fillStroke(P.white, 10);
+  ink(5); ctx.beginPath(); for (let i = 1; i < 4; i++) { ctx.moveTo(-130 + i * 85 + 10, -60 + 6); ctx.lineTo(-100 + i * 64 + 10, 40 - 4); } ctx.stroke();
+  ctx.fillStyle = P.ink; for (const wx of [-50, 110]) { ctx.beginPath(); ctx.arc(wx, 112, 24, 0, TAU); ctx.fill(); } end();
+}
+export function bill(x, y, s = 1, rot = 0, a = 1) {
+  at(x, y, s, rot, a); ctx.beginPath(); ctx.roundRect(-150, -80, 300, 160, 12); fillStroke(P.bill, 8);
+  ctx.beginPath(); ctx.arc(0, 0, 46, 0, TAU); ctx.fillStyle = P.paper; ctx.fill(); ink(5); ctx.stroke(); text('$', 0, 5, 66, P.ink, 'label');
+  ink(4); ctx.beginPath(); ctx.roundRect(-128, -60, 256, 120, 8); ctx.stroke(); end();
+}
+export function coin(x, y, s = 1, rot = 0, a = 1) { at(x, y, s, rot, a); ctx.beginPath(); ctx.arc(0, 0, 80, 0, TAU); fillStroke(P.kraft, 9); ctx.beginPath(); ctx.arc(0, 0, 58, 0, TAU); ink(4); ctx.stroke(); text('$', 0, 6, 84, P.ink, 'label'); end(); }
+export function wallet(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, bills = 2, open = 1 } = o; at(x, y, s, rot, a);
+  for (let i = 0; i < bills; i++) bill(-60 + i * 70, -150 * open - i * 14, 0.6, -0.2 + i * 0.25);
+  ctx.beginPath(); ctx.roundRect(-190, -110, 380, 250, 30); fillStroke(P.green, 10);
+  ctx.beginPath(); ctx.roundRect(-190, -110, 380, 74, 30); fillStroke(P.teal, 10);
+  ctx.beginPath(); ctx.roundRect(90, -10, 120, 90, 22); fillStroke(P.kraft, 10); ctx.beginPath(); ctx.arc(140, 35, 14, 0, TAU); ctx.fillStyle = P.ink; ctx.fill(); end();
+}
+export function phone(x, y, s = 1, label = 'SALE!', o = {}) {
+  const { a = 1, rot = 0, buzz = 0 } = o; at(x + Math.sin(buzz * 60) * 6 * (buzz ? 1 : 0), y, s, rot, a);
+  ctx.beginPath(); ctx.roundRect(-130, -260, 260, 520, 38); fillStroke(P.white, 11);
+  ctx.beginPath(); ctx.roundRect(-104, -220, 208, 440, 14); ctx.fillStyle = P.paper; ctx.fill();
+  ctx.beginPath(); ctx.roundRect(-96, -180, 192, 92, 14); fillStroke(P.red, 7); text(label, 0, -132, label.length > 6 ? 38 : 50, '#FFFFFF', 'label');
+  ink(8); ctx.beginPath(); ctx.moveTo(-90, -40); ctx.lineTo(90, -40); ctx.moveTo(-90, 10); ctx.lineTo(50, 10); ctx.moveTo(-90, 60); ctx.lineTo(70, 60); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-70, 120, 140, 60, 12); fillStroke(P.kraft, 7); end();
+}
+export function alertSign(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, shake = 0 } = o; at(x + Math.sin(shake * 50) * 5 * (shake ? 1 : 0), y, s, rot, a);
+  ctx.beginPath(); ctx.moveTo(0, -130); ctx.lineTo(130, 100); ctx.lineTo(-130, 100); ctx.closePath(); ctx.lineJoin = 'round'; fillStroke(P.red, 14);
+  text('!', 0, 28, 150, '#FFFFFF'); end();
+}
+export function calendar(x, y, s = 1, num = '10', label = 'DAYS', o = {}) {
+  const { a = 1, rot = -0.05 } = o; at(x, y, s, rot, a);
+  ink(9); ctx.beginPath(); ctx.moveTo(-70, -190); ctx.lineTo(-70, -150); ctx.moveTo(70, -190); ctx.lineTo(70, -150); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(-165, -165, 330, 330, 22); fillStroke(P.white, 10);
+  ctx.beginPath(); ctx.roundRect(-165, -165, 330, 96, 22); fillStroke(P.red, 10);
+  text(String(num), 0, 22, String(num).length > 2 ? 120 : 170, P.ink, 'label'); text(label, 0, 120, 42, P.ink, 'label'); end();
+}
+export function brain(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, glow = 0, t = 0 } = o; at(x, y, s, rot, a);
+  const C = [[-95, -25, 88], [0, -68, 96], [95, -25, 88], [-62, 52, 80], [58, 56, 84], [0, 4, 100]];
+  if (glow > 0) for (let i = 0; i < 3; i++) { ctx.strokeStyle = P.red; ctx.globalAlpha = glow * (0.6 - i * 0.18); ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(0, 0, 190 + i * 34 + Math.sin(t * 6) * 8, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; }
+  ctx.fillStyle = P.ink; for (const [cx, cy, r] of C) { ctx.beginPath(); ctx.arc(cx, cy, r + 9, 0, TAU); ctx.fill(); }
+  ctx.beginPath(); ctx.roundRect(-26, 110, 52, 70, 12); ctx.fill();
+  ctx.fillStyle = P.pink; for (const [cx, cy, r] of C) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fill(); }
+  ink(7); ctx.beginPath(); ctx.moveTo(0, -128); ctx.bezierCurveTo(-24, -70, 24, -20, 0, 40); ctx.bezierCurveTo(-18, 80, 12, 100, 0, 120);
+  ctx.moveTo(-130, -30); ctx.bezierCurveTo(-90, -50, -70, 0, -30, -14); ctx.moveTo(130, -30); ctx.bezierCurveTo(90, -50, 70, 0, 30, -14);
+  ctx.moveTo(-100, 60); ctx.bezierCurveTo(-70, 40, -50, 90, -20, 66); ctx.moveTo(100, 60); ctx.bezierCurveTo(70, 40, 50, 90, 20, 66); ctx.stroke(); end();
+}
+export function heart(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, beat = 0 } = o, k = 1 + 0.08 * Math.max(0, Math.sin(beat * 7)); at(x, y, s * k, rot, a);
+  ctx.beginPath(); ctx.moveTo(0, 140); ctx.bezierCurveTo(-210, 10, -150, -150, 0, -60); ctx.bezierCurveTo(150, -150, 210, 10, 0, 140); ctx.closePath(); fillStroke(P.red, 12); end();
+}
+export function box(x, y, s = 1, label = '?', o = {}) {
+  const { a = 1, rot = 0 } = o; at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.moveTo(-130, -40); ctx.lineTo(-60, -110); ctx.lineTo(140, -110); ctx.lineTo(70, -40); ctx.closePath(); fillStroke(P.kraftLight, 9);
+  ctx.beginPath(); ctx.moveTo(70, -40); ctx.lineTo(140, -110); ctx.lineTo(140, 90); ctx.lineTo(70, 160); ctx.closePath(); fillStroke(P.kraftDark, 9);
+  ctx.beginPath(); ctx.rect(-130, -40, 200, 200); fillStroke(P.kraft, 9);
+  ctx.beginPath(); ctx.roundRect(-100, 20, 140, 90, 10); ctx.fillStyle = P.white; ctx.fill(); ink(5); ctx.stroke(); text(label, -30, 68, label.length > 2 ? 40 : 64, P.ink, 'label'); end();
+}
+export function banner(label, x, y, w = 860, o = {}) {
+  const { rot = -0.05, a = 1, s = 1, col = P.red } = o; at(x, y, s, rot, a); const h = 130;
+  ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2 - 36, 0); ctx.lineTo(w / 2, h / 2); ctx.lineTo(-w / 2, h / 2); ctx.lineTo(-w / 2 + 36, 0); ctx.closePath(); fillStroke(col, 9);
+  const fit = Math.min(1, (w - 150) / Math.max(1, textW(label, 74, 'display'))); text(label, 0, 6, 74 * fit, '#FFFFFF', 'display'); end();
+}
+export function meter(x, y, w = 420, h = 60, v = 0.5, o = {}) {
+  const { a = 1, col = P.green, label = '' } = o; at(x, y, 1, 0, a); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = P.white; ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.clip(); ctx.fillStyle = col; ctx.fillRect(-w / 2, -h / 2, w * clamp(v), h); ctx.restore();
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ink(9); ctx.stroke(); if (label) text(label, 0, -h * 1.05, 40, P.ink, 'label'); end();
+}
+export function coins(x, y, s = 1, n = 3, a = 1) { for (let i = 0; i < n; i++) coin(x + (i % 2) * 36, y - i * 34 * s, s * 0.7, 0, a); }
+
+// ───────── prop dispatcher: the director only ever calls K.prop(id, {...}) ─────────
+// id: timer clock tag cart wallet phone alert calendar brain heart box coin bill meter
+export function prop(id, o = {}) {
+  const { x = 540, y = 600, s = 1, a = 1, rot = 0, t = 0, label = '', v = 0.5, glow = 0, pulse = 0, strike = 0 } = o;
+  switch (id) {
+    case 'timer': return timer(x, y, s, label || '00:59:59', { a, rot, pulse });
+    case 'clock': return clock(x, y, s, o.ang ?? t * 3, { a, rot });
+    case 'tag': return tag(x, y, s, label || 'SALE', { a, rot: rot || -0.12, strike });
+    case 'cart': return cart(x, y, s, { a, rot, items: o.items ?? 2, bounce: t });
+    case 'wallet': return wallet(x, y, s, { a, rot, bills: 2 });
+    case 'phone': return phone(x, y, s, label || 'SALE!', { a, rot, buzz: o.buzz || 0 });
+    case 'alert': return alertSign(x, y, s, { a, rot, shake: o.shake || 0 });
+    case 'calendar': return calendar(x, y, s, o.num ?? '7', label || 'DAYS', { a, rot: rot || -0.05 });
+    case 'brain': return brain(x, y, s, { a, rot, glow, t });
+    case 'heart': return heart(x, y, s, { a, rot, beat: t });
+    case 'box': return box(x, y, s, label || '?', { a, rot });
+    case 'coin': return coins(x, y, s, 3, a);
+    case 'bill': return bill(x, y, s, rot || -0.1, a);
+    case 'meter': return meter(x, y, 420 * s, 64 * s, v, { a, label });
+    default: return coin(x, y, s, rot, a);
+  }
+}
+
+// ───────── outro badge: the user's logo as a small taped card ─────────
+export function badge(x, y, s = 1, rot = -0.05, a = 1) {
+  if (!A.logo) { at(x, y, s, rot, a); ctx.beginPath(); ctx.roundRect(-190, -150, 380, 300, 10); fillStroke(P.kraft, 8); text('POCKET', 0, -20, 90, P.green); text('RULES', 0, 70, 70, P.teal); end(); return; }
+  const w = 400, h = w * A.logo.height / A.logo.width; at(x, y, s, rot, a);
+  ctx.fillStyle = P.shadow; ctx.fillRect(-w / 2 + 12, -h / 2 + 16, w, h);
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-w / 2 - 14, -h / 2 - 14, w + 28, h + 28);
+  ctx.drawImage(A.logo, -w / 2, -h / 2, w, h); end();
+  tape(x - 150 * s, y - h / 2 * s - 6, 130 * s, -0.5 + rot, P.kraftLight, '', 30, a * 0.9); tape(x + 150 * s, y - h / 2 * s - 6, 130 * s, 0.5 + rot, P.kraftLight, '', 30, a * 0.9);
+}

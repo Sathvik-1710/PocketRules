@@ -1,0 +1,38 @@
+[
+  {
+    "id": "countdown-scarcity",
+    "rule_number": 1,
+    "title": "Why Countdown Timers Force Impulse Buys",
+    "topic": "Artificial urgency and scarcity bias in online checkouts",
+    "props": [
+      "countdown clock",
+      "shopping cart",
+      "price tag",
+      "smartphone"
+    ]
+  },
+  {
+    "id": "anchoring-discount",
+    "rule_number": 2,
+    "title": "The Fake Discount Trick on Your Brain",
+    "topic": "Price anchoring and perceived savings vs actual value",
+    "props": [
+      "price tag",
+      "receipt",
+      "wallet",
+      "shopping bag"
+    ]
+  },
+  {
+    "id": "sunk-cost-trap",
+    "rule_number": 3,
+    "title": "Why You Keep Paying for What You Don't Want",
+    "topic": "Sunk cost fallacy in subscriptions and bad purchases",
+    "props": [
+      "calendar",
+      "credit card",
+      "hourglass",
+      "trash bin"
+    ]
+  }
+]
