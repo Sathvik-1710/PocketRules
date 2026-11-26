@@ -228,6 +228,8 @@ def critic_review(api_key, model, script, task, slug):
 
 def fact_check(api_key, model, script, task, slug):
     """Fresh call: send ONLY final narration + source excerpt, no draft history."""
+    if not (api_key and api_key.strip()) or not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        raise SystemExit("ANTHROPIC_API_KEY not set for fact_check; exiting cleanly.")
     narration = " ".join(b["text"] for b in script["beats"])
     prompt = (
         f"Source: {task['source']['name']}\nSource excerpt/notes: {task['source']['notes']}\n\n"
@@ -267,15 +269,16 @@ def main():
     max_rewrites = 2
     draft_model = "dry-run"
     check_model = "dry-run"
+    critic_model = "dry-run"
+    cfg = budget.load_budget()
+    critic_enabled = bool(cfg.get("critic_enabled", False))
+    fact_check_enabled = bool(cfg.get("fact_check_enabled", False))
     if not args.dry_run:
-        cfg = budget.load_budget()
         ladder = budget.evaluate_ladder(cfg, budget.load_ledger(), kind="short")
         max_rewrites = ladder["max_rewrites"]
         draft_model = budget.resolve_model(cfg, "draft", ladder)
         check_model = budget.resolve_model(cfg, "fact_check", ladder)
         critic_model = budget.resolve_model(cfg, "critic", ladder)
-    else:
-        critic_model = "dry-run"
 
     errors, script, candidate = [], None, None
     for attempt in range(1, max_rewrites + 2):
@@ -317,47 +320,52 @@ def main():
         budget.print_report(run_cost)
         return 1
 
-    # Phase 5: LLM critic loop (max 2 retries)
-    max_critic = min(2, max_rewrites)
-    for c_try in range(1, max_critic + 2):
-        if args.dry_run:
-            cr = {"ok": True, "score": 8, "issues": []}
-        else:
+    # Phase 5: LLM critic loop (max 2 retries) — dormant when critic_enabled=false
+    if not critic_enabled:
+        print("critic disabled")
+    else:
+        max_critic = min(2, max_rewrites)
+        for c_try in range(1, max_critic + 2):
+            if args.dry_run:
+                cr = {"ok": True, "score": 8, "issues": []}
+            else:
+                try:
+                    cr, c = critic_review(api_key, critic_model, script, task, slug)
+                    run_cost += c
+                except budget.BudgetBlocked as e:
+                    print(str(e))
+                    budget.print_report(run_cost)
+                    return 1
+                except Exception as e:  # noqa: BLE001
+                    print(f"critic failed ({e}); continuing to fact-check.")
+                    break
+            if cr.get("ok"):
+                print(f"critic PASS (score={cr.get('score', '?')}, try={c_try})")
+                break
+            issues = cr.get("issues", ["improve hook tension and originality"])
+            print(f"critic try {c_try}: FAIL -> {issues}")
+            if c_try > max_critic:
+                print(f"SKIPPED after max {max_critic} critic retries. Nothing queued.")
+                budget.print_report(run_cost)
+                return 1
             try:
-                cr, c = critic_review(api_key, critic_model, script, task, slug)
+                out, c = call_claude(api_key, draft_model, SYSTEM, rewrite_prompt(script, issues), slug, f"critic_rewrite_{c_try}", max_tokens=700)
                 run_cost += c
+                patched = patch_script(script, extract_json(out))
+                g_res = gate.check(patched, history)
+                g_errs = g_res if isinstance(g_res, list) else g_res[0]
+                if not g_errs:
+                    script = patched
             except budget.BudgetBlocked as e:
                 print(str(e))
                 budget.print_report(run_cost)
                 return 1
             except Exception as e:  # noqa: BLE001
-                print(f"critic failed ({e}); continuing to fact-check.")
-                break
-        if cr.get("ok"):
-            print(f"critic PASS (score={cr.get('score', '?')}, try={c_try})")
-            break
-        issues = cr.get("issues", ["improve hook tension and originality"])
-        print(f"critic try {c_try}: FAIL -> {issues}")
-        if c_try > max_critic:
-            print(f"SKIPPED after max {max_critic} critic retries. Nothing queued.")
-            budget.print_report(run_cost)
-            return 1
-        try:
-            out, c = call_claude(api_key, draft_model, SYSTEM, rewrite_prompt(script, issues), slug, f"critic_rewrite_{c_try}", max_tokens=700)
-            run_cost += c
-            patched = patch_script(script, extract_json(out))
-            g_res = gate.check(patched, history)
-            g_errs = g_res if isinstance(g_res, list) else g_res[0]
-            if not g_errs:
-                script = patched
-        except budget.BudgetBlocked as e:
-            print(str(e))
-            budget.print_report(run_cost)
-            return 1
-        except Exception as e:  # noqa: BLE001
-            print(f"critic rewrite failed ({e})")
+                print(f"critic rewrite failed ({e})")
 
-    if not args.dry_run:
+    if not fact_check_enabled:
+        print("fact-check disabled")
+    elif not args.dry_run:
         try:
             fc, c = fact_check(api_key, check_model, script, task, slug)
             run_cost += c

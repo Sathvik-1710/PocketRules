@@ -4,6 +4,8 @@
   "inr_per_usd": 86.0,
   "hard_cap_usd": 11.62,
   "soft_ceiling_pct": 0.87,
+  "critic_enabled": false,
+  "fact_check_enabled": false,
   "episode_caps_usd": {
     "short": 0.30,
     "long_form": 1.50

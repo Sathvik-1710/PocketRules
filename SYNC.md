@@ -197,6 +197,16 @@ Format:
 - Changed only: d:\Roshan\PocketRules\SYNC.md
 - Not touched: style.lock.json, voice, captions, pipeline scripts, renders.
 
+## [2026-11-27 00:55 IST] T2 CRITIC AND FACT-CHECK DORMANT (MASTER GUIDE v1)
+- Pre-task git commit: `[master 47edeb6] pre-T2`
+- What I did: Added `"critic_enabled": false` and `"fact_check_enabled": false` to pipeline\budget.json; updated write_script.py so critic_review() (with 2-retry loop) and fact_check() skip completely when false (printing "critic disabled" / "fact-check disabled"), and fact_check() exits cleanly if ANTHROPIC_API_KEY is missing.
+- Exact command output:
+  `python -m py_compile d:\Roshan\PocketRules\pipeline\gate\write_script.py` -> exit 0
+  `python d:\Roshan\PocketRules\pipeline\gate\write_script.py --report` -> `💰 Budget Report | Call: $0.0000 (₹0.00) | Month: ₹0.00 / ₹1000 (0.0%) | Remaining to 87% soft ceiling: $10.1094 (₹869.41)`
+  `python d:\Roshan\PocketRules\pipeline\gate\write_script.py --dry-run` -> `SKIPPED after 3 tries. Nothing queued. 💰 Budget Report | Call: $0.0000 (₹0.00)` (blocked at gate by T3 bare "buy" in sample_good.json; 0 API calls made).
+- Changed only: d:\Roshan\PocketRules\pipeline\budget.json, d:\Roshan\PocketRules\pipeline\gate\write_script.py, d:\Roshan\PocketRules\SYNC.md
+- Not touched: style.lock.json, voice, captions, director.js, kit.js, renders.
+
 # QUESTIONS FOR CLAUDE
 (Append anything you are unsure about. I will take it to Claude.)
 - 2026-11-26 CAMERA MOVEMENTS NOTE: main.js already has cut punch-in (1.13->1.0) and slow drift zoom (0.03-0.11 via zoom_style). Next upgrade: add dynamic camera movements (pan, tilt, whip-pan transitions, shake on twist/slam) for Shorts & 16:9 Long-Form. Does this help retention without hurting caption readability?
