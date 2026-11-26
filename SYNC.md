@@ -37,22 +37,27 @@ Pocket Rules: faceless 2D YouTube Shorts channel about money and human psycholog
   FACE: rebuild face in code over the photo body (sunglasses, raised brow, smirk), patching original face area with surrounding gold so poses can swap expressions (neutral, glasses_slid, shock).
   SIZE/POSES/RULES/FILES/CHECKPOINT: unchanged from v1 (300x470 card inside 440x690 sprite, spine x=220).
 - 2026-11-27 2D CAMERA CINEMATOGRAPHY SKILL SAVED: Saved to C:\Users\sathv\.gemini\config\skills\2d-camera-cinematography\SKILL.md. Next camera upgrade uses 3-layer parallax (bg 0.25, shapes 0.6, hero 1.0, captions UI 0.0), motivated moves (pull-out context, push-in reveal, impact shake on slam/twist, handheld micro-drift), and 8-10% safe margins.
-- 2026-11-26 VARIATION SPEC v1: Logged (pending Phase 1 audit).
-- 2026-11-26 CHARACTER SPEC v1: Logged (after Variation Spec v1 passes; Bill quirk first, Penny after).
-- 2026-11-26 CREDDY SPRITE SPEC v1 (guest character; Claude design; AG implements; STOP at checkpoint and wait for Rosh)
-  SOURCE: Rosh uploads creddy.png (1080x1350) into assets\brand\creddy_src\. Crop only the face (sunglasses, raised brow, smirk; approx x430-650, y460-590, verify visually) to a transparent PNG with the gold removed, keeping the black face lines.
-  BODY (code, same canvas style as Bill in src/core/kit.js): flat rounded-rectangle card, fill #D9A441, outline #111111 about 6 px (match Bill's line weight), no gradient, no gloss, no drop shadow. Chip: rounded rectangle #F0D58A with 2 thin #111111 lines, clearly visible. Thin #111111 stick arms and legs like Bill.
-  SIZE: card about 300x470 inside a 440x690 transparent sprite, centered on spine x=220, same loading path as Bill's pose sprites.
-  POSES (3 to start, each a separate transparent PNG): neutral (hand on hip), glasses_slid (sunglasses slid down, eyes visible, when a bill arrives), shock (wide eyes, arms up).
-  RULES: Creddy is a guest character, max one guest per video, only for credit/debt/buy-now-pay-later scripts. He tempts, never advises (existing advice flag applies). Catchphrase: "Swipe now, think later." Max once per video. No bank or card-network logos, no third-party characters.
-  FILES: data/characters.json entry "creddy"; assets/brand/poses_creddy/. Add a check in tools/check_characters.py (exists, size, spine x, transparent). Do not change style.lock v1.3.0 or the current voice.
-  CHECKPOINT: render a contact sheet of the 3 poses on the graph-paper background and stop.
-- 2026-11-26 CREDDY SPRITE SPEC v1.1 (supersedes the BODY line of v1; hybrid photoreal card texture + cartoon ink outline/limbs/face)
-  BODY: use real gold card photo texture from creddy.png (brushed gold gradient + chip stay). Rounded-rect cutout (approx x390-685, y443-910 in 1080x1350; verify visually), remove drop shadow/paper pixels. Do NOT recolor, tint, or flatten gold.
-  OUTLINE AND LIMBS: #111111 hand-drawn outline (~5-6 px at 440x690) + thin #111111 stick arms and legs matching Bill.
-  FACE: rebuild face in code over the photo body (sunglasses, raised brow, smirk), patching original face area with surrounding gold so poses can swap expressions (neutral, glasses_slid, shock).
-  SIZE/POSES/RULES/FILES/CHECKPOINT: unchanged from v1 (300x470 card inside 440x690 sprite, spine x=220).
-- 2026-11-27 2D CAMERA CINEMATOGRAPHY SKILL SAVED: Saved to C:\Users\sathv\.gemini\config\skills\2d-camera-cinematography\SKILL.md. Next camera upgrade uses 3-layer parallax (bg 0.25, shapes 0.6, hero 1.0, captions UI 0.0), motivated moves (pull-out context, push-in reveal, impact shake on slam/twist, handheld micro-drift), and 8-10% safe margins.
+- 2026-11-27 MASTER GUIDE v1 (Claude design, Rosh approves T1 to T5 by pasting this; it SUPERSEDES CLAUDE REVIEW v1 and CRITIC DORMANT)
+
+  STRICT WORKING RULES (apply to every task)
+  A. Read CODEBASE.md and this section first. Do only the current task. No extra features, refactors, new dependencies, or "while I am here" changes. If you think something else is needed, write it under QUESTIONS FOR CLAUDE and do not build it.
+  B. Verify every file, function and line with Select-String or view before editing. Never guess a path. If something is missing, write "not found" and stop.
+  C. Before each task: if the project is a git repo, commit with message "pre-Tn"; if not, copy every file you will change to D:\Roshan\PocketRules\backup\Tn\. Say which you did.
+  D. No API calls, no API keys in files, no cloud. Never touch style.lock.json v1.3.0, the voice, or caption style B unless the task says so. All files on D: only. Never delete anything.
+  E. After each task run what applies: node --check on changed JS, py_compile on changed Python, script_gate.py, tools\check_props.py, tools\qa_check.py. Render only if the task says so, and say what you will render first.
+  F. Stop at every CHECKPOINT and wait for Rosh. Do not start the next task.
+  G. Log each task in the CHANGE LOG with exact command output (not summaries) plus two lines: "Changed only: ..." and "Not touched: ...". Never claim success without pasted output. Do not duplicate SYNC.md entries.
+
+  APPROVED NOW (do in order, one per reply cycle, stop after each CHECKPOINT)
+  T1 CLEANUP: remove duplicate DECISIONS entries in SYNC.md (Variation, Character, Creddy v1 and v1.1, Camera Skill appear twice). Keep one copy each. Delete nothing else.
+  T2 CRITIC AND FACT-CHECK DORMANT: add "critic_enabled": false and "fact_check_enabled": false to pipeline\budget.json. Keep critic_review() and the 2-retry loop in write_script.py but skip them completely when false (zero API calls, print "critic disabled"). Same for fact_check; it must also require an API key env var and exit cleanly if missing. Prove with write_script.py --dry-run and --report: paste output showing 0 API calls and estimated cost 0.
+  T3 ADVICE GUARD: in script_gate.py stop flagging bare "buy" and "sell". Flag only advice aimed at the viewer: "you should", "you need to", "invest in", "buy this", "buy it now", "sell your", "put your money". A flag prints FLAGGED FOR ROSH, never auto-pass, never hard fail. Re-test sample_good.json and sample_bad.json and paste output.
+  T4 FIXED LOOK: make hook layout default to the standard layout (layout 0). Keep variation only in story format, hook type, setting, props, outro line and pacing. Camera stays as built.
+  T5 BUDGET AND AUDIO LICENSES: (a) budget.json hard monthly cap of about Rs 1000 (about 11 USD); write_script.py --report prints estimated cost per episode and warns at 70 percent; fact_check default model Sonnet, not Opus. (b) create data\audio_license_log.json: per music or SFX file record source URL, license, attribution needed, cleared for YouTube / Instagram / Facebook. Prefer CC0. If unclear mark "not cleared" and do not use it. Never invent license info.
+  CHECKPOINT after T5: stop and wait for Rosh.
+
+  LOCKED UNTIL ROSH WRITES "APPROVED T6" OR "APPROVED T7" IN SYNC.md
+  T6 BILL QUIRK | T7 CREDDY v1.1 | NOT APPROVED: T8.
 
 # STATUS
 Current phase: 5 (LLM critic with max 2 retries). Status: COMPLETE & TESTED -> write_script.py + budget.json (waiting Rosh approval for Phase 6 / 3-layer CameraRig / Creddy v1.1).
@@ -184,6 +189,13 @@ Format:
 - Errors or warnings (exact text): None (QA PASS | 40.6s 1080x1920 | black_frames=0 | mean=-16.4dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True)
 - What is still broken: Waiting on Rosh for real YT Audio Library .mp3 files in audio/, Creddy source image (assets\brand\creddy_src\creddy.png), and Bill tie quirk go-ahead.
 - Suggested next step: Rosh watches the_24_option_trap.mp4; then Bill tie quirk / Creddy v1.1 (upload creddy.png) + script next 3 Shorts.
+
+## [2026-11-27 00:50 IST] T1 CLEANUP (MASTER GUIDE v1)
+- Pre-task git commit: `[master 9d850fd] pre-T1`
+- What I did: Pasted MASTER GUIDE v1 under DECISIONS and removed duplicate DECISIONS entries (Variation, Character, Creddy v1, Creddy v1.1, Camera Skill) keeping 1 copy each.
+- Exact command output: `5` (Select-String match count across the 5 unique DECISIONS entries = 1 each). `Test-Path d:\Roshan\PocketRules\assets\brand\creddy_src\creddy.png` -> `False` (not found).
+- Changed only: d:\Roshan\PocketRules\SYNC.md
+- Not touched: style.lock.json, voice, captions, pipeline scripts, renders.
 
 # QUESTIONS FOR CLAUDE
 (Append anything you are unsure about. I will take it to Claude.)
