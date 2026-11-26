@@ -158,9 +158,9 @@ def check(script, history):
     for term in G["banned_regional_terms"] + G.get("banned_jargon", []):
         if re.search(r"\b" + re.escape(term.lower()) + r"\b", low) if term.isascii() else term.lower() in low:
             errs.append(f"banned term not allowed: '{term}'")
-    adv = re.search(r"\b(buy|invest|you should|sell)\b", low)
+    adv = re.search(r"\b(you should|you need to|invest in|buy this|buy it now|sell your|put your money)\b", low)
     if adv and not script.get("advice_approved"):
-        errs.append(f"FLAGGED FOR ROSH (advice word '{adv.group(1)}' found; do not auto-pass)")
+        errs.append(f"FLAGGED FOR ROSH (viewer advice '{adv.group(1)}' found; do not auto-pass)")
     sents = sentences(narration)
     lens = [len(words(s)) for s in sents]
     if lens and max(lens) > G["max_sentence_words"]:

@@ -207,6 +207,19 @@ Format:
 - Changed only: d:\Roshan\PocketRules\pipeline\budget.json, d:\Roshan\PocketRules\pipeline\gate\write_script.py, d:\Roshan\PocketRules\SYNC.md
 - Not touched: style.lock.json, voice, captions, director.js, kit.js, renders.
 
+## [2026-11-27 00:58 IST] T3 ADVICE GUARD (MASTER GUIDE v1)
+- Pre-task git commit: `[master ebb3675] pre-T3`
+- What I did: Narrowed advice guard in pipeline\gate\script_gate.py to flag only viewer-directed advice phrases ("you should", "you need to", "invest in", "buy this", "buy it now", "sell your", "put your money") with FLAGGED FOR ROSH, stopping bare "buy"/"sell" false positives.
+- Exact command output:
+  `--- sample_good ---`
+  `PASS (92 words, ~34s)`
+  `--- sample_bad ---`
+  `FAIL (101 words, ~37s)` (8 structural/banned-term errors)
+  `--- dry_run ---`
+  `try 1: gate PASS` / `critic disabled` / `fact-check disabled` / `💰 Budget Report | Call: $0.0000 (₹0.00)`
+- Changed only: d:\Roshan\PocketRules\pipeline\gate\script_gate.py, d:\Roshan\PocketRules\SYNC.md
+- Not touched: style.lock.json, voice, captions, director.js, kit.js, renders.
+
 # QUESTIONS FOR CLAUDE
 (Append anything you are unsure about. I will take it to Claude.)
 - 2026-11-26 CAMERA MOVEMENTS NOTE: main.js already has cut punch-in (1.13->1.0) and slow drift zoom (0.03-0.11 via zoom_style). Next upgrade: add dynamic camera movements (pan, tilt, whip-pan transitions, shake on twist/slam) for Shorts & 16:9 Long-Form. Does this help retention without hurting caption readability?
