@@ -32,10 +32,10 @@ FORMATS = {
 AXES = {
     "format":      ["A", "B", "C", "D", "E", "F"],
     "hook_type":   ["shock fact", "question", "you do this daily", "mini story", "bold claim"],
-    "layout_set":  [0, 1, 2, 3],
-    "pose_set":    [0, 1, 2, 3],
-    "zoom_style":  [0, 1, 2],
-    "prop_zone":   ["opposite", "high", "low_center", "dynamic"],
+    "layout_set":  [0],
+    "pose_set":    [0],
+    "zoom_style":  [0],
+    "prop_zone":   ["opposite"],
     "pacing":      ["fast", "medium", "slow-then-fast"],
     "outro_line":  [
         "FOLLOW FOR THE NEXT RULE",

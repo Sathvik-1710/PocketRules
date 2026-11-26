@@ -220,6 +220,16 @@ Format:
 - Changed only: d:\Roshan\PocketRules\pipeline\gate\script_gate.py, d:\Roshan\PocketRules\SYNC.md
 - Not touched: style.lock.json, voice, captions, director.js, kit.js, renders.
 
+## [2026-11-27 01:00 IST] T4 FIXED LOOK (MASTER GUIDE v1)
+- Pre-task git commit: `[master d059d17] pre-T4`
+- What I did: Locked layout_set=[0], pose_set=[0], zoom_style=[0], prop_zone=["opposite"] in pipeline\variation.py while keeping variation active for story format (A-F), hook_type, outro_line, pacing, setting, and story props. Camera rig left as built.
+- Exact command output:
+  `✅ TEST PASS (8 format draws, zero repeats in last 3): ['E', 'C', 'D', 'B', 'A', 'F', 'D', 'B']`
+  `variation.py --preview` -> `"layout_set": 0, "pose_set": 0, "zoom_style": 0, "prop_zone": "opposite", "pacing": "slow-then-fast", "outro_line": "SAVE THIS FOR LATER"`
+  `write_script.py --dry-run` -> `fmt=D hook=shock fact layout=0 pacing=medium` / `try 1: gate PASS` / `critic disabled` / `fact-check disabled` / `💰 Budget Report | Call: $0.0000 (₹0.00)`
+- Changed only: d:\Roshan\PocketRules\pipeline\variation.py, d:\Roshan\PocketRules\SYNC.md
+- Not touched: src\core\camera.js, src\core\director.js, src\core\kit.js, style.lock.json, voice, captions, renders.
+
 # QUESTIONS FOR CLAUDE
 (Append anything you are unsure about. I will take it to Claude.)
 - 2026-11-26 CAMERA MOVEMENTS NOTE: main.js already has cut punch-in (1.13->1.0) and slow drift zoom (0.03-0.11 via zoom_style). Next upgrade: add dynamic camera movements (pan, tilt, whip-pan transitions, shake on twist/slam) for Shorts & 16:9 Long-Form. Does this help retention without hurting caption readability?
