@@ -5,6 +5,7 @@ renders/
 review/
 models/*.onnx
 models/*.bin
+models/hf_cache/
 data/*.wav
 data/*.vtt
 node_modules/

@@ -177,7 +177,12 @@ mix = np.zeros((N, 2))
 vf = P / 'data/narration.wav'
 voice = None
 if vf.exists():
-    v = load_audio(vf)[:N]; voice = np.zeros((N, 2)); voice[:len(v)] = v
+    v = load_audio(vf)[:N]
+    # Studio voice warmth: 85Hz high-pass + subtle chest warmth + smooth top-end
+    vm = hp(v.mean(1), 85)
+    vm = vm + bp(vm, 140, 280) * 0.25
+    vm = lp(vm, 8500)
+    voice = np.zeros((N, 2)); voice[:len(vm)] = np.stack([vm, vm], 1)
     rms = np.sqrt(np.mean(voice ** 2) + 1e-12); voice *= db(-19) / rms
     mix += voice
 # music
@@ -186,7 +191,7 @@ if mus and mus != 'none':
     m = music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else None
     if m is None:
         a = load_audio(P / mus)[:N]; m = np.zeros(N); m[:len(a)] = a.mean(1); m /= np.abs(m).max() + 1e-9
-    m = np.stack([m, m], 1) * db(-24 if voice is not None else -20)
+    m = np.stack([m, m], 1) * db(-22 if voice is not None else -19)
     if voice is not None:                                                        # duck under the voice
         lev = np.abs(voice.mean(1)); lev = signal.lfilter([1 - 0.9995], [1, -0.9995], lev); lev /= lev.max() + 1e-9
         m *= (1 - 0.55 * np.clip(lev * 3, 0, 1))[:, None]

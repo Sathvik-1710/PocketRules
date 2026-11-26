@@ -30,9 +30,10 @@ export function buildCaptions(script) {
       let idx = j === 0 ? 0 : ws.findIndex((w, k) => k > from && first && (nm(w.w) === first || (first.length > 2 && nm(w.w).startsWith(first))));
       if (idx < 0) idx = Math.max(from + (j ? 1 : 0), Math.min(ws.length - 1, Math.round(acc * ws.length / N)));
       acc += counts[j]; from = idx;
+      const chunkWords = c.split(/\s+/);
       caps.push({
-        line: i, s: ws[idx].s - 0.05,
-        words: c.split(/\s+/).map((w) => {
+        line: i, s: Math.max(0, ws[idx].s),
+        words: chunkWords.map((w) => {
           const txt = w.replace(/[*!]/g, '');
           const danger = w.startsWith('!') || DANGER.test(txt.toUpperCase().replace(/[^A-Z]/g, ''));
           return { txt, hi: w.startsWith('*') || danger, danger };
@@ -42,7 +43,8 @@ export function buildCaptions(script) {
   });
   caps.forEach((c, k) => {
     const next = caps[k + 1], lineEnd = T.lines[c.line].end;
-    c.e = next ? (next.s - lineEnd > 0.7 && next.line !== c.line ? lineEnd + 0.35 : next.s) : T.dur;
+    const rawEnd = next ? (next.s - lineEnd > 0.7 && next.line !== c.line ? lineEnd + 0.35 : next.s) : T.dur;
+    c.e = Math.max(c.s + 0.08, rawEnd);
   });
   return caps;
 }

@@ -34,7 +34,7 @@ script = json.loads(SCRIPT.read_text(encoding='utf-8'))
 
 missing = []
 all_vis = []
-KNOWN_PROPS = {'timer','clock','tag','cart','wallet','phone','alertSign','calendar','brain','heart','box','coin','bill','meter','receipt','piggy','card','balance','hourglass','fire','house','handshake','lock','bulb','target','notepad','question','trap','key','anchor','chart','compass','eye','axe','chain','bed','wall','laptop','moon_coins','trash_can','speaker','bags','slash_tag'}
+KNOWN_PROPS = {'timer','clock','tag','cart','wallet','phone','alertSign','calendar','brain','heart','box','coin','bill','meter','receipt','piggy','card','balance','hourglass','fire','house','handshake','lock','bulb','target','notepad','question','trap','key','anchor','chart','compass','eye','axe','chain','bed','wall','laptop','moon_coins','trash_can','speaker','bags','slash_tag','store_24','tasting_table','jars_24','maze_brain','spoon_doubt','frozen_hands','exit_three','jars_6','sales_10x','focus_prism'}
 # In kit.js, snake_case prop IDs export as camelCase (moonCoins, trashCan)
 # 'alert' maps to alertSign in kit.js (because alert() is a reserved JS global)
 ALIASES = {'alert': 'alertSign'}
@@ -46,9 +46,9 @@ for i, ln in enumerate(script.get('lines', [])):
     ids = [v.strip() for v in str(vis).split(',') if v.strip()]
     for pid in ids:
         all_vis.append((i, pid))
-        camel = re.sub(r'_([a-z])', lambda m: m.group(1).upper(), pid)
+        camel = re.sub(r'_([a-z0-9])', lambda m: m.group(1).upper(), pid)
         alias = ALIASES.get(pid, pid)
-        alias_camel = re.sub(r'_([a-z])', lambda m: m.group(1).upper(), alias)
+        alias_camel = re.sub(r'_([a-z0-9])', lambda m: m.group(1).upper(), alias)
         if pid not in exported_fns and camel not in exported_fns and alias not in exported_fns and alias_camel not in exported_fns:
             missing.append((i, pid))
 

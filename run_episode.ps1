@@ -101,7 +101,7 @@ if ($Offline) {
     $tts = Invoke-Native $VENV_PY @("manual_run\build_timing_v2.py")
     Write-Host $tts.Text
     if ($tts.Code -ne 0) {
-        Write-Warning "edge-tts failed (code $($tts.Code)) — auto-switching to local Kokoro fallback..."
+        Write-Warning "edge-tts failed (code $($tts.Code)) - auto-switching to local Kokoro fallback..."
         Fail-IfBad "build_timing_kokoro.py" (Invoke-Native $VENV_PY @("manual_run\build_timing_kokoro.py"))
     }
 }
@@ -157,6 +157,7 @@ if (-not $res.ok) {
     $res.problems | ForEach-Object { Write-Host "  PROBLEM: $_" -ForegroundColor Red }
     throw "validation FAILED: renders\out.part.mp4 was NOT promoted to out.mp4"
 }
+Fail-IfBad "tools\qa_check.py" (Invoke-Native $VENV_PY @("tools\qa_check.py", $PART_MP4))
 Move-Item -Force $PART_MP4 $OUT_MP4
 Write-Host ("OK  {0}s  {1}  audio {2}  mean {3} dB  max {4} dB" -f $res.duration, $res.video, $res.audio, $res.mean_db, $res.max_db) -ForegroundColor Green
 Write-Host "=== DONE: $OUT_MP4 ===" -ForegroundColor Green

@@ -28,6 +28,7 @@ D:\Roshan\PocketRules\
 │   ├── main.js               ← boot: loads timing → shots → draw loop
 │   ├── shots.js              ← thin bridge: calls direct(script)
 │   └── core/
+│       ├── camera.js         ← 3-layer Parallax CameraRig (bg 0.25, shapes 0.60, hero 1.0, safe margins)
 │       ├── director.js       ← AUTO-DIRECTS every video from script.json
 │       ├── kit.js            ← ALL drawing code (props, Bill, backgrounds)
 │       ├── captions.js       ← caption chip renderer
@@ -232,6 +233,20 @@ node tools/capture.mjs video renders/EPISODE_NAME.mp4
 |----|--------|----------|
 | `bags` | Pile of 3 shopping bags (green, kraft `$`, red) + floating `%` tag | Black Friday overspend / shopping haul |
 | `slash_tag` | Crossed-out `$600` retail tag slashed red to `50% OFF` | Fake markdowns / anchoring traps |
+
+### Batch 7 (Jam Choice Overload abstract-modernist props, added 2026-11-26 — 53 total)
+| ID | Visual | Best for |
+|---|---|---|
+| `store_24` | Storefront arch with 24 flavor dots + `$0 SALES` bar | Choice overload climax |
+| `tasting_table` | Modernist tasting counter + 3 cups | Sampling context |
+| `jars_24` | 6×4 colorful jam jar grid | 24-option trigger |
+| `maze_brain` | Split-circle brain with maze lines + `?` | Cognitive overload |
+| `spoon_doubt` | Oscillating balance beam with `VS` spheres | Doubt / comparison |
+| `frozen_hands` | Dashed red lock ring + stopped clock `LOCKED` | Decision paralysis |
+| `exit_three` | Red `3%` arc gauge + `WALKED OUT` badge | Peak tension |
+| `jars_6` | Clean 3×2 grid of 6 golden jars | Turning point |
+| `sales_10x` | Stepped bar leap `1x -> 10X` | Payoff / resolution |
+| `focus_prism` | Modernist prism funneling beam to focal point | Loop takeaway |
 
 ---
 

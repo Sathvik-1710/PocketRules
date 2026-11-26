@@ -63,9 +63,9 @@ def make_caps(text: str, prefer_danger: bool = False) -> str:
     chunks = []
     i = 0
     while i < len(words):
-        # 1-2 word chunks for tight Shorts captions
+        # 2-3 word chunks (per SYNC.md Style B max 3 words) so captions stay steady and readable
         rem = len(words) - i
-        size = 1 if rem == 1 else 2
+        size = 2 if rem == 4 else min(3, rem)
         chunk = words[i: i + size]
         i += size
 
@@ -164,27 +164,32 @@ def beats_to_lines(script: dict) -> dict:
             vis = beat_vis_defaults.get(bid, "coin")
 
         caps = make_caps(text, prefer_danger=(bid in ("escalation", "chain_reaction", "no_return", "peak_tension")))
+        # Dramatic pause before twist/tension; natural unhurried storytelling speed (0.95)
+        beat_gap = 0.0 if idx == len(beats) - 1 else (0.36 if bid in ("turning_point", "peak_tension") else 0.20)
         lines.append({
             "text": text,
             "caps": caps,
             "vis": vis,
             "pose": pose,
-            "speed": 1.02,
-            "gap": 0.0 if idx == len(beats) - 1 else 0.14,
+            "speed": 0.95,
+            "gap": beat_gap,
         })
 
     # Build renderer script
+    var = script.get("variation") or {}
+    spd_delta = float((var.get("noise") or {}).get("voice_speed_delta", 0.0))
     out = {
         "title": script.get("title", "Untitled"),
         "hook_title": script.get("hook_title", "The trap nobody sees"),
         "voice": "en-US-AndrewNeural",
-        "speed": 1.0,
+        "speed": round(1.0 + spd_delta, 3),
         "lead": 0.02,
         "outro": 0.02,
         "gap": 0.14,
         "loop": True,
-        "music": "bed",
-        "cta": "FOLLOW FOR THE NEXT RULE",
+        "music": "tension" if script.get("arc") in ("trap_exposed", "what_if") else "bed",
+        "cta": var.get("outro_line") or "FOLLOW FOR THE NEXT RULE",
+        **({"variation": var} if var else {}),
         "sources": [
             f"{script['source']['name']} — {script['source'].get('type', 'book').replace('_', ' ').title()}"
         ] if script.get("source", {}).get("name") else [],

@@ -57,6 +57,17 @@ const LEX = [
   // batch 6 — Black Friday story
   { id: 'bags', p: 9, re: /^(bag|bags|shopping|haul|pile|piling|carry|carrying|load|loaded)/ },
   { id: 'slash_tag', p: 10, re: /^(crossed|slash|markdown|marked|off$)/ },
+  // batch 7 — Jam Choice Overload story props
+  { id: 'store_24', p: 10, re: /^(flavors|store)/ },
+  { id: 'tasting_table', p: 10, re: /^(tasting|wooden|crowd)/ },
+  { id: 'jars_24', p: 10, re: /^(twenty|fancy|jars)/ },
+  { id: 'maze_brain', p: 10, re: /^(overload|generous)/ },
+  { id: 'spoon_doubt', p: 10, re: /^(spoons|doubt)/ },
+  { id: 'frozen_hands', p: 10, re: /^(paralysis|locks)/ },
+  { id: 'exit_three', p: 10, re: /^(percent|empty|handed)/ },
+  { id: 'jars_6', p: 10, re: /^(six|instead)/ },
+  { id: 'sales_10x', p: 10, re: /^(simpler|times|higher)/ },
+  { id: 'focus_prism', p: 10, re: /^(endless|focus)/ },
 ];
 const NEG_STAMP = { myth: 'MYTH', wrong: 'WRONG', false: 'FALSE', nope: 'NOPE', stop: 'STOP', scam: 'SCAM' };
 const NEG_X = /^(not|no|never|isn't|didn't|won't|don't|doesn't|can't|wasn't|aren't|nobody|without|nor)$/;
@@ -165,6 +176,9 @@ const SIZE = {
   trash_can: 1.05, speaker: 1.0,
   // batch 6
   bags: 1.0, slash_tag: 1.0,
+  // batch 7
+  store_24: 1.0, tasting_table: 1.0, jars_24: 1.0, maze_brain: 1.0, spoon_doubt: 1.0,
+  frozen_hands: 1.0, exit_three: 1.0, jars_6: 1.0, sales_10x: 1.0, focus_prism: 1.0,
 };
 const THEMES = [{ fill: P.teal, dots: P.green }, { fill: P.kraft, dots: P.kraftDark }, { fill: P.tealLight, dots: P.teal }, { fill: P.green, dots: P.greenDeep }];
 const SHAPES = ['disc', 'arch', 'disc', 'slab', 'arch', 'disc'];
@@ -189,8 +203,16 @@ const calLab = (p) => (p.time && ['day', 'week', 'month', 'year'].includes(p.tim
 
 export function direct(script) {
   const S = [], CUES = [], N = script.lines.length;
-  const cue = (t, type, o = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...o });
-  const seed = (script.title || '').length;
+  const V = script.variation || {};
+  const layoutSet = V.layout_set ?? 0;
+  const zoomStyle = V.zoom_style ?? 0;
+  const propZone = V.prop_zone || 'opposite';
+  const pacing = V.pacing || 'medium';
+  const noise = V.noise || {};
+  const cueDelta = noise.cue_timing_delta || 0;
+  const propPx = noise.prop_offset_px || 0;
+  const cue = (t, type, o = {}) => CUES.push({ t: +Math.max(0, t * (1 + cueDelta)).toFixed(3), type, ...o });
+  const seed = (script.title || '').length + layoutSet * 7;
   const plan = [];
   script.lines.forEach((ln, i) => {
     const a = analyze(ln, i, N, script, plan[i - 1]);
@@ -209,7 +231,7 @@ export function direct(script) {
     // ── varied transition SFX ──
     const transSfx = ['inhale', 'whoosh', 'zip', 'slide', 'whoosh', 'inhale', 'zip', 'slide'];
     const transFx = p.kind === 'hook' ? 'inhale' : p.kind === 'twist' ? 'zip' : p.kind === 'outro' ? 'slide' : transSfx[i % transSfx.length];
-    cue(first, transFx, { gain: 0.70 });
+    cue(first, transFx, { gain: 0.42 });
 
     const prim = p.concepts[0];
     const sidePan = (i % 2 === 0) ? 0.22 : -0.22;
@@ -257,17 +279,33 @@ export function direct(script) {
       // batch 6
       if (id === 'bags') return 'plop';
       if (id === 'slash_tag') return 'thud';
+      // batch 7 — distinct SFX per story beat
+      if (id === 'store_24') return 'thud';
+      if (id === 'tasting_table') return 'slide';
+      if (id === 'jars_24') return 'bubbles';
+      if (id === 'maze_brain') return 'heartbeat';
+      if (id === 'spoon_doubt') return 'boing';
+      if (id === 'frozen_hands') return 'tock';
+      if (id === 'exit_three') return 'alarm';
+      if (id === 'jars_6') return 'pop';
+      if (id === 'sales_10x') return 'sparkle';
+      if (id === 'focus_prism') return 'zip';
       return 'pop';
     };
     if (p.kind === 'outro') {
       cue(first + 0.4, 'slide', { dur: 0.5, gain: 0.7 });
       cue(first + 1.1, 'sparkle', { dur: 0.7, gain: 0.5 });
     } else {
-      const fx1 = propFx(prim.id);
-      cue(prim.t - 0.05, fx1, { gain: fx1 === 'heartbeat' ? 0.7 : 0.55, pan: sidePan, ...(fx1 === 'sizzle' || fx1 === 'sparkle' || fx1 === 'slide' ? { dur: 0.65 } : {}), ...(fx1 === 'alarm' ? { dur: 0.45 } : {}) });
-      if (p.neg) cue(p.neg.t, p.neg.kind === 'stamp' ? 'slam' : 'thud', { gain: 0.8 });
-      if (p.twist) cue(first + 0.2, 'alarm', { dur: 0.7, gain: 0.4 });
-      if (p.amount) cue((p.concepts.find((c) => c.id === 'tag') || prim).t, 'thud', { gain: 0.55 });
+      let fx1 = propFx(prim.id);
+      if (fx1 === direct._lastPropFx) {
+        const alt = ['pop', 'slide', 'tock', 'boing', 'sparkle', 'thud'];
+        fx1 = alt[(i + 1) % alt.length];
+      }
+      direct._lastPropFx = fx1;
+      cue(Math.max(first + 0.32, prim.t), fx1, { gain: fx1 === 'heartbeat' ? 0.50 : 0.40, pan: sidePan, ...(fx1 === 'sizzle' || fx1 === 'sparkle' || fx1 === 'slide' ? { dur: 0.55 } : {}), ...(fx1 === 'alarm' ? { dur: 0.35 } : {}) });
+      if (p.neg) cue(p.neg.t, p.neg.kind === 'stamp' ? 'slam' : 'thud', { gain: 0.55 });
+      if (p.twist) cue(first + 0.25, 'alarm', { dur: 0.45, gain: 0.35 });
+      if (p.amount) cue((p.concepts.find((c) => c.id === 'tag') || prim).t + 0.12, 'thud', { gain: 0.40 });
     }
   });
   return { shots: S, cues: CUES };
@@ -275,30 +313,43 @@ export function direct(script) {
   function makeShot(p, i, j, parts, st, k) {
     const theme = p.danger ? { fill: P.red, dots: P.redDark } : THEMES[(i + seed) % THEMES.length];
     const shape = SHAPES[(i * 5 + j * 3 + seed) % SHAPES.length];
-    const side = (i + (p.kind === 'outro' ? 1 : 0)) % 2 === 0 ? 'L' : 'R';
+    // Break rigid L/R ping-pong when layoutSet is varied
+    const side = ((i + (layoutSet === 1 ? Math.floor(i / 2) : layoutSet === 2 ? (i % 3 === 0 ? 1 : 0) : 0) + (p.kind === 'outro' ? 1 : 0)) % 2 === 0) ? 'L' : 'R';
     const flip = side === 'R';
-    const hx = side === 'L' ? 300 : 790, zx = side === 'L' ? 760 : 320;
+    const hx = side === 'L' ? 300 : 790;
+    const zx = (propZone === 'dynamic' && i % 3 === 1 ? 540 : (side === 'L' ? 760 : 320)) + propPx;
+    const zy = (propZone === 'high' ? 630 : propZone === 'low_center' ? 770 : 700) + propPx;
     const pri = p.concepts[0];
     const tp = Math.max(0.2, pri.t - st);
-    const tpop = Math.min(tp, 0.4);
+    const tpop = Math.min(tp, pacing === 'fast' ? 0.25 : pacing === 'slow-then-fast' && i < 4 ? 0.52 : 0.4);
     const tn = p.neg ? Math.max(0.25, p.neg.t - st) : 0.8;
+    const zBase = zoomStyle === 1 ? 0.09 : zoomStyle === 2 ? 0.04 : 0.06;
+    const panDir = side === 'L' ? 1 : -1;
+    const camMove = p.kind === 'hook' ? 'hook' : (p.kind === 'slam' || p.kind === 'twist') ? 'shake' : i === 1 ? 'pull_out' : (i === 3 || i === 8) ? 'push_in' : 'drift';
+    const setting = (script._gate_meta && script._gate_meta.setting) || 'office';
     return {
       id: 'S' + String(k - seed).padStart(2, '0'),
       at: st,
-      cam: [side === 'L' ? 620 : 460, 760],
-      zoom: p.kind === 'hook' ? 0.1 : 0.06,
+      camMove,
+      zoom: p.kind === 'hook' ? 0.06 : zBase,
+      panX: p.kind === 'hook' ? 0 : panDir * (i % 2 === 0 ? 24 : -20),
+      panY: p.kind === 'hook' ? 0 : (i % 2 === 0 ? -12 : 12),
+      tilt: p.kind === 'twist' ? 0.012 : (i % 3 === 1 ? -0.008 : 0.006),
       note: `${p.kind}: ${pri.id}${p.neg ? ' !' + (p.neg.label || 'x') : ''}`,
-      draw(lt, d, t) {
+      drawBg(lt, d, t) {
         K.paper();
+        K.settingBg(setting, t);
+      },
+      drawMid(lt, d, t) {
         const isHook = p.kind === 'hook';
-        const pc = (a, b = 0.32) => eob(seg(lt, a, a + b));
-        // Hook (Frame 0) starts visible immediately (0.85->1.0) so Shorts feed scrollers never see a blank frame
         const bgIn = isHook ? (0.85 + 0.15 * eo(seg(lt, 0, 0.22))) : eo(seg(lt, 0, 0.35));
-
-        // ── background shape: subtle, varies per shot ──
         if (shape === 'disc') K.disc(zx, 700, 380 * bgIn, theme.fill, { dotCol: theme.dots, dir: [side === 'L' ? 0.7 : -0.7, 0.7], dotMax: 0.6, a: 0.65 });
         else if (shape === 'arch') K.arch(zx, 1060, 400 * bgIn, { cols: p.danger ? [P.red, P.redLight, P.paper] : [theme.fill, P.kraftLight, P.tealLight], a: 0.55 });
         else K.slab(540, 1010, 960 * bgIn, 65, side === 'L' ? -0.03 : 0.03, theme.fill === P.red ? P.red : P.kraft, 0.55);
+      },
+      draw(lt, d, t) {
+        const isHook = p.kind === 'hook';
+        const pc = (a, b = 0.32) => eob(seg(lt, a, a + b));
 
         const hero = (o = {}) => {
           const enter = isHook ? (0.9 + 0.1 * eob(seg(lt, 0, 0.22))) : eob(seg(lt, 0, 0.4));
@@ -311,16 +362,29 @@ export function direct(script) {
         const curveVal = lerp(0.15, 0.9, eio(seg(lt, tp, tp + 1.3)));
 
         if (kind === 'hook') {
-          // Hook: headline + Bill + hero prop ALL visible at t=0.00s to stop Shorts swipe in 0-1.5s
+          // Hook: headline + Bill + hero prop ALL visible at t=0.00s across 4 layout_sets
           const words = (script.hook_title || p.text).split(' '); let best = 1, bd = 1e9;
           for (let q = 1; q < words.length; q++) { const dd = Math.abs(words.slice(0, q).join(' ').length - words.slice(q).join(' ').length); if (dd < bd) { bd = dd; best = q; } }
           const l1 = words.slice(0, best).join(' '), l2 = words.slice(best).join(' ');
           const hookPop = 0.9 + 0.1 * eob(seg(lt, 0, 0.2));
-          K.slab(540, 392, 1010 * (0.88 + 0.12 * eo(seg(lt, 0, 0.18))), 250, -0.012, '#FFFFFF', 0.94);
-          K.serif(l1, 540, 330, 96, { a: 1, s: hookPop });
-          K.serif(l2, 540, 450, 120, { a: 1, s: hookPop, bar: P.kraft });
+          if (layoutSet === 1) {
+            K.slab(540, 392, 1010 * (0.88 + 0.12 * eo(seg(lt, 0, 0.18))), 250, 0.012, '#FFFFFF', 0.96);
+            K.serif(l1, 540, 330, 96, { a: 1, s: hookPop });
+            K.serif(l2, 540, 450, 120, { a: 1, s: hookPop, bar: P.tealLight });
+          } else if (layoutSet === 2) {
+            K.serif(l1, 540, 320, 96, { a: 1, s: hookPop });
+            K.serif(l2, 540, 445, 120, { a: 1, s: hookPop, bar: P.kraft });
+          } else if (layoutSet === 3) {
+            K.slab(540, 392, 980 * (0.88 + 0.12 * eo(seg(lt, 0, 0.18))), 255, 0, '#FFFFFF', 0.96);
+            K.serif(l1, 540, 330, 96, { a: 1, s: hookPop });
+            K.serif(l2, 540, 450, 120, { a: 1, s: hookPop, bar: P.red });
+          } else {
+            K.slab(540, 392, 1010 * (0.88 + 0.12 * eo(seg(lt, 0, 0.18))), 250, -0.012, '#FFFFFF', 0.94);
+            K.serif(l1, 540, 330, 96, { a: 1, s: hookPop });
+            K.serif(l2, 540, 450, 120, { a: 1, s: hookPop, bar: P.kraft });
+          }
           hero({ s: 0.8 });
-          K.prop(pri.id, { x: zx, y: 840, s: sz(pri.id, 0.95) * (0.85 + 0.15 * eob(seg(lt, 0, 0.24))), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, glow: 0, v: curveVal });
+          K.prop(pri.id, { x: zx, y: 840 + propPx, s: sz(pri.id, 0.95) * (0.85 + 0.15 * eob(seg(lt, 0, 0.24))), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, glow: 0, v: curveVal });
         } else if (kind === 'outro') {
           hero({ s: 0.85 });
           const slide = eob(seg(lt, 0.15, 0.7));
@@ -350,7 +414,7 @@ export function direct(script) {
           hero({ s: 0.55, x: side === 'L' ? 160 : 920 });
         } else {
           // Focus: single prop at side zone, Bill on opposite side
-          K.prop(pri.id, { x: zx, y: 700, s: sz(pri.id, 1.2) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
+          K.prop(pri.id, { x: zx, y: zy, s: sz(pri.id, 1.2) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
           hero({ s: 0.9 });
         }
       },

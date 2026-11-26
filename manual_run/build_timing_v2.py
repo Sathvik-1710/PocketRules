@@ -1,4 +1,17 @@
-import json, os, re, subprocess, sys, time, wave
+import difflib, json, os, re, subprocess, sys, time, wave
+import numpy as np
+
+os.environ.setdefault("HF_HOME", r"D:\Roshan\PocketRules\models\hf_cache")
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+try:
+    from faster_whisper import WhisperModel
+    try:
+        _WHISPER = WhisperModel("base.en", device="cpu", compute_type="int8", download_root=r"D:\Roshan\PocketRules\models\hf_cache", local_files_only=True)
+    except Exception:
+        _WHISPER = WhisperModel("base.en", device="cpu", compute_type="int8", download_root=r"D:\Roshan\PocketRules\models\hf_cache")
+except Exception as _werr:
+    _WHISPER = None
+    print(f"WARN: faster-whisper unavailable ({_werr}); falling back to VTT timing.")
 
 with open("script.json", "r", encoding="utf-8") as f:
     script = json.load(f)
@@ -26,6 +39,118 @@ def ts_to_sec(ts):
         return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
     return int(parts[0]) * 60 + float(parts[1])
 
+_NUM_WORDS = {
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+    "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+    "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+    "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+}
+
+
+def _expand_whisper_tokens(w_words):
+    """Expand digits/symbols like '24' -> ['twenty','four'], '3%' -> ['three','percent'] so 1:1 matching with script words works."""
+    inv_ones = {str(v): k for k, v in _NUM_WORDS.items()}
+    out = []
+    for item in w_words:
+        raw = item["w"].strip()
+        s, e = item["s"], max(item["s"] + 0.04, item["e"])
+        low = raw.lower().strip(".,!?;:\"'")
+        parts = []
+        if low.endswith("%") and low[:-1].isdigit():
+            n = int(low[:-1])
+            parts.extend(_num_to_words(n) + ["percent"])
+        elif low.startswith("$") and low[1:].isdigit():
+            n = int(low[1:])
+            parts.extend(_num_to_words(n) + ["dollars"])
+        elif low.isdigit():
+            parts.extend(_num_to_words(int(low)))
+        elif "-" in low:
+            parts.extend([p for p in low.split("-") if p])
+        else:
+            parts.append(low)
+        if len(parts) <= 1:
+            out.append({"w": parts[0] if parts else low, "s": s, "e": e})
+        else:
+            step = (e - s) / len(parts)
+            for idx, p in enumerate(parts):
+                out.append({"w": p, "s": s + idx * step, "e": s + (idx + 1) * step})
+    return out
+
+
+def _num_to_words(n):
+    inv = {v: k for k, v in _NUM_WORDS.items()}
+    if n in inv:
+        return [inv[n]]
+    if 20 < n < 100:
+        return [inv[(n // 10) * 10], inv[n % 10]]
+    return [str(n)]
+
+
+def align_whisper_words(wav_path, expected_text):
+    """Extract real acoustic word timestamps via faster-whisper and align to script tokens."""
+    if _WHISPER is None:
+        return []
+    exp_toks = expected_text.split()
+    if not exp_toks:
+        return []
+    raw = subprocess.check_output(
+        ["ffmpeg", "-v", "error", "-i", wav_path, "-ar", "16000", "-ac", "1", "-f", "s16le", "-"],
+        stderr=subprocess.DEVNULL,
+    )
+    audio = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    segs, _ = _WHISPER.transcribe(audio, language="en", word_timestamps=True, initial_prompt=expected_text, vad_filter=False)
+    raw_words = []
+    for seg in segs:
+        for w in (seg.words or []):
+            txt = (w.word or "").strip()
+            if txt:
+                raw_words.append({"w": txt, "s": float(w.start), "e": float(w.end)})
+    w_words = _expand_whisper_tokens(raw_words)
+    if not w_words:
+        return []
+    if len(w_words) == len(exp_toks):
+        return [{"w": exp_toks[k], "s": w_words[k]["s"], "e": max(w_words[k]["s"] + 0.05, w_words[k]["e"])} for k in range(len(exp_toks))]
+
+    nm = lambda s: re.sub(r"[^a-z0-9']+", "", s.lower())
+    exp_nm = [nm(t) for t in exp_toks]
+    w_nm   = [nm(w["w"]) for w in w_words]
+    sm = difflib.SequenceMatcher(None, exp_nm, w_nm)
+    mapped = [None] * len(exp_toks)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for off in range(i2 - i1):
+                ww = w_words[j1 + off]
+                mapped[i1 + off] = (ww["s"], max(ww["s"] + 0.05, ww["e"]))
+
+    # Interpolate unmatched tokens with guaranteed positive duration & monotonic order
+    t_min, t_max = w_words[0]["s"], max(w_words[-1]["e"], w_words[0]["s"] + 0.08 * len(exp_toks))
+    for idx in range(len(mapped)):
+        if mapped[idx] is not None:
+            continue
+        prev_i = next((p for p in range(idx - 1, -1, -1) if mapped[p] is not None), None)
+        next_i = next((n for n in range(idx + 1, len(mapped)) if mapped[n] is not None), None)
+        lo = mapped[prev_i][1] if prev_i is not None else t_min
+        hi = mapped[next_i][0] if next_i is not None else t_max
+        cnt = (next_i if next_i is not None else len(mapped)) - (prev_i + 1 if prev_i is not None else 0)
+        span = max(0.06 * cnt, hi - lo)
+        pos = idx - (prev_i + 1 if prev_i is not None else 0)
+        s_t = lo + span * (pos / max(1, cnt))
+        e_t = lo + span * ((pos + 1) / max(1, cnt))
+        mapped[idx] = (s_t, max(s_t + 0.05, e_t))
+
+    # Enforce strict monotonic non-overlapping progression
+    out = []
+    prev_end = 0.0
+    for k in range(len(exp_toks)):
+        s_t = max(prev_end, mapped[k][0])
+        e_t = max(s_t + 0.05, mapped[k][1])
+        prev_end = e_t
+        out.append({"w": exp_toks[k], "s": s_t, "e": e_t})
+    return out
+
+
 def parse_vtt_words(vtt_path):
     words = []
     if not os.path.exists(vtt_path) or os.path.getsize(vtt_path) == 0:
@@ -52,13 +177,16 @@ def synth_line_with_retry(text, out_mp3, out_vtt, rate_str="-2%", max_attempts=5
             os.remove(p)
     last_err = ""
     for attempt in range(1, max_attempts + 1):
-        res = subprocess.run(
-            [sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={rate_str}", "--text", text, "--write-media", out_mp3, "--write-subtitles", out_vtt],
-            capture_output=True, text=True
-        )
-        if res.returncode == 0 and os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 0:
-            return
-        last_err = res.stderr or res.stdout or "NoAudioReceived"
+        try:
+            res = subprocess.run(
+                [sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={rate_str}", "--text", text, "--write-media", out_mp3, "--write-subtitles", out_vtt],
+                capture_output=True, text=True, timeout=25
+            )
+            if res.returncode == 0 and os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 0:
+                return
+            last_err = res.stderr or res.stdout or "NoAudioReceived"
+        except subprocess.TimeoutExpired:
+            last_err = "edge-tts timeout (25s)"
         time.sleep(0.8 * attempt)
     raise RuntimeError(f"edge-tts failed after {max_attempts} attempts: {last_err}")
 
@@ -101,9 +229,11 @@ for i, item in enumerate(script["lines"]):
         l_dur = lw.getnframes() / float(lw.getframerate())
         l_frames = lw.readframes(lw.getnframes())
 
-    toks = parse_vtt_words(line_vtt)
+    toks = align_whisper_words(line_wav, item["text"])
     if not toks:
-        print(f"ERROR on line {i}: empty VTT subtitles")
+        toks = parse_vtt_words(line_vtt)
+    if not toks:
+        print(f"ERROR on line {i}: empty Whisper and VTT subtitles")
         sys.exit(1)
 
     # Trim dead leading/trailing silence around VTT bounds so seamless loops have no pause

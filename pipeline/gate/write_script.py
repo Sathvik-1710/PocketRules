@@ -38,6 +38,11 @@ assert _bspec and _bspec.loader
 budget = importlib.util.module_from_spec(_bspec)
 _bspec.loader.exec_module(budget)
 
+_vspec = importlib.util.spec_from_file_location("variation", PIPE_DIR / "variation.py")
+assert _vspec and _vspec.loader
+variation = importlib.util.module_from_spec(_vspec)
+_vspec.loader.exec_module(variation)
+
 LOCK = gate.LOCK
 E = LOCK["enums"]
 G = LOCK["gate"]
@@ -166,12 +171,19 @@ def choose_task(history, sources, forced_source):
     return {"source": random.choice(pool), "arc": pick("arc"), "setting": pick("setting"), "hook_formula": pick("hook_formula")}
 
 
-def task_prompt(task, errors):
+def task_prompt(task, errors, var=None):
     s = task["source"]
+    var_block = ""
+    if var:
+        var_block = (
+            f"narrative_format: {var['format']} ({var['format_desc']})\n"
+            f"hook_type: {var['hook_type']}\n"
+        )
     msg = (
         f"Source: {s['name']} (type: {s['type']}, culture: {s['culture']})\n"
         f"Source notes (stay faithful to these): {s['notes']}\n"
         f"arc: {task['arc']}\nsetting: {task['setting']}\nhook_formula: {task['hook_formula']}\n"
+        f"{var_block}"
         "Write the script JSON now."
     )
     if errors:
@@ -198,6 +210,20 @@ def patch_script(candidate, patch_obj):
         if k in patch_obj:
             candidate[k] = patch_obj[k]
     return candidate
+
+
+def critic_review(api_key, model, script, task, slug):
+    """LLM critic: scores hook tension, originality, kid-clarity, monetization safety (max 2 retries)."""
+    prompt = (
+        f"Source: {task['source']['name']}\nFormat: {script.get('variation', {}).get('format', 'A')}\n"
+        f"Script JSON:\n{json.dumps({'hook_title': script.get('hook_title'), 'beats': script.get('beats')})}\n\n"
+        "Critique strictly on: (1) 0-3s hook tension without spoiling payoff, "
+        "(2) distinct non-templated angle, (3) concrete kid-clear visuals, "
+        "(4) zero financial advice (no buy/invest/sell). "
+        'Output JSON only: {"ok": true|false, "score": 1-10, "issues": ["beat_id: fix"]}'
+    )
+    out, cost = call_claude(api_key, model, "You are a strict YouTube Shorts retention & policy critic. Output JSON only.", prompt, slug, "critic", max_tokens=500)
+    return extract_json(out), cost
 
 
 def fact_check(api_key, model, script, task, slug):
@@ -230,7 +256,8 @@ def main():
     sources = json.loads((HERE / "data" / "sources.json").read_text(encoding="utf-8"))
     task = choose_task(history, sources, args.source)
     slug = re.sub(r"[^a-z0-9]+", "-", task["source"]["name"].lower()).strip("-")[:50] or "episode"
-    print(f"source={task['source']['name']} arc={task['arc']} setting={task['setting']} hook={task['hook_formula']}")
+    var = variation.pick_variation(slug=slug, commit=not args.dry_run)
+    print(f"source={task['source']['name']} arc={task['arc']} fmt={var['format']} hook={var['hook_type']} layout={var['layout_set']} pacing={var['pacing']}")
 
     api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not args.dry_run and not api_key:
@@ -246,6 +273,9 @@ def main():
         max_rewrites = ladder["max_rewrites"]
         draft_model = budget.resolve_model(cfg, "draft", ladder)
         check_model = budget.resolve_model(cfg, "fact_check", ladder)
+        critic_model = budget.resolve_model(cfg, "critic", ladder)
+    else:
+        critic_model = "dry-run"
 
     errors, script, candidate = [], None, None
     for attempt in range(1, max_rewrites + 2):
@@ -253,7 +283,7 @@ def main():
             if args.dry_run:
                 candidate = mock_script(task)
             elif attempt == 1 or candidate is None:
-                out, c = call_claude(api_key, draft_model, SYSTEM, task_prompt(task, errors), slug, "draft", max_tokens=1200)
+                out, c = call_claude(api_key, draft_model, SYSTEM, task_prompt(task, errors, var), slug, "draft", max_tokens=1200)
                 run_cost += c
                 candidate = extract_json(out)
             else:
@@ -287,6 +317,46 @@ def main():
         budget.print_report(run_cost)
         return 1
 
+    # Phase 5: LLM critic loop (max 2 retries)
+    max_critic = min(2, max_rewrites)
+    for c_try in range(1, max_critic + 2):
+        if args.dry_run:
+            cr = {"ok": True, "score": 8, "issues": []}
+        else:
+            try:
+                cr, c = critic_review(api_key, critic_model, script, task, slug)
+                run_cost += c
+            except budget.BudgetBlocked as e:
+                print(str(e))
+                budget.print_report(run_cost)
+                return 1
+            except Exception as e:  # noqa: BLE001
+                print(f"critic failed ({e}); continuing to fact-check.")
+                break
+        if cr.get("ok"):
+            print(f"critic PASS (score={cr.get('score', '?')}, try={c_try})")
+            break
+        issues = cr.get("issues", ["improve hook tension and originality"])
+        print(f"critic try {c_try}: FAIL -> {issues}")
+        if c_try > max_critic:
+            print(f"SKIPPED after max {max_critic} critic retries. Nothing queued.")
+            budget.print_report(run_cost)
+            return 1
+        try:
+            out, c = call_claude(api_key, draft_model, SYSTEM, rewrite_prompt(script, issues), slug, f"critic_rewrite_{c_try}", max_tokens=700)
+            run_cost += c
+            patched = patch_script(script, extract_json(out))
+            g_res = gate.check(patched, history)
+            g_errs = g_res if isinstance(g_res, list) else g_res[0]
+            if not g_errs:
+                script = patched
+        except budget.BudgetBlocked as e:
+            print(str(e))
+            budget.print_report(run_cost)
+            return 1
+        except Exception as e:  # noqa: BLE001
+            print(f"critic rewrite failed ({e})")
+
     if not args.dry_run:
         try:
             fc, c = fact_check(api_key, check_model, script, task, slug)
@@ -312,6 +382,7 @@ def main():
     out_dir = HERE / "queue"
     out_dir.mkdir(exist_ok=True)
     out = out_dir / f"{ep_slug}{'.DRYRUN' if args.dry_run else ''}.json"
+    script["variation"] = var
     script["meta"] = {"cost_usd": round(run_cost, 4), "dry_run": args.dry_run, "style_lock": LOCK["version"]}
     out.write_text(json.dumps(script, indent=2), encoding="utf-8")
     print(f"queued: {out}")

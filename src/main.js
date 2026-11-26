@@ -1,10 +1,11 @@
 // Boot: fonts → script + timing → captions → shots. Then draw(t) renders film time t (pure function of t).
 // window.OP is the API tools/capture.mjs drives: ready, bootError, duration(), draw(t), frame(t, q), cues(), shots().
-import { W, H, setCtx, ctx, clamp, eo, eio } from './core/lib.js';
+import { W, H, setCtx, ctx, clamp, eo } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots } from './shots.js';
 import { loadBrand } from './core/brand.js';
+import { evalCamera, applyParallax } from './core/camera.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
@@ -16,11 +17,15 @@ function draw(t) {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
-  // camera: punch-in on the cut + a slow push across the shot ("camera always moving")
-  const punch = 1 + 0.13 * (1 - eo(clamp(lt / 0.32)));
-  const drift = 1 + (sh.zoom ?? 0.06) * eio(clamp(lt / d));
-  const [cx, cy] = sh.cam || [540, 900];
-  ctx.save(); ctx.translate(cx, cy); ctx.scale(punch * drift, punch * drift); ctx.translate(-cx, -cy);
+  // 3-layer Parallax CameraRig (bg 0.25, shapes 0.60, hero 1.00, captions UI 0.00)
+  const cam = evalCamera(sh, lt, d, t);
+  if (sh.drawBg) {
+    ctx.save(); applyParallax(cam, 0.25); sh.drawBg(lt, d, t); ctx.restore();
+  }
+  if (sh.drawMid) {
+    ctx.save(); applyParallax(cam, 0.60); sh.drawMid(lt, d, t); ctx.restore();
+  }
+  ctx.save(); applyParallax(cam, 1.0);
   sh.draw(lt, d, t);
   ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';

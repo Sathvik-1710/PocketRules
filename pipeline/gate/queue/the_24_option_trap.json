@@ -1,0 +1,106 @@
+{
+  "title": "The 24-Option Choice Trap",
+  "hook_title": "The 24-Option Trap",
+  "affiliate_keys": [
+    "book_thinking_fast_slow"
+  ],
+  "source": {
+    "name": "The Jam Choice Overload Study by Iyengar and Lepper",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "arc": "experiment",
+  "setting": "supermarket",
+  "hook_formula": "result_first",
+  "persona_line": "More options feel generous, yet they secretly overload every human brain.",
+  "rule_line": "Simpler choices free the mind and jump sales ten times higher.",
+  "beats": [
+    {
+      "id": "climax_hook",
+      "text": "A store offers twenty four flavors and makes almost zero sales.",
+      "pose": "shrug",
+      "vis": "store_24"
+    },
+    {
+      "id": "context",
+      "text": "Saturday afternoon, hungry shoppers crowd around a bright wooden tasting table.",
+      "pose": "hip",
+      "vis": "tasting_table"
+    },
+    {
+      "id": "trigger",
+      "text": "The manager lines up twenty four fancy jars to impress everyone.",
+      "pose": "point_up",
+      "vis": "jars_24"
+    },
+    {
+      "id": "internal_shift",
+      "text": "More options feel generous, yet they secretly overload every human brain.",
+      "pose": "think",
+      "vis": "maze_brain"
+    },
+    {
+      "id": "chain_reaction",
+      "text": "Shoppers taste five spoons, compare labels, and doubt every single pick.",
+      "pose": "rub_hands_side",
+      "vis": "spoon_doubt"
+    },
+    {
+      "id": "no_return",
+      "text": "Decision paralysis locks their hands while time ticks away fast.",
+      "pose": "hands_up",
+      "vis": "frozen_hands"
+    },
+    {
+      "id": "peak_tension",
+      "text": "Only three percent grab a jar before walking out empty handed.",
+      "pose": "facepalm",
+      "vis": "exit_three"
+    },
+    {
+      "id": "turning_point",
+      "text": "Next weekend, the manager puts out only six jars instead.",
+      "pose": "arms_cross",
+      "vis": "jars_6"
+    },
+    {
+      "id": "resolution",
+      "text": "Simpler choices free the mind and jump sales ten times higher.",
+      "pose": "shrug",
+      "vis": "sales_10x"
+    },
+    {
+      "id": "punchline_loop",
+      "text": "Giving people endless options quietly steals their focus which explains why",
+      "pose": "hip",
+      "vis": "focus_prism"
+    }
+  ],
+  "description": {
+    "question": "Ever walked out of a store without anything because there were too many options?",
+    "hashtags": [
+      "#shorts",
+      "#psychology",
+      "#moneyrules",
+      "#decisionmaking",
+      "#choiceoverload"
+    ],
+    "label": "Dramatized story based on The Jam Choice Overload Study by Iyengar and Lepper."
+  },
+  "variation": {
+    "format": "E",
+    "format_desc": "Question-answer: big question -> wrong guess -> real answer -> twist",
+    "hook_type": "question",
+    "layout_set": 1,
+    "pose_set": 3,
+    "zoom_style": 0,
+    "prop_zone": "high",
+    "pacing": "slow-then-fast",
+    "outro_line": "WATCH HOW THIS PLAYS OUT",
+    "noise": {
+      "voice_speed_delta": 0.025,
+      "cue_timing_delta": -0.013,
+      "prop_offset_px": 1
+    }
+  }
+}

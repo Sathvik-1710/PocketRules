@@ -38,7 +38,7 @@ export const fmtTime = (sec) => { sec = Math.max(0, Math.floor(sec)); const h = 
 const MARKS = [[98, 181], [982, 181], [98, 1741], [982, 1741], [98, 961], [982, 961]];
 export function paper() {
   ctx.fillStyle = P.paper; ctx.fillRect(-300, -300, W + 600, H + 600);
-  if (A.paper) ctx.drawImage(A.paper, 0, 0, W, H);
+  if (A.paper) ctx.drawImage(A.paper, -40, -40, W + 80, H + 80);
   else {
     ctx.strokeStyle = P.grid; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5; ctx.beginPath();
     for (let x = 46; x < W; x += 52) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
@@ -52,7 +52,37 @@ export function paper() {
   const vg = ctx.createRadialGradient(W * 0.5, H * 0.48, W * 0.28, W * 0.5, H * 0.5, H * 0.68);
   vg.addColorStop(0, 'rgba(0,0,0,0)');
   vg.addColorStop(1, 'rgba(30,26,20,0.13)');
-  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = vg; ctx.fillRect(-40, -40, W + 80, H + 80);
+}
+
+export function settingBg(setting = 'office', t = 0) {
+  // Subtle editorial architectural backdrop (depth 0.25 parallax) so every episode setting looks distinct
+  ctx.save();
+  ctx.strokeStyle = 'rgba(17,17,17,0.09)';
+  ctx.fillStyle = 'rgba(17,17,17,0.045)';
+  ctx.lineWidth = 4;
+  if (setting === 'supermarket') {
+    for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.roundRect(-80 + k * 210, 80, 190, 90, [0, 0, 28, 28]); ctx.fill(); ctx.stroke(); }
+    for (let y = 520; y <= 1120; y += 280) { ctx.beginPath(); ctx.moveTo(-100, y); ctx.lineTo(W + 100, y); ctx.stroke(); }
+  } else if (setting === 'bank') {
+    for (const x of [110, 260, 820, 970]) { ctx.fillRect(x - 24, 240, 48, 980); ctx.strokeRect(x - 24, 240, 48, 980); }
+  } else if (setting === 'casino') {
+    ctx.beginPath(); ctx.arc(540, 620, 420, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(540, 620, 310, 0, TAU); ctx.setLineDash([20, 18]); ctx.stroke(); ctx.setLineDash([]);
+  } else if (setting === 'classroom') {
+    ctx.beginPath(); ctx.roundRect(70, 260, 940, 640, 18); ctx.fill(); ctx.stroke();
+  } else if (setting === 'phone_screen') {
+    ctx.beginPath(); ctx.roundRect(140, 140, 800, 1340, 60); ctx.stroke();
+  } else if (setting === 'street_market' || setting === 'desert_caravan') {
+    for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(140 + k * 270, 320, 120, Math.PI, 0); ctx.stroke(); }
+  } else if (setting === 'ancient_court') {
+    ctx.beginPath(); ctx.arc(540, 460, 360, Math.PI, 0); ctx.stroke();
+    ctx.fillRect(180, 460, 44, 720); ctx.fillRect(856, 460, 44, 720);
+  } else {
+    ctx.beginPath(); ctx.roundRect(110, 220, 860, 720, 16); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(540, 220); ctx.lineTo(540, 940); ctx.moveTo(110, 580); ctx.lineTo(970, 580); ctx.stroke();
+  }
+  ctx.restore();
 }
 
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€ big shapes (one per shot gives the collage look) â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -1115,6 +1145,151 @@ export function slashTag(x, y, s = 1, o = {}) {
   end();
 }
 
+// ── Batch 7: Abstract-Modernist Jam Choice Overload Props ──────────────────────
+export function store24(x, y, s = 1, o = {}) {
+  const { a = 1, rot = -0.03, t = 0 } = o;
+  at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.roundRect(-165, -135, 330, 270, 26); fillStroke(P.paper, 9);
+  // modernist awning stripe
+  ctx.beginPath(); ctx.roundRect(-165, -135, 330, 64, [26, 26, 0, 0]); fillStroke(P.teal, 8);
+  text('24 FLAVORS', 0, -101, 36, P.white, 'label');
+  // 24 tiny geometric flavor dots
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) {
+    ctx.beginPath(); ctx.arc(-112 + c * 32, -26 + r * 30, 9, 0, TAU);
+    ctx.fillStyle = (r + c) % 3 === 0 ? P.kraft : (r + c) % 3 === 1 ? P.tealLight : P.red;
+    ctx.fill();
+  }
+  // flat "$0 SALES" counter bar
+  ctx.beginPath(); ctx.roundRect(-120, 62, 240, 52, 12); fillStroke(P.red, 6);
+  text('$0 SALES', 0, 90, 34, P.white, 'label');
+  end();
+}
+
+export function tastingTable(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0.04, t = 0 } = o;
+  at(x, y, s, rot, a);
+  // modernist angled counter + 3 miniature tasting cups
+  ctx.beginPath(); ctx.roundRect(-175, -10, 350, 48, 12); fillStroke(P.kraft, 8);
+  ctx.beginPath(); ctx.moveTo(-135, 38); ctx.lineTo(-135, 130); ctx.moveTo(135, 38); ctx.lineTo(135, 130); ink(10); ctx.stroke();
+  for (let k = -1; k <= 1; k++) {
+    const bob = Math.sin(t * 3 + k) * 5;
+    ctx.beginPath(); ctx.roundRect(k * 95 - 26, -75 + bob, 52, 62, 10); fillStroke(k === 0 ? P.red : P.tealLight, 6);
+    ctx.beginPath(); ctx.roundRect(k * 95 - 30, -86 + bob, 60, 16, 6); fillStroke(P.kraftLight, 5);
+  }
+  end();
+}
+
+export function jars24(x, y, s = 1, o = {}) {
+  const { a = 1, rot = -0.02, t = 0 } = o;
+  at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.roundRect(-175, -145, 350, 290, 20); fillStroke(P.paper, 8);
+  const cols = [P.red, P.kraft, P.teal, P.green];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
+    const px = -125 + c * 50, py = -96 + r * 62;
+    const pulse = Math.sin(t * 4 + r * 0.7 + c) * 2;
+    ctx.beginPath(); ctx.roundRect(px - 16, py - 20 + pulse, 32, 42, 7);
+    ctx.fillStyle = cols[(r + c) % cols.length]; ctx.fill(); ink(4); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(px - 12, py - 26 + pulse, 24, 8, 3);
+    ctx.fillStyle = P.kraftLight; ctx.fill(); ctx.stroke();
+  }
+  end();
+}
+
+export function mazeBrain(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0.03, t = 0 } = o;
+  at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.arc(0, 0, 145, 0, TAU); fillStroke(P.tealLight, 9);
+  // modernist tangled geometric maze lines
+  ctx.strokeStyle = P.ink; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  for (let k = 0; k < 6; k++) {
+    const ang = k * (TAU / 6) + Math.sin(t * 2.5 + k) * 0.15;
+    ctx.beginPath(); ctx.moveTo(Math.cos(ang) * 32, Math.sin(ang) * 32);
+    ctx.lineTo(Math.cos(ang + 0.5) * 115, Math.sin(ang + 0.5) * 115); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(0, 0, 44, 0, TAU); fillStroke(P.red, 7);
+  text('?', 0, 3, 52, P.white, 'label');
+  end();
+}
+
+export function spoonDoubt(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  const tilt = Math.sin(t * 3.4) * 0.18;
+  at(x, y, s, rot + tilt, a);
+  // modernist balance beam + tasting spoon
+  ctx.beginPath(); ctx.moveTo(-150, 0); ctx.lineTo(150, 0); ink(10); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-24, 110); ctx.lineTo(24, 110); ctx.closePath(); fillStroke(P.ink, 6);
+  ctx.beginPath(); ctx.arc(-130, -34, 34, 0, TAU); fillStroke(P.kraft, 7);
+  ctx.beginPath(); ctx.arc(130, -34, 34, 0, TAU); fillStroke(P.red, 7);
+  text('VS', 0, -48, 34, P.ink, 'label');
+  end();
+}
+
+export function frozenHands(x, y, s = 1, o = {}) {
+  const { a = 1, rot = -0.04, t = 0 } = o;
+  at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.arc(0, 0, 140, 0, TAU); fillStroke(P.paper, 9);
+  ctx.beginPath(); ctx.arc(0, 0, 114, 0, TAU); ctx.strokeStyle = P.red; ctx.lineWidth = 10; ctx.setLineDash([18, 12]); ctx.stroke(); ctx.setLineDash([]);
+  // clock hands locked at 12 & 3
+  const ang = t * 4;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -82); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang) * 65, Math.sin(ang) * 65); ink(9); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(-78, 36, 156, 54, 12); fillStroke(P.ink, 6);
+  text('LOCKED', 0, 64, 30, P.kraft, 'label');
+  end();
+}
+
+export function exitThree(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0.02, t = 0 } = o;
+  at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.roundRect(-155, -135, 310, 270, 24); fillStroke(P.paper, 9);
+  // red 3% crisis arc
+  ctx.beginPath(); ctx.arc(0, -15, 92, 0, TAU); ctx.strokeStyle = '#DDDCD8'; ctx.lineWidth = 22; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -15, 92, -Math.PI / 2, -Math.PI / 2 + 0.35); ctx.strokeStyle = P.red; ctx.lineWidth = 22; ctx.stroke();
+  text('3%', 0, -12, 74, P.red, 'label');
+  ctx.beginPath(); ctx.roundRect(-105, 76, 210, 42, 10); fillStroke(P.ink, 5);
+  text('WALKED OUT', 0, 98, 24, P.white, 'label');
+  end();
+}
+
+export function jars6(x, y, s = 1, o = {}) {
+  const { a = 1, rot = -0.02, t = 0 } = o;
+  at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.roundRect(-170, -135, 340, 270, 24); fillStroke(P.paper, 9);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const px = -92 + c * 92, py = -42 + r * 92;
+    const pop = 1 + Math.sin(t * 3 + c) * 0.04;
+    ctx.save(); ctx.translate(px, py); ctx.scale(pop, pop);
+    ctx.beginPath(); ctx.roundRect(-28, -32, 56, 66, 12); fillStroke(P.kraft, 7);
+    ctx.beginPath(); ctx.roundRect(-22, -42, 44, 14, 5); fillStroke(P.green, 5);
+    ctx.restore();
+  }
+  end();
+}
+
+export function sales10x(x, y, s = 1, o = {}) {
+  const { a = 1, rot = -0.03, t = 0 } = o;
+  at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.roundRect(-165, -140, 330, 280, 24); fillStroke(P.paper, 9);
+  // small 1x bar vs tall 10x bar
+  ctx.beginPath(); ctx.roundRect(-110, 62, 64, 48, 8); fillStroke(P.red, 6);
+  const h10 = lerp(90, 195, clamp(t * 2, 0.3, 1));
+  ctx.beginPath(); ctx.roundRect(22, 110 - h10, 82, h10, 10); fillStroke(P.green, 7);
+  text('10X', 63, 110 - h10 - 28, 46, P.greenDeep, 'label');
+  end();
+}
+
+export function focusPrism(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  at(x, y, s, rot, a);
+  // modernist triangle prism concentrating noisy lines into 1 beam
+  ctx.beginPath(); ctx.moveTo(-20, -125); ctx.lineTo(120, 110); ctx.lineTo(-140, 110); ctx.closePath();
+  fillStroke(P.tealLight, 9);
+  ctx.strokeStyle = P.kraft; ctx.lineWidth = 10; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(45, 0); ctx.lineTo(175, 0); ctx.stroke();
+  const pulse = 18 + Math.sin(t * 5) * 4;
+  ctx.beginPath(); ctx.arc(175, 0, pulse, 0, TAU); fillStroke(P.kraft, 6);
+  end();
+}
+
 // ─────────── prop dispatcher: the director only ever calls K.prop(id, {...}) ───────────
 // FULL PROP LIST — add new props here AND in director.js LEX + SIZE + style.lock.json:
 // timer clock tag cart wallet phone alert calendar brain heart box coin bill meter
@@ -1171,6 +1346,16 @@ export function prop(id, o = {}) {
     case 'speaker': speaker(x, y, s, { a, rot, t }); break;
     case 'bags': bags(x, y, s, { a, rot, t }); break;
     case 'slash_tag': slashTag(x, y, s, { a, rot, t, label }); break;
+    case 'store_24': store24(x, y, s, { a, rot, t }); break;
+    case 'tasting_table': tastingTable(x, y, s, { a, rot, t }); break;
+    case 'jars_24': jars24(x, y, s, { a, rot, t }); break;
+    case 'maze_brain': mazeBrain(x, y, s, { a, rot, t }); break;
+    case 'spoon_doubt': spoonDoubt(x, y, s, { a, rot, t }); break;
+    case 'frozen_hands': frozenHands(x, y, s, { a, rot, t }); break;
+    case 'exit_three': exitThree(x, y, s, { a, rot, t }); break;
+    case 'jars_6': jars6(x, y, s, { a, rot, t }); break;
+    case 'sales_10x': sales10x(x, y, s, { a, rot, t }); break;
+    case 'focus_prism': focusPrism(x, y, s, { a, rot, t }); break;
     default: coin(x, y, s, rot, a); break;
   }
   ctx.restore();

@@ -11,6 +11,7 @@
   "models": {
     "draft": "claude-opus-5-5",
     "fact_check": "claude-opus-5-5",
+    "critic": "claude-haiku-5-5",
     "beat_tags": "claude-haiku-5-5",
     "long_form": "claude-sonnet-5-5",
     "downgrade_opus_to": "claude-sonnet-5-5"

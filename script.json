@@ -1,98 +1,131 @@
 {
-  "title": "The Crossed-Out Price Lie",
-  "hook_title": "She saved $300 and went broke",
+  "title": "The 24-Option Choice Trap",
+  "hook_title": "The 24-Option Trap",
   "voice": "en-US-AndrewNeural",
-  "speed": 1.0,
+  "speed": 1.025,
   "lead": 0.02,
   "outro": 0.02,
   "gap": 0.14,
   "loop": true,
   "music": "bed",
-  "cta": "FOLLOW FOR THE NEXT RULE",
+  "cta": "WATCH HOW THIS PLAYS OUT",
+  "variation": {
+    "format": "E",
+    "format_desc": "Question-answer: big question -> wrong guess -> real answer -> twist",
+    "hook_type": "question",
+    "layout_set": 1,
+    "pose_set": 3,
+    "zoom_style": 0,
+    "prop_zone": "high",
+    "pacing": "slow-then-fast",
+    "outro_line": "WATCH HOW THIS PLAYS OUT",
+    "noise": {
+      "voice_speed_delta": 0.025,
+      "cue_timing_delta": -0.013,
+      "prop_offset_px": 1
+    }
+  },
   "sources": [
-    "Richard Thaler — 'Mental Accounting and Consumer Choice' (1985): Transaction Utility — consumers evaluate deals by how much they 'save' vs the reference price, not by absolute value.",
-    "Tversky & Kahneman — 'Judgment Under Uncertainty: Heuristics and Biases' (1974): Anchoring Effect — the first number shown dominates all later judgments."
+    "The Jam Choice Overload Study by Iyengar and Lepper — Study"
   ],
   "lines": [
     {
-      "text": "A smart woman saves three hundred dollars and goes completely broke.",
-      "caps": "A SMART WOMAN | SAVES *THREE HUNDRED DOLLARS | AND GOES | COMPLETELY !BROKE",
-      "vis": "tag",
-      "pose": "facepalm",
-      "speed": 1.02,
-      "gap": 0.14
-    },
-    {
-      "text": "Friday morning, her bank account sits safe, full, and healthy.",
-      "caps": "FRIDAY *MORNING | HER BANK ACCOUNT | SITS SAFE | FULL AND *HEALTHY",
-      "vis": "wallet",
-      "pose": "hip",
-      "speed": 1.02,
-      "gap": 0.14
-    },
-    {
-      "text": "A crossed out price tag screams fifty percent off everything.",
-      "caps": "A !CROSSED OUT | *PRICE TAG | SCREAMS *FIFTY PERCENT | OFF EVERYTHING",
-      "vis": "slash_tag",
-      "pose": "think",
-      "speed": 1.02,
-      "gap": 0.14
-    },
-    {
-      "text": "Her brain stops counting money spent and starts counting money saved.",
-      "caps": "HER *BRAIN | STOPS COUNTING | MONEY *SPENT | AND STARTS COUNTING MONEY *SAVED",
-      "vis": "brain",
-      "pose": "point_up",
-      "speed": 1.02,
-      "gap": 0.16
-    },
-    {
-      "text": "Every new deal feels like free cash falling from the sky.",
-      "caps": "EVERY NEW *DEAL | FEELS LIKE | *FREE CASH | FALLING FROM THE SKY",
-      "vis": "cart",
-      "pose": "rub_hands_side",
-      "speed": 1.02,
-      "gap": 0.14
-    },
-    {
-      "text": "Six heavy bags pile up while her willpower melts away.",
-      "caps": "SIX HEAVY *BAGS | PILE UP | WHILE HER *WILLPOWER | MELTS AWAY",
-      "vis": "bags",
-      "pose": "hands_up",
-      "speed": 1.02,
-      "gap": 0.14
-    },
-    {
-      "text": "Her bank app flashes red at nine hundred dollars gone.",
-      "caps": "HER BANK *APP | FLASHES !RED | AT *NINE HUNDRED DOLLARS | GONE",
-      "vis": "alert",
-      "pose": "facepalm",
-      "speed": 1.02,
-      "gap": 0.16
-    },
-    {
-      "text": "Stores quietly raised every price two weeks before Black Friday.",
-      "caps": "STORES QUIETLY | *RAISED EVERY PRICE | *TWO WEEKS | BEFORE BLACK FRIDAY",
-      "vis": "calendar",
-      "pose": "arms_cross",
-      "speed": 1.02,
-      "gap": 0.16
-    },
-    {
-      "text": "That fake discount turns cheap traps into big store profits.",
-      "caps": "THAT !FAKE DISCOUNT | TURNS CHEAP *TRAPS | INTO BIG | STORE *PROFITS",
-      "vis": "trap",
+      "text": "A store offers twenty four flavors and makes almost zero sales.",
+      "caps": "A STORE *OFFERS | TWENTY FOUR *FLAVORS | AND MAKES *ALMOST | ZERO *SALES.",
+      "vis": "store_24",
       "pose": "shrug",
-      "speed": 1.02,
-      "gap": 0.14
+      "speed": 0.95,
+      "gap": 0.2
     },
     {
-      "text": "Chasing fake savings with real cash is the reason why",
-      "caps": "CHASING !FAKE SAVINGS | WITH *REAL CASH | IS THE | REASON *WHY",
-      "vis": "bulb",
+      "text": "Saturday afternoon, hungry shoppers crowd around a bright wooden tasting table.",
+      "caps": "SATURDAY *AFTERNOON HUNGRY | *SHOPPERS CROWD AROUND | A *BRIGHT WOODEN | *TASTING TABLE.",
+      "vis": "tasting_table",
       "pose": "hip",
-      "speed": 1.03,
+      "speed": 0.95,
+      "gap": 0.2
+    },
+    {
+      "text": "The manager lines up twenty four fancy jars to impress everyone.",
+      "caps": "THE *MANAGER LINES | UP *TWENTY FOUR | *FANCY JARS TO | IMPRESS *EVERYONE.",
+      "vis": "jars_24",
+      "pose": "point_up",
+      "speed": 0.95,
+      "gap": 0.2
+    },
+    {
+      "text": "More options feel generous, yet they secretly overload every human brain.",
+      "caps": "MORE *OPTIONS FEEL | *GENEROUS YET THEY | *SECRETLY OVERLOAD EVERY | *HUMAN BRAIN.",
+      "vis": "maze_brain",
+      "pose": "think",
+      "speed": 0.95,
+      "gap": 0.2
+    },
+    {
+      "text": "Shoppers taste five spoons, compare labels, and doubt every single pick.",
+      "caps": "*SHOPPERS TASTE FIVE | SPOONS *COMPARE LABELS | AND *DOUBT EVERY | *SINGLE PICK.",
+      "vis": "spoon_doubt",
+      "pose": "rub_hands_side",
+      "speed": 0.95,
+      "gap": 0.2
+    },
+    {
+      "text": "Decision paralysis locks their hands while time ticks away fast.",
+      "caps": "DECISION *PARALYSIS LOCKS | *THEIR HANDS WHILE | TIME *TICKS | *AWAY FAST.",
+      "vis": "frozen_hands",
+      "pose": "hands_up",
+      "speed": 0.95,
+      "gap": 0.2
+    },
+    {
+      "text": "Only three percent grab a jar before walking out empty handed.",
+      "caps": "ONLY THREE *PERCENT | *GRAB A JAR | BEFORE *WALKING OUT | EMPTY *HANDED.",
+      "vis": "exit_three",
+      "pose": "facepalm",
+      "speed": 0.95,
+      "gap": 0.36
+    },
+    {
+      "text": "Next weekend, the manager puts out only six jars instead.",
+      "caps": "NEXT *WEEKEND THE | *MANAGER PUTS OUT | *ONLY SIX | JARS *INSTEAD.",
+      "vis": "jars_6",
+      "pose": "arms_cross",
+      "speed": 0.95,
+      "gap": 0.36
+    },
+    {
+      "text": "Simpler choices free the mind and jump sales ten times higher.",
+      "caps": "*SIMPLER CHOICES FREE | THE *MIND AND | JUMP *SALES TEN | TIMES *HIGHER.",
+      "vis": "sales_10x",
+      "pose": "shrug",
+      "speed": 0.95,
+      "gap": 0.2
+    },
+    {
+      "text": "Giving people endless options quietly steals their focus which explains why",
+      "caps": "GIVING PEOPLE *ENDLESS | *OPTIONS QUIETLY STEALS | *THEIR FOCUS WHICH | *EXPLAINS WHY",
+      "vis": "focus_prism",
+      "pose": "hip",
+      "speed": 0.95,
       "gap": 0.0
     }
-  ]
+  ],
+  "_gate_meta": {
+    "arc": "experiment",
+    "setting": "supermarket",
+    "hook_formula": "result_first",
+    "rule_line": "Simpler choices free the mind and jump sales ten times higher.",
+    "persona_line": "More options feel generous, yet they secretly overload every human brain.",
+    "description": {
+      "question": "Ever walked out of a store without anything because there were too many options?",
+      "hashtags": [
+        "#shorts",
+        "#psychology",
+        "#moneyrules",
+        "#decisionmaking",
+        "#choiceoverload"
+      ],
+      "label": "Dramatized story based on The Jam Choice Overload Study by Iyengar and Lepper."
+    }
+  }
 }

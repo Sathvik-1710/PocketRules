@@ -36,6 +36,7 @@ export function line(a, b, c, d, e, f) {
   let pts, color, w;
   if (Array.isArray(a)) { pts = a; color = b; w = c; }
   else { pts = [[a, b], [c, d]]; color = e; w = f; }
+  if (!pts || !pts.length || !Array.isArray(pts[0])) return;
   ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
   ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
