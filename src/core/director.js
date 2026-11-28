@@ -79,7 +79,7 @@ function analyze(ln, i, N, script, prev) {
   const ws = lineWords(i).map((w) => ({ w: w.w, n: norm(w.w), s: w.s, e: w.e }));
   const text = ln.text || '', t0 = L(i);
   const tOf = (re) => { const h = ws.find((w) => re.test(w.n)); return h ? h.s : null; };
-  const out = { i, text, pose: ln.pose || 'hip', ws, tell: !!ln.tell, emotion: ln.emotion || 'neutral', beatId: ln.id || '', line: ln, kind: 'focus', concepts: [], amount: null, time: null, neg: null, twist: false, danger: false };
+  const out = { i, text, pose: ln.pose || 'hip', ws, character: ln.character || 'bill', tell: !!ln.tell, emotion: ln.emotion || 'neutral', beatId: ln.id || '', line: ln, kind: 'focus', concepts: [], amount: null, time: null, neg: null, twist: false, danger: false };
 
   const seen = new Set(), hits = [];
   for (const w of ws) for (const c of LEX) if (!seen.has(c.id) && c.re.test(w.n)) { seen.add(c.id); hits.push({ id: c.id, p: c.p, t: w.s, word: w.w.replace(/[^A-Za-z0-9$%']/g, '') }); }
@@ -375,7 +375,13 @@ export function direct(script) {
           const isTell = !!p.line?.tell && kind !== 'outro' && !['resolution', 'punchline_loop', 'payoff', 'loop'].includes(p.line?.id || '');
           const tellProgress = isTell ? eo(seg(lt, 0.04, 0.22)) * (1 - eo(seg(lt, 0.90, 1.18))) : 0;
           const tellLabel = (K.getCharacter && K.getCharacter('bill')?.quirk?.tell_phrase) || 'Trust me';
-          K.man({ x: (o.x ?? hx) + slideX, y: 1230, s: (o.s ?? 0.9) * Math.min(1, 0.7 + 0.3 * enter), flip, pose: p.pose || 'hip', emotion: p.emotion || 'neutral', bob: hop + idleBob, t, frame, shotFrame: Math.round(lt * 30), seed, shake: shk, tellProgress, tellLabel, a: o.a ?? 1 });
+          const charOpts = { x: (o.x ?? hx) + slideX, y: 1230, s: (o.s ?? 0.9) * Math.min(1, 0.7 + 0.3 * enter), flip, pose: p.pose || 'hip', emotion: p.emotion || 'neutral', bob: hop + idleBob, t, frame, shotFrame: Math.round(lt * 30), seed, shake: shk, tellProgress, tellLabel, a: o.a ?? 1 };
+          if (p.character === 'creddy') {
+            const cp = ['neutral', 'glasses_slid', 'shock'].includes(p.pose) ? p.pose : (p.danger ? 'shock' : 'neutral');
+            K.creddy({ ...charOpts, pose: cp });
+          } else {
+            K.man(charOpts);
+          }
         };
         const kind = p.kind;
         const curveVal = lerp(0.15, 0.9, eio(seg(lt, tp, tp + 1.3)));

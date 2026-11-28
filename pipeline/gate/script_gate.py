@@ -141,13 +141,24 @@ def _run_check(script, history):
         if script.get(key) not in E[key]:
             errs.append(f"{key} must be one of {E[key]}")
 
-    # beat tags (1 prop per beat + non-repeating pose) and T6 tell guard
+    # beat tags (1 prop per beat + non-repeating pose) and T6/T7 guards
+    CREDDY_POSES = ("neutral", "glasses_slid", "shock")
     prev_pose = None
     tell_beats = []
+    guest_chars = set()
+    creddy_used = False
     for b in beats:
+        ch = (b.get("character") or "bill").strip().lower()
+        if ch not in ("bill", "creddy"):
+            errs.append(f"beat '{b['id']}' unsupported character '{ch}' (no third-party characters)")
+        elif ch != "bill":
+            guest_chars.add(ch)
+            if ch == "creddy":
+                creddy_used = True
         pose = b.get("pose")
-        if pose not in LOCK["character"]["poses"]:
-            errs.append(f"beat '{b['id']}' pose must be one of {LOCK['character']['poses']}")
+        valid_poses = CREDDY_POSES if ch == "creddy" else LOCK["character"]["poses"]
+        if pose not in valid_poses:
+            errs.append(f"beat '{b['id']}' ({ch}) pose must be one of {list(valid_poses)}")
         if prev_pose and pose == prev_pose:
             errs.append(f"beat '{b['id']}' repeats previous pose '{pose}'")
         prev_pose = pose
@@ -161,11 +172,23 @@ def _run_check(script, history):
         emo = b.get("emotion")
         if emo is not None and emo not in ("neutral", "shock", "smug", "sweat", "rage", "grief"):
             errs.append(f"beat '{b['id']}' unknown emotion '{emo}' (allowed: neutral, shock, smug, sweat, rage, grief)")
+    if len(guest_chars) > 1:
+        errs.append(f"max 1 guest character per video (found {sorted(guest_chars)})")
     if len(tell_beats) > 1:
         errs.append(f"tell=true allowed max once per video (found {len(tell_beats)}: {tell_beats})")
     sig_count = low.count("i get what you want.")
     if sig_count > 1:
         errs.append(f"signature line 'I get what you want.' allowed max once per video (found {sig_count})")
+    swipe_count = low.count("swipe now, think later.")
+    if swipe_count > 1:
+        errs.append(f"Creddy catchphrase 'Swipe now, think later.' allowed max once per video (found {swipe_count})")
+    if creddy_used:
+        credit_kw = re.search(r"\b(credit|debt|card|swipe|buy now|pay later|bnpl|apr|interest|installment)\b", low)
+        if not credit_kw:
+            errs.append("Creddy guest character only allowed on credit/debt/buy-now-pay-later scripts")
+        bank_logo = re.search(r"\b(visa|mastercard|amex|american express|discover|chase|citibank|capital one|wells fargo|bank of america|rupay)\b", low)
+        if bank_logo:
+            errs.append(f"bank/card-network name not allowed with Creddy: '{bank_logo.group(1)}'")
 
     # international, banned jargon, financial advice guard, and readability
     flags = []

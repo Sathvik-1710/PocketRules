@@ -789,3 +789,38 @@ Pre-task git commit: 870460a pre-T9
 
 Changed only: data\characters.json, src\core\emotions.js, src\core\kit.js, src\core\director.js, src\main.js, pipeline\build_script.py, pipeline\gate\script_gate.py, pipeline\gate\sample_emotion_good.json, pipeline\gate\sample_emotion_bad.json, tools\check_characters.py, review\t9_*, renders\t9_emotions_test.mp4, SYNC.md
 Not touched: style.lock.json v1.3.0, assets\brand\poses\*.png, voice, captions, timing, script.json, renders\the_24_option_trap.mp4, T7, T8A, T8B, T12, T17, T18
+
+---
+### CHANGE LOG: T7 CREDDY v1.1 (BLUE CARD CONFIRMED BY ROSH) — 2026-11-28
+Pre-task git commit: dd81b17 pre-T7
+
+#### Changes Made
+- **1. Creddy Sprite Generation (`tools\build_creddy_sprites.py`, `assets\brand\poses_creddy\`):**
+  - Cut clean blue gradient card (`294x470`, real gradient + gold EMV chip + contactless waves intact, zero recolor) from Rosh's uploaded `assets\brand\creddy_src\creddy.png` (`819x1024`).
+  - Smoothly patched original black face marks via 2D quadratic surface interpolation over the surrounding diagonal blue gradient.
+  - Rebuilt crisp `#111111` hand-drawn outline (`6 px`), stick limbs + shoes matching Bill, and 3 transparent `440x690` RGBA sprites centered on spine `x=220`: `neutral.png`, `glasses_slid.png`, and `shock.png`.
+- **2. Manifest, Renderer & Guest Wiring (`data\characters.json`, `src\core\kit.js`, `src\core\director.js`, `src\main.js`, `pipeline\build_script.py`):**
+  - Added `"creddy"` guest character config + rules in `data\characters.json` (`role="guest"`, `card_size=[294,470]`, `spine_x=220`, `catchphrase="Swipe now, think later."`).
+  - Updated `kit.js` (`loadAssets()`, `creddy(o)`) with T15 breathing, grounded navy contact shadows, and code fallback; `director.js` routes `line.character === "creddy"` to `K.creddy(...)` (existing Bill-only scripts 100% unchanged). Extended `OP.testCharacterFrame()` in `main.js`.
+- **3. Gate & Character Verification (`pipeline\gate\script_gate.py`, `tools\check_characters.py`, `pipeline\gate\queue\t7_creddy_test.json`):**
+  - Enforced guest rules in `script_gate.py`: valid Creddy poses (`neutral`, `glasses_slid`, `shock`), max `1` guest character per video, credit/debt/BNPL topic required, no bank/card-network logos, `"Swipe now, think later."` max once per video, no unsupported third-party characters.
+  - Extended `tools\check_characters.py` (`--creddy-sheet`) to verify Creddy sprite size, RGBA transparency, spine `x=220`, and Chrome renders on the graph-paper background with Shorts UI safe zones marked.
+
+#### Exact Verification Output
+- Syntax checks (`node --check kit.js, director.js, main.js`; `py_compile build_creddy_sprites.py, check_characters.py, script_gate.py, build_script.py`): exit `0`
+- `script_gate.py`:
+  - `t7_creddy_test.json`: `HOOK HEURISTIC: 5/5 | PASS (95 words, ~35s)` (`exit=0`)
+  - Negative gate suite: rejected non-credit Creddy (`cookie` script), bank name (`visa`), double catchphrase (`Swipe now, think later.`), and unsupported third-party character (`bob`).
+- `tools\check_characters.py --creddy-sheet`:
+  - `Static character check PASS: 8 Bill poses + 3 Creddy poses (440x690 RGBA, spine=220, transparent ok).`
+  - `CHARACTER EMOTION MATRIX PASS: 6 emotions x 8 poses = 48 combinations + right-side x=790 + 3 Creddy poses verified.`
+  - Contact sheet: `review\t7_creddy_sheet.jpg`
+- Old-script regression proof (`the_24_option_trap`): `OLD SCRIPT PIXEL DIFF VS T15 BASELINE: 0.0000`
+- ONE Test Short Rendered (`renders\t7_creddy_test.mp4`, original `script.json` & `renders\the_24_option_trap.mp4` untouched):
+  - `tools\stopframe.py`: `STOPFRAME PASS` (`30` frames, `flagged=0`)
+  - `run_episode.ps1 -Name t7_creddy_test -Offline -SkipSfx`: `OK  34.07s  h264 1080x1920 yuv420p 30/1  audio aac  mean -17.1 dB  max -1 dB`
+  - `tools\qa_check.py renders\t7_creddy_test.mp4`: `QA PASS | 34.07s 1080x1920 | black_frames=0 | mean=-17.1dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0`
+  - Contact sheet: `review\t7_creddy_test_sheet.jpg`
+
+Changed only: assets\brand\poses_creddy\*, tools\build_creddy_sprites.py, data\characters.json, src\core\kit.js, src\core\director.js, src\main.js, pipeline\build_script.py, pipeline\gate\script_gate.py, pipeline\gate\queue\t7_creddy_test.json, tools\check_characters.py, review\t7_*, renders\t7_creddy_test.mp4, SYNC.md
+Not touched: style.lock.json v1.3.0, assets\brand\creddy_src\creddy.png, script.json, renders\the_24_option_trap.mp4, T8A, T8B, T12, T17, T18

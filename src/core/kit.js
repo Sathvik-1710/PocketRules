@@ -21,7 +21,8 @@ const F = (size, kind = 'display') => (kind === 'label' ? `900 ${size}px ${FONT.
 
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€ assets â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const POSES = ['hip', 'shrug', 'point_up', 'hands_up', 'rub_hands_side', 'arms_cross', 'think', 'facepalm'];
-const A = { paper: null, man: null, logo: null, poses: {}, characters: null };
+export const CREDDY_POSES = ['neutral', 'glasses_slid', 'shock'];
+const A = { paper: null, man: null, logo: null, poses: {}, creddyPoses: {}, characters: null };
 export const getCharacter = (id = 'bill') => (A.characters && A.characters.characters && A.characters.characters[id]) || null;
 const load = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { console.warn('asset missing: ' + src); res(null); }; im.src = src; });
 export async function loadAssets() {
@@ -33,6 +34,10 @@ export async function loadAssets() {
   const poseMap = (billCfg && billCfg.poses) || {};
   const poseImgs = await Promise.all(POSES.map((id) => load(poseMap[id] || `assets/brand/poses/${id}.png`)));
   POSES.forEach((id, i) => { A.poses[id] = poseImgs[i]; });
+  const creddyCfg = getCharacter('creddy');
+  const creddyMap = (creddyCfg && creddyCfg.poses) || {};
+  const creddyImgs = await Promise.all(CREDDY_POSES.map((id) => load(creddyMap[id] || `assets/brand/poses_creddy/${id}.png`)));
+  CREDDY_POSES.forEach((id, i) => { A.creddyPoses[id] = creddyImgs[i]; });
   const fallbackMan = (billCfg && billCfg.fallback_sprite) || 'assets/brand/stickman.png';
   [A.paper, A.man, A.logo] = await Promise.all([load('assets/brand/paper_grid.png'), load(fallbackMan), load('assets/brand/logo.png')]);
   try { await Promise.all([document.fonts.load('400 60px "Archivo Black"'), document.fonts.load('400 60px "DM Serif Display"')]); } catch (e) { /* fonts fall back */ }
@@ -360,6 +365,45 @@ export function man(o = {}) {
 }
 export const manHand = (o = {}) => { const { x = 540, y = 1230, s = 1, flip = false } = o, k = MAN_H * s / SP.h, dx = (SP.hand[0] - SP.w / 2) * k * (flip ? -1 : 1); return [x + dx, y - (SP.h - SP.hand[1]) * k]; };
 export const manHead = (o = {}) => { const { x = 540, y = 1230, s = 1, flip = false } = o, k = MAN_H * s / SP.h, dx = (SP.face[0] - SP.w / 2) * k * (flip ? -1 : 1); return [x + dx, y - (SP.h - SP.face[1]) * k]; };
+
+export function creddy(o = {}) {
+  const { x = 540, y = 1230, s = 1, flip = false, pose = 'neutral', rot = 0, bob = 0, t = 0, shake = 0, a = 1, sway = 0.018 } = o;
+  const h = MAN_H * s, u = h / 690, cw = 294 * u, cool = o.cool ?? _depthState.cool;
+  const seed = o.seed ?? 0;
+  const fnum = o.frame !== undefined ? o.frame : Math.round(t * 30);
+  const ft = fnum / 30;
+  const phase = ((seed % 997) * 0.61803398875) * TAU;
+  const breath = 1 + 0.01 * Math.sin((ft * TAU) / 2.5 + phase);
+  const shoulderBob = Math.sin((ft * TAU) / 1.25 + phase * 1.3) * 2.5;
+  const jx = (rnd(Math.floor(t * 8) * 3.1) - 0.5) * 2.2, jy = (rnd(Math.floor(t * 8) * 5.7) - 0.5) * 2.2;
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + jx + shake, y + bob + jy);
+  const shScale = Math.max(0.4, s);
+  ctx.fillStyle = `rgba(14, 24, 56, ${(0.15 + cool * 0.08).toFixed(3)})`;
+  ctx.beginPath(); ctx.ellipse(0, 9, cw * 0.42, 22 * shScale, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = `rgba(14, 24, 56, ${(0.28 + cool * 0.12).toFixed(3)})`;
+  ctx.beginPath(); ctx.ellipse(0, 8, cw * 0.30, 13 * shScale, 0, 0, TAU); ctx.fill();
+  ctx.translate(0, shoulderBob * 0.45);
+  ctx.rotate(rot + Math.sin(ft * 2.2 + phase * 0.25) * sway);
+  ctx.scale(1 + (breath - 1) * 0.45, breath);
+  if (flip) ctx.scale(-1, 1);
+  ctx.shadowColor = `rgba(14, 24, 56, ${(0.26 + cool * 0.16).toFixed(3)})`;
+  ctx.shadowBlur = 22 + cool * 6;
+  ctx.shadowOffsetX = 8 + cool * 3;
+  ctx.shadowOffsetY = 14 + cool * 4;
+  const img = A.creddyPoses && (A.creddyPoses[pose] || A.creddyPoses.neutral);
+  if (img) {
+    const pw = h * (img.width / img.height);
+    ctx.drawImage(img, -pw / 2, -h, pw, h);
+  } else {
+    // Fallback code-drawn card body matching 440x690 Creddy proportions
+    ctx.beginPath(); ctx.roundRect(-147 * u, -h + 14 * u, 294 * u, 470 * u, 14 * u);
+    fillStroke('#3366BB', 6 * u);
+    ink(5 * u);
+    ctx.beginPath(); ctx.moveTo(-38 * u, -h + 482 * u); ctx.lineTo(-44 * u, -12 * u);
+    ctx.moveTo(38 * u, -h + 482 * u); ctx.lineTo(44 * u, -12 * u); ctx.stroke();
+  }
+  ctx.restore();
+}
 
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€ props (ink outline + flat fills) â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export function timer(x, y, s = 1, label = '02:59:59', o = {}) {

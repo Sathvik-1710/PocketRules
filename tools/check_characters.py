@@ -154,6 +154,34 @@ def check_static_assets() -> tuple[dict, list[str]]:
         if not anc or not anc.get("rect"):
             errs.append(f"pose '{pose_id}' missing pose_anchors.{pose_id}")
 
+    # Verify Creddy guest character sprites & schema (T7)
+    creddy = (cfg.get("characters") or {}).get("creddy")
+    if not creddy:
+        errs.append("Missing characters.creddy entry in data/characters.json")
+    else:
+        cposes = creddy.get("poses") or {}
+        for req_p in ("neutral", "glasses_slid", "shock"):
+            if req_p not in cposes:
+                errs.append(f"creddy missing required pose '{req_p}'")
+                continue
+            fp = ROOT / cposes[req_p]
+            if not fp.exists():
+                errs.append(f"creddy pose '{req_p}' missing sprite: {cposes[req_p]}")
+                continue
+            im = Image.open(fp)
+            if im.size != (440, 690):
+                errs.append(f"creddy pose '{req_p}' size {im.size}, expected (440, 690)")
+            if im.mode != "RGBA":
+                errs.append(f"creddy pose '{req_p}' mode {im.mode}, expected RGBA transparent")
+            else:
+                alpha = np.array(im)[..., 3]
+                if int(alpha[0, 0]) != 0 or int(alpha[-1, -1]) != 0:
+                    errs.append(f"creddy pose '{req_p}' corners not transparent")
+                # Verify spine x=220 centering (card spans ~73..366 around x=220)
+                opaque_x = np.where(alpha[100:400, :] > 128)[1]
+                if len(opaque_x) == 0 or abs(((opaque_x.min() + opaque_x.max()) / 2.0) - 220.0) > 15.0:
+                    errs.append(f"creddy pose '{req_p}' card not centered on spine x=220")
+
     # Verify src/core/emotions.js defines every allowed emotion
     em_path = ROOT / "src" / "core" / "emotions.js"
     if not em_path.exists():
@@ -215,8 +243,9 @@ def draw_safe_zone_overlay(im: Image.Image) -> Image.Image:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Verify Pocket Rules character assets and T9 emotions.")
-    ap.add_argument("--step3-sheet", action="store_true", help="Generate Step 3a 6x3 contact sheet and 2x face crops.")
+    ap = argparse.ArgumentParser(description="Verify Pocket Rules character assets, T9 emotions, and T7 Creddy.")
+    ap.add_argument("--step3-sheet", action="store_true", help="Generate T9 6x3 contact sheet and 2x face crops.")
+    ap.add_argument("--creddy-sheet", action="store_true", help="Generate T7 Creddy 3-pose sheet on graph-paper background.")
     args = ap.parse_args()
 
     bill, errs = check_static_assets()
@@ -225,8 +254,11 @@ def main() -> int:
             print(f"FAIL: {e}", file=sys.stderr)
         return 1
 
+    cfg = json.loads((ROOT / "data" / "characters.json").read_text(encoding="utf-8"))
+    creddy = cfg["characters"]["creddy"]
+    creddy_poses = list(creddy["poses"].keys())
     poses = list(bill["poses"].keys())
-    print(f"Static character check PASS: {len(poses)} Bill poses (440x690 RGBA, spine=220, anchors present).")
+    print(f"Static character check PASS: {len(poses)} Bill poses + {len(creddy_poses)} Creddy poses (440x690 RGBA, spine=220, transparent ok).")
 
     # Test all 6 emotions x 8 poses centered (x=540, s=0.9), plus right-edge placement check at x=790
     cases = []
@@ -256,6 +288,18 @@ def main() -> int:
             "flip": True,
             "frame": 15,
             "shotFrame": 3,
+            "seed": 42,
+        })
+    for cp in creddy_poses:
+        cases.append({
+            "key": f"creddy:{cp}:c",
+            "character": "creddy",
+            "pose": cp,
+            "x": 540,
+            "y": 1230,
+            "s": 0.9,
+            "flip": False,
+            "frame": 15,
             "seed": 42,
         })
 
@@ -309,7 +353,24 @@ def main() -> int:
     if fail_cnt:
         return 1
 
-    print(f"CHARACTER EMOTION MATRIX PASS: 6 emotions x {len(poses)} poses = {6 * len(poses)} combinations + right-side x=790 verified (face_px > 0, safe zones clear).")
+    print(f"CHARACTER EMOTION MATRIX PASS: 6 emotions x {len(poses)} poses = {6 * len(poses)} combinations + right-side x=790 + {len(creddy_poses)} Creddy poses verified.")
+
+    if args.creddy_sheet:
+        tw, th = 360, 640
+        pad = 12
+        sheet = Image.new("RGB", (3 * tw + 4 * pad, th + 2 * pad + 42), (17, 17, 17))
+        sd = ImageDraw.Draw(sheet)
+        sd.text((pad, 10), "T7 CREDDY v1.1 (BLUE PHOTO CARD + CODE FACE) — 3 POSES ON GRAPH PAPER + SHORTS SAFE ZONES", fill=(242, 242, 240))
+        for idx, cp in enumerate(creddy_poses):
+            raw_im = Image.fromarray(decoded[f"creddy:{cp}:c"])
+            z_im = draw_safe_zone_overlay(raw_im).resize((tw, th), Image.Resampling.LANCZOS)
+            ox = pad + idx * (tw + pad)
+            oy = 42 + pad
+            sheet.paste(z_im, (ox, oy))
+            sd.text((ox + 10, oy + 10), f"CREDDY: {cp}", fill=(17, 17, 17))
+        out_cs = ROOT / "review" / "t7_creddy_sheet.jpg"
+        sheet.save(out_cs, quality=94)
+        print(f"Saved T7 Creddy 3-pose sheet: {out_cs}")
 
     if args.step3_sheet:
         sheet_poses = ["hip", "hands_up", "shrug"]

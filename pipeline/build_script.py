@@ -179,6 +179,8 @@ def beats_to_lines(script: dict) -> dict:
             line_obj["tell"] = True
         if beat.get("emotion"):
             line_obj["emotion"] = beat["emotion"]
+        if beat.get("character"):
+            line_obj["character"] = beat["character"]
         lines.append(line_obj)
 
     # Build renderer script

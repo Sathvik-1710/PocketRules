@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "default_character": "bill",
   "characters": {
     "bill": {
@@ -55,6 +55,34 @@
         "forbidden_tell_beats": [
           "turning_point", "resolution", "punchline_loop", "payoff", "loop", "outro"
         ]
+      }
+    },
+    "creddy": {
+      "id": "creddy",
+      "name": "Creddy",
+      "role": "guest",
+      "card_theme": "blue_photo_v1_1",
+      "height_px": 850,
+      "sprite_size": [440, 690],
+      "card_size": [294, 470],
+      "spine_x": 220,
+      "poses": {
+        "neutral": "assets/brand/poses_creddy/neutral.png",
+        "glasses_slid": "assets/brand/poses_creddy/glasses_slid.png",
+        "shock": "assets/brand/poses_creddy/shock.png"
+      },
+      "face_anchor": {
+        "rect": [73, 14, 294, 470],
+        "cx": 220,
+        "eyes_y": 118,
+        "mouth_y": 160
+      },
+      "rules": {
+        "max_guests_per_video": 1,
+        "allowed_topics": ["credit", "debt", "buy_now_pay_later", "bnpl", "card", "apr", "interest"],
+        "catchphrase": "Swipe now, think later.",
+        "max_catchphrase_per_video": 1,
+        "no_bank_logos": true
       }
     }
   }
