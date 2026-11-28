@@ -19,13 +19,17 @@ const LEX = [
   { id: 'clock', p: 6, re: /^(minute|second|hour|wait|later|patience|pause|delay|overnight|sleep|time|stay|staying|quit|spot|same)/ },
   { id: 'heart', p: 5, re: /^(desire|want|love|craving|crave|emotion|feel|excit|joy|fomo|happy|happiness|envy|jealous)/ },
   { id: 'calendar', p: 5, re: /^(day|week|month|year|daily|monthly|weekly|tomorrow|yesterday|decade|season|date)/ },
-  { id: 'coin', p: 5, re: /^(coin|cent|penny|pennies|dollar|buck|invest|interest|profit|loan|debt|credit|compound|return|enough|target|everything|change)/ },
+  { id: 'coin', p: 5, re: /^(coin|cent|penny|pennies|dollar|buck|invest|profit|loan|return|enough|target|everything|change)/ },
   { id: 'meter', p: 4, re: /^(value|valuable|worth|rate|more$|less$|higher|lower|increase|rise|score|percent|bigger|smaller|boost|grow|growth|measure|plan|action|target)/ },
   { id: 'bill', p: 4, re: /^(bill$|bills|note$|notes|payment|salary)/ },
   // ── extended props ──
   { id: 'receipt', p: 6, re: /^(receipt|invoice|statement|track|record|total|subscript|monthly|annual|tracked|write|wrote|written|purpose|definiteness|fix)/ },
   { id: 'piggy', p: 7, re: /^(piggy|retire|retirement|nest|accumulate|hoard|stash|abundance|endgame)/ },
-  { id: 'card', p: 7, re: /^(card|credit|debit|borrow|owe|minimum|instalment|installment|overdraft)/ },
+  { id: 'card', p: 9, re: /^(card|credit|debit|swipe|plastic|bnpl|debt|owe|borrow|minimum|instalment|installment|overdraft|interest)/ },
+  // batch 8 — bakery & dynamic story props
+  { id: 'cookie', p: 10, re: /^(cookie|cookies|biscuit|treat|sample)/ },
+  { id: 'bakery', p: 10, re: /^(bakery|pastry|croissant|muffin)/ },
+  { id: 'bakery_haul', p: 10, re: /^(coffee|cake|bread|latte|cupcake)/ },
   { id: 'balance', p: 6, re: /^(balance|weigh|compar|equal|fair|versus|tradeoff|choice|pick|option)/ },
   { id: 'hourglass', p: 6, re: /^(hourglass|draining|dwindl|slipping|running|sand|slipping)/ },
   { id: 'fire', p: 7, re: /^(fire|burn|burning|destroy|crash|collapse|blow|blown|melt|explod|scorched)/ },
@@ -179,12 +183,15 @@ const SIZE = {
   // batch 7
   store_24: 1.0, tasting_table: 1.0, jars_24: 1.0, maze_brain: 1.0, spoon_doubt: 1.0,
   frozen_hands: 1.0, exit_three: 1.0, jars_6: 1.0, sales_10x: 1.0, focus_prism: 1.0,
+  // batch 8
+  cookie: 1.05, bakery: 1.0, bakery_haul: 0.95,
 };
 const THEMES = [{ fill: P.teal, dots: P.green }, { fill: P.kraft, dots: P.kraftDark }, { fill: P.tealLight, dots: P.teal }, { fill: P.green, dots: P.greenDeep }];
 const SHAPES = ['disc', 'arch', 'disc', 'slab', 'arch', 'disc'];
 const sz = (id, m = 1) => (SIZE[id] ?? 1) * m;
 
 function labelFor(id, p, lt) {
+  if (id === 'cookie') return /free/i.test(p.text) ? 'FREE' : '';
   if (id === 'tag') return p.amount || (p.time ? '' : '');
   if (id === 'timer') {
     const tm = p.time, base = tm ? (tm.unit === 'hour' ? tm.n * 3600 : tm.unit === 'minute' ? tm.n * 60 : tm.unit === 'second' ? tm.n : 3599) : 3599;
@@ -290,6 +297,9 @@ export function direct(script) {
       if (id === 'jars_6') return 'pop';
       if (id === 'sales_10x') return 'sparkle';
       if (id === 'focus_prism') return 'zip';
+      if (id === 'cookie') return 'plop';
+      if (id === 'bakery') return 'slide';
+      if (id === 'bakery_haul') return 'pop';
       return 'pop';
     };
     const isTell = !!p.line?.tell && p.kind !== 'outro' && !['resolution', 'punchline_loop', 'payoff', 'loop'].includes(p.line?.id || '');
@@ -383,9 +393,9 @@ export function direct(script) {
             K.man(charOpts);
           }
           if (p.line?.penny_pose) {
-            const px = side === 'L' ? 880 : 195;
+            const px = kind === 'center' ? (side === 'L' ? 890 : 180) : Math.max(170, Math.min(900, hx + (side === 'L' ? 185 : -185)));
             const pSpin = p.line.penny_spin && lt >= 0.35 ? Math.floor((lt - 0.35) * 30) : null;
-            K.penny({ x: px, y: 1230, s: 0.9, flip: side === 'L', pose: p.line.penny_pose, t, frame, spinFrame: pSpin, seed });
+            K.penny({ x: px, y: 1230, s: 0.9, flip: side === 'R', pose: p.line.penny_pose, t, frame, spinFrame: pSpin, seed });
           }
         };
         const kind = p.kind;

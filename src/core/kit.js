@@ -474,8 +474,10 @@ export function penny(o = {}) {
     ctx.beginPath(); ctx.arc(0, cy, rCoin - 20 * u, 0, TAU);
     ctx.strokeStyle = '#E09E5C'; ctx.lineWidth = 5 * u; ctx.stroke();
     if (isBack) {
+      ctx.beginPath(); ctx.arc(0, cy, rCoin - 12 * u, 0, TAU);
+      ctx.setLineDash([8 * u, 8 * u]); ctx.strokeStyle = '#9E5920'; ctx.lineWidth = 4 * u; ctx.stroke(); ctx.setLineDash([]);
       ctx.font = F(120 * u, 'display'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = P.ink; ctx.fillText('¢', 0, cy + 4 * u);
+      ctx.fillStyle = P.ink; ctx.fillText('1¢', 0, cy + 4 * u);
     } else {
       ink(8 * u);
       for (const ex of [-44 * u, 44 * u]) {
@@ -835,35 +837,29 @@ export function house(x, y, s = 1, o = {}) {
 export function handshake(x, y, s = 1, o = {}) {
   const { a = 1, t = 0 } = o;
   at(x, y, s, 0, a);
-  const shk = Math.sin(t * 7) * 7;
-  // left arm
-  ink(14); ctx.beginPath();
-  ctx.moveTo(-270, 115 + shk);
-  ctx.quadraticCurveTo(-140, 55 + shk, -65, 18 + shk);
-  ctx.stroke();
-  // right arm
-  ctx.beginPath();
-  ctx.moveTo(270, 95 - shk);
-  ctx.quadraticCurveTo(140, 48 - shk, 65, 18 + shk);
-  ctx.stroke();
-  // clasped hands center block
-  ctx.beginPath(); ctx.roundRect(-75, -26 + shk * 0.4, 150, 92, 22);
-  ctx.fillStyle = P.paper; ctx.fill(); ink(11); ctx.stroke();
-  // top fingers (left hand)
+  const shk = Math.sin(t * 7) * 6;
+  // Two crisp cuffed sleeves entering from left & right
+  ctx.beginPath(); ctx.roundRect(-245, -24 + shk * 0.6, 95, 76, 14); fillStroke(P.teal, 9);
+  ctx.beginPath(); ctx.roundRect(150, -34 - shk * 0.6, 95, 76, 14); fillStroke(P.kraft, 9);
+  // Crisp white shirt cuffs
+  ctx.beginPath(); ctx.roundRect(-162, -18 + shk * 0.5, 28, 64, 6); fillStroke(P.white, 7);
+  ctx.beginPath(); ctx.roundRect(134, -28 - shk * 0.5, 28, 64, 6); fillStroke(P.white, 7);
+  // Warm cupped hands clasp center
+  ctx.save(); ctx.translate(0, shk * 0.35);
+  ctx.beginPath(); ctx.roundRect(-135, -36, 175, 92, 34); fillStroke(P.paper, 9);
+  ctx.beginPath(); ctx.roundRect(-30, -44, 165, 92, 34); fillStroke('#F3CFA4', 9);
+  // Overlapping thumb & 3 curved interlocking knuckles
+  ctx.beginPath(); ctx.ellipse(-18, -42, 46, 20, -0.35, 0, TAU); fillStroke(P.paper, 8);
   ink(7);
-  for (let i = 0; i < 4; i++) {
-    ctx.beginPath();
-    ctx.moveTo(-46 + i * 28, -26 + shk * 0.4);
-    ctx.lineTo(-42 + i * 28, -62 + shk * 0.4);
-    ctx.stroke();
+  for (let k = 0; k < 3; k++) {
+    ctx.beginPath(); ctx.roundRect(-38 + k * 28, 22, 22, 36, 10); fillStroke('#F3CFA4', 6);
   }
-  // bottom fingers (right hand)
-  for (let i = 0; i < 4; i++) {
-    ctx.beginPath();
-    ctx.moveTo(-40 + i * 28, 66 + shk * 0.4);
-    ctx.lineTo(-36 + i * 28, 102 + shk * 0.4);
-    ctx.stroke();
+  // Happy agreement sparkles above clasp
+  ink(6);
+  for (const sx of [-55, 0, 55]) {
+    ctx.beginPath(); ctx.moveTo(sx, -68); ctx.lineTo(sx * 1.15, -92); ctx.stroke();
   }
+  ctx.restore();
   end();
 }
 
@@ -1527,6 +1523,105 @@ export function focusPrism(x, y, s = 1, o = {}) {
   end();
 }
 
+export function cookie(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0, label = '' } = o;
+  at(x, y, s, rot, a);
+  const b = Math.sin(t * 3.5) * 3;
+  // Golden baked chocolate-chip cookie with scalloped organic rim and FREE badge option
+  ctx.beginPath();
+  for (let i = 0; i <= 20; i++) {
+    const ang = (i / 20) * TAU;
+    const rad = 112 + Math.sin(ang * 5) * 5 + Math.cos(ang * 3) * 3;
+    const px = Math.cos(ang) * rad;
+    const py = Math.sin(ang) * rad + b;
+    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  fillStroke(P.kraft, 9);
+  // Inner warm crumb highlight arc
+  ctx.strokeStyle = P.kraftLight; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, b, 84, -2.5, -0.7); ctx.stroke();
+  // Chocolate chips
+  const chips = [[-42, -38, 15], [32, -46, 13], [-10, -4, 17], [50, 16, 14], [-52, 34, 14], [14, 52, 16], [6, -68, 11]];
+  ctx.fillStyle = P.ink;
+  for (const [cx, cy, cr] of chips) {
+    ctx.beginPath(); ctx.ellipse(cx, cy + b, cr, cr * 0.82, 0.3, 0, TAU); ctx.fill();
+  }
+  if (label) {
+    ctx.save(); ctx.translate(64, -76 + b); ctx.rotate(0.18);
+    ctx.beginPath(); ctx.roundRect(-56, -24, 112, 48, 12); fillStroke(P.red, 6);
+    text(label, 0, 2, 30, P.paper, 'label');
+    ctx.restore();
+  }
+  end();
+}
+
+export function bakery(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  at(x, y, s, rot, a);
+  const w = Math.sin(t * 2.5) * 2;
+  // Kraft bakery pastry bag + striped awning banner + protruding baguette
+  ctx.save(); ctx.translate(-38, -78); ctx.rotate(-0.26);
+  ctx.beginPath(); ctx.roundRect(-22, -62, 44, 108, 20); fillStroke(P.kraft, 8);
+  ctx.strokeStyle = P.ink; ctx.lineWidth = 5;
+  for (const sy of [-34, -14, 6]) {
+    ctx.beginPath(); ctx.moveTo(-12, sy - 4); ctx.lineTo(12, sy + 6); ctx.stroke();
+  }
+  ctx.restore();
+  // Croissant peeking out right side
+  ctx.save(); ctx.translate(46, -66 + w); ctx.rotate(0.32);
+  ctx.beginPath(); ctx.ellipse(0, 0, 34, 20, 0, 0, TAU); fillStroke(P.kraftDark, 7);
+  ctx.restore();
+  // Folded paper bag body
+  ctx.beginPath();
+  ctx.moveTo(-88, -56); ctx.lineTo(88, -56); ctx.lineTo(98, 116); ctx.lineTo(-98, 116); ctx.closePath();
+  fillStroke(P.kraftLight, 9);
+  // Zigzag bag top cuff
+  ctx.beginPath();
+  ctx.moveTo(-88, -56);
+  for (let i = 0; i < 6; i++) {
+    const sx = -88 + (i + 0.5) * (176 / 6);
+    const ex = -88 + (i + 1) * (176 / 6);
+    ctx.lineTo(sx, -38); ctx.lineTo(ex, -56);
+  }
+  ctx.strokeStyle = P.ink; ctx.lineWidth = 7; ctx.lineJoin = 'round'; ctx.stroke();
+  // Center bakery emblem
+  ctx.beginPath(); ctx.roundRect(-56, 2, 112, 46, 10); fillStroke(P.red, 6);
+  text('BAKERY', 0, 26, 24, P.paper, 'label');
+  end();
+}
+
+export function bakeryHaul(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  at(x, y, s, rot, a);
+  const st = Math.sin(t * 4) * 5;
+  // Takeout tray with tall coffee cup + frosted cake slice + bread loaf
+  // Tall coffee cup on left
+  ctx.beginPath();
+  ctx.moveTo(-102, -48); ctx.lineTo(-34, -48); ctx.lineTo(-42, 74); ctx.lineTo(-94, 74); ctx.closePath();
+  fillStroke(P.paper, 8);
+  ctx.beginPath(); ctx.roundRect(-97, -14, 58, 36, 6); fillStroke(P.kraft, 6);
+  ctx.beginPath(); ctx.roundRect(-108, -66, 80, 20, 8); fillStroke(P.ink, 6);
+  // Steam curls above cup
+  ctx.strokeStyle = P.ink; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-78, -78); ctx.quadraticCurveTo(-88 + st, -98, -74, -116); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-54, -78); ctx.quadraticCurveTo(-44 + st, -96, -58, -112); ctx.stroke();
+  // Layered cake wedge on right
+  ctx.beginPath();
+  ctx.moveTo(4, 18); ctx.lineTo(106, -18); ctx.lineTo(106, 74); ctx.lineTo(4, 74); ctx.closePath();
+  fillStroke(P.kraft, 8);
+  ctx.beginPath(); ctx.moveTo(4, 42); ctx.lineTo(106, 22); ctx.strokeStyle = P.red; ctx.lineWidth = 9; ctx.stroke();
+  // Icing top wedge
+  ctx.beginPath();
+  ctx.moveTo(4, 18); ctx.lineTo(106, -18); ctx.lineTo(74, -52); ctx.closePath();
+  fillStroke(P.kraftLight, 7);
+  // Cherry on cake
+  ctx.beginPath(); ctx.arc(62, -44, 12, 0, TAU); fillStroke(P.red, 5);
+  // Serving tray base
+  ctx.beginPath(); ctx.roundRect(-120, 74, 240, 26, 12); fillStroke(P.ink, 7);
+  end();
+}
+
 // ─────────── prop dispatcher: the director only ever calls K.prop(id, {...}) ───────────
 // FULL PROP LIST — add new props here AND in director.js LEX + SIZE + style.lock.json:
 // timer clock tag cart wallet phone alert calendar brain heart box coin bill meter
@@ -1604,6 +1699,9 @@ export function prop(id, o = {}) {
     case 'jars_6': jars6(x, y, s, { a, rot, t }); break;
     case 'sales_10x': sales10x(x, y, s, { a, rot, t }); break;
     case 'focus_prism': focusPrism(x, y, s, { a, rot, t }); break;
+    case 'cookie': cookie(x, y, s, { a, rot, t, label: label || '' }); break;
+    case 'bakery': bakery(x, y, s, { a, rot, t }); break;
+    case 'bakery_haul': bakeryHaul(x, y, s, { a, rot, t }); break;
     default: coin(x, y, s, rot, a); break;
   }
   ctx.restore();

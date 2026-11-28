@@ -119,9 +119,11 @@ def beats_to_lines(script: dict) -> dict:
                 otherwise use the prop text as a label overlay.
     """
     PROP_TO_VIS = {
-        # direct 1-prop mappings across all 33 kit props
-        "cookie": "wallet", "price tag": "tag", "growing receipt": "receipt",
-        "bakery counter": "wallet", "cookie with price tag": "tag", "supermarket": "cart",
+        # direct 1-prop mappings across all story-specific & kit props
+        "free cookie": "cookie", "cookie": "cookie", "cookie with price tag": "cookie",
+        "price tag": "tag", "growing receipt": "receipt",
+        "bakery counter": "bakery", "bakery": "bakery",
+        "bread": "bakery_haul", "coffee": "bakery_haul", "cake": "bakery_haul",
         "receipt": "receipt", "wallet": "wallet", "coin": "coin", "meter": "meter",
         "clock": "clock", "timer": "timer", "countdown": "timer", "calendar": "calendar",
         "brain": "brain", "phone": "phone", "cart": "cart", "shopping cart": "cart",
@@ -130,7 +132,7 @@ def beats_to_lines(script: dict) -> dict:
         "fire": "fire", "house": "house", "handshake": "handshake", "lock": "lock",
         "bulb": "bulb", "target": "target", "notepad": "notepad", "question": "question",
         "trap": "trap", "key": "key", "anchor": "anchor", "chart": "chart",
-        "compass": "compass", "eye": "eye",
+        "compass": "compass", "eye": "eye", "bakery_haul": "bakery_haul",
     }
 
     beat_vis_defaults = {

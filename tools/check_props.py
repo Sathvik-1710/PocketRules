@@ -34,15 +34,23 @@ script = json.loads(SCRIPT.read_text(encoding='utf-8'))
 
 missing = []
 all_vis = []
-KNOWN_PROPS = {'timer','clock','tag','cart','wallet','phone','alertSign','calendar','brain','heart','box','coin','bill','meter','receipt','piggy','card','balance','hourglass','fire','house','handshake','lock','bulb','target','notepad','question','trap','key','anchor','chart','compass','eye','axe','chain','bed','wall','laptop','moon_coins','trash_can','speaker','bags','slash_tag','store_24','tasting_table','jars_24','maze_brain','spoon_doubt','frozen_hands','exit_three','jars_6','sales_10x','focus_prism'}
-# In kit.js, snake_case prop IDs export as camelCase (moonCoins, trashCan)
+KNOWN_PROPS = {'timer','clock','tag','cart','wallet','phone','alertSign','calendar','brain','heart','box','coin','bill','meter','receipt','piggy','card','balance','hourglass','fire','house','handshake','lock','bulb','target','notepad','question','trap','key','anchor','chart','compass','eye','axe','chain','bed','wall','laptop','moon_coins','trash_can','speaker','bags','slash_tag','store_24','tasting_table','jars_24','maze_brain','spoon_doubt','frozen_hands','exit_three','jars_6','sales_10x','focus_prism','cookie','bakery','bakery_haul'}
+# In kit.js, snake_case prop IDs export as camelCase (moonCoins, trashCan, bakeryHaul)
 # 'alert' maps to alertSign in kit.js (because alert() is a reserved JS global)
 ALIASES = {'alert': 'alertSign'}
+RELEVANCE_RULES = [
+    (re.compile(r'\b(cookie|cookies|biscuit)\b', re.I), {'cookie', 'handshake'}, {'wallet', 'tag', 'cart'}, "spoken line mentions 'cookie' but uses generic prop '{pid}' instead of 'cookie'"),
+    (re.compile(r'\b(bakery|pastry|croissant)\b', re.I), {'bakery', 'bakery_haul'}, {'wallet', 'tag'}, "spoken line mentions bakery but uses unrelated prop '{pid}' instead of 'bakery'"),
+    (re.compile(r'\b(coffee|cake|bread)\b', re.I), {'bakery_haul'}, {'wallet', 'cart'}, "spoken line mentions coffee/cake/bread but uses '{pid}' instead of 'bakery_haul'"),
+    (re.compile(r'\b(credit card|swipe|bnpl)\b', re.I), {'card', 'tag', 'timer', 'wallet', 'receipt', 'alert', 'bulb', 'lock', 'brain', 'calendar'}, {'coin'}, "credit/card line uses generic 'coin' instead of 'card'"),
+]
 exported_norm = exported_fns | {re.sub(r'_([a-z])', lambda m: m.group(1).upper(), fn) for fn in exported_fns}
+rel_warns = []
 for i, ln in enumerate(script.get('lines', [])):
     vis = ln.get('vis', '')
     if not vis:
         continue
+    text_low = ln.get('text', '')
     ids = [v.strip() for v in str(vis).split(',') if v.strip()]
     for pid in ids:
         all_vis.append((i, pid))
@@ -51,9 +59,15 @@ for i, ln in enumerate(script.get('lines', [])):
         alias_camel = re.sub(r'_([a-z0-9])', lambda m: m.group(1).upper(), alias)
         if pid not in exported_fns and camel not in exported_fns and alias not in exported_fns and alias_camel not in exported_fns:
             missing.append((i, pid))
+        for pat, _preferred, bad_generic, msg in RELEVANCE_RULES:
+            if pat.search(text_low) and pid in bad_generic:
+                rel_warns.append(f"Line {i}: {msg.format(pid=pid)}")
 
 print(f"Script: {SCRIPT.name}  |  {len(all_vis)} prop assignments across {len(script.get('lines', []))} lines")
-print(f"Kit props available: {sum(1 for f in exported_fns if f not in ('prop','badge','paper','disc','arch','slab','tape','marker','stamp','redX','check','arrow','burst','serif','pill','man','manHand','manHead','coins') and f not in KNOWN_PROPS and f not in ('moonCoins','trashCan'))} helpers + {len(KNOWN_PROPS)} props")
+print(f"Kit props available: {sum(1 for f in exported_fns if f not in ('prop','badge','paper','disc','arch','slab','tape','marker','stamp','redX','check','arrow','burst','serif','pill','man','manHand','manHead','coins') and f not in KNOWN_PROPS and f not in ('moonCoins','trashCan','bakeryHaul'))} helpers + {len(KNOWN_PROPS)} props")
+if rel_warns:
+    for w in rel_warns:
+        print(f"WARN (prop relevance): {w}")
 
 if missing:
     print(f"\n❌  MISSING PROPS — build these in kit.js before rendering:\n")

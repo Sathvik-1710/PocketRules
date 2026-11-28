@@ -24,6 +24,9 @@ OUT_DIR = ROOT / "assets" / "brand" / "poses_penny"
 W, H = 440, 690
 COPPER = (199, 125, 58, 255)       # #C77D3A
 COPPER_RIM = (224, 158, 92, 255)   # subtle warm rim highlight
+COPPER_REED = (146, 82, 30, 255)   # minted edge reeding
+COPPER_SHINE = (238, 190, 140, 90) # subtle upper-left specular coin shine
+CHEEK = (224, 108, 72, 140)
 INK = (17, 17, 17, 255)            # #111111
 PAPER = (242, 242, 240, 255)       # #F2F2F0
 WHITE = (255, 255, 255, 255)
@@ -40,28 +43,63 @@ def draw_shoe(ang_deg: float = 0.0) -> Image.Image:
 
 
 def draw_coin_head(pose: str, tilt_deg: float = 0.0) -> Image.Image:
-    """Draw Penny's copper coin head/body (centered around (220, 240), r=182)."""
+    """Draw Penny's copper coin head/body (centered around (220, 232), r=176) with minted rim & shine."""
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     cx, cy, r = 220, 232, 176
 
     # Coin circle body
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=COPPER, outline=INK, width=LW_CARD)
-    # Subtle inner minted coin rim ring
+
+    # Diagonal coin specular shine (clipped cleanly inside coin interior)
+    shine = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shine)
+    sd.polygon([(cx - 160, cy - 20), (cx - 18, cy - 175), (cx + 42, cy - 175), (cx - 140, cy + 45)], fill=COPPER_SHINE)
+    coin_mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(coin_mask).ellipse([cx - r + 10, cy - r + 10, cx + r - 10, cy + r - 10], fill=255)
+    shine_clipped = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    shine_clipped.paste(shine, (0, 0), coin_mask)
+    layer = Image.alpha_composite(layer, shine_clipped)
+    d = ImageDraw.Draw(layer)
+
+    # Inner minted coin rim + reeding dashes
     r_in = r - 20
-    d.ellipse([cx - r_in, cy - r_in, cx + r_in, cy + r_in], outline=COPPER_RIM, width=5)
+    d.ellipse([cx - r_in, cy - r_in, cx + r_in, cy + r_in], outline=COPPER_RIM, width=6)
+    for k in range(24):
+        a0 = (k / 24.0) * math.tau
+        a1 = ((k + 0.45) / 24.0) * math.tau
+        rr = r - 12
+        d.line([
+            (cx + math.cos(a0) * rr, cy + math.sin(a0) * rr),
+            (cx + math.cos(a1) * rr, cy + math.sin(a1) * rr),
+        ], fill=COPPER_REED, width=5)
+
+    # Subtle minted "1c" coin mark near bottom rim (unmistakably a penny at phone size)
+    mx, my = cx, cy + 114
+    d.ellipse([mx - 24, my - 20, mx + 24, my + 20], outline=COPPER_REED, width=4)
+    # Minimal geometric "1c" stroke
+    d.line([(mx - 10, my - 8), (mx - 4, my - 12), (mx - 4, my + 10)], fill=COPPER_REED, width=4)
+    d.arc([mx + 2, my - 9, mx + 18, my + 9], start=40, end=320, fill=COPPER_REED, width=4)
+    d.line([(mx + 10, my - 13), (mx + 10, my + 13)], fill=COPPER_REED, width=3)
 
     # Ink eyes & brows built in code (positions relative to coin center cx, cy)
-    eye_y = cy - 22
+    eye_y = cy - 24
     lx, rx = cx - 44, cx + 44
+
+    def draw_cheeks() -> None:
+        for chx in (lx - 34, rx + 34):
+            d.ellipse([chx - 16, cy + 12, chx + 16, cy + 28], fill=CHEEK)
 
     def draw_eyes_open(look_dy: int = 0, big: bool = False) -> None:
         erx, ery = (24, 26) if big else (21, 23)
         for ex in (lx, rx):
             d.ellipse([ex - erx, eye_y - ery, ex + erx, eye_y + ery], fill=PAPER, outline=INK, width=7)
-            d.ellipse([ex - 8, eye_y - 8 + look_dy, ex + 8, eye_y + 8 + look_dy], fill=INK)
+            d.ellipse([ex - 9, eye_y - 9 + look_dy, ex + 9, eye_y + 9 + look_dy], fill=INK)
+            # Crisp eye catchlight highlight
+            d.ellipse([ex - 5, eye_y - 6 + look_dy, ex - 1, eye_y - 2 + look_dy], fill=WHITE)
 
     if pose == "neutral":
+        draw_cheeks()
         draw_eyes_open()
         # Gently arched relaxed brows
         d.line([(lx - 26, eye_y - 36), (lx + 22, eye_y - 40)], fill=INK, width=9)
@@ -71,6 +109,7 @@ def draw_coin_head(pose: str, tilt_deg: float = 0.0) -> Image.Image:
         d.line(pts, fill=INK, width=9, joint="curve")
 
     elif pose == "worried":
+        draw_cheeks()
         draw_eyes_open(look_dy=2)
         # Inner corners raised worried brows
         d.line([(lx - 28, eye_y - 30), (lx + 24, eye_y - 48)], fill=INK, width=9)
@@ -101,6 +140,7 @@ def draw_coin_head(pose: str, tilt_deg: float = 0.0) -> Image.Image:
         d.line(pts, fill=INK, width=9, joint="curve")
 
     elif pose == "relieved":
+        draw_cheeks()
         # Happy curved "^ ^" eyes
         for ex in (lx, rx):
             pts_e = [(ex - 24 + k * 6.0, eye_y + 4 - 16 * math.sin((k / 8.0) * math.pi)) for k in range(9)]

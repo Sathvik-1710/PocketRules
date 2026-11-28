@@ -854,3 +854,28 @@ Pre-task git commit: 659d059 pre-T8A
 
 Changed only: assets\brand\poses_penny\*, tools\build_penny_sprites.py, data\characters.json, src\core\kit.js, src\core\director.js, src\main.js, pipeline\build_script.py, pipeline\gate\queue\t8a_penny_test.json, tools\check_characters.py, review\t8a_*, renders\t8a_penny_test.mp4, SYNC.md
 Not touched: style.lock.json v1.3.0, voice, dialogue/T8B, T12, T17, T18, script.json, renders\the_24_option_trap.mp4
+
+---
+
+### 2026-11-28 — T8A-POLISH & DYNAMIC PROPS COMPLETE (PENNY + COOKIE/BAKERY PROPS + PROP RELEVANCE)
+
+Status: **COMPLETE (T8A polish + custom bakery props + check_props relevance guard)** | Baseline commit before edit: `c053f3b`
+
+#### Changes & Verification
+- **Penny Coin Polish & Placement (`tools\build_penny_sprites.py`, `src\core\kit.js`, `src\core\director.js`):**
+  - Added diagonal copper metallic sheen, 24-dash minted reeding rim, lower `1¢` coin stamp, white eye catchlights, and warm cheek ellipses across all 5 `440x690` poses in `assets\brand\poses_penny\*`, plus `1¢` dashed reverse coin face in `kit.js` `penny()`.
+  - Adjusted `director.js` dual `penny_pose` placement so Penny stands cleanly beside Bill (`hx +/- 185` on non-center shots; opposite edge `890/180` on `center`) inside safe zones.
+- **Dynamic Props & Unrelated Prop Cleanup (`src\core\kit.js`, `src\core\director.js`, `pipeline\build_script.py`, `tools\check_props.py`, `pipeline\gate\sample_good.json`, `pipeline\gate\queue\t8a_penny_test.json`, `pipeline\gate\queue\t6_quirk_test.json`):**
+  - Added bespoke `cookie(x, y, s, o)` (golden scalloped chocolate-chip cookie with dynamic `FREE` badge via `director.js` `labelFor`), `bakery(x, y, s, o)` (kraft pastry bag + croissant + `BAKERY` emblem), and `bakeryHaul(x, y, s, o)` (`bakery_haul` coffee cup + cherry cake slice tray), and replaced microchip-like `handshake()` with cuffed sleeved hands + cupped clasp.
+  - Fixed `PROP_TO_VIS` in `pipeline\build_script.py` so `cookie`/`bakery`/`bread/coffee/cake` map to `cookie`, `bakery`, `bakery_haul` instead of `wallet`/`cart`, boosted `card` priority (`p: 9`) over generic `coin`, and added `RELEVANCE_RULES` in `tools\check_props.py` (`WARN (prop relevance)` on mismatched generic props).
+- **Exact Verification Output:**
+  - Syntax & py_compile (`kit.js`, `director.js`, `build_penny_sprites.py`, `check_props.py`, `build_script.py`): exit `0`
+  - `script_gate.py` (`sample_good.json`, `t8a_penny_test.json`, `t6_quirk_test.json`): `HOOK HEURISTIC: 5/5`, `PASS`
+  - `tools\check_props.py`: `All props verified. Safe to render.` (`16 helpers + 56 props`); synthetic cookie+wallet mismatch check triggers `WARN (prop relevance): Line 0: spoken line mentions 'cookie' but uses generic prop 'wallet' instead of 'cookie'`.
+  - `tools\check_characters.py --penny-sheet`: `Static character check PASS: 8 Bill + 3 Creddy + 5 Penny poses` + `CHARACTER EMOTION MATRIX PASS: 6 emotions x 8 poses = 48 combinations` -> `review\t8a_penny_sheet.jpg`
+  - Old-script regression (`review\t8a_old_script_sheet.jpg` vs `review\t15_after_sheet.jpg`): `OLD_SCRIPT_PIXEL_DIFF=0.0000`
+  - End-to-end Short render (`renders\t8a_penny_test.mp4`, original `script.json` & `renders\the_24_option_trap.mp4` untouched):
+    - `STOPFRAME PASS: 0 black/blank/over-bright/wall-occlusion anomalies.`
+    - `tools\qa_check.py renders\t8a_penny_test.mp4`: `QA PASS | 31.92s 1080x1920 | black_frames=0 | mean=-17.2dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0`
+    - Contact sheet: `review\t8a_penny_test_sheet.jpg`
+
