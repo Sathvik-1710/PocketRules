@@ -2,10 +2,10 @@
 """
 Pocket Rules – T11 Analytics: Merge + Retention + Report (`pipeline/analytics/merge.py`)
 =========================================================================================
-Merges data/analytics.jsonl + data/published.json + data/retention/<episode>.csv into
-data/analytics_latest.json, excluding videos < 48h ('too_new') from cross-episode
-comparisons/medians. Computes 1s / 3s / end retention, biggest drop point + timestamp,
-and hook_leak flag against the channel's own median 3s retention.
+Merges analytics.jsonl + published.json + retention CSVs -> analytics_latest.json.
+Mock isolation:
+  - `--mock` reads/writes strictly inside data/mock/ using published_mock.json.
+  - Default / `--live` reads/writes live data/ and ALWAYS ignores any row tagged is_mock=True.
 
 Usage:
   python merge.py [--mock] [--report] [--import-retention data/retention/<episode>.csv]
@@ -24,13 +24,14 @@ from collect_youtube import compute_retention_stats
 from common import (
     DEFAULT_ANALYTICS_JSONL,
     DEFAULT_ANALYTICS_LATEST,
-    DEFAULT_FIXTURE_DIR,
     DEFAULT_LOG_DIR,
     DEFAULT_PUBLISHED_PATH,
+    MOCK_ANALYTICS_JSONL,
+    MOCK_ANALYTICS_LATEST,
+    MOCK_PUBLISHED_PATH,
     ROOT,
     SCHEMA_VERSION,
     format_timestamps,
-    has_any_platform_id,
     load_jsonl_rows,
     load_published,
     log_msg,
@@ -56,7 +57,6 @@ def parse_retention_csv(csv_path: Path, duration_sec: float = 40.0) -> dict[str,
                 if r_val is not None and w_val is not None:
                     r_f = float(r_val)
                     w_f = float(w_val)
-                    # Normalize 0-100 percentage exports to 0.0-1.0 ratio
                     if r_f > 1.0:
                         r_f /= 100.0
                     if w_f > 2.0:
@@ -90,7 +90,7 @@ def import_retention_dir(
         dur = float((published.get(ep_id) or {}).get("duration_sec") or 40.0)
         stats = parse_retention_csv(csv_path, duration_sec=dur)
         if stats:
-            rows.append(make_metric_row(ep_id, "youtube_retention_csv", stats))
+            rows.append(make_metric_row(ep_id, "youtube_retention_csv", stats, is_mock=False))
             log_msg(f"[retention] Imported {ep_id} from {csv_path.name}: 1s={stats['retention_1s']}, 3s={stats['retention_3s']}, end={stats['retention_end']}")
     if rows:
         save_jsonl_and_latest(rows, jsonl_path=jsonl_path, latest_path=latest_path)
@@ -101,26 +101,24 @@ def merge_latest(
     published_path: Path = DEFAULT_PUBLISHED_PATH,
     jsonl_path: Path = DEFAULT_ANALYTICS_JSONL,
     latest_path: Path = DEFAULT_ANALYTICS_LATEST,
-    retention_dir: Path = DEFAULT_RETENTION_DIR,
-    fixture_dir: Path = DEFAULT_FIXTURE_DIR,
-    use_mock_published_if_empty: bool = False,
+    include_mock: bool = False,
+    log_dir: Path = DEFAULT_LOG_DIR,
 ) -> dict[str, Any]:
     """
-    Merge analytics.jsonl + published.json + retention summaries -> data/analytics_latest.json.
+    Merge analytics.jsonl + published.json + retention summaries -> analytics_latest.json.
+    When include_mock=False (live/default), rows tagged is_mock=True are strictly ignored.
     Excludes 'too_new' (<48h) episodes from medians and cross-episode comparisons.
-    Flags hook_leak when retention_3s is >0.05 below channel median (or bottom half).
     """
     published = load_published(published_path)
-    if use_mock_published_if_empty and not (
-        has_any_platform_id(published, "youtube_id")
-        or has_any_platform_id(published, "instagram_media_id")
-        or has_any_platform_id(published, "facebook_video_id")
-    ):
-        mock_pub = fixture_dir / "published_mock.json"
-        if mock_pub.exists():
-            published = load_published(mock_pub)
+    raw_rows = load_jsonl_rows(jsonl_path)
+    if include_mock:
+        rows = raw_rows
+    else:
+        rows = [r for r in raw_rows if not r.get("is_mock")]
+        skipped_mock = len(raw_rows) - len(rows)
+        if skipped_mock:
+            log_msg(f"[merge] Ignored {skipped_mock} is_mock=True rows in live mode.", level="WARN", log_dir=log_dir)
 
-    rows = load_jsonl_rows(jsonl_path)
     episodes: dict[str, dict[str, Any]] = {}
 
     for ep_id, ep in published.items():
@@ -167,7 +165,6 @@ def merge_latest(
                 episodes[ep_id]["too_new"] = True
                 episodes[ep_id]["excluded_from_comparisons"] = True
 
-    # Attach best available retention summary (CSV takes precedence over API curve)
     for ep_id, ep in episodes.items():
         csv_stats = ep["platforms"].get("youtube_retention_csv", {}).get("metrics")
         yt_metrics = ep["platforms"].get("youtube", {}).get("metrics") or {}
@@ -176,7 +173,6 @@ def merge_latest(
         if ret:
             ep["retention"] = dict(ret)
 
-    # Channel medians across comparable (non-too_new) episodes
     ret3_vals = [
         ep["retention"]["retention_3s"]
         for ep in episodes.values()
@@ -197,13 +193,13 @@ def merge_latest(
     for ep in episodes.values():
         ret = ep.get("retention")
         if ret and median_3s is not None and ret.get("retention_3s") is not None and not ep.get("excluded_from_comparisons"):
-            # Flag hook leak if 3s retention trails channel median by >= 5 percentage points (0.05)
             ret["hook_leak"] = (ret["retention_3s"] < (median_3s - 0.05))
             ret["channel_median_3s"] = median_3s
 
     ts_utc, ts_ist = format_timestamps()
     latest = {
         "schema_version": SCHEMA_VERSION,
+        "mode": "mock" if include_mock else "live",
         "generated_at_utc": ts_utc,
         "generated_at_ist": ts_ist,
         "comparable_episode_count": sum(1 for ep in episodes.values() if not ep.get("excluded_from_comparisons")),
@@ -219,7 +215,7 @@ def merge_latest(
 
 
 def print_report(latest: dict[str, Any]) -> None:
-    print(f"\n=== Pocket Rules Analytics Report (schema v{latest.get('schema_version')}) ===")
+    print(f"\n=== Pocket Rules Analytics Report (schema v{latest.get('schema_version')}, mode={latest.get('mode')}) ===")
     print(f"Generated: {latest.get('generated_at_ist')} IST")
     medians = latest.get("channel_medians") or {}
     print(f"Comparable episodes: {latest.get('comparable_episode_count')} | Medians: yt_views={medians.get('youtube_views')}, ret_3s={medians.get('retention_3s')}\n")
@@ -244,27 +240,41 @@ def print_report(latest: dict[str, Any]) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pocket Rules Analytics Merge + Retention Report")
-    ap.add_argument("--mock", action="store_true", help="Allow mock fallback for published.json")
+    ap.add_argument("--mock", action="store_true", help="Read/write inside data/mock/ only")
     ap.add_argument("--report", action="store_true", help="Print report to stdout")
-    ap.add_argument("--published", type=Path, default=DEFAULT_PUBLISHED_PATH)
-    ap.add_argument("--import-retention", type=Path, help="Import a specific retention CSV")
+    ap.add_argument("--published", type=Path, default=None)
+    ap.add_argument("--import-retention", type=Path, help="Import a specific retention CSV into live analytics")
     args = ap.parse_args()
 
-    if args.import_retention:
+    if args.mock:
+        pub_p = args.published or MOCK_PUBLISHED_PATH
+        jsonl_p = MOCK_ANALYTICS_JSONL
+        latest_p = MOCK_ANALYTICS_LATEST
+    else:
+        pub_p = args.published or DEFAULT_PUBLISHED_PATH
+        jsonl_p = DEFAULT_ANALYTICS_JSONL
+        latest_p = DEFAULT_ANALYTICS_LATEST
+
+    if args.import_retention and not args.mock:
         stats = parse_retention_csv(args.import_retention)
         if not stats:
             log_msg(f"[retention] Could not import {args.import_retention}", level="WARN")
             return 0
-        row = make_metric_row(args.import_retention.stem, "youtube_retention_csv", stats)
-        save_jsonl_and_latest([row])
+        row = make_metric_row(args.import_retention.stem, "youtube_retention_csv", stats, is_mock=False)
+        save_jsonl_and_latest([row], jsonl_path=jsonl_p, latest_path=latest_p)
         log_msg(f"[retention] Imported {args.import_retention.stem}: {stats}")
-    else:
-        import_retention_dir(published_path=args.published)
+    elif not args.mock:
+        import_retention_dir(published_path=pub_p, jsonl_path=jsonl_p, latest_path=latest_p)
 
-    latest = merge_latest(published_path=args.published, use_mock_published_if_empty=args.mock)
+    latest = merge_latest(
+        published_path=pub_p,
+        jsonl_path=jsonl_p,
+        latest_path=latest_p,
+        include_mock=args.mock,
+    )
     if args.report or not args.import_retention:
         print_report(latest)
-    log_msg(f"[merge] Wrote {DEFAULT_ANALYTICS_LATEST} ({len(latest.get('episodes', {}))} episodes).")
+    log_msg(f"[merge] Wrote {latest_p} ({len(latest.get('episodes', {}))} episodes).")
     return 0
 
 

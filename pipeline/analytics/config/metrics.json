@@ -1,7 +1,13 @@
 {
-  "_note": "Metric lists live in config, never hard-coded in collectors. Verified against official YouTube Analytics v2 and Meta Graph API docs on 2026-11-28.",
+  "_note": "Metric lists and Graph API version live in config, never hard-coded. Raw HTML fetch to developers.facebook.com returned HTTP 403 in sandbox -> direct verbatim doc quotes are 'not verified' pending Rosh excerpts.",
   "schema_version": "1.0",
+  "meta": {
+    "graph_api_version": "v25.0",
+    "graph_api_version_note": "v20.0 expired 2026-09-24 per Meta changelog web search summary; v21.0..v25.0 active (v25.0 introduced 2026-02-18, available until 2028-07-29). Direct doc page fetch returned HTTP 403 ('not verified' verbatim).",
+    "docs_verified": "not verified"
+  },
   "youtube": {
+    "enabled": true,
     "video_metrics": [
       "views",
       "engagedViews",
@@ -15,10 +21,12 @@
     "retention_dimensions": ["elapsedVideoTimeRatio"],
     "retention_metrics": ["audienceWatchRatio", "relativeRetentionPerformance"],
     "unavailable_metrics": {
-      "viewed_vs_swiped_away": "not found (YouTube Studio Shorts UI metric only; not exposed as a queryable metric in YouTube Analytics API v2)"
+      "viewed_vs_swiped_away": "not found (YouTube Studio Shorts UI metric only; not exposed in YouTube Analytics API v2)"
     }
   },
   "instagram": {
+    "enabled": true,
+    "docs_verified": "not verified (HTTP 403 on direct developers.facebook.com open; awaiting Rosh excerpts)",
     "reel_metrics": [
       "views",
       "reach",
@@ -35,6 +43,8 @@
     }
   },
   "facebook": {
+    "enabled": false,
+    "docs_verified": "not verified (HTTP 403 on direct developers.facebook.com open; kept disabled by default pending Rosh excerpts)",
     "endpoint_note": "/{video-id}/video_insights (requires Page Access Token with ANALYZE task)",
     "reel_metrics": [
       "blue_reels_play_count",
@@ -47,7 +57,7 @@
       "total_video_views_autoplayed"
     ],
     "unavailable_metrics": {
-      "reel_avg_watch_time_and_skip_rate": "not found (no confirmed Reels skip_rate/avg_watch_time equivalent in official Page video_insights docs)"
+      "reel_avg_watch_time_and_skip_rate": "not found"
     },
     "permissions": ["pages_read_engagement", "read_insights"]
   }

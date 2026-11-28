@@ -28,6 +28,12 @@ DEFAULT_PUBLISHED_PATH = ROOT / "data" / "published.json"
 DEFAULT_ANALYTICS_JSONL = ROOT / "data" / "analytics.jsonl"
 DEFAULT_ANALYTICS_LATEST = ROOT / "data" / "analytics_latest.json"
 
+DEFAULT_MOCK_DIR = ROOT / "data" / "mock"
+MOCK_PUBLISHED_PATH = DEFAULT_FIXTURE_DIR / "published_mock.json"
+MOCK_ANALYTICS_JSONL = DEFAULT_MOCK_DIR / "analytics.jsonl"
+MOCK_ANALYTICS_LATEST = DEFAULT_MOCK_DIR / "analytics_latest.json"
+MOCK_OUTLIERS_MD = DEFAULT_MOCK_DIR / "competitor_outliers.md"
+
 SCHEMA_VERSION = "1.0"
 TOO_NEW_HOURS = 48
 IST = timezone(timedelta(hours=5, minutes=30))

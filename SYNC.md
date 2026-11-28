@@ -631,3 +631,33 @@ Pre-task git commit: 645852b pre-STEP-B
 
 Changed only: pipeline\gate\script_gate.py, pipeline\gate\write_script.py, pipeline\gate\sample_good.json, pipeline\gate\sample_story_bad.json, data\audio_license_log.json, tools\mix.py, run_episode.ps1, tools\qa_check.py, tools\test_t16_fixtures.py, SYNC.md
 Not touched: style.lock.json v1.3.0, pipeline\budget.json (prices kept null per A3), pipeline\variation.py, src\core\*, pipeline\analytics\*, voice, captions
+
+---
+### CHANGE LOG: PATCH BLOCK P v1 — STEP C (T11 PATCH) — 2026-11-28
+Pre-task git commit: 0e2eb51 pre-STEP-C
+
+#### Changes Made
+- **1. Mock isolation (`pipeline\analytics\common.py`, `collect_youtube.py`, `collect_meta.py`, `merge.py`, `run_weekly.ps1`, `tests\test_t11_all.py`):**
+  - `--mock` mode now reads from `tests\fixtures\published_mock.json` and writes exclusively to `data\mock\{analytics.jsonl, analytics_latest.json, competitor_outliers.md}`.
+  - Live `data\analytics.jsonl`, `data\analytics_latest.json`, and `data\competitor_outliers.md` were cleaned of earlier mock data; `merge_latest(..., include_mock=False)` explicitly ignores any `is_mock=True` row.
+  - Added Test 17 in `tests\test_t11_all.py` asserting `--mock` leaves live `data\*` hashes unchanged and live merge ignores `is_mock=True` rows.
+- **2. Meta Graph API version in config (`pipeline\analytics\config\metrics.json`, `collect_meta.py`):**
+  - Removed hardcoded `v20.0` from `collect_meta.py`; now reads `meta.graph_api_version` from `config\metrics.json` (fatal exit `2` if missing or `"not found"`).
+  - Updated `meta.graph_api_version` to `"v25.0"` per Meta changelog web search summary (`v20.0` expired `2026-09-24`; `v21.0..v25.0` active, `v25.0` until `2028-07-29`), with `"docs_verified": "not verified"` because direct HTML open to `developers.facebook.com` returned `HTTP Error 403: Forbidden`.
+- **3. Official docs verification status (`config\metrics.json`, `collect_meta.py`):**
+  - Could not open `developers.facebook.com` pages directly inside sandbox (`HTTP 403`) to quote verbatim HTML lines -> marked `"not verified"` (awaiting Rosh excerpts).
+  - `instagram`: 7 Reels metrics (`views`, `reach`, `saved`, `shares`, `total_interactions`, `ig_reels_avg_watch_time`, `reels_skip_rate`; deprecated `plays`, `replays`, `impressions` excluded), `"docs_verified": "not verified ..."`.
+  - `facebook`: `blue_reels_play_count`, `fb_reels_total_plays`, `fb_reels_replay_count` -> set **`"enabled": false`** by default pending Rosh's verbatim official doc excerpts (`collect_meta.py` skips disabled platforms with a clear log warning).
+
+#### Exact Verification Output
+- `py_compile`: `py_compile_exit:0`
+- `pipeline\analytics\tests\test_t11_all.py`: `ALL 17 T11 FIXTURE TESTS PASSED.` (`suite_exit:0`)
+- `powershell -ExecutionPolicy Bypass -File pipeline\analytics\run_weekly.ps1` (`--mock`): `weekly_exit:0`
+  - `Comparable episodes: 2 | Medians: yt_views=1240.0, ret_3s=0.81`
+  - `[facebook] disabled by default in config/metrics.json (docs not verified — awaiting Rosh excerpts); skipping.`
+  - Outputs written strictly under `data\mock\` (`analytics.jsonl`, `analytics.jsonl.bak`, `analytics_latest.json`, `competitor_outliers.md`); live `data\analytics.jsonl` bytes = `0`, live `analytics_latest.json` comparable = `0`, live `published.json` untouched.
+- `tools\check_props.py`: `All props verified. Safe to render.` (exit `0`)
+- `pipeline\gate\script_gate.py pipeline\gate\queue\the_24_option_trap.json`: `story: not provided | 4/5 | PASS (108 words, ~40s)` (exit `0`)
+
+Changed only: pipeline\analytics\common.py, pipeline\analytics\config\metrics.json, pipeline\analytics\collect_youtube.py, pipeline\analytics\collect_meta.py, pipeline\analytics\merge.py, pipeline\analytics\run_weekly.ps1, pipeline\analytics\tests\test_t11_all.py, data\analytics.jsonl, data\analytics_latest.json, data\competitor_outliers.md, data\mock\*, SYNC.md
+Not touched: style.lock.json v1.3.0, data\published.json, pipeline\gate\*, tools\*, src\core\*, voice, captions, renders

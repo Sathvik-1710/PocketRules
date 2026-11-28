@@ -35,8 +35,11 @@ from common import (
     DEFAULT_FIXTURE_DIR,
     DEFAULT_LOG_DIR,
     DEFAULT_PUBLISHED_PATH,
+    MOCK_ANALYTICS_JSONL,
+    MOCK_ANALYTICS_LATEST,
+    MOCK_OUTLIERS_MD,
+    MOCK_PUBLISHED_PATH,
     ROOT,
-    has_any_platform_id,
     http_get_json,
     is_too_new,
     load_config,
@@ -176,10 +179,10 @@ def _parse_yt_rows(data: dict[str, Any], video_id: str, log_dir: Path = DEFAULT_
 
 def collect_youtube(
     mode: str = "mock",
-    published_path: Path = DEFAULT_PUBLISHED_PATH,
+    published_path: Path | None = None,
     config_path: Path = DEFAULT_CONFIG_PATH,
-    jsonl_path: Path = DEFAULT_ANALYTICS_JSONL,
-    latest_path: Path = DEFAULT_ANALYTICS_LATEST,
+    jsonl_path: Path | None = None,
+    latest_path: Path | None = None,
     fixture_dir: Path = DEFAULT_FIXTURE_DIR,
     log_dir: Path = DEFAULT_LOG_DIR,
     fixture_override: str | None = None,
@@ -187,17 +190,21 @@ def collect_youtube(
 ) -> list[dict[str, Any]]:
     """Collect YouTube video metrics & retention curves. Never raises on platform failure."""
     cfg = load_config(config_path)
+    # Mock isolation: --mock uses data/mock/ & published_mock.json, never live data/ files
+    if mode == "mock":
+        published_path = published_path or MOCK_PUBLISHED_PATH
+        jsonl_path = jsonl_path or MOCK_ANALYTICS_JSONL
+        latest_path = latest_path or MOCK_ANALYTICS_LATEST
+    else:
+        published_path = published_path or DEFAULT_PUBLISHED_PATH
+        jsonl_path = jsonl_path or DEFAULT_ANALYTICS_JSONL
+        latest_path = latest_path or DEFAULT_ANALYTICS_LATEST
+
     published = load_published(published_path)
     yt_cfg = cfg["youtube"]
     metric_list: list[str] = yt_cfg["video_metrics"]
     ret_dims: list[str] = yt_cfg["retention_dimensions"]
     ret_metrics: list[str] = yt_cfg["retention_metrics"]
-
-    if mode == "mock" and not has_any_platform_id(published, "youtube_id"):
-        mock_pub = fixture_dir / "published_mock.json"
-        if mock_pub.exists():
-            log_msg(f"[youtube] {published_path.name} has no youtube_id values; using {mock_pub.name} for --mock", log_dir=log_dir)
-            published = load_published(mock_pub)
 
     if not published:
         log_msg("[youtube] No published episodes to collect.", log_dir=log_dir)
@@ -312,15 +319,17 @@ def _iso_duration_sec(iso: str) -> int:
 def collect_competitor_outliers(
     mode: str = "mock",
     competitors_path: Path = DEFAULT_COMPETITORS_PATH,
-    out_md_path: Path = DEFAULT_OUTLIERS_MD,
+    out_md_path: Path | None = None,
     fixture_dir: Path = DEFAULT_FIXTURE_DIR,
     log_dir: Path = DEFAULT_LOG_DIR,
 ) -> list[dict[str, Any]]:
     """
     T11 ADDITIONS (a): Official YouTube Data API v3 competitor outlier scanner.
     No scraping, no yt-dlp. Requires >= 4 videos per channel, keeps >= 2.0x median,
-    outputs data/competitor_outliers.md with title, multiple, title length, publish day.
+    outputs data/competitor_outliers.md (or data/mock/competitor_outliers.md in --mock).
     """
+    if out_md_path is None:
+        out_md_path = MOCK_OUTLIERS_MD if mode == "mock" else DEFAULT_OUTLIERS_MD
     if not competitors_path.exists():
         log_msg(f"[competitors] {competitors_path} not found; skipping outlier scan.", level="WARN", log_dir=log_dir)
         return []
@@ -446,7 +455,7 @@ def main() -> int:
     ap.add_argument("--mock", action="store_true", help="Use fixture data (default)")
     ap.add_argument("--dry-run", action="store_true", help="Print planned requests, send nothing")
     ap.add_argument("--live", action="store_true", help="Call live Google APIs")
-    ap.add_argument("--published", type=Path, default=DEFAULT_PUBLISHED_PATH)
+    ap.add_argument("--published", type=Path, default=None)
     ap.add_argument("--competitors", type=Path, default=DEFAULT_COMPETITORS_PATH)
     ap.add_argument("--skip-competitors", action="store_true")
     args = ap.parse_args()

@@ -1,7 +1,8 @@
 # pipeline\analytics\run_weekly.ps1 — Pocket Rules weekly analytics chain
 # Safe to run any time; continues if any platform step fails; non-zero only on fatal config error.
+# Mock mode writes strictly to data\mock\ and never modifies live data\ files.
 # Usage:
-#   .\pipeline\analytics\run_weekly.ps1           (default: --mock)
+#   .\pipeline\analytics\run_weekly.ps1           (default: --mock -> data\mock\)
 #   .\pipeline\analytics\run_weekly.ps1 --dry-run
 #   .\pipeline\analytics\run_weekly.ps1 --live
 #
@@ -32,10 +33,18 @@ if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: collect_meta.py exited $LASTEXIT
 
 Write-Host ""
 Write-Host "--- Step 3: Merge + Retention + Report ---"
-& $PY "$PSScriptRoot\merge.py" $mode --report
+if ($mode -eq "--mock") {
+    & $PY "$PSScriptRoot\merge.py" --mock --report
+} else {
+    & $PY "$PSScriptRoot\merge.py" --report
+}
 if ($LASTEXITCODE -eq 2) { Write-Host "FATAL CONFIG ERROR in merge.py"; exit 2 }
 if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: merge.py exited $LASTEXITCODE" }
 
 Write-Host ""
-Write-Host "=== Complete. Files: data\analytics.jsonl | data\analytics_latest.json | data\competitor_outliers.md ==="
+if ($mode -eq "--mock") {
+    Write-Host "=== Complete (MOCK ONLY). Files: data\mock\analytics.jsonl | data\mock\analytics_latest.json | data\mock\competitor_outliers.md ==="
+} else {
+    Write-Host "=== Complete (LIVE). Files: data\analytics.jsonl | data\analytics_latest.json | data\competitor_outliers.md ==="
+}
 exit 0

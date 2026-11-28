@@ -5,12 +5,12 @@ Pocket Rules – T11 Analytics: Meta (Instagram + Facebook) Collector (`pipeline
 Read-only collector for Instagram Reels & Facebook Page video/Reel insights.
 
 Modes:
-  --mock      (default) Use fixture data, no network.
+  --mock      (default) Use fixture data into data/mock/, never touch live data/ files.
   --dry-run   Print planned API URLs (token redacted), send nothing.
-  --live      Real Graph API calls.
+  --live      Real Graph API calls using graph_api_version from config/metrics.json.
 
 Tokens (never printed, committed, or logged):
-  - META_ACCESS_TOKEN or .secrets/meta_token.txt (Instagram / User / Page token, ~60 days)
+  - META_ACCESS_TOKEN or .secrets/meta_token.txt (Instagram / User / Page token)
   - META_PAGE_ACCESS_TOKEN or .secrets/meta_page_token.txt (optional Page token for FB Page video_insights)
 """
 
@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -29,8 +30,10 @@ from common import (
     DEFAULT_FIXTURE_DIR,
     DEFAULT_LOG_DIR,
     DEFAULT_PUBLISHED_PATH,
+    MOCK_ANALYTICS_JSONL,
+    MOCK_ANALYTICS_LATEST,
+    MOCK_PUBLISHED_PATH,
     ROOT,
-    has_any_platform_id,
     http_get_json,
     is_too_new,
     load_config,
@@ -43,7 +46,6 @@ from common import (
 )
 
 SECRETS_DIR = ROOT / ".secrets"
-META_API_VERSION = "v20.0"
 
 
 def _load_secret(env_var: str, filename: str) -> str | None:
@@ -56,6 +58,14 @@ def _load_secret(env_var: str, filename: str) -> str | None:
         if txt:
             return txt
     return None
+
+
+def _get_graph_api_version(cfg: dict[str, Any], log_dir: Path = DEFAULT_LOG_DIR) -> str:
+    ver = ((cfg.get("meta") or {}).get("graph_api_version") or "").strip()
+    if not ver or ver.lower() == "not found":
+        log_msg("FATAL CONFIG ERROR: meta.graph_api_version missing or 'not found' in config/metrics.json", level="ERROR", log_dir=log_dir)
+        sys.exit(2)
+    return ver
 
 
 def _parse_graph_insights(data: dict[str, Any], platform: str, log_dir: Path = DEFAULT_LOG_DIR) -> tuple[dict[str, Any] | None, str | None]:
@@ -75,8 +85,10 @@ def _parse_graph_insights(data: dict[str, Any], platform: str, log_dir: Path = D
 
 def _collect_meta_platform(
     platform: str,
+    plat_cfg: dict[str, Any],
+    graph_version: str,
     id_field: str,
-    metric_list: list[str],
+    metric_key: str,
     endpoint_suffix: str,
     fixture_name: str,
     token_env: str,
@@ -89,6 +101,11 @@ def _collect_meta_platform(
     pull_date: str | None = None,
 ) -> list[dict[str, Any]]:
     """Shared Meta platform collection loop (Instagram or Facebook)."""
+    if not plat_cfg.get("enabled", True):
+        log_msg(f"[{platform}] disabled by default in config/metrics.json (docs not verified — awaiting Rosh excerpts); skipping.", level="WARN", log_dir=log_dir)
+        return []
+
+    metric_list: list[str] = plat_cfg[metric_key]
     is_mock = (mode == "mock")
     token: str | None = None
     if mode == "live":
@@ -117,7 +134,7 @@ def _collect_meta_platform(
                 rows.append(make_null_row(ep_id, platform, "too_new", pull_date=pull_date, is_mock=is_mock))
             continue
 
-        base_url = f"https://graph.facebook.com/{META_API_VERSION}/{obj_id}/{endpoint_suffix}?metric={metric_str}"
+        base_url = f"https://graph.facebook.com/{graph_version}/{obj_id}/{endpoint_suffix}?metric={metric_str}"
         if mode == "dry-run":
             log_msg(f"[{platform}] {ep_id} [DRY-RUN] GET {base_url}&access_token=REDACTED", log_dir=log_dir)
             continue
@@ -145,10 +162,10 @@ def _collect_meta_platform(
 
 def collect_meta(
     mode: str = "mock",
-    published_path: Path = DEFAULT_PUBLISHED_PATH,
+    published_path: Path | None = None,
     config_path: Path = DEFAULT_CONFIG_PATH,
-    jsonl_path: Path = DEFAULT_ANALYTICS_JSONL,
-    latest_path: Path = DEFAULT_ANALYTICS_LATEST,
+    jsonl_path: Path | None = None,
+    latest_path: Path | None = None,
     fixture_dir: Path = DEFAULT_FIXTURE_DIR,
     log_dir: Path = DEFAULT_LOG_DIR,
     ig_fixture_override: str | None = None,
@@ -157,14 +174,19 @@ def collect_meta(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Collect Instagram and Facebook metrics independently; one failing never blocks the other."""
     cfg = load_config(config_path)
+    graph_version = _get_graph_api_version(cfg, log_dir=log_dir)
+
+    # Mock isolation: --mock writes to data/mock/ & reads published_mock.json
+    if mode == "mock":
+        published_path = published_path or MOCK_PUBLISHED_PATH
+        jsonl_path = jsonl_path or MOCK_ANALYTICS_JSONL
+        latest_path = latest_path or MOCK_ANALYTICS_LATEST
+    else:
+        published_path = published_path or DEFAULT_PUBLISHED_PATH
+        jsonl_path = jsonl_path or DEFAULT_ANALYTICS_JSONL
+        latest_path = latest_path or DEFAULT_ANALYTICS_LATEST
+
     published = load_published(published_path)
-
-    if mode == "mock" and not (has_any_platform_id(published, "instagram_media_id") or has_any_platform_id(published, "facebook_video_id")):
-        mock_pub = fixture_dir / "published_mock.json"
-        if mock_pub.exists():
-            log_msg(f"[meta] {published_path.name} has no Meta IDs; using {mock_pub.name} for --mock", log_dir=log_dir)
-            published = load_published(mock_pub)
-
     if not published:
         log_msg("[meta] No published episodes to collect.", log_dir=log_dir)
         return [], []
@@ -175,8 +197,10 @@ def collect_meta(
     try:
         ig_rows = _collect_meta_platform(
             platform="instagram",
+            plat_cfg=cfg["instagram"],
+            graph_version=graph_version,
             id_field="instagram_media_id",
-            metric_list=cfg["instagram"]["reel_metrics"],
+            metric_key="reel_metrics",
             endpoint_suffix="insights",
             fixture_name="instagram_mock.json",
             token_env="META_ACCESS_TOKEN",
@@ -194,8 +218,10 @@ def collect_meta(
     try:
         fb_rows = _collect_meta_platform(
             platform="facebook",
+            plat_cfg=cfg["facebook"],
+            graph_version=graph_version,
             id_field="facebook_video_id",
-            metric_list=cfg["facebook"]["reel_metrics"],
+            metric_key="reel_metrics",
             endpoint_suffix="video_insights",
             fixture_name="facebook_mock.json",
             token_env="META_PAGE_ACCESS_TOKEN",
@@ -219,10 +245,10 @@ def collect_meta(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pocket Rules Meta (Instagram + Facebook) Analytics Collector")
-    ap.add_argument("--mock", action="store_true", help="Use fixture data (default)")
+    ap.add_argument("--mock", action="store_true", help="Use fixture data into data/mock/ (default)")
     ap.add_argument("--dry-run", action="store_true", help="Print planned requests, send nothing")
     ap.add_argument("--live", action="store_true", help="Call live Meta Graph API")
-    ap.add_argument("--published", type=Path, default=DEFAULT_PUBLISHED_PATH)
+    ap.add_argument("--published", type=Path, default=None)
     args = ap.parse_args()
 
     mode = "live" if args.live else ("dry-run" if args.dry_run else "mock")
