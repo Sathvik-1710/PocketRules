@@ -211,6 +211,19 @@ def record_call(
     return entry
 
 
+def estimate_episode_cost_usd(cfg: dict) -> float | None:
+    """Estimate 1 Short episode cost (Opus draft ~3k in / 900 out; Sonnet fact_check if enabled)."""
+    try:
+        d_in, d_out = get_model_prices(cfg, cfg["models"]["draft"])
+        est = (3000 * d_in + 900 * d_out) / 1_000_000.0
+        if cfg.get("fact_check_enabled"):
+            f_in, f_out = get_model_prices(cfg, cfg["models"]["fact_check"])
+            est += (800 * f_in + 300 * f_out) / 1_000_000.0
+        return est
+    except BudgetBlocked:
+        return None
+
+
 def print_report(call_cost_usd: float = 0.0, cfg: dict | None = None, entries: list | None = None) -> None:
     cfg     = cfg or load_budget()
     entries = entries if entries is not None else load_ledger()
@@ -224,12 +237,17 @@ def print_report(call_cost_usd: float = 0.0, cfg: dict | None = None, entries: l
     pct   = (m_usd / cap_usd * 100.0) if cap_usd > 0 else 0.0
     rem_usd = max(0.0, soft - m_usd)
     rem_inr = rem_usd * rate
+    ep_est  = estimate_episode_cost_usd(cfg)
+    ep_str  = f"${ep_est:.4f} (₹{ep_est * rate:.2f})" if ep_est is not None else "N/A (prices null in budget.json)"
 
     print(
         f"💰 Budget Report | Call: ${call_cost_usd:.4f} (₹{call_cost_usd * rate:.2f}) | "
+        f"Est/episode: {ep_str} | "
         f"Month: ₹{m_inr:.2f} / ₹{cap_inr:.0f} ({pct:.1f}%) | "
         f"Remaining to 87% soft ceiling: ${rem_usd:.4f} (₹{rem_inr:.2f})"
     )
+    if pct >= 70.0:
+        print(f"⚠  WARNING: Month spend is at {pct:.1f}% (>= 70% of ${cap_usd:.2f} hard cap)!")
 
 
 def run_block_test() -> int:

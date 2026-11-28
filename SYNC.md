@@ -60,7 +60,7 @@ Pocket Rules: faceless 2D YouTube Shorts channel about money and human psycholog
   T6 BILL QUIRK | T7 CREDDY v1.1 | NOT APPROVED: T8.
 
 # STATUS
-Current phase: 5 (LLM critic with max 2 retries). Status: COMPLETE & TESTED -> write_script.py + budget.json (waiting Rosh approval for Phase 6 / 3-layer CameraRig / Creddy v1.1).
+Current phase: T1-T5 COMPLETE (CHECKPOINT after T5 — waiting Rosh approval for T6/T7; write "APPROVED T6" or "APPROVED T7" in SYNC.md to unlock).
 
 # CHANGE LOG (you append after EVERY task)
 Format:
@@ -230,7 +230,53 @@ Format:
 - Changed only: d:\Roshan\PocketRules\pipeline\variation.py, d:\Roshan\PocketRules\SYNC.md
 - Not touched: src\core\camera.js, src\core\director.js, src\core\kit.js, style.lock.json, voice, captions, renders.
 
+## [2026-11-27 01:03 IST] T5 BUDGET AND AUDIO LICENSES (MASTER GUIDE v1)
+- Pre-task git commit: `[master dff3eca] pre-T5`
+- What I did: Set hard_cap_usd=11.0 and fact_check="claude-sonnet-5-5" in pipeline\budget.json; updated budget.py print_report() to show Est/episode and warn at >= 70% month spend; created data\audio_license_log.json logging all 8 existing local/procedural audio sources (never inventing external license info).
+- Exact command output:
+  `hard_cap_usd: 11.0 fact_check_model: claude-sonnet-5-5 license_entries: 8`
+  `write_script.py --report` -> `💰 Budget Report | Call: $0.0000 (₹0.00) | Est/episode: N/A (prices null in budget.json) | Month: ₹0.00 / ₹1000 (0.0%) | Remaining to 87% soft ceiling: $9.5700 (₹823.02)`
+  `75% mock test` -> `⚠  WARNING: Month spend is at 75.0% (>= 70% of $11.00 hard cap)!`
+- Changed only: d:\Roshan\PocketRules\pipeline\budget.json, d:\Roshan\PocketRules\pipeline\budget.py, d:\Roshan\PocketRules\data\audio_license_log.json, d:\Roshan\PocketRules\SYNC.md
+- Not touched: style.lock.json, voice, captions, director.js, kit.js, camera.js, renders, T6, T7, T8.
+
 # QUESTIONS FOR CLAUDE
 (Append anything you are unsure about. I will take it to Claude.)
 - 2026-11-26 CAMERA MOVEMENTS NOTE: main.js already has cut punch-in (1.13->1.0) and slow drift zoom (0.03-0.11 via zoom_style). Next upgrade: add dynamic camera movements (pan, tilt, whip-pan transitions, shake on twist/slam) for Shorts & 16:9 Long-Form. Does this help retention without hurting caption readability?
 - 2026-11-26 SYNC CHECKPOINT (up to now): Phase 1 Audit (audit\pipeline_report.md), Phase 2 Variation Spec v1 (pipeline\variation.py + script_gate.py advice guard + director.js layouts/zones/zooms/pacing + build_script.py), Phase 3 lib.js line() guard + faster-whisper 1.2.1 installed + run_episode.ps1 Kokoro auto-fallback fixed, and new queued episode pipeline\gate\queue\the_24_option_trap.json rendered with real variation. Next pending: Phase 4 (code QA checks) or Creddy v1.1 (waiting creddy.png in assets\brand\creddy_src\).
+
+---
+### CHANGE LOG: T10 STATUS AUDIT � 2026-11-28
+Pre-task git state: dff3eca pre-T5, SYNC.md + budget.json + budget.py modified (uncommitted from T5).
+No pre-T10 commit needed (audit only, no file changes).
+
+**T1 CLEANUP: DONE**
+- Proof: SYNC.md DECISIONS shows 1 copy each of Variation/Character/Creddy v1/v1.1/Camera Skill (confirmed by Select-String matches at lines 195-196 showing dedup log entry)
+- Git commit: 9d850fd pre-T1
+
+**T2 CRITIC/FACT-CHECK DORMANT: DONE**
+- Proof: udget.json has "critic_enabled": false, "fact_check_enabled": false, "fact_check": "claude-sonnet-5-5"
+- write_script.py --dry-run output: critic disabled / act-check disabled / Call: .0000 /   API calls
+- Git commit: 47edeb6 pre-T2
+
+**T3 ADVICE GUARD: DONE**
+- Proof: script_gate.py line 161: e.search(r"\b(you should|you need to|invest in|buy this|buy it now|sell your|put your money)\b"...)
+- Bare "buy"/"sell" NOT flagged. Viewer-directed only.
+- Git commit: ebb3675 pre-T3
+
+**T4 FIXED LOOK: DONE**
+- Proof: ariation.py lines 35-38: layout_set=[0], pose_set=[0], zoom_style=[0], prop_zone=["opposite"]
+- Git commit: d059d17 pre-T4
+
+**T5 BUDGET AND AUDIO: DONE**
+- Proof: udget.json has hard_cap_usd=11.0; data/audio_license_log.json exists (True)
+- write_script.py --dry-run: Month: Rs0.00 / Rs1000 (0.0%) warning threshold active
+- Git commit: dff3eca pre-T5
+
+**T9: NOT STARTED** � waiting per ADDENDUM v2 (after T13 checkpoint)
+- Proof: Test-Path pipeline\analytics -> False; Test-Path pipeline\gate\write_script_v2.py -> False
+
+**script_gate.py sanity check:** 	he_24_option_trap.json -> PASS (108 words, ~40s)
+
+Changed only: SYNC.md (this log entry)
+Not touched: all pipeline code, style.lock.json, budget.json, variation.py, audio_license_log.json

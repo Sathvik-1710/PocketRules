@@ -1,0 +1,69 @@
+{
+  "_policy": "Prefer CC0. Every external music/SFX file must have source_url, license, attribution_needed, and cleared_for [YouTube, Instagram, Facebook]. If unclear, mark status='not cleared' and do not use it. Never invent license info.",
+  "files": [
+    {
+      "file": "tools/mix.py (procedural SFX & music bed)",
+      "source_url": "local://tools/mix.py",
+      "license": "self-generated (numpy/scipy synthesis)",
+      "attribution_needed": false,
+      "cleared_for": ["YouTube", "Instagram", "Facebook"],
+      "status": "cleared"
+    },
+    {
+      "file": "manual_run/sfx/buzz_low.wav",
+      "source_url": "local://manual_run/make_sfx.py",
+      "license": "self-generated (procedural)",
+      "attribution_needed": false,
+      "cleared_for": ["YouTube", "Instagram", "Facebook"],
+      "status": "cleared"
+    },
+    {
+      "file": "manual_run/sfx/coin_drop.wav",
+      "source_url": "local://manual_run/make_sfx.py",
+      "license": "self-generated (procedural)",
+      "attribution_needed": false,
+      "cleared_for": ["YouTube", "Instagram", "Facebook"],
+      "status": "cleared"
+    },
+    {
+      "file": "manual_run/sfx/marker_squeak.wav",
+      "source_url": "local://manual_run/make_sfx.py",
+      "license": "self-generated (procedural)",
+      "attribution_needed": false,
+      "cleared_for": ["YouTube", "Instagram", "Facebook"],
+      "status": "cleared"
+    },
+    {
+      "file": "manual_run/sfx/paper_rip.wav",
+      "source_url": "local://manual_run/make_sfx.py",
+      "license": "self-generated (procedural)",
+      "attribution_needed": false,
+      "cleared_for": ["YouTube", "Instagram", "Facebook"],
+      "status": "cleared"
+    },
+    {
+      "file": "manual_run/sfx/paper_slide.wav",
+      "source_url": "local://manual_run/make_sfx.py",
+      "license": "self-generated (procedural)",
+      "attribution_needed": false,
+      "cleared_for": ["YouTube", "Instagram", "Facebook"],
+      "status": "cleared"
+    },
+    {
+      "file": "manual_run/sfx/stamp_heavy.wav",
+      "source_url": "local://manual_run/make_sfx.py",
+      "license": "self-generated (procedural)",
+      "attribution_needed": false,
+      "cleared_for": ["YouTube", "Instagram", "Facebook"],
+      "status": "cleared"
+    },
+    {
+      "file": "manual_run/sfx/woosh_heavy.wav",
+      "source_url": "local://manual_run/make_sfx.py",
+      "license": "self-generated (procedural)",
+      "attribution_needed": false,
+      "cleared_for": ["YouTube", "Instagram", "Facebook"],
+      "status": "cleared"
+    }
+  ]
+}
