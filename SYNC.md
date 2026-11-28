@@ -335,3 +335,36 @@ the_24_option_trap.json:
 
 Changed only: pipeline\gate\script_gate.py, pipeline\gate\sample_good.json (story block added)
 Not touched: style.lock.json v1.3.0, budget.json, variation.py, voice, captions, all renders
+
+---
+### CHANGE LOG: T16 FIRST-3-SECONDS QA — 2026-11-28
+Pre-task git commit: 9e32ec2 (T14)
+
+**Changes to tools\qa_check.py:**
+- Added 4 T16 checks (warnings only, never change exit code):
+  - T16a: leading silence <= 0.3s (silencedetect n=-50dB)
+  - T16b: first caption word appears by 0.6s (reads data/words.json)
+  - T16c: visible motion 0-3s mean frame diff across pairs (0,15),(15,30),(30,60),(60,89) >= 2.0 (seek-based rawvideo pipe diff)
+  - T16d: frame 0 and frame 30 mean luma < 230 (not blank/white; seek-based rawvideo pipe)
+- Thresholds: SILENCE_MAX_S=0.3, FIRST_WORD_MAX_S=0.6, MOTION_THRESHOLD=2.0, LUMA_BLANK_THRESHOLD=230
+- Added --fixture-bad flag to inject all 5 bad values for testing
+- main() updated: T16 results in report JSON (t16_first3s, t16_warns); QA PASS still exits 0 even with warns
+
+**Exact test output — REAL VIDEO (the_24_option_trap.mp4):**
+  T16a PASS: leading silence 0.000s <= 0.3s
+  T16b PASS: first caption word 'A' at 0.020s <= 0.6s
+  T16c PASS: motion 0-3s mean frame diff 17.25 >= 2.0
+  T16d PASS: frame 0 luma=211.7 (not blank)
+  T16d PASS: frame 30 luma=203.9 (not blank)
+  QA PASS | 40.6s 1080x1920 | t16_warns=0  exit:0
+
+**Exact test output — FIXTURE-BAD (all 5 warns fired, exit still 0):**
+  T16a WARN: leading silence 0.500s > 0.3s
+  T16b WARN: first caption word 'FIXTURE' at 0.900s > 0.6s
+  T16c WARN: low motion 0-3s (mean frame diff 0.1 < 2.0)
+  T16d WARN: frame 0 luma=240.0 > 230
+  T16d WARN: frame 30 luma=238.0 > 230
+  QA PASS | 40.6s 1080x1920 | t16_warns=5  exit:0
+
+Changed only: tools\qa_check.py
+Not touched: style.lock.json v1.3.0, budget.json, variation.py, voice, captions, all renders

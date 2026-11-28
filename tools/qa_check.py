@@ -7,9 +7,15 @@ Checks:
   2. blackdetect (fails if any black frame >= 0.1s)
   3. volumedetect loudness (mean >= -30 dB, max <= -0.1 dB)
   4. Caption safe-zone & 1:1 word-sync check (bottom >= 300px, right >= 120px, zero 0s words)
+  5. T16 First-3-seconds QA (warnings only, never fail):
+     a. Leading silence <= 0.3 s (silencedetect)
+     b. First caption word appears by 0.6 s (words.json)
+     c. Visible motion 0-3 s (mean frame diff across frames 0,15,30,60,89)
+     d. Frame 0 not blank, character/prop visible by frame 30 (mean luma check)
 
 Usage:
   python tools/qa_check.py renders/the_24_option_trap.mp4
+  python tools/qa_check.py renders/the_24_option_trap.mp4 --fixture-bad  (inject bad fixture values for testing)
 """
 
 import json
@@ -109,20 +115,200 @@ def check_captions_and_sync() -> tuple[dict, list[str]]:
     return cap_info, errs
 
 
+# ---------------------------------------------------------------------------
+# T16: First-3-seconds QA (warnings only — never change exit code)
+# ---------------------------------------------------------------------------
+# Threshold constants (reported in output for transparency)
+SILENCE_MAX_S = 0.3        # leading silence must be <= this
+FIRST_WORD_MAX_S = 0.6     # first caption word must appear by this time
+MOTION_THRESHOLD = 2.0     # mean frame-diff (0-255 scale) below this -> warn
+LUMA_BLANK_THRESHOLD = 230 # mean luma above this -> likely blank/white frame
+
+
+def _luma_at_frame(video: Path, frame_n: int) -> float | None:
+    """Return mean luma (Y, 0-255) of frame N via -ss seek + rawvideo pipe."""
+    fps = 30.0
+    t = frame_n / fps
+    res = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error",
+         "-ss", str(t), "-i", str(video),
+         "-frames:v", "1", "-pix_fmt", "gray", "-f", "rawvideo", "pipe:1"],
+        capture_output=True,
+    )
+    data = res.stdout
+    return round(sum(data) / len(data), 1) if data else None
+
+
+def _frame_diff(video: Path, frame_a: int, frame_b: int) -> float | None:
+    """Return mean absolute pixel diff (0-255 scale) between two frames via seek."""
+    fps = 30.0
+    ta, tb = frame_a / fps, frame_b / fps
+    ra = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error",
+         "-ss", str(ta), "-i", str(video),
+         "-frames:v", "1", "-pix_fmt", "gray", "-f", "rawvideo", "pipe:1"],
+        capture_output=True,
+    )
+    rb = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error",
+         "-ss", str(tb), "-i", str(video),
+         "-frames:v", "1", "-pix_fmt", "gray", "-f", "rawvideo", "pipe:1"],
+        capture_output=True,
+    )
+    da, db = ra.stdout, rb.stdout
+    if not da or not db or len(da) != len(db):
+        return None
+    diff = sum(abs(int(a) - int(b)) for a, b in zip(da, db)) / len(da)
+    return round(diff, 2)
+
+
+# Legacy aliases kept for any external caller
+_mean_luma_ffmpeg = _luma_at_frame
+_frame_diff_ffmpeg = _frame_diff
+
+
+def check_first3s(video: Path, words_json_path: Path, fixture_bad: bool = False) -> tuple[dict, list[str]]:
+    """T16: First-3-seconds QA. Returns (info dict, list of WARN strings)."""
+    warns = []
+    info = {}
+
+    # (a) Leading silence
+    res = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error",
+         "-i", str(video),
+         "-af", "silencedetect=n=-50dB:d=0.05",
+         "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    # Find first silence_end (= end of leading silence = start of audio)
+    m_end = re.search(r"silence_end:\s*([0-9.]+)", res.stderr)
+    if fixture_bad:
+        leading_silence = 0.5  # inject bad value
+    elif m_end:
+        leading_silence = float(m_end.group(1))
+    else:
+        leading_silence = 0.0  # no silence detected = starts immediately
+    info["leading_silence_s"] = round(leading_silence, 3)
+    info["leading_silence_threshold_s"] = SILENCE_MAX_S
+    if leading_silence > SILENCE_MAX_S:
+        warns.append(
+            f"T16a WARN: leading silence {leading_silence:.3f}s > {SILENCE_MAX_S}s "
+            "(viewer may swipe before voice starts)"
+        )
+    else:
+        print(f"  T16a PASS: leading silence {leading_silence:.3f}s <= {SILENCE_MAX_S}s")
+
+    # (b) First caption word by 0.6 s
+    if fixture_bad:
+        first_word_t = 0.9
+        first_word_w = "FIXTURE"
+    elif words_json_path.exists():
+        ws = json.loads(words_json_path.read_text(encoding="utf-8"))
+        if ws:
+            first_word_t = ws[0]["s"]
+            first_word_w = ws[0]["w"]
+        else:
+            first_word_t = None
+            first_word_w = None
+    else:
+        first_word_t = None
+        first_word_w = None
+    info["first_caption_word_s"] = first_word_t
+    info["first_caption_word"] = first_word_w
+    info["first_caption_threshold_s"] = FIRST_WORD_MAX_S
+    if first_word_t is None:
+        warns.append("T16b WARN: words.json missing or empty — cannot check first caption timing")
+    elif first_word_t > FIRST_WORD_MAX_S:
+        warns.append(
+            f"T16b WARN: first caption word '{first_word_w}' at {first_word_t:.3f}s "
+            f"> {FIRST_WORD_MAX_S}s (caption appears late)"
+        )
+    else:
+        print(f"  T16b PASS: first caption word '{first_word_w}' at {first_word_t:.3f}s <= {FIRST_WORD_MAX_S}s")
+
+    # (c) Visible motion 0-3s — mean frame diff across frame pairs (0,15) (15,30) (30,60) (60,89)
+    frame_pairs = [(0, 15), (15, 30), (30, 60), (60, 89)]
+    if fixture_bad:
+        diffs = [0.1, 0.1, 0.1, 0.1]  # inject near-zero motion
+    else:
+        diffs = []
+        for fa, fb in frame_pairs:
+            d = _frame_diff(video, fa, fb)
+            if d is not None:
+                diffs.append(d)
+    mean_diff = round(sum(diffs) / len(diffs), 2) if diffs else None
+    info["motion_mean_framediff"] = mean_diff
+    info["motion_pairs_checked"] = [f"{a},{b}" for a, b in frame_pairs[:len(diffs)]]
+    info["motion_threshold"] = MOTION_THRESHOLD
+    if mean_diff is None:
+        warns.append("T16c WARN: could not compute frame differences — ffmpeg psnr may be unavailable")
+    elif mean_diff < MOTION_THRESHOLD:
+        warns.append(
+            f"T16c WARN: low motion 0-3s (mean frame diff {mean_diff} < {MOTION_THRESHOLD}) "
+            "— scene may appear frozen to viewer"
+        )
+    else:
+        print(f"  T16c PASS: motion 0-3s mean frame diff {mean_diff} >= {MOTION_THRESHOLD}")
+
+    # (d) Frame 0 not blank; character/prop visible by frame 30
+    if fixture_bad:
+        luma_f0 = 240.0
+        luma_f30 = 238.0
+    else:
+        luma_f0 = _luma_at_frame(video, 0)
+        luma_f30 = _luma_at_frame(video, 30)
+    info["luma_frame0"] = luma_f0
+    info["luma_frame30"] = luma_f30
+    info["luma_blank_threshold"] = LUMA_BLANK_THRESHOLD
+    # Method: mean luma near-255 = white/blank; near-0 = black (caught by blackdetect)
+    # We flag very bright frames (likely blank white paper/text-only) or very dark
+    if luma_f0 is None:
+        warns.append("T16d WARN: could not read frame 0 luma")
+    else:
+        if luma_f0 > LUMA_BLANK_THRESHOLD:
+            warns.append(
+                f"T16d WARN: frame 0 luma={luma_f0:.1f} > {LUMA_BLANK_THRESHOLD} "
+                "(likely blank/white — character may not be visible at start)"
+            )
+        else:
+            print(f"  T16d PASS: frame 0 luma={luma_f0:.1f} (not blank)")
+    if luma_f30 is None:
+        warns.append("T16d WARN: could not read frame 30 luma")
+    else:
+        if luma_f30 > LUMA_BLANK_THRESHOLD:
+            warns.append(
+                f"T16d WARN: frame 30 luma={luma_f30:.1f} > {LUMA_BLANK_THRESHOLD} "
+                "(character/prop may not be visible by frame 30)"
+            )
+        else:
+            print(f"  T16d PASS: frame 30 luma={luma_f30:.1f} (not blank)")
+
+    return info, warns
+
+
 def main():
     if len(sys.argv) < 2:
-        sys.exit("Usage: python tools/qa_check.py <path/to/video.mp4>")
+        sys.exit("Usage: python tools/qa_check.py <path/to/video.mp4> [--fixture-bad]")
     video = Path(sys.argv[1])
     if not video.exists():
         sys.exit(f"❌ Video not found: {video}")
+    fixture_bad = "--fixture-bad" in sys.argv
 
     lines_path = ROOT / "data" / "lines.json"
     expected_dur = float(json.loads(lines_path.read_text(encoding="utf-8"))["duration"]) if lines_path.exists() else None
+    words_json_path = ROOT / "data" / "words.json"
 
     probe, e1  = check_ffprobe(video, expected_dur)
     blacks, e2 = check_black_frames(video)
     loud, e3   = check_loudness(video)
     caps, e4   = check_captions_and_sync()
+
+    # T16: first-3s checks (warnings only)
+    print("\n--- T16 First-3-seconds QA ---")
+    f3s, t16_warns = check_first3s(video, words_json_path, fixture_bad=fixture_bad)
+    if t16_warns:
+        for w in t16_warns:
+            print(f"  {w}")
 
     problems = e1 + e2 + e3 + e4
     report = {
@@ -132,21 +318,25 @@ def main():
         "black_frames": blacks,
         "loudness": loud,
         "captions": caps,
+        "t16_first3s": f3s,
+        "t16_warns": t16_warns,
         "problems": problems,
     }
     qa_out = video.with_suffix(".qa.json")
     qa_out.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     if problems:
-        print("❌ QA FAILED:")
+        print("\n❌ QA FAILED:")
         for p in problems:
             print("  -", p)
         sys.exit(1)
 
     print(
-        f"✅ QA PASS | {probe['duration']}s {probe['width']}x{probe['height']} | "
+        f"\n✅ QA PASS | {probe['duration']}s {probe['width']}x{probe['height']} | "
         f"black_frames=0 | mean={loud['mean_db']}dB max={loud['max_db']}dB | "
-        f"safe_margins=(bottom {caps['bottom_margin_px']}px, right {caps['right_margin_px']}px) | sync_1to1={caps['word_sync_1to1']}"
+        f"safe_margins=(bottom {caps.get('bottom_margin_px','?')}px, right {caps.get('right_margin_px','?')}px) | "
+        f"sync_1to1={caps.get('word_sync_1to1','?')} | "
+        f"t16_warns={len(t16_warns)}"
     )
 
 
