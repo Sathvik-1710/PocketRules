@@ -166,14 +166,18 @@ def beats_to_lines(script: dict) -> dict:
         caps = make_caps(text, prefer_danger=(bid in ("escalation", "chain_reaction", "no_return", "peak_tension")))
         # Dramatic pause before twist/tension; natural unhurried storytelling speed (0.95)
         beat_gap = 0.0 if idx == len(beats) - 1 else (0.36 if bid in ("turning_point", "peak_tension") else 0.20)
-        lines.append({
+        line_obj = {
+            "id": bid,
             "text": text,
             "caps": caps,
             "vis": vis,
             "pose": pose,
             "speed": 0.95,
             "gap": beat_gap,
-        })
+        }
+        if beat.get("tell"):
+            line_obj["tell"] = True
+        lines.append(line_obj)
 
     # Build renderer script
     var = script.get("variation") or {}

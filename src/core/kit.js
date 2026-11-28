@@ -19,12 +19,20 @@ const F = (size, kind = 'display') => (kind === 'label' ? `900 ${size}px ${FONT.
 
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€ assets â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const POSES = ['hip', 'shrug', 'point_up', 'hands_up', 'rub_hands_side', 'arms_cross', 'think', 'facepalm'];
-const A = { paper: null, man: null, logo: null, poses: {} };
+const A = { paper: null, man: null, logo: null, poses: {}, characters: null };
+export const getCharacter = (id = 'bill') => (A.characters && A.characters.characters && A.characters.characters[id]) || null;
 const load = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { console.warn('asset missing: ' + src); res(null); }; im.src = src; });
 export async function loadAssets() {
-  const poseImgs = await Promise.all(POSES.map((id) => load(`assets/brand/poses/${id}.png`)));
+  try {
+    const r = await fetch('data/characters.json', { cache: 'no-store' });
+    if (r.ok) A.characters = await r.json();
+  } catch (e) { /* full fallback to default Bill assets */ }
+  const billCfg = getCharacter('bill');
+  const poseMap = (billCfg && billCfg.poses) || {};
+  const poseImgs = await Promise.all(POSES.map((id) => load(poseMap[id] || `assets/brand/poses/${id}.png`)));
   POSES.forEach((id, i) => { A.poses[id] = poseImgs[i]; });
-  [A.paper, A.man, A.logo] = await Promise.all([load('assets/brand/paper_grid.png'), load('assets/brand/stickman.png'), load('assets/brand/logo.png')]);
+  const fallbackMan = (billCfg && billCfg.fallback_sprite) || 'assets/brand/stickman.png';
+  [A.paper, A.man, A.logo] = await Promise.all([load('assets/brand/paper_grid.png'), load(fallbackMan), load('assets/brand/logo.png')]);
   try { await Promise.all([document.fonts.load('400 60px "Archivo Black"'), document.fonts.load('400 60px "DM Serif Display"')]); } catch (e) { /* fonts fall back */ }
 }
 
@@ -175,15 +183,17 @@ export function man(o = {}) {
   const breath = 1 + 0.01 * Math.sin((ft * TAU) / 2.5 + phase);
   const shoulderBob = Math.sin((ft * TAU) / 1.25 + phase * 1.3) * 2.5;
   const cool = o.cool ?? _depthState.cool;
+  const tellP = Math.max(0, Math.min(1, Number(o.tellProgress) || 0));
+  const tellFlick = tellP > 0 ? Math.sin(tellP * Math.PI * 3) : 0;
   const jx = (rnd(Math.floor(t * 8) * 3.1) - 0.5) * 2.2, jy = (rnd(Math.floor(t * 8) * 5.7) - 0.5) * 2.2;   // hand-drawn "boil"
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + jx + shake, y + bob + jy);
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + jx + shake, y + bob + jy - (tellP > 0 ? 5 * Math.sin(tellP * Math.PI) : 0));
   const shScale = Math.max(0.4, s);
   ctx.fillStyle = `rgba(14, 24, 56, ${(0.15 + cool * 0.08).toFixed(3)})`;
   ctx.beginPath(); ctx.ellipse(0, 9, hw * 0.68, 22 * shScale, 0, 0, TAU); ctx.fill();
   ctx.fillStyle = `rgba(14, 24, 56, ${(0.28 + cool * 0.12).toFixed(3)})`;
   ctx.beginPath(); ctx.ellipse(0, 8, hw * 0.48, 13 * shScale, 0, 0, TAU); ctx.fill();
   ctx.translate(0, shoulderBob * 0.45);
-  ctx.rotate(rot + Math.sin(ft * 2.2 + phase * 0.25) * sway);
+  ctx.rotate(rot + Math.sin(ft * 2.2 + phase * 0.25) * sway + tellFlick * 0.025);
   ctx.scale(1 + (breath - 1) * 0.45, breath);
   if (flip) ctx.scale(-1, 1);
   ctx.shadowColor = `rgba(14, 24, 56, ${(0.26 + cool * 0.16).toFixed(3)})`;
@@ -279,7 +289,62 @@ export function man(o = {}) {
       ctx.fillStyle = P.bill; ctx.fillRect(-hw / 2, -h, hw, hh);
     }
   }
+  if (tellP > 0) {
+    // T6 tie-straighten quirk: cartoon hand tug + crisp comic ticks over Bill's tie knot (y=-0.56*h)
+    const tieY = -h * 0.55 + tellFlick * 8 * u;
+    ctx.save();
+    ctx.shadowColor = 'transparent';
+    ink(5.2 * u);
+    ctx.beginPath();
+    ctx.moveTo(46 * u, -h * 0.60);
+    ctx.lineTo(28 * u, tieY + 6 * u);
+    ctx.lineTo(6 * u, tieY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(4 * u, tieY, 13 * u, 7.5 * u, -0.25 + tellFlick * 0.2, 0, TAU);
+    fillStroke('#FFFFFF', 4.2 * u);
+    ink(3.8 * u);
+    for (const sx of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(sx * 24 * u, tieY - 10 * u);
+      ctx.lineTo(sx * 36 * u, tieY - 16 * u);
+      ctx.moveTo(sx * 26 * u, tieY + 12 * u);
+      ctx.lineTo(sx * 38 * u, tieY + 16 * u);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
   ctx.restore();
+  if (tellP > 0.05) {
+    // Upright "Trust me" speech callout cleanly ABOVE Bill's head (never covers face or mirrors on flip)
+    const dir = flip ? -1 : 1;
+    const headTop = y - h;
+    const label = o.tellLabel || 'Trust me';
+    ctx.save();
+    ctx.globalAlpha *= a * Math.min(1, tellP * 2.2);
+    ctx.font = F(30, 'display');
+    const bw = Math.max(176, ctx.measureText(label).width + 48);
+    const bh = 56;
+    const bx = Math.max(bw / 2 + 40, Math.min(W - bw / 2 - 40, x + dir * 28));
+    const by = Math.max(220, headTop - 52);
+    ctx.shadowColor = 'rgba(14, 24, 56, 0.24)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetX = 4;
+    ctx.shadowOffsetY = 6;
+    ctx.beginPath();
+    ctx.roundRect(bx - bw / 2, by - bh / 2, bw, bh, 18);
+    fillStroke(P.white, 5);
+    ctx.shadowColor = 'transparent';
+    ctx.beginPath();
+    ctx.moveTo(bx - dir * 16, by + bh / 2 - 2);
+    ctx.lineTo(x + dir * 6, headTop + 6);
+    ctx.lineTo(bx + dir * 12, by + bh / 2 - 2);
+    ctx.closePath();
+    ctx.fillStyle = P.white; ctx.fill();
+    ink(4.5); ctx.stroke();
+    text(label, bx, by + 2, 28, P.ink, 'display');
+    ctx.restore();
+  }
 }
 export const manHand = (o = {}) => { const { x = 540, y = 1230, s = 1, flip = false } = o, k = MAN_H * s / SP.h, dx = (SP.hand[0] - SP.w / 2) * k * (flip ? -1 : 1); return [x + dx, y - (SP.h - SP.hand[1]) * k]; };
 export const manHead = (o = {}) => { const { x = 540, y = 1230, s = 1, flip = false } = o, k = MAN_H * s / SP.h, dx = (SP.face[0] - SP.w / 2) * k * (flip ? -1 : 1); return [x + dx, y - (SP.h - SP.face[1]) * k]; };

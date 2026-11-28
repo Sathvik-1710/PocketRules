@@ -1,7 +1,6 @@
 {
   "bags": {
     "format": [
-      "D",
       "F",
       "B",
       "A",
@@ -10,16 +9,13 @@
     "hook_type": [
       "shock fact",
       "bold claim",
-      "you do this daily",
       "mini story"
     ],
     "layout_set": [
       2,
-      0,
       3
     ],
     "pose_set": [
-      0,
       2,
       1
     ],
@@ -28,7 +24,6 @@
       1
     ],
     "prop_zone": [
-      "opposite",
       "dynamic",
       "low_center"
     ],
@@ -38,8 +33,16 @@
     ],
     "outro_line": [
       "FOLLOW FOR THE NEXT RULE",
-      "SAVE THIS FOR LATER",
       "NEXT RULE DROPS TOMORROW"
+    ],
+    "signature_beat": [
+      2,
+      4,
+      1
+    ],
+    "tell_beat": [
+      4,
+      3
     ]
   },
   "history": [
@@ -58,6 +61,26 @@
         "voice_speed_delta": 0.025,
         "cue_timing_delta": -0.013,
         "prop_offset_px": 1
+      }
+    },
+    {
+      "timestamp": "2026-11-28T12:49:55",
+      "slug": "t6_quirk_test",
+      "format": "D",
+      "hook_type": "you do this daily",
+      "layout_set": 0,
+      "pose_set": 0,
+      "zoom_style": 0,
+      "prop_zone": "opposite",
+      "pacing": "slow-then-fast",
+      "signature_beat": 3,
+      "tell_beat": 2,
+      "outro_line": "SAVE THIS FOR LATER",
+      "signature_line": "I get what you want.",
+      "noise": {
+        "voice_speed_delta": -0.019,
+        "cue_timing_delta": -0.025,
+        "prop_offset_px": -4
       }
     }
   ]

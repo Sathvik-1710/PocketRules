@@ -141,8 +141,9 @@ def _run_check(script, history):
         if script.get(key) not in E[key]:
             errs.append(f"{key} must be one of {E[key]}")
 
-    # beat tags (1 prop per beat + non-repeating pose)
+    # beat tags (1 prop per beat + non-repeating pose) and T6 tell guard
     prev_pose = None
+    tell_beats = []
     for b in beats:
         pose = b.get("pose")
         if pose not in LOCK["character"]["poses"]:
@@ -153,6 +154,15 @@ def _run_check(script, history):
         vis = (b.get("vis") or b.get("prop") or "").strip()
         if not vis or "," in vis:
             errs.append(f"beat '{b['id']}' must specify exactly ONE single vis/prop id")
+        if b.get("tell"):
+            tell_beats.append(b["id"])
+            if b["id"] in ("turning_point", "resolution", "punchline_loop", "payoff", "loop", "outro"):
+                errs.append(f"beat '{b['id']}' cannot have tell=true on resolution/ending beat")
+    if len(tell_beats) > 1:
+        errs.append(f"tell=true allowed max once per video (found {len(tell_beats)}: {tell_beats})")
+    sig_count = low.count("i get what you want.")
+    if sig_count > 1:
+        errs.append(f"signature line 'I get what you want.' allowed max once per video (found {sig_count})")
 
     # international, banned jargon, financial advice guard, and readability
     flags = []

@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "default_character": "bill",
+  "characters": {
+    "bill": {
+      "id": "bill",
+      "name": "Bill",
+      "role": "host",
+      "height_px": 850,
+      "sprite_size": [440, 690],
+      "spine_x": 220,
+      "fallback_sprite": "assets/brand/stickman.png",
+      "poses": {
+        "hip": "assets/brand/poses/hip.png",
+        "shrug": "assets/brand/poses/shrug.png",
+        "point_up": "assets/brand/poses/point_up.png",
+        "hands_up": "assets/brand/poses/hands_up.png",
+        "rub_hands_side": "assets/brand/poses/rub_hands_side.png",
+        "arms_cross": "assets/brand/poses/arms_cross.png",
+        "think": "assets/brand/poses/think.png",
+        "facepalm": "assets/brand/poses/facepalm.png"
+      },
+      "quirk": {
+        "tell_name": "tie_straighten",
+        "tell_phrase": "Trust me",
+        "signature_line": "I get what you want.",
+        "allowed_tell_beats": [
+          "climax_hook", "context", "trigger", "internal_shift",
+          "chain_reaction", "no_return", "peak_tension",
+          "hook", "stakes", "escalation"
+        ],
+        "forbidden_tell_beats": [
+          "turning_point", "resolution", "punchline_loop", "payoff", "loop", "outro"
+        ]
+      }
+    }
+  }
+}

@@ -79,7 +79,7 @@ function analyze(ln, i, N, script, prev) {
   const ws = lineWords(i).map((w) => ({ w: w.w, n: norm(w.w), s: w.s, e: w.e }));
   const text = ln.text || '', t0 = L(i);
   const tOf = (re) => { const h = ws.find((w) => re.test(w.n)); return h ? h.s : null; };
-  const out = { i, text, pose: ln.pose || 'hip', ws, kind: 'focus', concepts: [], amount: null, time: null, neg: null, twist: false, danger: false };
+  const out = { i, text, pose: ln.pose || 'hip', ws, tell: !!ln.tell, beatId: ln.id || '', line: ln, kind: 'focus', concepts: [], amount: null, time: null, neg: null, twist: false, danger: false };
 
   const seen = new Set(), hits = [];
   for (const w of ws) for (const c of LEX) if (!seen.has(c.id) && c.re.test(w.n)) { seen.add(c.id); hits.push({ id: c.id, p: c.p, t: w.s, word: w.w.replace(/[^A-Za-z0-9$%']/g, '') }); }
@@ -292,6 +292,8 @@ export function direct(script) {
       if (id === 'focus_prism') return 'zip';
       return 'pop';
     };
+    const isTell = !!p.line?.tell && p.kind !== 'outro' && !['resolution', 'punchline_loop', 'payoff', 'loop'].includes(p.line?.id || '');
+    if (isTell) cue(first + 0.14, 'tock', { gain: 0.34, pan: sidePan });
     if (p.kind === 'outro') {
       cue(first + 0.4, 'slide', { dur: 0.5, gain: 0.7 });
       cue(first + 1.1, 'sparkle', { dur: 0.7, gain: 0.5 });
@@ -370,7 +372,10 @@ export function direct(script) {
           const frame = Math.round(t * 30);
           const idlePhase = ((seed % 997) * 0.61803398875) * 6.28318530718;
           const idleBob = Math.sin((frame / 30) * 3.1 + idlePhase) * 2.5;
-          K.man({ x: (o.x ?? hx) + slideX, y: 1230, s: (o.s ?? 0.9) * Math.min(1, 0.7 + 0.3 * enter), flip, pose: p.pose || 'hip', bob: hop + idleBob, t, frame, seed, shake: shk, a: o.a ?? 1 });
+          const isTell = !!p.line?.tell && kind !== 'outro' && !['resolution', 'punchline_loop', 'payoff', 'loop'].includes(p.line?.id || '');
+          const tellProgress = isTell ? eo(seg(lt, 0.04, 0.22)) * (1 - eo(seg(lt, 0.90, 1.18))) : 0;
+          const tellLabel = (K.getCharacter && K.getCharacter('bill')?.quirk?.tell_phrase) || 'Trust me';
+          K.man({ x: (o.x ?? hx) + slideX, y: 1230, s: (o.s ?? 0.9) * Math.min(1, 0.7 + 0.3 * enter), flip, pose: p.pose || 'hip', bob: hop + idleBob, t, frame, seed, shake: shk, tellProgress, tellLabel, a: o.a ?? 1 });
         };
         const kind = p.kind;
         const curveVal = lerp(0.15, 0.9, eio(seg(lt, tp, tp + 1.3)));

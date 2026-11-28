@@ -37,6 +37,8 @@ AXES = {
     "zoom_style":  [0],
     "prop_zone":   ["opposite"],
     "pacing":      ["fast", "medium", "slow-then-fast"],
+    "signature_beat": [1, 2, 3, 4],
+    "tell_beat":      [2, 3, 4],
     "outro_line":  [
         "FOLLOW FOR THE NEXT RULE",
         "NEXT RULE DROPS TOMORROW",
@@ -102,6 +104,9 @@ def pick_variation(slug: str = "", commit: bool = True) -> dict:
         "zoom_style":  _draw_from_bag(bags, "zoom_style"),
         "prop_zone":   _draw_from_bag(bags, "prop_zone"),
         "pacing":      _draw_from_bag(bags, "pacing"),
+        "signature_beat": _draw_from_bag(bags, "signature_beat"),
+        "tell_beat":      _draw_from_bag(bags, "tell_beat"),
+        "signature_line": "I get what you want.",
         "outro_line":  _draw_from_bag(bags, "outro_line"),
         "noise": {
             "voice_speed_delta": round(random.uniform(-0.03, 0.03), 3),
@@ -115,6 +120,7 @@ def pick_variation(slug: str = "", commit: bool = True) -> dict:
             "timestamp": dt.datetime.now().isoformat(timespec="seconds"),
             "slug": slug,
             **{k: picked[k] for k in AXES},
+            "signature_line": picked["signature_line"],
             "noise": picked["noise"],
         })
         save_state(state)

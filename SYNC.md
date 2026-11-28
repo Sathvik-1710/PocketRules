@@ -722,3 +722,33 @@ Style Lock Check: Checked `pipeline\gate\style.lock.json` (v1.3.0) first — zer
 
 Changed only: src\core\kit.js, src\core\director.js, src\main.js, tools\stopframe.py, run_episode.ps1, review\t15_*, renders\t15_depth_test.mp4, SYNC.md
 Not touched: style.lock.json v1.3.0, props art/geometry, characters/poses, captions, voice, timing, T6, T9, T7, T8A, analytics
+
+---
+### CHANGE LOG: T6 BILL QUIRK — 2026-11-28
+Pre-task git commit: 93d2103 pre-T6
+
+#### Changes Made
+- **1. Character Manifest & Fallback Loader (`data\characters.json`, `src\core\kit.js`):**
+  - Created `data\characters.json` defining `bill` (poses map, `fallback_sprite`, spine/height specs, and `quirk` config: `tell_name="tie_straighten"`, `tell_phrase="Trust me"`, `signature_line="I get what you want."`, allowed/forbidden tell beats).
+  - Updated `loadAssets()` in `src\core\kit.js` to load `data\characters.json` with `try/catch` full fallback (`getCharacter('bill')`) so missing/malformed `characters.json` or omitted keys seamlessly fall back to default sprites/code fallback.
+- **2. Tie-Straighten Tell (`"tell": true`) & `"Trust me"` Callout (`src\core\kit.js`, `src\core\director.js`):**
+  - `director.js` propagates `tell` and `beatId` per line and drives `tellProgress` envelope (`0.04..1.18s` pre-tempting beat) + subtle `tock` SFX cue (`+0.14s`).
+  - `kit.js` `man()` animates a tie-straighten flick gesture + comic ticks at Bill's tie knot and renders an upright non-mirrored `"Trust me"` speech bubble cleanly above Bill's head (`headTop - 52`). Old scripts without `"tell": true` are 100% unaffected.
+- **3. Signature Line, Beat Variation & Script Gate (`pipeline\variation.py`, `pipeline\gate\script_gate.py`, `pipeline\build_script.py`, `data\variation_log.json`):**
+  - Added `signature_beat` (`[1, 2, 3, 4]`), `tell_beat` (`[2, 3, 4]`), and `signature_line` (`"I get what you want."`) logging into `data\variation_log.json`.
+  - Updated `script_gate.py` to enforce max `1` `"tell": true` beat per video (hard fail on resolution/ending beats `turning_point`, `resolution`, `punchline_loop`, `payoff`, `loop`, `outro`) and max `1` `"I get what you want."` signature line per video.
+  - Updated `build_script.py` to pass `"id"` and `"tell": True` cleanly from `beats[]` into `lines[]`.
+
+#### Exact Verification Output
+- Syntax checks (`node --check src\core\kit.js`, `src\core\director.js`; `py_compile variation.py, script_gate.py, build_script.py`): exit `0`
+- Fallback proof (`characters.json` temporarily moved away): `capture.mjs check` -> `duration 40.60 s | CHECK OK`
+- Old-script identical regression proof (`the_24_option_trap`): `OLD SCRIPT SHEET PIXEL DIFF VS PRE-T6: 0.0000` | `ffprobe`: `40.600000` (`t15_depth_test.mp4`)
+- Gate & Variation tests: `variation.py --test-bag` PASS; `pick_variation('t6_quirk_test')` logged `signature_beat=3, tell_beat=2`; `script_gate.py` rejected resolution-beat `tell`, double `tell`, and double signature line; `t6_quirk_test.json` -> `HOOK HEURISTIC: 5/5 | PASS (93 words, ~34s)`
+- End-to-End ONE Test Short (`renders\t6_quirk_test.mp4`):
+  - `tools\stopframe.py`: `STOPFRAME CHECK: 10 shots x 3 = 30 frames | luma=184.7..213.5 | contrast=36.8..59.7 | flagged=0` -> `STOPFRAME PASS`
+  - `run_episode.ps1 -Name t6_quirk_test -Offline -SkipSfx`: `OK  30.17s  h264 1080x1920 yuv420p 30/1  audio aac  mean -16.9 dB  max -1 dB`
+  - `tools\qa_check.py renders\t6_quirk_test.mp4`: `QA PASS | 30.17s 1080x1920 | black_frames=0 | mean=-16.9dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0`
+  - Contact sheets: `review\t6_quirk_test_sheet.jpg`, `review\t6_tell_closeup\t6.67.jpg`, `review\t6_old_script_sheet.jpg` (`script.json` & `data\*` restored cleanly to `the_24_option_trap` without overriding `renders\the_24_option_trap.mp4`)
+
+Changed only: data\characters.json, data\variation_log.json, pipeline\build_script.py, pipeline\gate\script_gate.py, pipeline\gate\queue\t6_quirk_test.json, pipeline\variation.py, src\core\director.js, src\core\kit.js, review\t6_*, renders\t6_quirk_test.mp4, SYNC.md
+Not touched: style.lock.json v1.3.0, renders\the_24_option_trap.mp4, T9, T7, T8A, T8B, T12, T17, T18, analytics
