@@ -1,3 +1,5 @@
+> **ARCHIVED INSTRUCTIONS (2026-11-28):** The `# PROJECT`, `# RULES`, `# GOALS AND ORDER`, and `# STATUS` blocks below are kept for history only and are superseded by `CLAUDE.md` v1.0. `SYNC.md` remains the CHANGE LOG and decisions ledger.
+
 # PROJECT
 Pocket Rules: faceless 2D YouTube Shorts channel about money and human psychology. Dollar stickman mascot (hand-drawn style, $100-bill face, black tie). Light graph-paper background, kraft-paper callouts, caption style B (Archivo Black, keyword on tilted kraft chip, red chip for danger words, max 3 words). Format: 25-35 s, 1080x1920, 30 fps, headless Chrome + canvas, one-command runner run_episode.ps1. Voice: Kokoro af_heart 0.97 or edge-tts en-US-AndrewNeural. Windows 11, PowerShell 5.1, Node v24, Python 3.12 via uv, FFmpeg. All files on D:, never C:. Zero budget.
 
@@ -980,4 +982,29 @@ Status: **COMPLETE (Pack 1 YouTube drafts deleted `204` per Rosh; `harvey-bill` 
 Changed only: pipeline\ytskill\skills\harvey-bill\*, pipeline\gate\harvey_lint.py, pipeline\gate\queue\harvey_01_free_trial.json, pipeline\build_script.py, src\core\emotions.js, src\core\kit.js, src\core\director.js, src\core\camera.js, src\main.js, data\published.json, renders\harvey_01_free_trial.mp4, review\harvey_01_sheet.jpg, SYNC.md
 Not touched: style.lock.json v1.3.0, renders\the_24_option_trap.mp4, script.json, T24, T12, T17, T18
 
+---
 
+## CHANGE LOG: Phase 0 (Stabilize) 2026-11-28 22:39 IST
+Status: done (bundle prepared for local git branch/tag + baseline hash verification on D:\Roshan\PocketRules)
+Files changed (full paths):
+- CLAUDE.md
+- src\core\director.js
+- src\core\kit.js
+- pipeline\build_script.py
+- tools\health_check.ps1
+- SYNC.md
+Commands run and exact output (pasted):
+- python3 -m py_compile pipeline/build_script.py pipeline/gate/script_gate.py pipeline/queue_runner.py tools/check_props.py tools/qa_check.py -> exit 0
+- python3 pipeline/gate/script_gate.py pipeline/gate/queue/the_24_option_trap.json -> PASS (108 words, ~40s), exit 0
+- python3 pipeline/gate/script_gate.py pipeline/gate/sample_good.json -> PASS (92 words, ~34s), exit 0
+- python3 pipeline/gate/script_gate.py pipeline/gate/sample_bad.json -> FAIL (101 words, ~37s), exit 1
+- python3 tools/check_props.py -> All props verified. Safe to render., exit 0
+- python3 pipeline/analytics/tests/test_t11_all.py -> ALL 17 T11 FIXTURE TESTS PASSED., exit 0
+- python3 pipeline/build_script.py pipeline/gate/queue/harvey_01_free_trial.json -> ERROR: harvey_01_free_trial.json uses director_version 2 (Harvey-Bill), which is disabled on main., exit 1
+What is still broken or untested:
+- Local git branch `harvey-experiment`, tag `pre-phase0`, baseline frame hashes (`review\baseline_check`), and `tools\qa_check.py renders\the_24_option_trap.mp4` must be executed on D:\Roshan\PocketRules via `APPLY_PHASE0.ps1` / `tools\health_check.ps1`.
+Changed only: CLAUDE.md, src\core\director.js, src\core\kit.js, pipeline\build_script.py, tools\health_check.ps1, SYNC.md
+Not touched: style.lock.json v1.3.0, data\tts_config.json, data\published.json, renders\the_24_option_trap.mp4, script.json, T12, T17, T18, T24
+Anything done that was not in the task: None.
+Questions for Rosh (max 1): Run APPLY_PHASE0.ps1 in D:\Roshan\PocketRules and paste the summary line — ready to type GO B1 once all checks pass?
+CHECKPOINT REACHED: Phase 0. Waiting for Rosh.

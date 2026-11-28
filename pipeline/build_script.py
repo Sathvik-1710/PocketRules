@@ -313,13 +313,8 @@ def main():
         raw = json.loads(src.read_text(encoding="utf-8"))
 
         if raw.get("director_version") == 2 or "sub_shots" in raw:
-            from pathlib import Path as _P
-            import subprocess as _sp
-            lint_res = _sp.run([sys.executable, str(PIPE / "gate" / "harvey_lint.py"), str(src)])
-            if lint_res.returncode != 0:
-                print(f"ERROR: {src.name} failed harvey_lint.py (exit {lint_res.returncode})")
-                return lint_res.returncode
-            out = sub_shots_to_lines(raw)
+            print(f"ERROR: {src.name} uses director_version 2 (Harvey-Bill), which is disabled on main. Use a legacy 10-beat script or branch 'harvey-experiment'.")
+            return 1
         elif "beats" not in raw:
             print(f"ERROR: {src} has no 'beats' or 'sub_shots' key — is it a gate-format script?")
             return 1

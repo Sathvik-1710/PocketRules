@@ -251,7 +251,7 @@ const calLab = (p) => {
 
 export function direct(script) {
   if (script && (script.director_version === 2 || (Array.isArray(script.sub_shots) && script.sub_shots.length))) {
-    return directV2(script);
+    throw new Error('director_version 2 (Harvey-Bill) is disabled on main. Use legacy director_version 1 or switch to branch harvey-experiment.');
   }
   const S = [], CUES = [], N = script.lines.length;
   const V = script.variation || {};

@@ -216,7 +216,7 @@ export function man(o = {}) {
   ctx.shadowOffsetX = 8 + cool * 3;
   ctx.shadowOffsetY = 14 + cool * 4;
 
-  const isHarveyPose = !!(o.harvey || ['lean_in', 'arms_crossed', 'tie_tug', 'shoulder_shrug', 'walk_off'].includes(pose));
+  const isHarveyPose = false; // Phase 0 lock: original Bill only (Harvey-Bill lives on branch harvey-experiment)
   const poseImg = !isHarveyPose && A.poses && (A.poses[pose] || A.poses.hip);
   let spriteW = w;
   if (poseImg) {
