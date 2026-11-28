@@ -1,0 +1,6 @@
+{
+  "default_tts": "auto",
+  "edge_host": "speech.platform.bing.com",
+  "edge_port": 443,
+  "connect_timeout_sec": 3.0
+}
