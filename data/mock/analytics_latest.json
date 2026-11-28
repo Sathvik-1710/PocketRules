@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "mode": "mock",
-  "generated_at_utc": "2026-11-28T06:23:39.366144+00:00",
-  "generated_at_ist": "2026-11-28T11:53:39.366144+05:30",
+  "generated_at_utc": "2026-11-28T15:03:12.678896+00:00",
+  "generated_at_ist": "2026-11-28T20:33:12.678896+05:30",
   "comparable_episode_count": 2,
   "channel_medians": {
     "youtube_views": 1240.0,
@@ -23,8 +23,8 @@
       "platforms": {
         "youtube": {
           "pull_date": "2026-11-28",
-          "pull_time_utc": "2026-11-28T06:23:39.324857+00:00",
-          "pull_time_ist": "2026-11-28T11:53:39.324857+05:30",
+          "pull_time_utc": "2026-11-28T15:03:12.245226+00:00",
+          "pull_time_ist": "2026-11-28T20:33:12.245226+05:30",
           "is_mock": true,
           "metrics": {
             "views": 1240,
@@ -86,8 +86,8 @@
       "platforms": {
         "youtube": {
           "pull_date": "2026-11-28",
-          "pull_time_utc": "2026-11-28T06:23:39.330702+00:00",
-          "pull_time_ist": "2026-11-28T11:53:39.330702+05:30",
+          "pull_time_utc": "2026-11-28T15:03:12.253003+00:00",
+          "pull_time_ist": "2026-11-28T20:33:12.253003+05:30",
           "is_mock": true,
           "metrics": {
             "views": 1240,
@@ -149,8 +149,8 @@
       "platforms": {
         "youtube": {
           "pull_date": "2026-11-28",
-          "pull_time_utc": "2026-11-28T06:23:39.332306+00:00",
-          "pull_time_ist": "2026-11-28T11:53:39.332306+05:30",
+          "pull_time_utc": "2026-11-28T15:03:12.254494+00:00",
+          "pull_time_ist": "2026-11-28T20:33:12.254494+05:30",
           "is_mock": true,
           "metrics": null,
           "null_reason": "too_new"

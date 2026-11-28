@@ -135,6 +135,11 @@ def _run_check(script, history):
         errs.append("description.label must name the source")
     if not desc.get("question", "").strip().endswith("?"):
         errs.append("description.question must be a question")
+    # Pre-render T20 metadata guard: reject banned openers in title/hook_title/question before wasting render time
+    for meta_fld, meta_val in (("title", script.get("title", "")), ("hook_title", script.get("hook_title", "")), ("description.question", desc.get("question", ""))):
+        for op in LOCK.get("script_style", {}).get("banned_openers", []):
+            if op and re.search(r"\b" + re.escape(op) + r"\b", str(meta_val), re.I):
+                errs.append(f"{meta_fld} contains banned opener '{op}' (caught pre-render)")
 
     # enums for variety fields
     for key in ("arc", "setting", "hook_formula"):

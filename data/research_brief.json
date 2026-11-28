@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-11-28T14:46:57.421400+00:00",
+  "my_channel": {
+    "channel_title": "Pocket Rules",
+    "subscribers": 5,
+    "total_views": 722,
+    "videos": [
+      {
+        "video_id": "Je3nCDWzc08",
+        "title": "Pocket Rules API Private Upload Smoke Test (Safe to Delete)",
+        "published_at": "2026-11-28T13:09:16Z",
+        "duration_sec": 2,
+        "duration_tier": "micro_dose_6_15s",
+        "views": 0,
+        "avg_view_duration_sec": null,
+        "avg_view_pct": null,
+        "hook_3s_hold_pct": null,
+        "subs_gained": 0,
+        "steepest_retention_drops": []
+      },
+      {
+        "video_id": "WnY6B4akqNk",
+        "title": "Why \"I Want More Money\" Keeps You Broke #fomo #moneyrules #personalfinance",
+        "published_at": "2026-11-27T17:41:38Z",
+        "duration_sec": 35,
+        "duration_tier": "single_concept_25_45s",
+        "views": 195,
+        "avg_view_duration_sec": 41,
+        "avg_view_pct": 117.16,
+        "hook_3s_hold_pct": null,
+        "subs_gained": 0,
+        "steepest_retention_drops": []
+      },
+      {
+        "video_id": "gZ4c_lAlEoo",
+        "title": "She \"Saved\" $300 and Went Broke on a single day #fomo #moneyrules #personalfinance",
+        "published_at": "2026-11-26T17:41:28Z",
+        "duration_sec": 37,
+        "duration_tier": "single_concept_25_45s",
+        "views": 39,
+        "avg_view_duration_sec": null,
+        "avg_view_pct": null,
+        "hook_3s_hold_pct": null,
+        "subs_gained": 0,
+        "steepest_retention_drops": []
+      },
+      {
+        "video_id": "3bWg7C3PXKY",
+        "title": "Why Throwing Away Refunds Made Him Rich ($5,000/Hr Rule)",
+        "published_at": "2026-11-25T06:30:18Z",
+        "duration_sec": 37,
+        "duration_tier": "single_concept_25_45s",
+        "views": 0,
+        "avg_view_duration_sec": 51,
+        "avg_view_pct": 139.54,
+        "hook_3s_hold_pct": null,
+        "subs_gained": 0,
+        "steepest_retention_drops": []
+      },
+      {
+        "video_id": "CUnqKmywnlQ",
+        "title": "Patience Feels Like Losing (Why Most Quit Too Early) #fomo #moneyrules #personalfinance",
+        "published_at": "2026-11-25T02:26:19Z",
+        "duration_sec": 22,
+        "duration_tier": "single_concept_25_45s",
+        "views": 291,
+        "avg_view_duration_sec": 20,
+        "avg_view_pct": 93.41,
+        "hook_3s_hold_pct": 115.0,
+        "subs_gained": 0,
+        "steepest_retention_drops": [
+          {
+            "from_sec": 4.6,
+            "to_sec": 4.8,
+            "drop_pct": -7.5,
+            "remaining_pct": 100
+          },
+          {
+            "from_sec": 5.3,
+            "to_sec": 5.5,
+            "drop_pct": -5.0,
+            "remaining_pct": 90.0
+          },
+          {
+            "from_sec": 1.8,
+            "to_sec": 2.0,
+            "drop_pct": -3.8,
+            "remaining_pct": 115.0
+          }
+        ]
+      },
+      {
+        "video_id": "1oEU5Z884K0",
+        "title": "The $47 Countdown Timer Trick",
+        "published_at": "2026-11-23T04:40:23Z",
+        "duration_sec": 36,
+        "duration_tier": "single_concept_25_45s",
+        "views": 319,
+        "avg_view_duration_sec": 15,
+        "avg_view_pct": 42.65,
+        "hook_3s_hold_pct": 105.9,
+        "subs_gained": 4,
+        "steepest_retention_drops": [
+          {
+            "from_sec": 5.4,
+            "to_sec": 5.8,
+            "drop_pct": -8.4,
+            "remaining_pct": 85.7
+          },
+          {
+            "from_sec": 5.0,
+            "to_sec": 5.4,
+            "drop_pct": -5.9,
+            "remaining_pct": 94.1
+          },
+          {
+            "from_sec": 5.8,
+            "to_sec": 6.1,
+            "drop_pct": -5.9,
+            "remaining_pct": 79.8
+          }
+        ]
+      }
+    ]
+  }
+}

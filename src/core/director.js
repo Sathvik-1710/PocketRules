@@ -30,6 +30,17 @@ const LEX = [
   { id: 'cookie', p: 10, re: /^(cookie|cookies|biscuit|treat|sample)/ },
   { id: 'bakery', p: 10, re: /^(bakery|pastry|croissant|muffin)/ },
   { id: 'bakery_haul', p: 10, re: /^(coffee|cake|bread|latte|cupcake)/ },
+  // batch 9 — Script Pack 1 story props
+  { id: 'ticket', p: 10, re: /^(ticket|show|non-?refundable)/ },
+  { id: 'theater_seat', p: 10, re: /^(theater|cinema|seat|auditorium)/ },
+  { id: 'jacket', p: 9, re: /^(jacket|coat|apparel)/ },
+  { id: 'two_envelopes', p: 10, re: /^(envelopes?)/ },
+  { id: 'hole_pocket', p: 10, re: /^(hole)/ },
+  { id: 'card_reader', p: 10, re: /^(tap|taps|tapped|reader|terminal|contactless)/ },
+  { id: 'two_bills', p: 9, re: /^(identical|boxes)/ },
+  { id: 'chipped_mug', p: 10, re: /^(mug|chipped|ceramic)/ },
+  { id: 'sneakers', p: 10, re: /^(sneaker|sneakers|shoe|shoes)/ },
+  { id: 'savings_jar', p: 9, re: /^(jar)/ },
   { id: 'balance', p: 6, re: /^(balance|weigh|compar|equal|fair|versus|tradeoff|choice|pick|option)/ },
   { id: 'hourglass', p: 6, re: /^(hourglass|draining|dwindl|slipping|running|sand|slipping)/ },
   { id: 'fire', p: 7, re: /^(fire|burn|burning|destroy|crash|collapse|blow|blown|melt|explod|scorched)/ },
@@ -88,7 +99,8 @@ function analyze(ln, i, N, script, prev) {
   const seen = new Set(), hits = [];
   for (const w of ws) for (const c of LEX) if (!seen.has(c.id) && c.re.test(w.n)) { seen.add(c.id); hits.push({ id: c.id, p: c.p, t: w.s, word: w.w.replace(/[^A-Za-z0-9$%']/g, '') }); }
 
-  const money = text.match(/\$\s?\d[\d,.]*/) || text.match(/\b(\d[\d,.]*)\\s?(dollars|rupees|bucks|usd|inr)\b/i);
+  const amounts = [...text.matchAll(/\$\s?\d[\d,.]*/g)].map((m) => m[0].replace(/\s/g, ''));
+  const money = amounts.length ? [amounts[0]] : text.match(/\b(\d[\d,.]*)\s?(dollars|rupees|bucks|usd|inr)\b/i);
   let spoken = null;
   {
     const m = text.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:\s+(hundred|thousand))?(?:\s+(?:and\s+)?(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty))?[\s-]+(?:dollars?|bucks)\b/i);
@@ -100,6 +112,7 @@ function analyze(ln, i, N, script, prev) {
       spoken = '$' + n.toLocaleString('en-US');
     }
   }
+  out.amounts = amounts.length ? amounts : (spoken ? [spoken] : []);
   const pct = text.match(/(\d+)\s?%/) || text.match(/\b(\d+)\s?percent\b/i);
   if (!money && spoken) {
     out.amount = spoken;
@@ -150,8 +163,11 @@ function analyze(ln, i, N, script, prev) {
   }
   out.contrast = ws.length > 0 && (TWIST.test(ws[0].n) || /^(but|however)\b/i.test(text));
   const hasDanger = ws.some((w) => DANGER.test(w.n));
-  out.twist = out.contrast && hasDanger;
-  out.danger = hasDanger || !!(out.neg && out.neg.kind === 'stamp');
+  const headFakeBeat = (script.story && Number.isInteger(script.story.head_fake_beat))
+    ? script.story.head_fake_beat
+    : Math.max(Math.floor(N * 0.5), N - 3);
+  out.twist = out.contrast && (hasDanger || i === headFakeBeat);
+  out.danger = hasDanger || out.twist || !!(out.neg && out.neg.kind === 'stamp');
 
   const last = i === N - 1, cta = /subscribe|follow|channel|comment|share|next (money )?rule|see you/i.test(text);
   if (i === 0) out.kind = 'hook';
@@ -185,6 +201,9 @@ const SIZE = {
   frozen_hands: 1.0, exit_three: 1.0, jars_6: 1.0, sales_10x: 1.0, focus_prism: 1.0,
   // batch 8
   cookie: 1.05, bakery: 1.0, bakery_haul: 0.95,
+  // batch 9
+  ticket: 1.0, theater_seat: 0.95, jacket: 1.0, two_envelopes: 1.0, hole_pocket: 1.0,
+  card_reader: 0.98, two_bills: 1.0, chipped_mug: 1.0, sneakers: 1.0, savings_jar: 0.95,
 };
 const THEMES = [{ fill: P.teal, dots: P.green }, { fill: P.kraft, dots: P.kraftDark }, { fill: P.tealLight, dots: P.teal }, { fill: P.green, dots: P.greenDeep }];
 const SHAPES = ['disc', 'arch', 'disc', 'slab', 'arch', 'disc'];
@@ -192,6 +211,16 @@ const sz = (id, m = 1) => (SIZE[id] ?? 1) * m;
 
 function labelFor(id, p, lt) {
   if (id === 'cookie') return /free/i.test(p.text) ? 'FREE' : '';
+  if (id === 'ticket') return p.amount || '$200';
+  if (id === 'card_reader') return p.amount ? `TAP ${p.amount}` : 'TAP';
+  if (id === 'chipped_mug') return p.amount || '$12';
+  if (id === 'sneakers') return p.amount || '$90';
+  if (id === 'slash_tag') {
+    if (p.amounts && p.amounts.length >= 2) return `${p.amounts[0]}|${p.amounts[1]}`;
+    if (p.amount) return `${p.amount}|OFF`;
+    return '';
+  }
+  if (id === 'notepad') return /goal|target|plan/i.test(p.text) ? 'GOAL' : 'NOTES';
   if (id === 'tag') return p.amount || (p.time ? '' : '');
   if (id === 'timer') {
     const tm = p.time, base = tm ? (tm.unit === 'hour' ? tm.n * 3600 : tm.unit === 'minute' ? tm.n * 60 : tm.unit === 'second' ? tm.n : 3599) : 3599;
@@ -205,10 +234,25 @@ function labelFor(id, p, lt) {
   if (id === 'calendar') return calLab(p);
   return '';
 }
-const calNum = (p) => (p.time && ['day', 'week', 'month', 'year'].includes(p.time.unit) ? String(p.time.n) : '10');
-const calLab = (p) => (p.time && ['day', 'week', 'month', 'year'].includes(p.time.unit) ? p.time.unit.toUpperCase() + (p.time.n === 1 ? '' : 'S') : 'YEARS');
+const calNum = (p) => {
+  if (p.time && ['day', 'week', 'month', 'year'].includes(p.time.unit)) return String(p.time.n);
+  if (/\b(next|every|this)\s+month\b/i.test(p.text || '')) return '1';
+  if (/\b(next|every|this)\s+week\b/i.test(p.text || '')) return '1';
+  if (/\b(tomorrow|today|tonight|every\s+day)\b/i.test(p.text || '')) return '1';
+  return '10';
+};
+const calLab = (p) => {
+  if (p.time && ['day', 'week', 'month', 'year'].includes(p.time.unit)) return p.time.unit.toUpperCase() + (p.time.n === 1 ? '' : 'S');
+  if (/\b(next|every|this)\s+month\b/i.test(p.text || '')) return 'MONTH';
+  if (/\b(next|every|this)\s+week\b/i.test(p.text || '')) return 'WEEK';
+  if (/\b(tomorrow|today|tonight|every\s+day)\b/i.test(p.text || '')) return 'DAY';
+  return 'YEARS';
+};
 
 export function direct(script) {
+  if (script && (script.director_version === 2 || (Array.isArray(script.sub_shots) && script.sub_shots.length))) {
+    return directV2(script);
+  }
   const S = [], CUES = [], N = script.lines.length;
   const V = script.variation || {};
   const layoutSet = V.layout_set ?? 0;
@@ -300,6 +344,11 @@ export function direct(script) {
       if (id === 'cookie') return 'plop';
       if (id === 'bakery') return 'slide';
       if (id === 'bakery_haul') return 'pop';
+      if (id === 'ticket' || id === 'two_envelopes' || id === 'two_bills') return 'slide';
+      if (id === 'card_reader') return 'zip';
+      if (id === 'hole_pocket' || id === 'chipped_mug') return 'thud';
+      if (id === 'sneakers' || id === 'jacket' || id === 'theater_seat') return 'pop';
+      if (id === 'savings_jar') return 'plop';
       return 'pop';
     };
     const isTell = !!p.line?.tell && p.kind !== 'outro' && !['resolution', 'punchline_loop', 'payoff', 'loop'].includes(p.line?.id || '');
@@ -463,4 +512,201 @@ export function direct(script) {
       },
     };
   }
+}
+
+// ═══════════ ENGINE v2 DIRECTOR (Harvey-Bill Sub-Shot Dispatcher) ═══════════
+const V2_MODES = new Set(['closeup_face', 'split_vs', 'pov_object', 'desk_confrontation', 'hand_override', 'scale_contrast']);
+const SFX_MAP = {
+  paper_slap: 'slam', paper_rustle: 'slide', card_slide: 'slide', slide: 'slide',
+  tap: 'tock', swipe_whoosh: 'whoosh', snap: 'pop', drag: 'slide',
+  thud: 'thud', ledger_thud: 'thud', pen_scratch: 'zip', stamp: 'thud',
+  low_tone: 'gulp', whoosh: 'whoosh', slam: 'slam', pop: 'pop', tock: 'tock', zip: 'zip',
+};
+
+function directV2(script) {
+  const subShots = script.sub_shots || [];
+  const N = subShots.length;
+  const S = [], CUES = [];
+
+  for (let k = 0; k < N; k++) {
+    const sh = subShots[k];
+    const mode = sh.mode || '';
+    if (!V2_MODES.has(mode)) throw new Error(`v2 lint error (${sh.id || k}): invalid mode '${mode}'`);
+    if (k > 0 && subShots[k - 1].mode === mode) throw new Error(`v2 lint error (${sh.id || k}): consecutive mode '${mode}'`);
+    if (((sh.setting || {}).blur || 0) > 0.15) throw new Error(`v2 lint error (${sh.id || k}): setting.blur > 0.15`);
+  }
+
+  const useAudioTiming = Array.isArray(T.lines) && T.lines.length === N && T.dur > 5;
+  const snapF = (sec) => Math.round(Math.max(0, sec) * 30) / 30;
+  const cutAt = subShots.map((sh, k) => {
+    if (k === 0) return 0;
+    if (useAudioTiming) return snapF(Math.max(0, L(k) - 0.04));
+    return snapF(sh.t0 ?? (k * 1.8));
+  });
+
+  subShots.forEach((sh, k) => {
+    const st = cutAt[k];
+    const en = k < N - 1 ? cutAt[k + 1] : (useAudioTiming ? T.dur : snapF(sh.t1 ?? (st + 1.8)));
+    const mode = sh.mode;
+    const camCfg = sh.camera || {};
+    const billCfg = sh.bill || {};
+    const handCfg = sh.hand || {};
+    const setCfg = sh.setting || {};
+    const sceneName = setCfg.scene || (mode === 'closeup_face' ? 'macro' : mode === 'split_vs' ? 'split' : 'desk');
+    const blurPx = Math.min(0.15, Number(setCfg.blur || 0)) * 8;
+    const transIn = sh.transition_in || 'hard_cut';
+
+    // Exact cut-frame SFX cues mapped to tools/mix.py
+    const sfxList = Array.isArray(sh.sfx) ? sh.sfx : (sh.sfx ? [sh.sfx] : []);
+    sfxList.forEach((rawFx, j) => {
+      const low = String(rawFx || '').toLowerCase().trim();
+      if (!low || low === 'none') return;
+      const mapped = SFX_MAP[low] || 'pop';
+      CUES.push({ t: +(st + j * 0.12).toFixed(3), type: mapped, gain: mapped === 'slam' ? 0.58 : 0.42 });
+    });
+
+    S.push({
+      id: sh.id || ('V2_' + String(k + 1).padStart(2, '0')),
+      at: st,
+      beatIdx: k,
+      totalBeats: N,
+      seed: 101 + k * 13,
+      v2Mode: mode,
+      bgBlurPx: blurPx,
+      v2Cam: {
+        angle: camCfg.angle || 'eye_level',
+        move: camCfg.move || 'push_in',
+        scale_from: camCfg.scale_from ?? 1.0,
+        scale_to: camCfg.scale_to ?? (camCfg.move === 'push_in' ? 1.08 : 1.0),
+      },
+      note: `${mode} | ${billCfg.face || 'smirk_crooked'} | ${handCfg.action || 'none'}`,
+      drawPaper() {
+        K.paper();
+      },
+      drawBg(lt, dur, t) {
+        K.harveyScene(sceneName, lt, dur);
+      },
+      draw(lt, dur, t) {
+        const p = clamp(lt / Math.max(0.1, dur));
+        const shotFrame = Math.round(lt * 30);
+        const frame = Math.round(t * 30);
+        const face = billCfg.face || 'smirk_crooked';
+        const pose = billCfg.pose || 'lean_in';
+        const action = handCfg.action || 'none';
+        const propName = handCfg.prop || '';
+        const snapEm = st >= 4.2 && st <= 5.0;
+
+        if (mode === 'closeup_face') {
+          if (k === 0) {
+            K.prop('phone', { x: 960, y: 690, s: 0.72, label: '7-DAY FREE', rot: 0.14, contactShadow: false });
+          }
+          K.drawFaceMacro({
+            x: 540,
+            y: 1275,
+            s: 0.96,
+            emotion: face,
+            pose,
+            frame,
+            shotFrame,
+            seed: 17 + k,
+            t,
+            snapEmotion: snapEm,
+          });
+          if (k === 0 && script.opening_screen_hook) {
+            const hkPop = 0.92 + 0.08 * eob(seg(lt, 0, 0.18));
+            K.pill(script.opening_screen_hook.toUpperCase(), 540, 175, 42, K.P.ink, '#FFFFFF', { s: hkPop, rot: -0.015 });
+          }
+        } else if (mode === 'desk_confrontation') {
+          const slideX = propName === 'trial_card' ? lerp(920, 690, eo(seg(lt, 0.05, 0.65))) : 720;
+          K.man({
+            x: 330,
+            y: 1125,
+            s: 0.88,
+            harvey: true,
+            pose,
+            emotion: face,
+            frame,
+            shotFrame,
+            seed: 31 + k,
+            t,
+            snapEmotion: snapEm,
+          });
+          if (propName === 'ledger') {
+            K.harveyProp('ledger', { x: 700, y: 845, s: 0.78, lt });
+          } else {
+            K.harveyProp('trial_card', { x: slideX, y: 920, s: 0.76, lt });
+            if (action === 'slide') K.handAction('slide', { x: slideX + 205, y: 960, s: 0.72, p, rot: -0.18 });
+          }
+        } else if (mode === 'hand_override') {
+          if (propName === 'trial_card') {
+            const circ = action === 'circle' ? clamp(seg(lt, 0.2, 0.85)) : 0;
+            K.harveyProp('trial_card', { x: 520, y: 740, s: 1.32, lt, circleWord: circ });
+            K.handAction(action, { x: 645, y: 830, s: 1.05, p, rot: -0.24 });
+          } else {
+            const tapped = p > 0.42;
+            K.harveyProp('phone_reminder', { x: 540, y: 710, s: 1.24, lt, tapped, urgent: true });
+            K.handAction(action === 'none' ? 'tap' : action, { x: 650, y: 810, s: 1.0, p, rot: -0.22 });
+          }
+        } else if (mode === 'pov_object') {
+          if (propName === 'phone_reminder' || propName === 'reminder_note') {
+            const flyX = lerp(0, 780, eo(seg(lt, 0.25, 0.85)));
+            K.harveyProp('phone_reminder', { x: 540, y: 560, s: 0.96, lt, flyX, tapped: true });
+            K.handAction('flick', { x: 660, y: 690, s: 0.95, p, rot: -0.35 });
+          } else if (propName === 'calendar_day') {
+            K.harveyProp('calendar_split', { x: 540, y: 700, s: 1.38, day7: true, dropProgress: p });
+            K.handAction(action === 'none' ? 'slide' : action, { x: 760, y: 860, s: 0.9, p, rot: -0.2 });
+          } else {
+            const slideY = lerp(790, 720, eo(seg(lt, 0, 0.6)));
+            K.harveyProp('receipt_year', { x: 540, y: slideY, s: 1.22, strike: true, lt });
+            K.handAction('slide', { x: 740, y: 980, s: 0.95, p, rot: -0.15 });
+          }
+        } else if (mode === 'split_vs') {
+          K.harveyProp('calendar_split', { x: 270, y: 600, s: 0.92, day7: false, lt });
+          K.man({
+            x: 270,
+            y: 1220,
+            s: 0.56,
+            harvey: true,
+            pose,
+            emotion: face,
+            frame,
+            shotFrame,
+            seed: 43 + k,
+            t,
+          });
+          const popR = eo(seg(lt, 0.08, 0.35));
+          K.harveyProp('calendar_split', { x: 810, y: 660, s: 0.96 * (0.85 + 0.15 * popR), day7: true, dropProgress: p, lt });
+        } else if (mode === 'scale_contrast') {
+          K.harveyProp('stamp_stack', { x: 640, y: 660, s: 1.05, stampCount: Math.max(2, Math.floor(2 + p * 10)), lt });
+          K.man({
+            x: 205,
+            y: 1210,
+            s: 0.44,
+            harvey: true,
+            pose,
+            emotion: face,
+            frame,
+            shotFrame,
+            seed: 59 + k,
+            t,
+          });
+        }
+      },
+      drawTransition(lt) {
+        if (k === 0) return;
+        if (transIn === 'snap_split' && lt < 0.14) {
+          const w = 540 * (1 - eo(lt / 0.14));
+          ctx.fillStyle = K.P.ink;
+          ctx.fillRect(0, 0, w, H);
+          ctx.fillRect(W - w, 0, w, H);
+        } else if (transIn === 'ink_wipe' && lt < 0.11) {
+          const x = lerp(-W, W, eo(lt / 0.11));
+          ctx.fillStyle = '#1B2230';
+          ctx.fillRect(x, 0, W * 0.42, H);
+        }
+      },
+    });
+  });
+
+  return { shots: S, cues: CUES };
 }

@@ -56,11 +56,14 @@ function draw(t) {
     ctx.save(); applyParallax(cam, 0.25); sh.drawPaper(); ctx.restore();
   }
   if (sh.drawBg) {
-    ctx.save(); applyParallax(cam, 0.25); ctx.filter = sh.drawPaper ? 'blur(3.2px)' : 'blur(1.5px)'; sh.drawBg(lt, d, t); ctx.restore();
+    ctx.save(); applyParallax(cam, 0.25);
+    const bgBlur = sh.bgBlurPx !== undefined ? sh.bgBlurPx : (sh.drawPaper ? 3.2 : 1.5);
+    ctx.filter = bgBlur > 0.05 ? `blur(${bgBlur.toFixed(1)}px)` : 'none';
+    sh.drawBg(lt, d, t); ctx.restore();
   }
   if (sh.drawMid) {
     ctx.save();
-    applyParallax(cam, 0.60);
+    applyParallax(cam, sh.v2Mode ? 0.85 : 0.60);
     ctx.shadowColor = `rgba(14, 24, 56, ${(0.18 + navyCool * 0.16).toFixed(3)})`;
     ctx.shadowBlur = 30;
     ctx.shadowOffsetX = 9;
@@ -74,8 +77,12 @@ function draw(t) {
   K.setDepthState({ cool: 0 });
   ctx.filter = 'none';
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
-  applyDepthGrade(warmKey, navyCool);
-  if (i > 0 && lt < 0.12) { ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.55 * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  applyDepthGrade(sh.v2Mode ? 0 : warmKey, sh.v2Mode ? 0 : navyCool * 0.5);
+  if (sh.drawTransition) {
+    sh.drawTransition(lt, d, t);
+  } else if (i > 0 && lt < 0.12) {
+    ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.55 * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+  }
   // No black fade-in at t=0 so Shorts loop seamlessly from last frame back to frame 0
   drawCaption(t);
 }

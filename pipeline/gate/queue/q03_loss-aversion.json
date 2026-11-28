@@ -1,0 +1,105 @@
+{
+  "approved_by_rosh": true,
+  "title": "Why Losing Hurts More Than Winning",
+  "hook_title": "Two envelopes, one lie",
+  "source": {
+    "name": "Kahneman & Tversky (1979), \"Prospect Theory: An Analysis of Decision under Risk\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Kahneman & Tversky (1979), \"Prospect Theory: An Analysis of Decision under Risk\"",
+  "arc": "experiment",
+  "setting": "street_market",
+  "setting_hint": "city sidewalk",
+  "hook_formula": "result_first",
+  "persona_line": "Add them up, and Bill should be exactly back to normal.",
+  "rule_line": "Psychologists call it loss aversion: the brain protects what it has.",
+  "variation": {
+    "format": "F",
+    "hook_type": "bold claim",
+    "pacing": "medium"
+  },
+  "beats": [
+    {
+      "id": "climax_hook",
+      "text": "Losing $50 stings more than winning it back ever pleases.",
+      "pose": "shrug",
+      "vis": "balance"
+    },
+    {
+      "id": "context",
+      "text": "Two envelopes wait: one hides a gain, one hides a loss.",
+      "pose": "hip",
+      "vis": "two_envelopes"
+    },
+    {
+      "id": "trigger",
+      "text": "First envelope: Bill finds $50 on the sidewalk and cheers.",
+      "pose": "think",
+      "vis": "bill",
+      "emotion": "smug"
+    },
+    {
+      "id": "internal_shift",
+      "text": "His mood jumps up two notches for about ten minutes.",
+      "pose": "hands_up",
+      "vis": "chart"
+    },
+    {
+      "id": "chain_reaction",
+      "text": "Second envelope: Bill drops $50 through a hole in his pocket.",
+      "pose": "facepalm",
+      "vis": "hole_pocket"
+    },
+    {
+      "id": "no_return",
+      "text": "His mood crashes four notches and stays there all day.",
+      "pose": "rub_hands_side",
+      "vis": "alert",
+      "emotion": "grief"
+    },
+    {
+      "id": "peak_tension",
+      "text": "Add them up, and Bill should be exactly back to normal.",
+      "pose": "arms_cross",
+      "vis": "meter"
+    },
+    {
+      "id": "turning_point",
+      "text": "But his mood lands below normal, because losses weigh more.",
+      "pose": "point_up",
+      "vis": "anchor",
+      "emotion": "shock"
+    },
+    {
+      "id": "resolution",
+      "text": "Psychologists call it loss aversion: the brain protects what it has.",
+      "pose": "shrug",
+      "vis": "lock"
+    },
+    {
+      "id": "punchline_loop",
+      "text": "Staring at a third envelope locks Bill's hands still because",
+      "pose": "hip",
+      "vis": "box",
+      "emotion": "sweat"
+    }
+  ],
+  "story": {
+    "big_question": "Why does losing $50 sting more than winning the same amount pleases?",
+    "stakes": "Two envelopes wait: one hides a gain, one hides a loss.",
+    "head_fake_beat": 7,
+    "rehook_beat": 9
+  },
+  "description": {
+    "question": "Why does losing $50 sting twice as long as finding $50 feels good?",
+    "hashtags": [
+      "#shorts",
+      "#psychology",
+      "#lossaversion",
+      "#behavioralscience",
+      "#moneyrules"
+    ],
+    "label": "Dramatized story based on Kahneman & Tversky (1979), \"Prospect Theory: An Analysis of Decision under Risk\"."
+  }
+}

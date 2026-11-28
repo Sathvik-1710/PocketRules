@@ -1,0 +1,106 @@
+{
+  "approved_by_rosh": true,
+  "title": "Why Next Month Never Comes",
+  "hook_title": "Future Bill is busy",
+  "source": {
+    "name": "Laibson (1997), \"Golden Eggs and Hyperbolic Discounting\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Laibson (1997), \"Golden Eggs and Hyperbolic Discounting\"",
+  "arc": "parable_to_money",
+  "setting": "phone_screen",
+  "setting_hint": "bedroom with a phone",
+  "hook_formula": "conflict",
+  "persona_line": "He buys the sneakers, delighted that future Bill handles everything.",
+  "rule_line": "Psychologists call it present bias, and it shrinks every future reward.",
+  "variation": {
+    "format": "A",
+    "hook_type": "mini story",
+    "pacing": "medium"
+  },
+  "beats": [
+    {
+      "id": "climax_hook",
+      "text": "Bill promises to start saving next month, every month.",
+      "pose": "shrug",
+      "vis": "calendar"
+    },
+    {
+      "id": "context",
+      "text": "This month, his savings goal sits waiting, untouched and lonely.",
+      "pose": "hip",
+      "vis": "savings_jar"
+    },
+    {
+      "id": "trigger",
+      "text": "Then a $90 sneaker sale flashes: today only, final hours.",
+      "pose": "think",
+      "vis": "sneakers",
+      "tell": true
+    },
+    {
+      "id": "internal_shift",
+      "text": "Bill shrugs: next month's Bill will definitely save double.",
+      "pose": "hands_up",
+      "vis": "tag",
+      "emotion": "smug"
+    },
+    {
+      "id": "chain_reaction",
+      "text": "He buys the sneakers, delighted that future Bill handles everything.",
+      "pose": "facepalm",
+      "vis": "bags"
+    },
+    {
+      "id": "no_return",
+      "text": "Next month arrives, and now it is simply this month.",
+      "pose": "rub_hands_side",
+      "vis": "clock",
+      "emotion": "sweat"
+    },
+    {
+      "id": "peak_tension",
+      "text": "Another sale flashes, and future Bill gets volunteered again.",
+      "pose": "arms_cross",
+      "vis": "timer"
+    },
+    {
+      "id": "turning_point",
+      "text": "But Bill is not lazy; his brain prizes now over later.",
+      "pose": "point_up",
+      "vis": "brain",
+      "emotion": "shock"
+    },
+    {
+      "id": "resolution",
+      "text": "Psychologists call it present bias, and it shrinks every future reward.",
+      "pose": "shrug",
+      "vis": "hourglass"
+    },
+    {
+      "id": "punchline_loop",
+      "text": "Pushing his savings goal aside tonight is the exact reason why",
+      "pose": "hip",
+      "vis": "bulb",
+      "emotion": "sweat"
+    }
+  ],
+  "story": {
+    "big_question": "Why does Bill keep promising to start saving next month?",
+    "stakes": "This month, his savings goal sits waiting, untouched and lonely.",
+    "head_fake_beat": 7,
+    "rehook_beat": 9
+  },
+  "description": {
+    "question": "What promise did you hand off to future you this week?",
+    "hashtags": [
+      "#shorts",
+      "#psychology",
+      "#presentbias",
+      "#savingmoney",
+      "#habits"
+    ],
+    "label": "Dramatized story based on Laibson (1997), \"Golden Eggs and Hyperbolic Discounting\"."
+  }
+}

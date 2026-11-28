@@ -1,0 +1,105 @@
+{
+  "approved_by_rosh": true,
+  "title": "The Sunk Cost Trap",
+  "hook_title": "$200 for a show he hates",
+  "source": {
+    "name": "Arkes & Blumer (1985), \"The psychology of sunk cost\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Arkes & Blumer (1985), \"The psychology of sunk cost\"",
+  "arc": "trap_exposed",
+  "setting": "office",
+  "setting_hint": "theater lobby then bedroom",
+  "hook_formula": "conflict",
+  "persona_line": "Leaving now feels like throwing away the whole ticket price.",
+  "rule_line": "Psychologists call this the sunk cost trap: spending more to justify spending.",
+  "variation": {
+    "format": "A",
+    "hook_type": "mini story",
+    "pacing": "slow-then-fast"
+  },
+  "beats": [
+    {
+      "id": "climax_hook",
+      "text": "Bill pays $200 for a show he does not want.",
+      "pose": "shrug",
+      "vis": "ticket"
+    },
+    {
+      "id": "context",
+      "text": "The ticket is non-refundable, and tonight he is sick.",
+      "pose": "hip",
+      "vis": "bed",
+      "emotion": "sweat"
+    },
+    {
+      "id": "trigger",
+      "text": "His brain whispers that skipping would waste all that money.",
+      "pose": "think",
+      "vis": "brain"
+    },
+    {
+      "id": "internal_shift",
+      "text": "So he drags his feverish body toward the theater anyway.",
+      "pose": "hands_up",
+      "vis": "clock"
+    },
+    {
+      "id": "chain_reaction",
+      "text": "He endures three miserable hours, sneezing and watching the clock.",
+      "pose": "facepalm",
+      "vis": "theater_seat",
+      "emotion": "grief"
+    },
+    {
+      "id": "no_return",
+      "text": "Leaving now feels like throwing away the whole ticket price.",
+      "pose": "rub_hands_side",
+      "vis": "trash_can"
+    },
+    {
+      "id": "peak_tension",
+      "text": "Every cough makes Bill more determined to get his money's worth.",
+      "pose": "arms_cross",
+      "vis": "theater_seat"
+    },
+    {
+      "id": "turning_point",
+      "text": "But the $200 is already gone the moment he pays.",
+      "pose": "point_up",
+      "vis": "fire",
+      "emotion": "shock"
+    },
+    {
+      "id": "resolution",
+      "text": "Psychologists call this the sunk cost trap: spending more to justify spending.",
+      "pose": "shrug",
+      "vis": "lock"
+    },
+    {
+      "id": "punchline_loop",
+      "text": "Buying another non-refundable ticket starts the whole cycle again because",
+      "pose": "hip",
+      "vis": "ticket",
+      "emotion": "smug"
+    }
+  ],
+  "story": {
+    "big_question": "Why does Bill pay $200 for a show he does not want?",
+    "stakes": "The ticket is non-refundable, and tonight he is sick.",
+    "head_fake_beat": 7,
+    "rehook_beat": 9
+  },
+  "description": {
+    "question": "Ever stayed through a miserable movie or meal just because you already paid?",
+    "hashtags": [
+      "#shorts",
+      "#psychology",
+      "#sunkcost",
+      "#moneyhabits",
+      "#behavior"
+    ],
+    "label": "Dramatized story based on Arkes & Blumer (1985), \"The psychology of sunk cost\"."
+  }
+}

@@ -908,3 +908,76 @@ Status: **COMPLETE (T8B dual-speaker dialogue; zero diff on single-speaker scrip
 Changed only: data\characters.json, manual_run\build_timing_v2.py, manual_run\build_timing_kokoro.py, pipeline\gate\script_gate.py, pipeline\build_script.py, src\core\kit.js, src\core\director.js, pipeline\gate\queue\t8b_dialogue_test.json, review\t8b_*, renders\t8b_dialogue_test.mp4, SYNC.md
 Not touched: style.lock.json v1.3.0, Bill voice, caption Style B, script.json, renders\the_24_option_trap.mp4, T12, T17, T18
 
+---
+
+### 2026-11-28 — LOCAL AUTOMATION SPEC v1: STEP 0, T20, T21, T22, T19, T23 COMPLETE
+
+Status: **COMPLETE (STEP 0 default-OFF T8B flag + T20 Publish Packet + T21 Publish Logger + T22 TTS Engine Check + T19 Batch Queue Runner + T23 Private YouTube Uploader)** | Gated/Held per Rosh: **T24 (after 10 videos), T12 (affiliates hold), T17, T18, Phase 6**
+
+- **STEP 0 Gate Audit:**
+  - Verified `"APPROVED T8B"` + exact 2nd voice, `"GO T9"`, `"GO T7"` were not written in `SYNC.md` (`SYNC.md:59-63`). Added `"dialogue_enabled": false` under `"penny"` in `data\characters.json` (checked by `script_gate.py`, `build_script.py`, `build_timing_v2.py`, `build_timing_kokoro.py`, `director.js`); deleted nothing. Confirmed `style.lock.json v1.3.0` (`DA8B18E99501A7A370197F6DF8AA872F9B285AF573AA2D99706E6B36256F27C8`), `renders\the_24_option_trap.mp4`, and `script.json` untouched. Verified `pipeline\yt_research.py` uses official YouTube Data API v3 (`channels`, `playlistItems`, `videos`, optional `--search`) + YouTube Analytics API v2 (`~27` Data API units/run default).
+- **T20 Publish Packet (`tools\make_publish_packet.py`, pre-T20 `bbabd40` -> pre-T21 `f8d672a`):**
+  - Deterministic packet + `ffmpeg` frame0 (`1080x1920`) + distinct YT/IG/FB copy + advice-guard check (`0` hits) + UTC/IST timestamps + MP4 SHA-256. Tested `renders\the_24_option_trap.mp4`, missing-field fixture (`"not found"`), and long ALL-CAPS title fixture (`len=95`, `isupper=False`).
+- **T21 Publish Logger (`tools\mark_published.py`, pre-T22 `fd51ad6`):**
+  - Upserts `data\published.json` (with `.bak` backup), validates YT (11-char ID/watch/youtu.be/shorts), IG (numeric ID vs Reel URL shortcode -> `instagram_shortcode` + `"numeric id not found"` + Graph API doc note), FB (`^\d+(?:_\d+)?$`), refuses mock fixtures & missing MP4/script (`exit 2`). Verified all URL/bad-ID/duplicate tests + `run_weekly.ps1` (`--mock`, `rc=0`).
+- **T22 TTS Engine Check (`tools\tts_check.py`, `data\tts_config.json`, `run_episode.ps1`, pre-T19 `4036bcb`):**
+  - Hard `<= 3.0s` DNS+HTTPS probe (`--tts auto|edge|kokoro`, default `auto`), single-engine per episode, `WARNING "voice changed"` on engine/voice delta. Verified invalid-host fallback in `0.268s` (`< 5s`), forced `--tts edge` failure (`rc=2`), forced `--tts kokoro`, and live probe (`0.22s`).
+- **T19 Batch Queue Runner (`pipeline\queue_runner.py`, `run_queue.ps1`, `.gitignore`, pre-T23 `79abc29`):**
+  - Processes `approved_by_rosh: true` scripts, skips `*.DRYRUN.json` / `test_*` / `sample_*` / unchanged hashes (`renders\queue_state.json`), enforces single-instance `queue.lock` (auto-clears stale dead PID), `2.0 GB` disk check, `420s` per-episode timeout, Chrome crash 1x retry, strict `state_backup\` restore in `finally`, calls `run_episode.ps1` unchanged + `make_publish_packet.py`, outputs `renders\queue_summary_<date>.md`. Verified 4-fixture run (`1 rendered, 1 skipped, 1 flagged, 1 failed`), concurrent lock block (`rc=1`), and `CTRL_BREAK_EVENT` mid-render kill restoring `script.json` & removing `queue.lock`.
+- **T23 Private YouTube Uploader (`tools\youtube_upload.py`):**
+  - Pure `requests` + YouTube Data API v3 resumable `videos.insert` (`youtube.upload` scope, zero third-party SDK installs). Always `privacyStatus="private"`, `selfDeclaredMadeForKids=false`, `containsSyntheticMedia=true`, `--schedule-from-analytics` from `analytics_latest.json` (default `19:30 IST`), duplicate check in `published.json`, `.secrets/` resumable upload checkpointing & OAuth refresh migrated cleanly from existing `pipeline\upload\client_secret.json` + `token.json`, auto-calls `mark_published.py` on success.
+  - Verified `--dry-run --schedule-from-analytics`, duplicate block (`rc=2`), mock interrupted 503 resumable recovery, and live 1s private test upload (`LIVE_UPLOAD_RC=0`, `video_id=Je3nCDWzc08`, `privacyStatus=private`, `containsSyntheticMedia=true`, `published.json` untouched).
+
+Changed only: data\characters.json, pipeline\gate\script_gate.py, pipeline\build_script.py, manual_run\build_timing_v2.py, manual_run\build_timing_kokoro.py, src\core\director.js, tools\make_publish_packet.py, tools\mark_published.py, tools\tts_check.py, data\tts_config.json, run_episode.ps1, pipeline\queue_runner.py, run_queue.ps1, .gitignore, tools\youtube_upload.py, renders\the_24_option_trap.publish.*, renders\the_24_option_trap.frame0.jpg, SYNC.md
+Not touched: style.lock.json v1.3.0, renders\the_24_option_trap.mp4, script.json, pipeline\yt_research.py, data\published.json, T24, T12, T17, T18
+
+---
+
+### 2026-11-28 — PACK 1 (`q01`–`q07`) RENDERED, VERIFIED & PRIVATELY SCHEDULED ON YOUTUBE
+
+Status: **COMPLETE (7/7 Pack 1 Shorts rendered via T19, inspected, privately uploaded & scheduled `1/day` Nov 29 – Dec 5 `19:30 IST` via T23 -> T21 `data\published.json`, live YouTube Analytics confirmed)**
+
+- **10 Bespoke Props + Systemic Engine Fixes:**
+  - Added `ticket`, `theater_seat`, `jacket`, `two_envelopes`, `hole_pocket`, `card_reader`, `two_bills`, `chipped_mug`, `sneakers`, `savings_jar` (`src\core\kit.js`, `src\core\director.js`, `tools\check_props.py`); verified `review\pack1_props_sheet.jpg` (`CHECK OK`).
+  - Made `slashTag()` & `notepad` dynamic (`src\core\kit.js`), extracted `out.amounts` & dynamic calendar countdown + `head_fake_beat` twist trigger (`"BUT WAIT..."`, `src\core\director.js`), forwarded `"story"` (`stakes`, `head_fake_beat`, `rehook_beat`) in `pipeline\build_script.py`, and added banned-opener pre-render check on `title`, `hook_title`, and `description.question` (`pipeline\gate\script_gate.py`).
+  - Baseline check: `renders\the_24_option_trap.mp4` (`40.60s`), `script.json`, `data\lines.json`, `style.lock.json v1.3.0` preserved (`OLD_SCRIPT_PIXEL_DIFF=0.0000` across `review\fix_old_script.jpg` vs `review\t15_after_sheet.jpg`).
+- **T19 Queue Batch Render (`run_queue.ps1 -ContinueOnFail`):**
+  - Summary (`renders\queue_summary_2026-11-28.md`): `7 rendered, 6 skipped, 0 flagged, 0 failed`, all `QA PASS` (`0` advice-guard hits in `.publish.json`, `1080x1920` `.frame0.jpg`).
+  - Inspected contact sheets: `review\q01_sunk-cost_sheet.jpg` through `review\q07_present-bias_sheet.jpg`.
+- **T23 Private Scheduled Uploads (`tools\youtube_upload.py` -> `tools\mark_published.py`):**
+  - Updated `tools\youtube_upload.py` to pass effective scheduled IST `--posted-at` to `mark_published.py` so `<48h` `too_new` protection waits until after each video actually goes live.
+  - All 7 uploaded with `privacyStatus="private"`, `selfDeclaredMadeForKids=false`, `containsSyntheticMedia=true`:
+    1. `q01_sunk-cost`: `EQ02hyUyhbs` -> `2026-11-29 19:30 IST` (`35.26s`, `edge-tts / en-US-AndrewNeural`)
+    2. `q02_anchor-price`: `1B82RfvN4kE` -> `2026-11-30 19:30 IST` (`40.50s`, `edge-tts / en-US-AndrewNeural`)
+    3. `q03_loss-aversion`: `HWAoKhWftbs` -> `2026-12-01 19:30 IST` (`35.87s`, `edge-tts / en-US-AndrewNeural`)
+    4. `q04_pain-of-paying`: `ofQJlk6yzgk` -> `2026-12-02 19:30 IST` (`38.32s`, `edge-tts / en-US-AndrewNeural`)
+    5. `q05_found-money`: `mlvxQkrBVV4` -> `2026-12-03 19:30 IST` (`39.90s`, `edge-tts / en-US-AndrewNeural`)
+    6. `q06_endowment`: `L_oeUV9BcIw` -> `2026-12-04 19:30 IST` (`36.25s`, `kokoro / am_adam`)
+    7. `q07_present-bias`: `pONcci-pXHk` -> `2026-12-05 19:30 IST` (`38.13s`, `edge-tts / en-US-AndrewNeural`)
+- **Analytics Verification:**
+  - Live `pipeline\yt_research.py --channel-only` (`exit 0`, saved `data\research_brief.json` after enabling YouTube Analytics API on GCP `697821675575`).
+  - Regression: `pipeline\analytics\run_weekly.ps1 --mock` (`exit 0`, `data\mock\weekly_report.md` confirms T13 compares every video by `format`, `hook_type`, `setting`, `pacing`, `outro`).
+
+Changed only: pipeline\gate\queue\q01..q07.json, src\core\kit.js, src\core\director.js, tools\check_props.py, pipeline\build_script.py, pipeline\gate\script_gate.py, tools\youtube_upload.py, data\published.json, data\research_brief.json, renders\q01..q07*, renders\queue_summary_2026-11-28.md, review\q01..q07*, SYNC.md
+Not touched: style.lock.json v1.3.0, renders\the_24_option_trap.mp4, script.json, T24, T12, T17, T18
+
+---
+
+### 2026-11-28 — PACK 1 WITHDRAWN & HARVEY-BILL ENGINE v2 + FLAGSHIP 01 (`harvey_01_free_trial`) COMPLETE
+
+Status: **COMPLETE (Pack 1 YouTube drafts deleted `204` per Rosh; `harvey-bill` skill installed; Engine v2 built & verified; `renders\harvey_01_free_trial.mp4` rendered `QA PASS`, zero legacy regression on `the_24_option_trap`)**
+
+- **Pack 1 Withdrawn Cleanly:** Deleted all `7` Pack 1 scheduled YouTube drafts (`EQ02hyUyhbs`, `1B82RfvN4kE`, `HWAoKhWftbs`, `ofQJlk6yzgk`, `mlvxQkrBVV4`, `L_oeUV9BcIw`, `pONcci-pXHk`) + smoke test `Je3nCDWzc08` via API (`204 No Content`), and cleaned `data\published.json` back to `the_24_option_trap` only (`data\published.json.bak` kept).
+- **Harvey-Bill Skill + Lint:** Installed `harvey-bill` skill (`SKILL.md`, `voice.md` confirmed channel name `Pocket Rules`, `shot-spec.md`, `engine-delta.md`, `flagship-01.md`) in `pipeline\ytskill\skills\harvey-bill\`. Built `pipeline\gate\harvey_lint.py` (passes `harvey_01_free_trial.json`, fails `bad_harvey.json` exit `1`) and added `director_version: 2` / `[beat]` pause conversion in `pipeline\build_script.py`.
+- **Engine v2 Visual Upgrade (`src\core\`):**
+  - `src\core\emotions.js`: Added `smirk_crooked`, `brow_raise`, `eyes_flat`, `unbothered`, `amused`, `cold_stare`, smooth 4-frame onset ease, and `drawEyeFlick()`.
+  - `src\core\kit.js`: Added tailored charcoal suit silhouette (`man()` Harvey poses `lean_in`, `arms_crossed`, `tie_tug`, `shoulder_shrug`, `walk_off`), `drawFaceMacro()`, visible editorial scenes (`harveyScene()` — `desk`, `phone_screen`, `split`, `checkout`, `macro`, 0px blur default), `harveyProp()`, and `handAction()`.
+  - `src\core\director.js` + `src\core\camera.js` + `src\main.js`: Added `directV2(script)` dispatching 6 shot modes synced to TTS word timings, `YOU WON'T CANCEL` opening hook, `snap_split` & `ink_wipe` transitions, and semantic SFX mapping to `tools\mix.py`.
+- **Verification:**
+  - Flagship 01: `renders\harvey_01_free_trial.mp4` -> `QA PASS | 19.83s 1080x1920 | black_frames=0 | mean=-17.2dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0` (`4.47s` cliff cut into `hand_override`, `T16c` 0–3s motion `46.51`), visually inspected `review\harvey_01_sheet.jpg`.
+  - Baseline Zero-Regression: Restored root `script.json` & `data\*` (`the_24_option_trap`) -> `node tools\capture.mjs check` exited `0` (`duration 40.60 s`, `CHECK OK`).
+
+Changed only: pipeline\ytskill\skills\harvey-bill\*, pipeline\gate\harvey_lint.py, pipeline\gate\queue\harvey_01_free_trial.json, pipeline\build_script.py, src\core\emotions.js, src\core\kit.js, src\core\director.js, src\core\camera.js, src\main.js, data\published.json, renders\harvey_01_free_trial.mp4, review\harvey_01_sheet.jpg, SYNC.md
+Not touched: style.lock.json v1.3.0, renders\the_24_option_trap.mp4, script.json, T24, T12, T17, T18
+
+

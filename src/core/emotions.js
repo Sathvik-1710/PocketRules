@@ -2,7 +2,10 @@
 // Draws brows, mouth, and comic effects ONLY. Never redraws Franklin's eyes.
 // Uses only style.lock v1.3.0 palette tokens (#111111 ink, #F2F2F0 paper, #C62828 red).
 
-export const EMOTIONS = ['neutral', 'shock', 'smug', 'sweat', 'rage', 'grief'];
+export const EMOTIONS = [
+  'neutral', 'shock', 'smug', 'sweat', 'rage', 'grief',
+  'smirk_crooked', 'brow_raise', 'eyes_flat', 'unbothered', 'amused', 'cold_stare',
+];
 
 export const DEFAULT_FACE_ANCHOR = {
   rect: [125, 5, 190, 284],
@@ -55,6 +58,21 @@ export function emotionMotion(emotion, frame = 0, seed = 0, shotFrame = null) {
   if (emotion === 'grief') {
     // Slow droop (~3 degrees tilt + ~6 px down)
     return { dx: 0, dy: 6.0, rot: 0.052, scale: 1 };
+  }
+  if (emotion === 'smirk_crooked') {
+    return { dx: 0, dy: 0, rot: -0.028 + Math.sin(ft * 1.1 + seed * 0.2) * 0.004, scale: 1 };
+  }
+  if (emotion === 'brow_raise') {
+    return { dx: 0, dy: -2.0, rot: -0.018, scale: 1.01 };
+  }
+  if (emotion === 'eyes_flat' || emotion === 'unbothered') {
+    return { dx: 0, dy: 0, rot: 0.010, scale: 1 };
+  }
+  if (emotion === 'amused') {
+    return { dx: 0, dy: -1.5, rot: -0.022 + Math.sin(ft * 1.6 + seed) * 0.005, scale: 1.01 };
+  }
+  if (emotion === 'cold_stare') {
+    return { dx: 0, dy: 0, rot: 0, scale: 1.02 };
   }
   return { dx: 0, dy: 0, rot: 0, scale: 1 };
 }
@@ -301,6 +319,182 @@ function drawGrief(ctx, m, anchor, jit, frame) {
   ctx.stroke();
 }
 
+// ── Harvey-Bill expressions: sharp asymmetry, eyebrow control, eye-flick gleam ──
+function drawEyeFlick(ctx, m, anchor, frame, mode = 'flick') {
+  const [lex, ley] = anchor.left_eye || [219, 115];
+  const [rex, rey] = anchor.right_eye || [257, 118];
+  // Periodic quick glance shift (viewer -> prop right -> viewer) without blotting out engraved eyes
+  const cycle = (frame || 0) % 45;
+  const shift = mode === 'flick' && cycle >= 16 && cycle <= 29 ? 2.8 : 0;
+  for (const [ex, ey] of [[lex, ley], [rex, rey]]) {
+    ctx.beginPath();
+    ctx.arc(m.x(ex + 2.2 + shift), m.y(ey - 1.5), 2.3 * m.ux, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(242, 242, 240, 0.78)';
+    ctx.fill();
+  }
+}
+
+function drawSmirkCrooked(ctx, m, anchor, jit, frame) {
+  const [lbx, lby] = anchor.left_brow || [217, 92];
+  const [rbx, rby] = anchor.right_brow || [257, 94];
+  const [mx, my] = anchor.mouth || [238, 170];
+  setInk(ctx, m.lw * 1.15);
+  // Asymmetrical Harvey brows: left arched sharp, right poised low
+  ctx.beginPath();
+  ctx.moveTo(m.x(lbx - 16 + jit(1) * 0.4), m.y(lby - 5));
+  ctx.quadraticCurveTo(m.x(lbx + 1), m.y(lby - 19), m.x(lbx + 15), m.y(lby - 6));
+  ctx.moveTo(m.x(rbx - 14), m.y(rby - 2));
+  ctx.lineTo(m.x(rbx + 16), m.y(rby + 2));
+  ctx.stroke();
+
+  // Sharp asymmetrical smirk tilted cleanly up on right corner
+  ctx.beginPath();
+  ctx.moveTo(m.x(mx - 18), m.y(my + 3));
+  ctx.quadraticCurveTo(m.x(mx + 6), m.y(my + 2), m.x(mx + 23), m.y(my - 11));
+  ctx.strokeStyle = PAL.paper;
+  ctx.lineWidth = m.lw * 1.55;
+  ctx.stroke();
+  setInk(ctx, m.lw * 1.1);
+  ctx.stroke();
+
+  // Crisp cheek dimple crease
+  ctx.beginPath();
+  ctx.moveTo(m.x(mx + 21), m.y(my - 16));
+  ctx.lineTo(m.x(mx + 26), m.y(my - 7));
+  ctx.stroke();
+  drawEyeFlick(ctx, m, anchor, frame, 'flick');
+}
+
+function drawBrowRaise(ctx, m, anchor, jit, frame) {
+  const [lbx, lby] = anchor.left_brow || [217, 92];
+  const [rbx, rby] = anchor.right_brow || [257, 94];
+  const [mx, my] = anchor.mouth || [238, 170];
+  setInk(ctx, m.lw * 1.15);
+  // Flat calm left brow + razor-high questioning right brow
+  ctx.beginPath();
+  ctx.moveTo(m.x(lbx - 15), m.y(lby + 1));
+  ctx.lineTo(m.x(lbx + 14), m.y(lby + 1));
+  ctx.moveTo(m.x(rbx - 14), m.y(rby - 7));
+  ctx.quadraticCurveTo(m.x(rbx + 1), m.y(rby - 24), m.x(rbx + 16), m.y(rby - 8));
+  ctx.stroke();
+
+  // Controlled slight wry line
+  ctx.beginPath();
+  ctx.moveTo(m.x(mx - 16), m.y(my + 1));
+  ctx.quadraticCurveTo(m.x(mx + 4), m.y(my + 2), m.x(mx + 18), m.y(my - 4));
+  ctx.strokeStyle = PAL.paper;
+  ctx.lineWidth = m.lw * 1.45;
+  ctx.stroke();
+  setInk(ctx, m.lw * 1.05);
+  ctx.stroke();
+  drawEyeFlick(ctx, m, anchor, frame, 'flick');
+}
+
+function drawEyesFlat(ctx, m, anchor) {
+  const [lbx, lby] = anchor.left_brow || [217, 92];
+  const [rbx, rby] = anchor.right_brow || [257, 94];
+  const [lex, ley] = anchor.left_eye || [219, 115];
+  const [rex, rey] = anchor.right_eye || [257, 118];
+  const [mx, my] = anchor.mouth || [238, 170];
+  // Deadpan straight eyelids & flat unimpressed brows
+  setInk(ctx, m.lw * 1.1);
+  ctx.beginPath();
+  ctx.moveTo(m.x(lbx - 15), m.y(lby - 1));
+  ctx.lineTo(m.x(lbx + 15), m.y(lby));
+  ctx.moveTo(m.x(rbx - 15), m.y(rby));
+  ctx.lineTo(m.x(rbx + 15), m.y(rby - 1));
+  ctx.moveTo(m.x(lex - 12), m.y(ley - 6));
+  ctx.lineTo(m.x(lex + 12), m.y(ley - 6));
+  ctx.moveTo(m.x(rex - 12), m.y(rey - 6));
+  ctx.lineTo(m.x(rex + 12), m.y(rey - 6));
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(m.x(mx - 17), m.y(my + 2));
+  ctx.lineTo(m.x(mx + 17), m.y(my + 2));
+  ctx.strokeStyle = PAL.paper;
+  ctx.lineWidth = m.lw * 1.4;
+  ctx.stroke();
+  setInk(ctx, m.lw * 1.05);
+  ctx.stroke();
+}
+
+function drawUnbothered(ctx, m, anchor) {
+  const [lbx, lby] = anchor.left_brow || [217, 92];
+  const [rbx, rby] = anchor.right_brow || [257, 94];
+  const [lex, ley] = anchor.left_eye || [219, 115];
+  const [rex, rey] = anchor.right_eye || [257, 118];
+  const [mx, my] = anchor.mouth || [238, 170];
+  // Heavy composed upper lids, level calm brows, tiny upward twist at corner
+  setInk(ctx, m.lw * 1.05);
+  ctx.beginPath();
+  ctx.moveTo(m.x(lbx - 14), m.y(lby - 2));
+  ctx.lineTo(m.x(lbx + 14), m.y(lby - 1));
+  ctx.moveTo(m.x(rbx - 14), m.y(rby - 1));
+  ctx.lineTo(m.x(rbx + 14), m.y(rby - 2));
+  ctx.moveTo(m.x(lex - 11), m.y(ley - 5));
+  ctx.lineTo(m.x(lex + 11), m.y(ley - 4));
+  ctx.moveTo(m.x(rex - 11), m.y(rey - 4));
+  ctx.lineTo(m.x(rex + 11), m.y(rey - 5));
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(m.x(mx - 15), m.y(my + 2));
+  ctx.quadraticCurveTo(m.x(mx + 5), m.y(my + 2), m.x(mx + 19), m.y(my - 3));
+  ctx.strokeStyle = PAL.paper;
+  ctx.lineWidth = m.lw * 1.4;
+  ctx.stroke();
+  setInk(ctx, m.lw);
+  ctx.stroke();
+}
+
+function drawAmused(ctx, m, anchor, jit, frame) {
+  const [lbx, lby] = anchor.left_brow || [217, 92];
+  const [rbx, rby] = anchor.right_brow || [257, 94];
+  const [mx, my] = anchor.mouth || [238, 170];
+  setInk(ctx, m.lw * 1.1);
+  ctx.beginPath();
+  ctx.moveTo(m.x(lbx - 15), m.y(lby - 6));
+  ctx.quadraticCurveTo(m.x(lbx), m.y(lby - 16), m.x(lbx + 14), m.y(lby - 6));
+  ctx.moveTo(m.x(rbx - 14), m.y(rby - 6));
+  ctx.quadraticCurveTo(m.x(rbx), m.y(rby - 16), m.x(rbx + 15), m.y(rby - 6));
+  ctx.stroke();
+
+  // Confident wry grin
+  ctx.beginPath();
+  ctx.moveTo(m.x(mx - 19), m.y(my - 1));
+  ctx.quadraticCurveTo(m.x(mx + 2), m.y(my + 12), m.x(mx + 22), m.y(my - 7));
+  ctx.strokeStyle = PAL.paper;
+  ctx.lineWidth = m.lw * 1.5;
+  ctx.stroke();
+  setInk(ctx, m.lw * 1.05);
+  ctx.stroke();
+  drawEyeFlick(ctx, m, anchor, frame, 'flick');
+}
+
+function drawColdStare(ctx, m, anchor) {
+  const [lbx, lby] = anchor.left_brow || [217, 92];
+  const [rbx, rby] = anchor.right_brow || [257, 94];
+  const [mx, my] = anchor.mouth || [238, 170];
+  // Low locked focused brows + firm level mouth
+  setInk(ctx, m.lw * 1.25);
+  ctx.beginPath();
+  ctx.moveTo(m.x(lbx - 15), m.y(lby - 5));
+  ctx.lineTo(m.x(lbx + 15), m.y(lby + 2));
+  ctx.moveTo(m.x(rbx - 15), m.y(rby + 2));
+  ctx.lineTo(m.x(rbx + 15), m.y(rby - 5));
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(m.x(mx - 18), m.y(my + 2));
+  ctx.lineTo(m.x(mx + 18), m.y(my + 2));
+  ctx.strokeStyle = PAL.paper;
+  ctx.lineWidth = m.lw * 1.5;
+  ctx.stroke();
+  setInk(ctx, m.lw * 1.1);
+  ctx.stroke();
+}
+
 export const EMOTION_DRAWERS = {
   neutral: drawNeutral,
   shock: drawShock,
@@ -308,6 +502,12 @@ export const EMOTION_DRAWERS = {
   sweat: drawSweat,
   rage: drawRage,
   grief: drawGrief,
+  smirk_crooked: drawSmirkCrooked,
+  brow_raise: drawBrowRaise,
+  eyes_flat: drawEyesFlat,
+  unbothered: drawUnbothered,
+  amused: drawAmused,
+  cold_stare: drawColdStare,
 };
 
 export function drawEmotion(ctx, emotion, anchor = DEFAULT_FACE_ANCHOR, frame = 0, seed = 0, opts = {}) {
@@ -319,8 +519,14 @@ export function drawEmotion(ctx, emotion, anchor = DEFAULT_FACE_ANCHOR, frame = 
   const a = anchor || DEFAULT_FACE_ANCHOR;
   const m = makeMapper(a, spriteW, spriteH);
   const jit = (idx) => boilWobble(frame, seed, idx);
+  // Smooth 4-frame onset ease unless explicit snap requested (e.g. cliff cut)
+  const sf = opts.shotFrame;
+  const easeAlpha = (!opts.snap && sf !== null && sf !== undefined && sf < 5)
+    ? Math.max(0.2, Math.min(1, (sf + 1) / 5))
+    : 1;
 
   ctx.save();
+  ctx.globalAlpha *= easeAlpha;
   ctx.shadowColor = 'transparent';
   ctx.shadowBlur = 0;
   ctx.shadowOffsetX = 0;

@@ -119,11 +119,11 @@ $chosenEngine = if ($ttsChk.Text -match "TTS_ENGINE=kokoro") { "kokoro" } else {
 if ($chosenEngine -eq "kokoro") {
     Fail-IfBad "build_timing_kokoro.py" (Invoke-Native $VENV_PY @("manual_run\build_timing_kokoro.py"))
 } else {
-    $tts = Invoke-Native $VENV_PY @("manual_run\build_timing_v2.py")
-    Write-Host $tts.Text
-    if ($tts.Code -ne 0) {
+    $ttsRes = Invoke-Native $VENV_PY @("manual_run\build_timing_v2.py")
+    Write-Host $ttsRes.Text
+    if ($ttsRes.Code -ne 0) {
         if ($Tts -eq "edge") { throw "build_timing_v2.py failed under forced -Tts edge" }
-        Write-Warning "edge-tts failed mid-run (code $($tts.Code)) - restarting full episode in Kokoro so engines never mix..."
+        Write-Warning "edge-tts failed mid-run (code $($ttsRes.Code)) - restarting full episode in Kokoro so engines never mix..."
         $fbChk = Invoke-Native $VENV_PY @("tools\tts_check.py", "--tts", "kokoro", "--record-out", $TTS_RECORD)
         Write-Host $fbChk.Text
         Fail-IfBad "build_timing_kokoro.py" (Invoke-Native $VENV_PY @("manual_run\build_timing_kokoro.py"))

@@ -1,0 +1,105 @@
+{
+  "approved_by_rosh": true,
+  "title": "How One Price Tag Fools You",
+  "hook_title": "The first number wins",
+  "source": {
+    "name": "Tversky & Kahneman (1974), \"Judgment under Uncertainty: Heuristics and Biases\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Tversky & Kahneman (1974), \"Judgment under Uncertainty: Heuristics and Biases\"",
+  "arc": "myth_buster",
+  "setting": "supermarket",
+  "setting_hint": "clothing shop",
+  "hook_formula": "accusation",
+  "persona_line": "He imagines the saved $180 and already feels like a winner.",
+  "rule_line": "Psychologists call it anchoring: the first number quietly sets the yardstick.",
+  "variation": {
+    "format": "D",
+    "hook_type": "you-do-this-daily",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "climax_hook",
+      "text": "You judge every price against the first number you see.",
+      "pose": "shrug",
+      "vis": "anchor"
+    },
+    {
+      "id": "context",
+      "text": "Bill wants a jacket, but his wallet holds exactly $80.",
+      "pose": "hip",
+      "vis": "jacket"
+    },
+    {
+      "id": "trigger",
+      "text": "The tag shows $300 crossed out, with $120 beneath.",
+      "pose": "think",
+      "vis": "slash_tag",
+      "tell": true
+    },
+    {
+      "id": "internal_shift",
+      "text": "Suddenly $120 feels like a gift, though Bill budgeted $80.",
+      "pose": "hands_up",
+      "vis": "tag",
+      "emotion": "smug"
+    },
+    {
+      "id": "chain_reaction",
+      "text": "He imagines the saved $180 and already feels like a winner.",
+      "pose": "facepalm",
+      "vis": "bags"
+    },
+    {
+      "id": "no_return",
+      "text": "Bill hands over the card before his brain can argue.",
+      "pose": "rub_hands_side",
+      "vis": "card"
+    },
+    {
+      "id": "peak_tension",
+      "text": "He walks out proud, certain he just beat the system.",
+      "pose": "arms_cross",
+      "vis": "wallet"
+    },
+    {
+      "id": "turning_point",
+      "text": "But the $300 is bait, a number placed to anchor him.",
+      "pose": "point_up",
+      "vis": "trap",
+      "emotion": "shock"
+    },
+    {
+      "id": "resolution",
+      "text": "Psychologists call it anchoring: the first number quietly sets the yardstick.",
+      "pose": "shrug",
+      "vis": "meter"
+    },
+    {
+      "id": "punchline_loop",
+      "text": "Walking past tomorrow's price tag proves the same trick works when",
+      "pose": "hip",
+      "vis": "eye",
+      "emotion": "sweat"
+    }
+  ],
+  "story": {
+    "big_question": "How do you judge every price against the first number you see?",
+    "stakes": "Bill wants a jacket, but his wallet holds exactly $80.",
+    "head_fake_beat": 7,
+    "rehook_beat": 9
+  },
+  "description": {
+    "question": "Ever bought something just because the original price was crossed out?",
+    "hashtags": [
+      "#shorts",
+      "#psychology",
+      "#anchoring",
+      "#shoppingtrap",
+      "#moneyrules"
+    ],
+    "label": "Dramatized story based on Tversky & Kahneman (1974), \"Judgment under Uncertainty: Heuristics and Biases\"."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "approved_by_rosh": true,
+  "title": "Why Found Money Disappears",
+  "hook_title": "Same $100, different Bill",
+  "source": {
+    "name": "Thaler (1999), \"Mental accounting matters\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Thaler (1999), \"Mental accounting matters\"",
+  "arc": "myth_buster",
+  "setting": "office",
+  "setting_hint": "workplace then street",
+  "hook_formula": "bet",
+  "persona_line": "Both bills are identical, yet Bill treats them like strangers.",
+  "rule_line": "Economists call it mental accounting: the brain files money in labeled boxes.",
+  "variation": {
+    "format": "B",
+    "hook_type": "shock fact",
+    "pacing": "medium"
+  },
+  "beats": [
+    {
+      "id": "climax_hook",
+      "text": "Bill spends found $100 in minutes, but guards earned cash.",
+      "pose": "shrug",
+      "vis": "two_bills"
+    },
+    {
+      "id": "context",
+      "text": "Bill swears a dollar is a dollar, and today he proves it.",
+      "pose": "hip",
+      "vis": "bill"
+    },
+    {
+      "id": "trigger",
+      "text": "Monday: Bill earns $100 after eight sweaty hours at work.",
+      "pose": "think",
+      "vis": "clock"
+    },
+    {
+      "id": "internal_shift",
+      "text": "Tuesday: Bill finds $100 in an old winter jacket.",
+      "pose": "hands_up",
+      "vis": "jacket"
+    },
+    {
+      "id": "chain_reaction",
+      "text": "He tucks the earned $100 away and frowns at every purchase.",
+      "pose": "facepalm",
+      "vis": "lock",
+      "emotion": "sweat"
+    },
+    {
+      "id": "no_return",
+      "text": "The found $100 becomes pizza, headphones, and a spontaneous gift.",
+      "pose": "rub_hands_side",
+      "vis": "bags",
+      "emotion": "smug"
+    },
+    {
+      "id": "peak_tension",
+      "text": "Both bills are identical, yet Bill treats them like strangers.",
+      "pose": "arms_cross",
+      "vis": "balance"
+    },
+    {
+      "id": "turning_point",
+      "text": "So a dollar is not a dollar inside Bill's head.",
+      "pose": "point_up",
+      "vis": "brain",
+      "emotion": "shock"
+    },
+    {
+      "id": "resolution",
+      "text": "Economists call it mental accounting: the brain files money in labeled boxes.",
+      "pose": "shrug",
+      "vis": "box"
+    },
+    {
+      "id": "punchline_loop",
+      "text": "Watching tomorrow's tax refund arrive exposes the exact habit where",
+      "pose": "hip",
+      "vis": "eye"
+    }
+  ],
+  "story": {
+    "big_question": "Why does Bill spend found $100 in minutes while guarding earned money?",
+    "stakes": "Bill swears a dollar is a dollar, and today he proves it.",
+    "head_fake_beat": 7,
+    "rehook_beat": 9
+  },
+  "description": {
+    "question": "Why does unexpected bonus cash vanish faster than paycheck money?",
+    "hashtags": [
+      "#shorts",
+      "#psychology",
+      "#mentalaccounting",
+      "#moneyhabits",
+      "#behavior"
+    ],
+    "label": "Dramatized story based on Thaler (1999), \"Mental accounting matters\"."
+  }
+}

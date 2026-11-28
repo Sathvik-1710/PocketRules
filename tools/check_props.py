@@ -34,7 +34,7 @@ script = json.loads(SCRIPT.read_text(encoding='utf-8'))
 
 missing = []
 all_vis = []
-KNOWN_PROPS = {'timer','clock','tag','cart','wallet','phone','alertSign','calendar','brain','heart','box','coin','bill','meter','receipt','piggy','card','balance','hourglass','fire','house','handshake','lock','bulb','target','notepad','question','trap','key','anchor','chart','compass','eye','axe','chain','bed','wall','laptop','moon_coins','trash_can','speaker','bags','slash_tag','store_24','tasting_table','jars_24','maze_brain','spoon_doubt','frozen_hands','exit_three','jars_6','sales_10x','focus_prism','cookie','bakery','bakery_haul'}
+KNOWN_PROPS = {'timer','clock','tag','cart','wallet','phone','alertSign','calendar','brain','heart','box','coin','bill','meter','receipt','piggy','card','balance','hourglass','fire','house','handshake','lock','bulb','target','notepad','question','trap','key','anchor','chart','compass','eye','axe','chain','bed','wall','laptop','moon_coins','trash_can','speaker','bags','slash_tag','store_24','tasting_table','jars_24','maze_brain','spoon_doubt','frozen_hands','exit_three','jars_6','sales_10x','focus_prism','cookie','bakery','bakery_haul','ticket','theater_seat','jacket','two_envelopes','hole_pocket','card_reader','two_bills','chipped_mug','sneakers','savings_jar'}
 # In kit.js, snake_case prop IDs export as camelCase (moonCoins, trashCan, bakeryHaul)
 # 'alert' maps to alertSign in kit.js (because alert() is a reserved JS global)
 ALIASES = {'alert': 'alertSign'}

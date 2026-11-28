@@ -216,15 +216,135 @@ export function man(o = {}) {
   ctx.shadowOffsetX = 8 + cool * 3;
   ctx.shadowOffsetY = 14 + cool * 4;
 
-  const poseImg = A.poses && (A.poses[pose] || A.poses.hip);
+  const isHarveyPose = !!(o.harvey || ['lean_in', 'arms_crossed', 'tie_tug', 'shoulder_shrug', 'walk_off'].includes(pose));
+  const poseImg = !isHarveyPose && A.poses && (A.poses[pose] || A.poses.hip);
   let spriteW = w;
   if (poseImg) {
     // All 8 sprites are 440x690 centered identically on spine (x=220, feet at bottom)
     const pw = h * (poseImg.width / poseImg.height);
     spriteW = pw;
     ctx.drawImage(poseImg, -pw / 2, -h, pw, h);
-  } else if (A.man && pose === 'hip') {
+  } else if (!isHarveyPose && A.man && pose === 'hip') {
     ctx.drawImage(A.man, -SP.cx * u, -h, w, h);
+  } else if (isHarveyPose) {
+    // Tailored Harvey Specter Bill: dark ink suit jacket, sharp shoulders, white shirt V, lapels, pocket square, tie
+    const neckY = -h + 236 * u, hipY = -h + 412 * u, footY = -8 * u;
+    const stride = pose === 'walk_off' ? Math.sin(t * 7) * 26 * u : 0;
+    const leanShift = pose === 'lean_in' ? 22 * u : 0;
+
+    // Suit trousers (clean tapered charcoal ink legs + dress shoes)
+    ink(16 * u);
+    ctx.strokeStyle = '#181E2B';
+    ctx.beginPath();
+    ctx.moveTo(-22 * u, hipY - 12 * u); ctx.lineTo(-42 * u - stride * 0.4, footY - 8 * u);
+    ctx.moveTo(22 * u, hipY - 12 * u); ctx.lineTo(38 * u + stride * 0.4, footY - 8 * u);
+    ctx.stroke();
+    for (const [fx, ang] of [[-48 * u - stride * 0.4, -0.08], [48 * u + stride * 0.4, 0.14]]) {
+      ctx.save(); ctx.translate(fx, footY); ctx.rotate(ang);
+      ctx.beginPath(); ctx.ellipse(0, 0, 22 * u, 8 * u, 0, 0, TAU);
+      fillStroke('#111111', 3.5 * u); ctx.restore();
+    }
+
+    // Tailored suit jacket torso (broad shoulders tapering into sharp waist)
+    ctx.save();
+    ctx.translate(leanShift, 0);
+    const sy = neckY + 12 * u;
+    ctx.beginPath();
+    ctx.moveTo(-88 * u, sy + 14 * u);
+    ctx.quadraticCurveTo(-92 * u, sy - 6 * u, -42 * u, neckY);
+    ctx.lineTo(42 * u, neckY);
+    ctx.quadraticCurveTo(92 * u, sy - 6 * u, 88 * u, sy + 14 * u);
+    ctx.lineTo(66 * u, hipY + 18 * u);
+    ctx.lineTo(-66 * u, hipY + 18 * u);
+    ctx.closePath();
+    fillStroke('#1B2230', 5.2 * u);
+
+    // Crisp white dress-shirt V
+    ctx.beginPath();
+    ctx.moveTo(-34 * u, neckY - 2 * u);
+    ctx.lineTo(34 * u, neckY - 2 * u);
+    ctx.lineTo(0, neckY + 118 * u);
+    ctx.closePath();
+    fillStroke('#FFFFFF', 3.6 * u);
+
+    // Sharp notched lapels
+    ctx.fillStyle = '#111622';
+    ctx.beginPath();
+    ctx.moveTo(-36 * u, neckY); ctx.lineTo(-56 * u, neckY + 42 * u); ctx.lineTo(-42 * u, neckY + 54 * u); ctx.lineTo(-54 * u, neckY + 68 * u); ctx.lineTo(0, neckY + 122 * u); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(36 * u, neckY); ctx.lineTo(56 * u, neckY + 42 * u); ctx.lineTo(42 * u, neckY + 54 * u); ctx.lineTo(54 * u, neckY + 68 * u); ctx.lineTo(0, neckY + 122 * u); ctx.closePath(); ctx.fill();
+
+    // Crisp white folded pocket square
+    ctx.beginPath();
+    ctx.moveTo(28 * u, sy + 64 * u); ctx.lineTo(52 * u, sy + 60 * u); ctx.lineTo(50 * u, sy + 72 * u); ctx.lineTo(26 * u, sy + 74 * u); ctx.closePath();
+    fillStroke('#F2F2F0', 2.8 * u);
+
+    // Silk power tie
+    const tieSw = pose === 'tie_tug' ? Math.sin(Math.min(1, Math.max(0, (o.shotFrame || 0) / 14)) * Math.PI) * 8 * u : 0;
+    ctx.beginPath();
+    ctx.moveTo(-11 * u, neckY + 4 * u); ctx.lineTo(11 * u, neckY + 4 * u);
+    ctx.lineTo(6 * u, neckY + 22 * u); ctx.lineTo(14 * u + tieSw, hipY - 24 * u);
+    ctx.lineTo(tieSw, hipY - 2 * u); ctx.lineTo(-14 * u + tieSw, hipY - 24 * u); ctx.lineTo(-6 * u, neckY + 22 * u);
+    ctx.closePath();
+    fillStroke('#0B0E14', 2.6 * u);
+
+    // Arms & tailored sleeves with white cuff & hand
+    const sleeve = (pts, handAng = 0) => {
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#1B2230'; ctx.lineWidth = 26 * u;
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+      ctx.stroke();
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 4.5 * u; ctx.stroke();
+      const [hx, hy] = pts[pts.length - 1];
+      const [px, py] = pts[pts.length - 2];
+      const aC = Math.atan2(hy - py, hx - px);
+      ctx.save(); ctx.translate(hx, hy); ctx.rotate(aC);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-10 * u, -10 * u, 12 * u, 20 * u);
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 3 * u; ctx.strokeRect(-10 * u, -10 * u, 12 * u, 20 * u);
+      ctx.beginPath(); ctx.ellipse(11 * u, 0, 14 * u, 8.5 * u, handAng, 0, TAU);
+      fillStroke('#F8F8F6', 3.6 * u); ctx.restore();
+    };
+    if (pose === 'arms_crossed') {
+      sleeve([[-82 * u, sy + 18 * u], [-94 * u, sy + 94 * u], [32 * u, sy + 102 * u]], 0.1);
+      sleeve([[82 * u, sy + 18 * u], [94 * u, sy + 88 * u], [-30 * u, sy + 96 * u]], -0.1);
+    } else if (pose === 'tie_tug') {
+      const lift = Math.sin(Math.min(1, Math.max(0, (o.shotFrame || 0) / 18)) * Math.PI) * 14 * u;
+      sleeve([[-82 * u, sy + 18 * u], [-92 * u, sy + 96 * u], [-62 * u, hipY + 8 * u]], 0.2);
+      sleeve([[82 * u, sy + 18 * u], [88 * u, sy + 64 * u], [18 * u, sy + 32 * u - lift]], -0.4);
+    } else if (pose === 'lean_in') {
+      sleeve([[-82 * u, sy + 18 * u], [-98 * u, sy + 86 * u], [-28 * u, sy + 116 * u]], 0.1);
+      sleeve([[82 * u, sy + 18 * u], [108 * u, sy + 76 * u], [36 * u, sy + 114 * u]], -0.1);
+    } else if (pose === 'shoulder_shrug') {
+      const sh = Math.sin(t * 3.5) * 4 * u;
+      sleeve([[-84 * u, sy + 12 * u], [-110 * u, sy + 74 * u], [-134 * u, sy + 44 * u + sh]], -0.35);
+      sleeve([[84 * u, sy + 12 * u], [110 * u, sy + 74 * u], [134 * u, sy + 44 * u - sh]], 0.35);
+    } else if (pose === 'walk_off') {
+      sleeve([[-80 * u, sy + 18 * u], [-86 * u, sy + 92 * u], [-66 * u - stride * 0.5, hipY + 6 * u]], 0.15);
+      sleeve([[80 * u, sy + 18 * u], [88 * u, sy + 88 * u], [66 * u + stride * 0.5, hipY + 4 * u]], -0.15);
+    } else {
+      sleeve([[-82 * u, sy + 18 * u], [-94 * u, sy + 88 * u], [-58 * u, hipY - 10 * u]], 0.2);
+      sleeve([[82 * u, sy + 18 * u], [94 * u, sy + 96 * u], [64 * u, hipY + 12 * u]], -0.15);
+    }
+
+    // Engraved $100 head on tailored collar: crop from hip.png [115..325, 0..258] so eye/mouth landmarks align 1:1
+    const hu = h / 690;
+    const headBase = A.poses && A.poses.hip;
+    if (headBase) {
+      const pw = h * (headBase.width / headBase.height);
+      spriteW = pw;
+      ctx.drawImage(headBase, 115, 0, 210, 258, -pw / 2 + 115 * (pw / 440), -h, 210 * (pw / 440), 258 * hu);
+    } else if (A.man) {
+      ctx.drawImage(A.man, 0, 0, SP.headW, SP.headH, -hw / 2, -h, hw, hh);
+    } else {
+      ctx.fillStyle = P.bill; ctx.fillRect(-hw / 2, -h, hw, hh);
+    }
+    if (emotion && emotion !== 'neutral') {
+      const billCfg = getCharacter('bill');
+      const anchor = (billCfg && billCfg.face_anchor) || DEFAULT_FACE_ANCHOR;
+      drawEmotion(ctx, emotion, anchor, fnum, seed, { w: spriteW, h, shotFrame, snap: !!o.snapEmotion });
+    }
+    ctx.restore();
   } else {
     // All code-drawn poses share the exact same (0,0) spine axis, proportions, and stroke weight as stickman.png
     const neckY = -h + 242 * u, hipY = -h + 378 * u, footY = -8 * u;
@@ -306,10 +426,10 @@ export function man(o = {}) {
       ctx.fillStyle = P.bill; ctx.fillRect(-hw / 2, -h, hw, hh);
     }
   }
-  if (emotion && emotion !== 'neutral') {
+  if (!isHarveyPose && emotion && emotion !== 'neutral') {
     const billCfg = getCharacter('bill');
     const anchor = (billCfg && ((billCfg.pose_anchors && billCfg.pose_anchors[pose]) || billCfg.face_anchor)) || DEFAULT_FACE_ANCHOR;
-    drawEmotion(ctx, emotion, anchor, fnum, seed, { w: spriteW, h });
+    drawEmotion(ctx, emotion, anchor, fnum, seed, { w: spriteW, h, shotFrame, snap: !!o.snapEmotion });
   }
   if (tellP > 0) {
     // T6 tie-straighten quirk: cartoon hand tug + crisp comic ticks over Bill's tie knot (y=-0.56*h)
@@ -964,7 +1084,7 @@ export function notepad(x, y, s = 1, o = {}) {
   }
   ctx.beginPath(); ctx.roundRect(-148, -170, 296, 50, [0, 0, 0, 0]);
   ctx.fillStyle = P.green; ctx.fill();
-  text(label || 'GOAL', 0, -144, 36, '#FFFFFF', 'label');
+  text(label || 'NOTES', 0, -144, 36, '#FFFFFF', 'label');
   const lineY = [-90, -44, 2, 48, 94, 140];
   ink(5);
   for (let i = 0; i < lineY.length; i++) {
@@ -1363,9 +1483,18 @@ export function bags(x, y, s = 1, o = {}) {
 }
 
 export function slashTag(x, y, s = 1, o = {}) {
-  // Black Friday crossed-out price tag — fake original price slashed to "50% OFF"
-  const { a = 1, rot = -0.08, t = 0, label = '50% OFF' } = o;
+  // Dynamic crossed-out price tag: pass "OLD|NEW" in label (e.g. "$300|$120"), or "50% OFF"
+  const { a = 1, rot = -0.08, t = 0, label = '' } = o;
   at(x, y, s, rot, a);
+  let oldTxt = '$600', newTxt = '50% OFF';
+  if (label && label.includes('|')) {
+    const parts = label.split('|');
+    oldTxt = parts[0].trim() || 'WAS';
+    newTxt = parts[1].trim() || 'NOW';
+  } else if (label) {
+    oldTxt = 'PRICE';
+    newTxt = label.trim();
+  }
   // hanging string + tag body
   ctx.beginPath(); ctx.moveTo(-132, 0); ctx.bezierCurveTo(-205, -55, -240, -35, -260, -110); ink(6); ctx.stroke();
   ctx.beginPath();
@@ -1374,15 +1503,15 @@ export function slashTag(x, y, s = 1, o = {}) {
   fillStroke(P.kraft, 10);
   // eyelet hole
   ctx.beginPath(); ctx.arc(-125, 0, 16, 0, TAU); ctx.fillStyle = P.paper; ctx.fill(); ink(7); ctx.stroke();
-  // top inflated fake price "$600" + bold red slash across it
-  text('$600', 26, -56, 72, P.ink, 'label');
+  // top inflated price + bold red slash across it
+  text(oldTxt, 26, -56, oldTxt.length > 5 ? 54 : 72, P.ink, 'label');
   const slashP = clamp(t * 3.5, 0.35, 1);
   ctx.strokeStyle = P.red; ctx.lineWidth = 14; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(-66, -24); ctx.lineTo(lerp(-66, 120, slashP), lerp(-24, -88, slashP)); ctx.stroke();
-  // bottom red discount badge "50% OFF"
+  // bottom red discount/price badge
   ctx.beginPath(); ctx.roundRect(-80, 14, 240, 88, 14);
   ctx.fillStyle = P.red; ctx.fill(); ink(7); ctx.stroke();
-  text(label || '50% OFF', 40, 60, 48, P.white, 'label');
+  text(newTxt, 40, 60, newTxt.length > 6 ? 42 : 52, P.white, 'label');
   end();
 }
 
@@ -1630,6 +1759,186 @@ export function bakeryHaul(x, y, s = 1, o = {}) {
   end();
 }
 
+export function ticket(x, y, s = 1, o = {}) {
+  const { a = 1, rot = -0.08, t = 0, label = '$200' } = o;
+  at(x, y, s, rot + Math.sin(t * 2.5) * 0.03, a);
+  ctx.beginPath(); ctx.roundRect(-145, -72, 290, 144, 14); fillStroke(P.kraft, 9);
+  for (const sx of [-145, 145]) {
+    ctx.beginPath(); ctx.arc(sx, 0, 22, 0, TAU); ctx.fillStyle = P.paper; ctx.fill(); ink(7); ctx.stroke();
+  }
+  ctx.setLineDash([10, 10]); ctx.strokeStyle = P.ink; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(54, -64); ctx.lineTo(54, 64); ctx.stroke(); ctx.setLineDash([]);
+  text('ADMIT ONE', -44, -28, 22, P.ink, 'label');
+  text(label || '$200', -44, 24, 52, P.red, 'display');
+  text('NO REFUND', 98, 0, 16, P.ink, 'label');
+  end();
+}
+
+export function theaterSeat(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  at(x, y, s, rot, a);
+  const w = Math.sin(t * 3) * 3;
+  ctx.beginPath(); ctx.roundRect(-92, -118 + w, 184, 134, 24); fillStroke(P.red, 9);
+  ctx.beginPath(); ctx.roundRect(-72, -98 + w, 144, 88, 14); fillStroke(P.redDark, 5);
+  ctx.beginPath(); ctx.roundRect(-104, 14, 208, 48, 16); fillStroke(P.red, 9);
+  for (const ax of [-122, 92]) {
+    ctx.beginPath(); ctx.roundRect(ax, -16, 30, 88, 10); fillStroke(P.ink, 7);
+  }
+  ctx.beginPath(); ctx.roundRect(-64, 62, 26, 52, 6); fillStroke(P.ink, 7);
+  ctx.beginPath(); ctx.roundRect(38, 62, 26, 52, 6); fillStroke(P.ink, 7);
+  end();
+}
+
+export function jacket(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  at(x, y, s, rot + Math.sin(t * 2.4) * 0.03, a);
+  // Hanger hook + jacket body + lapels + pockets
+  ink(8); ctx.beginPath(); ctx.arc(0, -118, 18, Math.PI, 0); ctx.lineTo(18, -96); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-88, -76); ctx.lineTo(0, -104); ctx.lineTo(88, -76); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-78, -76); ctx.lineTo(-124, 52); ctx.lineTo(-86, 62); ctx.lineTo(-68, -14);
+  ctx.lineTo(-68, 118); ctx.lineTo(68, 118); ctx.lineTo(68, -14); ctx.lineTo(86, 62);
+  ctx.lineTo(124, 52); ctx.lineTo(78, -76); ctx.closePath();
+  fillStroke(P.teal, 9);
+  ctx.beginPath(); ctx.moveTo(-28, -76); ctx.lineTo(0, -14); ctx.lineTo(28, -76); ctx.closePath(); fillStroke(P.paper, 6);
+  ctx.beginPath(); ctx.roundRect(-52, 42, 34, 40, 6); fillStroke(P.tealLight, 5);
+  ctx.beginPath(); ctx.roundRect(18, 42, 34, 40, 6); fillStroke(P.tealLight, 5);
+  end();
+}
+
+export function twoEnvelopes(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  at(x, y, s, rot, a);
+  const b = Math.sin(t * 3.5) * 4;
+  // Left envelope (+$50 green/kraft)
+  ctx.save(); ctx.translate(-74, -8 + b); ctx.rotate(-0.08);
+  ctx.beginPath(); ctx.roundRect(-72, -52, 144, 104, 12); fillStroke(P.kraftLight, 8);
+  ink(6); ctx.beginPath(); ctx.moveTo(-68, -46); ctx.lineTo(0, 8); ctx.lineTo(68, -46); ctx.stroke();
+  text('+$50', 0, 26, 28, P.green, 'label');
+  ctx.restore();
+  // Right envelope (-$50 red)
+  ctx.save(); ctx.translate(74, 12 - b); ctx.rotate(0.08);
+  ctx.beginPath(); ctx.roundRect(-72, -52, 144, 104, 12); fillStroke(P.paper, 8);
+  ink(6); ctx.beginPath(); ctx.moveTo(-68, -46); ctx.lineTo(0, 8); ctx.lineTo(68, -46); ctx.stroke();
+  text('-$50', 0, 26, 28, P.red, 'label');
+  ctx.restore();
+  end();
+}
+
+export function holePocket(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  at(x, y, s, rot, a);
+  const drop = (t * 28) % 28;
+  // Denim/suit pocket with torn bottom gap
+  ctx.beginPath();
+  ctx.moveTo(-92, -104); ctx.lineTo(92, -104); ctx.lineTo(84, 16);
+  ctx.lineTo(24, 34); ctx.lineTo(6, 12); ctx.lineTo(-18, 36); ctx.lineTo(-84, 16); ctx.closePath();
+  fillStroke(P.teal, 9);
+  ctx.setLineDash([8, 8]); ctx.strokeStyle = P.paper; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(-76, -86); ctx.lineTo(76, -86); ctx.stroke(); ctx.setLineDash([]);
+  // Falling $50 bill escaping through hole
+  ctx.save(); ctx.translate(8, 64 + drop); ctx.rotate(0.16);
+  ctx.beginPath(); ctx.roundRect(-58, -30, 116, 60, 8); fillStroke(P.bill, 7);
+  text('$50', 0, 2, 30, P.greenDeep, 'display');
+  ctx.restore();
+  end();
+}
+
+export function cardReader(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0, label = 'TAP' } = o;
+  at(x, y, s, rot, a);
+  ctx.beginPath(); ctx.roundRect(-84, -124, 168, 248, 22); fillStroke(P.ink, 9);
+  ctx.beginPath(); ctx.roundRect(-62, -100, 124, 88, 12); fillStroke(P.tealLight, 6);
+  text(label || 'TAP', 0, -56, 34, P.ink, 'display');
+  // Contactless tap waves
+  const wave = Math.sin(t * 5) * 0.15 + 0.85;
+  ink(5);
+  for (const r of [14, 26, 38]) {
+    ctx.beginPath(); ctx.arc(78, -96, r * wave, -0.8, 0.8); ctx.stroke();
+  }
+  // Keypad grid
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 3; col++) {
+      ctx.beginPath(); ctx.roundRect(-48 + col * 36, 8 + row * 32, 24, 20, 4);
+      ctx.fillStyle = row === 2 && col === 2 ? P.green : P.paper; ctx.fill();
+    }
+  }
+  end();
+}
+
+export function twoBills(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  at(x, y, s, rot, a);
+  const w = Math.sin(t * 3) * 3;
+  // Earned $100 bill (top-left, crisp)
+  ctx.save(); ctx.translate(-24, -46 + w); ctx.rotate(-0.08);
+  ctx.beginPath(); ctx.roundRect(-124, -52, 248, 104, 10); fillStroke(P.bill, 8);
+  text('$100', -44, -4, 34, P.greenDeep, 'display');
+  text('EARNED', 58, 0, 20, P.ink, 'label');
+  ctx.restore();
+  // Found $100 bill (bottom-right, kraft accent)
+  ctx.save(); ctx.translate(28, 52 - w); ctx.rotate(0.08);
+  ctx.beginPath(); ctx.roundRect(-124, -52, 248, 104, 10); fillStroke(P.kraftLight, 8);
+  text('$100', -44, -4, 34, P.red, 'display');
+  text('FOUND', 58, 0, 20, P.ink, 'label');
+  ctx.restore();
+  end();
+}
+
+export function chippedMug(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0, label = '$12' } = o;
+  at(x, y, s, rot, a);
+  const st = Math.sin(t * 4) * 5;
+  // Handle on right with visible chip gap
+  ink(9); ctx.beginPath(); ctx.arc(84, -8, 42, -1.3, 1.3); ctx.stroke();
+  ctx.fillStyle = P.paper; ctx.beginPath(); ctx.arc(118, 8, 14, 0, TAU); ctx.fill();
+  // Mug body
+  ctx.beginPath(); ctx.roundRect(-84, -76, 168, 168, [12, 12, 34, 34]); fillStroke(P.kraftLight, 9);
+  // Zigzag crack on mug
+  ink(5); ctx.beginPath(); ctx.moveTo(28, -56); ctx.lineTo(14, -26); ctx.lineTo(34, -4); ctx.lineTo(18, 22); ctx.stroke();
+  // Steam curls
+  ctx.beginPath(); ctx.moveTo(-26, -92); ctx.quadraticCurveTo(-36 + st, -114, -22, -132); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(20, -92); ctx.quadraticCurveTo(30 + st, -114, 16, -132); ctx.stroke();
+  // Price badge
+  ctx.beginPath(); ctx.roundRect(-52, -14, 104, 52, 10); fillStroke(P.red, 6);
+  text(label || '$12', 0, 14, 32, P.paper, 'display');
+  end();
+}
+
+export function sneakers(x, y, s = 1, o = {}) {
+  const { a = 1, rot = -0.05, t = 0, label = '$90' } = o;
+  at(x, y, s, rot + Math.sin(t * 3.5) * 0.03, a);
+  // Crisp high-top sneaker silhouette + rubber sole + SALE tag
+  ctx.beginPath();
+  ctx.moveTo(-124, 48); ctx.lineTo(-104, -56); ctx.lineTo(-28, -72);
+  ctx.lineTo(28, -14); ctx.lineTo(118, 8); ctx.lineTo(128, 48); ctx.closePath();
+  fillStroke(P.red, 9);
+  ctx.beginPath(); ctx.roundRect(-128, 48, 260, 34, 12); fillStroke(P.paper, 8);
+  ink(6);
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath(); ctx.moveTo(-20 + i * 16, -34 + i * 12); ctx.lineTo(6 + i * 16, -42 + i * 12); ctx.stroke();
+  }
+  ctx.save(); ctx.translate(78, -68); ctx.rotate(0.16);
+  ctx.beginPath(); ctx.roundRect(-48, -24, 96, 48, 10); fillStroke(P.kraft, 6);
+  text(label || '$90', 0, 2, 28, P.ink, 'label');
+  ctx.restore();
+  end();
+}
+
+export function savingsJar(x, y, s = 1, o = {}) {
+  const { a = 1, rot = 0, t = 0 } = o;
+  at(x, y, s, rot, a);
+  const pulse = Math.sin(t * 3) * 3;
+  // Clear glass jar + kraft screw lid + coins settled low
+  ctx.beginPath(); ctx.roundRect(-84, -68, 168, 184, 28); fillStroke(P.paper, 9);
+  ctx.beginPath(); ctx.roundRect(-62, -104, 124, 38, 10); fillStroke(P.kraftDark, 8);
+  for (const [cx, cy] of [[-38, 82], [0, 84], [38, 80], [-18, 58], [22, 60]]) {
+    ctx.beginPath(); ctx.arc(cx, cy, 18, 0, TAU); fillStroke(P.kraft, 5);
+  }
+  text('SAVE', 0, -4 + pulse * 0.4, 34, P.green, 'display');
+  end();
+}
+
 // ─────────── prop dispatcher: the director only ever calls K.prop(id, {...}) ───────────
 // FULL PROP LIST — add new props here AND in director.js LEX + SIZE + style.lock.json:
 // timer clock tag cart wallet phone alert calendar brain heart box coin bill meter
@@ -1710,6 +2019,16 @@ export function prop(id, o = {}) {
     case 'cookie': cookie(x, y, s, { a, rot, t, label: label || '' }); break;
     case 'bakery': bakery(x, y, s, { a, rot, t }); break;
     case 'bakery_haul': bakeryHaul(x, y, s, { a, rot, t }); break;
+    case 'ticket': ticket(x, y, s, { a, rot, t, label: label || '$200' }); break;
+    case 'theater_seat': theaterSeat(x, y, s, { a, rot, t }); break;
+    case 'jacket': jacket(x, y, s, { a, rot, t }); break;
+    case 'two_envelopes': twoEnvelopes(x, y, s, { a, rot, t }); break;
+    case 'hole_pocket': holePocket(x, y, s, { a, rot, t }); break;
+    case 'card_reader': cardReader(x, y, s, { a, rot, t, label: label || 'TAP' }); break;
+    case 'two_bills': twoBills(x, y, s, { a, rot, t }); break;
+    case 'chipped_mug': chippedMug(x, y, s, { a, rot, t, label: label || '$12' }); break;
+    case 'sneakers': sneakers(x, y, s, { a, rot, t, label: label || '$90' }); break;
+    case 'savings_jar': savingsJar(x, y, s, { a, rot, t }); break;
     default: coin(x, y, s, rot, a); break;
   }
   ctx.restore();
@@ -1723,4 +2042,345 @@ export function badge(x, y, s = 1, rot = -0.05, a = 1) {
   ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-w / 2 - 14, -h / 2 - 14, w + 28, h + 28);
   ctx.drawImage(A.logo, -w / 2, -h / 2, w, h); end();
   tape(x - 150 * s, y - h / 2 * s - 6, 130 * s, -0.5 + rot, P.kraftLight, '', 30, a * 0.9); tape(x + 150 * s, y - h / 2 * s - 6, 130 * s, 0.5 + rot, P.kraftLight, '', 30, a * 0.9);
+}
+
+// ═══════════ ENGINE v2 (Harvey-Bill Visual Staging, Macro Face, Props & Hand Acting) ═══════════
+
+export function drawFaceMacro(o = {}) {
+  const { x = 540, y = 1280, s = 1.0, emotion = 'smirk_crooked', pose = 'lean_in', frame = 0, shotFrame = 0, seed = 11, t = 0, a = 1, snapEmotion = false } = o;
+  // Head spans ~785*s px vertically inside upper-middle frame; suit shoulders anchor cleanly below chin
+  const macroH = 2100 * s;
+  const hu = macroH / 690;
+  const headBase = A.poses && A.poses.hip;
+  const pw = headBase ? macroH * (headBase.width / headBase.height) : macroH * (440 / 690);
+  const fnum = o.frame !== undefined ? o.frame : Math.round(t * 30);
+  const emMot = emotionMotion(emotion, fnum, seed, shotFrame);
+  const breath = 1 + 0.004 * Math.sin(t * 2.1);
+
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.translate(x + emMot.dx, y + emMot.dy);
+  ctx.rotate((emMot.rot || 0) * 0.5);
+  ctx.scale(breath * (emMot.scale || 1), breath * (emMot.scale || 1));
+
+  // Tailored suit collar & broad shoulders below chin (local sy=-255*s .. bottom=+95*s)
+  const sy = -255 * s;
+  ctx.save();
+  ctx.shadowColor = 'rgba(14, 24, 56, 0.25)';
+  ctx.shadowBlur = 26;
+  ctx.shadowOffsetY = 12;
+  ctx.beginPath();
+  ctx.moveTo(-540, 110 * s);
+  ctx.lineTo(-420 * s, sy + 72 * s);
+  ctx.quadraticCurveTo(-235 * s, sy - 10 * s, -95 * s, sy);
+  ctx.lineTo(95 * s, sy);
+  ctx.quadraticCurveTo(235 * s, sy - 10 * s, 420 * s, sy + 72 * s);
+  ctx.lineTo(540, 110 * s);
+  ctx.closePath();
+  fillStroke('#1B2230', 7);
+
+  // Crisp white collar V + notched black lapels + silk power tie
+  ctx.shadowColor = 'transparent';
+  ctx.beginPath();
+  ctx.moveTo(-78 * s, sy);
+  ctx.lineTo(78 * s, sy);
+  ctx.lineTo(0, sy + 245 * s);
+  ctx.closePath();
+  fillStroke('#FFFFFF', 5);
+
+  ctx.fillStyle = '#0F141E';
+  ctx.beginPath();
+  ctx.moveTo(-82 * s, sy); ctx.lineTo(-148 * s, sy + 76 * s); ctx.lineTo(-108 * s, sy + 98 * s); ctx.lineTo(-136 * s, sy + 128 * s); ctx.lineTo(0, sy + 250 * s); ctx.closePath(); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(82 * s, sy); ctx.lineTo(148 * s, sy + 76 * s); ctx.lineTo(108 * s, sy + 98 * s); ctx.lineTo(136 * s, sy + 128 * s); ctx.lineTo(0, sy + 250 * s); ctx.closePath(); ctx.fill();
+
+  // White folded pocket square on left lapel chest
+  ctx.beginPath();
+  ctx.moveTo(190 * s, sy + 150 * s); ctx.lineTo(275 * s, sy + 136 * s); ctx.lineTo(265 * s, sy + 178 * s); ctx.lineTo(182 * s, sy + 184 * s); ctx.closePath();
+  fillStroke('#F2F2F0', 4.5);
+
+  const tieLift = pose === 'tie_tug' ? Math.sin(Math.min(1, shotFrame / 20) * Math.PI) * 14 * s : 0;
+  ctx.beginPath();
+  ctx.moveTo(-24 * s, sy + 12 * s); ctx.lineTo(24 * s, sy + 12 * s);
+  ctx.lineTo(14 * s, sy + 54 * s); ctx.lineTo(36 * s, sy + 245 * s);
+  ctx.lineTo(-36 * s, sy + 245 * s); ctx.lineTo(-14 * s, sy + 54 * s);
+  ctx.closePath();
+  fillStroke('#0A0D12', 4.5);
+
+  if (pose === 'tie_tug') {
+    const enterH = eo(seg(shotFrame / 30, 0.04, 0.40));
+    ctx.save();
+    ctx.translate(lerp(240 * s, 14 * s, enterH), lerp(sy + 210 * s, sy + 28 * s - tieLift, enterH));
+    ctx.rotate(-0.22);
+    ctx.fillStyle = '#1B2230'; ctx.fillRect(14 * s, -22 * s, 260 * s, 56 * s);
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 6; ctx.strokeRect(14 * s, -22 * s, 260 * s, 56 * s);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, -24 * s, 24 * s, 60 * s); ctx.strokeRect(0, -24 * s, 24 * s, 60 * s);
+    ctx.beginPath(); ctx.ellipse(-20 * s, 6 * s, 34 * s, 22 * s, 0.1, 0, TAU);
+    fillStroke('#F8F8F6', 5.5);
+    ctx.restore();
+  }
+  ctx.restore();
+
+  // Translate sprite origin so chin (-macroH + 252*hu) sits flush on collar sy (-255*s)
+  const headOriginShift = sy - (-macroH + 252 * hu);
+  ctx.translate(0, headOriginShift);
+
+  // Sharp engraved $100 head at macro resolution (crop from hip.png [115..325, 0..258])
+  ctx.save();
+  ctx.shadowColor = 'rgba(14, 24, 56, 0.24)';
+  ctx.shadowBlur = 24;
+  ctx.shadowOffsetX = 10;
+  ctx.shadowOffsetY = 14;
+  if (headBase) {
+    ctx.drawImage(headBase, 115, 0, 210, 258, -pw / 2 + 115 * (pw / 440), -macroH, 210 * (pw / 440), 258 * hu);
+  } else if (A.man) {
+    ctx.drawImage(A.man, 0, 0, SP.headW, SP.headH, -310 * s, -macroH, 620 * s, 915 * s);
+  }
+  ctx.restore();
+
+  if (emotion && emotion !== 'neutral') {
+    const billCfg = getCharacter('bill');
+    const anchor = (billCfg && billCfg.face_anchor) || DEFAULT_FACE_ANCHOR;
+    drawEmotion(ctx, emotion, anchor, fnum, seed, { w: pw, h: macroH, shotFrame, snap: snapEmotion });
+  }
+  ctx.restore();
+}
+
+export function harveyScene(scene = 'desk', lt = 0, d = 1.8, opts = {}) {
+  ctx.save();
+  if (scene === 'desk') {
+    // Rich visible executive environment: wall wainscot + banker lamp glow + mahogany desk & dark leather blotter
+    ctx.fillStyle = '#E8E2D5'; ctx.fillRect(-120, -120, W + 240, 1140);
+    ctx.strokeStyle = 'rgba(17,17,17,0.16)'; ctx.lineWidth = 4;
+    ctx.strokeRect(80, 140, 920, 740);
+    const lg = ctx.createRadialGradient(220, 280, 20, 220, 340, 560);
+    lg.addColorStop(0, 'rgba(235, 200, 120, 0.36)');
+    lg.addColorStop(1, 'rgba(235, 200, 120, 0)');
+    ctx.fillStyle = lg; ctx.fillRect(-60, 0, W + 120, 1120);
+    // Desk lamp silhouette upper-left
+    ctx.fillStyle = P.greenDeep;
+    ctx.beginPath(); ctx.moveTo(90, 260); ctx.lineTo(290, 260); ctx.lineTo(250, 190); ctx.lineTo(130, 190); ctx.closePath();
+    fillStroke(P.green, 6);
+    ink(10); ctx.beginPath(); ctx.moveTo(190, 260); ctx.lineTo(190, 420); ctx.stroke();
+
+    // Executive oak desk top across mid-lower canvas (stops above captions)
+    ctx.fillStyle = '#C79347'; ctx.fillRect(-120, 980, W + 240, 340);
+    ctx.fillStyle = '#9D6D29'; ctx.fillRect(-120, 980, W + 240, 16);
+    ink(7); ctx.beginPath(); ctx.moveTo(-120, 980); ctx.lineTo(W + 120, 980); ctx.stroke();
+    // Dark navy leather desk blotter mat
+    ctx.fillStyle = '#192130';
+    ctx.beginPath(); ctx.roundRect(100, 1020, 880, 235, 16); fillStroke('#1C2536', 6);
+  } else if (scene === 'phone_screen') {
+    // High-contrast desk surface under crisp matte slate mobile screen
+    ctx.fillStyle = '#EAE4D8'; ctx.fillRect(-120, -120, W + 240, H + 240);
+    ctx.fillStyle = 'rgba(17,17,17,0.10)';
+    for (let gx = 60; gx < W; gx += 180) ctx.fillRect(gx, 0, 2, H);
+    ctx.save();
+    ctx.shadowColor = 'rgba(14, 24, 56, 0.32)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 18;
+    ctx.beginPath(); ctx.roundRect(175, 165, 730, 1105, 58);
+    fillStroke('#181E2B', 10);
+    ctx.restore();
+    // Bright high-contrast display glass
+    ctx.beginPath(); ctx.roundRect(202, 200, 676, 1035, 42);
+    fillStroke('#FFFFFF', 5);
+    // Dynamic island pill
+    ctx.fillStyle = '#111111';
+    ctx.beginPath(); ctx.roundRect(450, 224, 180, 36, 18); ctx.fill();
+  } else if (scene === 'split') {
+    // Two distinct vertical/subtle opposing panels
+    ctx.fillStyle = '#F5F2EA'; ctx.fillRect(-80, -80, 620, H + 160);
+    ctx.fillStyle = '#DFE4EA'; ctx.fillRect(540, -80, 620, H + 160);
+    ctx.fillStyle = P.ink; ctx.fillRect(533, -80, 14, H + 160);
+  } else if (scene === 'checkout') {
+    ctx.fillStyle = '#EBE6DA'; ctx.fillRect(-120, -120, W + 240, H + 240);
+    ctx.strokeStyle = 'rgba(17,17,17,0.12)'; ctx.lineWidth = 3;
+    ctx.strokeRect(70, 130, 940, 1160);
+  } else {
+    // Macro editorial paper + subtle crisp studio vignette edge
+    const rg = ctx.createRadialGradient(540, 680, 260, 540, 680, 920);
+    rg.addColorStop(0, 'rgba(255,255,255,0)');
+    rg.addColorStop(1, 'rgba(27,34,48,0.14)');
+    ctx.fillStyle = rg; ctx.fillRect(-80, -80, W + 160, H + 160);
+  }
+  ctx.restore();
+}
+
+export function harveyProp(kind, o = {}) {
+  const { x = 540, y = 720, s = 1, lt = 0, highlightWord = '', strike = false, circleWord = 0, label = '' } = o;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.shadowColor = 'rgba(14, 24, 56, 0.24)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 12;
+
+  if (kind === 'trial_card') {
+    ctx.beginPath(); ctx.roundRect(-270, -180, 540, 360, 22);
+    fillStroke('#FFFFFF', 8);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = P.kraft; ctx.beginPath(); ctx.roundRect(-270, -180, 540, 88, [22, 22, 0, 0]); ctx.fill();
+    ink(7); ctx.beginPath(); ctx.moveTo(-270, -92); ctx.lineTo(270, -92); ctx.stroke();
+    text('7-DAY FREE TRIAL', 0, -135, 34, P.ink, 'label');
+    text('START TODAY · $0 DUE', 0, -24, 34, P.ink, 'display');
+    ctx.fillStyle = 'rgba(17,17,17,0.12)'; ctx.fillRect(-220, 18, 440, 3);
+    text('No risk. Just a BET you forget.', 0, 62, 25, P.ink, 'label');
+    text('Auto-renews at $14.99/mo on Day 7', 0, 114, 22, '#555555', 'label');
+    if (circleWord > 0) {
+      ctx.save(); ctx.strokeStyle = P.red; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.ellipse(50, 60, 52, 26, -0.06, -Math.PI * 0.9, -Math.PI * 0.9 + TAU * Math.min(1, circleWord));
+      ctx.stroke(); ctx.restore();
+    }
+  } else if (kind === 'phone_reminder') {
+    // Crisp iOS/Android style reminder notification banner inside phone screen
+    const fly = o.flyX || 0;
+    ctx.save(); ctx.translate(fly, 0); ctx.rotate((fly / 900) * 0.28);
+    ctx.beginPath(); ctx.roundRect(-290, -108, 580, 216, 28);
+    fillStroke('#F8F7F3', 7);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = o.urgent ? P.red : P.teal;
+    ctx.beginPath(); ctx.roundRect(-256, -72, 74, 74, 18); ctx.fill(); ink(4); ctx.stroke();
+    text('!', -219, -35, 44, '#FFFFFF', 'display');
+    text('REMINDER · 6:00 PM', -160, -54, 24, '#666666', 'label', 'left');
+    text('CANCEL TRIAL', -160, -8, 38, P.ink, 'display', 'left');
+    ctx.beginPath(); ctx.roundRect(-160, 34, 390, 44, 12);
+    fillStroke(o.tapped ? P.kraftLight : '#FFFFFF', 4);
+    text(o.tapped ? 'DISMISSED ✓' : 'Swipe or Mark Done', 35, 56, 22, P.ink, 'label');
+    ctx.restore();
+  } else if (kind === 'calendar_split') {
+    // Day 1 (clean calm) vs Day 7 (buried)
+    ctx.beginPath(); ctx.roundRect(-195, -230, 390, 460, 20);
+    fillStroke('#FFFFFF', 8);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = o.day7 ? P.red : P.teal;
+    ctx.beginPath(); ctx.roundRect(-195, -230, 390, 96, [20, 20, 0, 0]); ctx.fill();
+    text(o.day7 ? 'DAY 7' : 'DAY 1', 0, -182, 42, '#FFFFFF', 'display');
+    if (o.day7) {
+      const blocks = ['9AM CLIENT CALL', '11AM URGENT', '2PM FLIGHT', '6PM OVERRUN'];
+      const visN = Math.min(blocks.length, Math.floor(Math.max(1, (o.dropProgress ?? 1) * blocks.length + 0.5)));
+      for (let k = 0; k < visN; k++) {
+        const by = -90 + k * 78;
+        ctx.beginPath(); ctx.roundRect(-165, by, 330, 62, 12);
+        fillStroke(k === visN - 1 ? P.redLight : P.kraftLight, 4);
+        text(blocks[k], 0, by + 31, 24, P.ink, 'label');
+      }
+    } else {
+      ctx.beginPath(); ctx.roundRect(-150, -65, 300, 90, 14); fillStroke('#E9F4EF', 4);
+      text('I WILL CANCEL', 0, -32, 24, P.greenDeep, 'label');
+      text('DAY 6 · FOR SURE', 0, 4, 22, P.teal, 'label');
+      ctx.strokeStyle = P.teal; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-40, 90); ctx.lineTo(-10, 120); ctx.lineTo(50, 55); ctx.stroke();
+    }
+  } else if (kind === 'ledger') {
+    ctx.beginPath(); ctx.roundRect(-280, -185, 560, 370, 18);
+    fillStroke('#222B3C', 8);
+    ctx.shadowColor = 'transparent';
+    ctx.beginPath(); ctx.roundRect(-252, -162, 504, 324, 10); fillStroke('#FAF7EE', 5);
+    text('IGNORED REMINDERS', 0, -112, 32, P.redDark, 'display');
+    ink(3);
+    for (let r = 0; r < 4; r++) {
+      const ry = -50 + r * 54;
+      ctx.beginPath(); ctx.moveTo(-210, ry); ctx.lineTo(210, ry); ctx.stroke();
+    }
+    text('Day 6 Alarm  —  Snoozed', -195, -72, 23, P.ink, 'label', 'left');
+    text('6:00 PM Alert —  Swiped', -195, -18, 23, P.ink, 'label', 'left');
+    text('Card Charge   —  $14.99', -195, 36, 23, P.red, 'label', 'left');
+    text('Month 2..12   —  ACTIVE', -195, 90, 23, P.redDark, 'display', 'left');
+  } else if (kind === 'stamp_stack') {
+    const count = Math.min(12, Math.max(1, Math.floor(1 + (o.stampCount ?? lt * 7))));
+    for (let k = 0; k < count; k++) {
+      const sy = -420 + k * 76;
+      const sx = ((k % 3) - 1) * 32;
+      const ang = ((k % 2 === 0 ? -1 : 1) * 0.05);
+      ctx.save(); ctx.translate(sx, sy); ctx.rotate(ang);
+      ctx.beginPath(); ctx.roundRect(-220, -32, 440, 64, 10);
+      fillStroke(k >= 9 ? P.red : '#FAF7EE', 5);
+      text('$14.99 / MO', 0, 2, 34, k >= 9 ? '#FFFFFF' : P.ink, 'display');
+      ctx.restore();
+    }
+  } else if (kind === 'receipt_year') {
+    // Crisp itemized receipt showing hidden annual cost
+    ctx.beginPath();
+    ctx.moveTo(-235, -270); ctx.lineTo(235, -270); ctx.lineTo(235, 250);
+    for (let wx = 235; wx > -235; wx -= 30) { ctx.lineTo(wx - 15, 276); ctx.lineTo(wx - 30, 250); }
+    ctx.closePath();
+    fillStroke('#FFFFFF', 7);
+    ctx.shadowColor = 'transparent';
+    text('STATEMENT SUMMARY', 0, -210, 28, P.ink, 'display');
+    ctx.fillStyle = 'rgba(17,17,17,0.14)'; ctx.fillRect(-195, -172, 390, 3);
+    text('7-Day "Free" Trial', -190, -125, 26, '#555555', 'label', 'left');
+    text('$0.00', 190, -125, 26, '#555555', 'label', 'right');
+    if (strike) {
+      ctx.strokeStyle = P.red; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(-200, -125); ctx.lineTo(200, -125); ctx.stroke();
+    }
+    text('12 Auto-Renewals', -195, -45, 22, P.ink, 'label', 'left');
+    text('$14.99 × 12', 195, -45, 24, P.ink, 'label', 'right');
+    ctx.fillStyle = P.ink; ctx.fillRect(-195, 16, 390, 5);
+    text('ACTUAL COST', -190, 74, 28, P.redDark, 'display', 'left');
+    text('$179.88 / YR', 0, 162, 54, P.red, 'display');
+  }
+  ctx.restore();
+}
+
+export function handAction(action = 'slide', o = {}) {
+  const { x = 540, y = 760, s = 1, p = 0.5, rot = -0.25 } = o;
+  if (!action || action === 'none') return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.scale(s, s);
+  ctx.shadowColor = 'rgba(14, 24, 56, 0.26)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 10;
+
+  const drawSleeveHand = (withPen = false, withStamp = false) => {
+    // Dark suit sleeve + white shirt cuff + tailored hand entering from right-bottom
+    ctx.fillStyle = '#1B2230';
+    ctx.beginPath(); ctx.roundRect(10, -34, 380, 68, 12); ctx.fill();
+    ink(6); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(-18, -36, 34, 72); ctx.strokeRect(-18, -36, 34, 72);
+    ctx.beginPath(); ctx.ellipse(-52, 0, 44, 28, 0.08, 0, TAU);
+    fillStroke('#FAF9F5', 5.5);
+    // Crisp pointing/acting fingers
+    ctx.beginPath(); ctx.roundRect(-114, -14, 64, 22, 11);
+    fillStroke('#FAF9F5', 5);
+    if (withPen) {
+      ctx.save(); ctx.translate(-108, -6); ctx.rotate(-0.65);
+      ctx.beginPath(); ctx.roundRect(-60, -9, 96, 18, 5); fillStroke('#111111', 4);
+      ctx.fillStyle = P.red; ctx.beginPath(); ctx.moveTo(-60, -6); ctx.lineTo(-82, 0); ctx.lineTo(-60, 6); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    if (withStamp) {
+      ctx.save(); ctx.translate(-92, -32);
+      ctx.beginPath(); ctx.roundRect(-24, -46, 48, 56, 14); fillStroke(P.kraftDark, 5);
+      ctx.beginPath(); ctx.roundRect(-78, 8, 156, 32, 6); fillStroke(P.red, 5);
+      ctx.restore();
+    }
+  };
+
+  if (action === 'tap') {
+    const press = Math.sin(Math.min(1, p * 2.2) * Math.PI);
+    ctx.translate(0, press * 24);
+    drawSleeveHand(false, false);
+    if (p > 0.25 && p < 0.75) {
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = P.red; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(-114, -4, lerp(18, 72, (p - 0.25) / 0.5), 0, TAU); ctx.stroke();
+    }
+  } else if (action === 'circle') {
+    const ang = p * TAU;
+    ctx.translate(Math.cos(ang) * 44, Math.sin(ang) * 22);
+    drawSleeveHand(true, false);
+  } else if (action === 'stamp' || action === 'slam') {
+    const drop = eo(seg(p, 0, 0.45));
+    ctx.translate(0, lerp(-180, 0, drop));
+    drawSleeveHand(false, action === 'stamp');
+  } else if (action === 'flick') {
+    const sw = eo(seg(p, 0.1, 0.7));
+    ctx.translate(lerp(-40, 260, sw), lerp(30, -90, sw));
+    drawSleeveHand(false, false);
+  } else {
+    // slide / cross_out
+    const mv = eo(seg(p, 0, 0.65));
+    ctx.translate(lerp(180, 0, mv), 0);
+    drawSleeveHand(action === 'cross_out', false);
+  }
+  ctx.restore();
 }

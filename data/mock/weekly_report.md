@@ -1,6 +1,6 @@
 # Pocket Rules Weekly Report (MOCK)
 
-> Generated: 2026-11-28T11:53:38.051225+05:30 IST (`2026-11-28T06:23:38.051225+00:00` UTC) | Schema v1.0
+> Generated: 2026-11-28T20:33:13.041687+05:30 IST (`2026-11-28T15:03:13.041687+00:00` UTC) | Schema v1.0
 > **NOTICE: n < 50 videos: directional only** (comparable n = 2, excluded too-new = 1)
 
 ## 1. Per-Episode Platform Summary

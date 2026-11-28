@@ -1,4 +1,4 @@
-﻿# Pocket Rules — T19 Batch Queue Runner
+# Pocket Rules — T19 Batch Queue Runner
 # Usage:
 #   .\run_queue.ps1
 #   .\run_queue.ps1 -ContinueOnFail

@@ -5,6 +5,27 @@ import { ctx, W, H, clamp, lerp, eo, eio } from './lib.js';
 
 export function evalCamera(sh, lt, d, t) {
   const p = clamp(lt / Math.max(0.1, d));
+  if (sh.v2Cam) {
+    const c = sh.v2Cam;
+    const mv = c.move || 'push_in';
+    const s0 = c.scale_from ?? 1.0;
+    const s1 = c.scale_to ?? s0;
+    let zoom = lerp(s0, s1, eio(p));
+    let camX = 0, camY = 0, rot = 0;
+    if (mv === 'handheld') {
+      camX = Math.sin(lt * 19.0 + (sh.seed || 0)) * 3.5;
+      camY = Math.cos(lt * 15.0 + (sh.seed || 0)) * 2.5;
+      rot = Math.sin(lt * 11.0) * 0.002;
+    } else if (mv === 'snap_cut') {
+      zoom = lerp(Math.max(1.06, s0 + 0.04), s1, eo(clamp(lt / 0.14)));
+    }
+    return {
+      camX: clamp(camX, -28, 28),
+      camY: clamp(camY, -18, 18),
+      zoom: clamp(zoom, 0.94, 1.22),
+      rot,
+    };
+  }
   const move = sh.camMove || 'drift';
 
   let zoom = 1.0;

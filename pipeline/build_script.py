@@ -218,6 +218,7 @@ def beats_to_lines(script: dict) -> dict:
         "music": "tension" if script.get("arc") in ("trap_exposed", "what_if") else "bed",
         "cta": var.get("outro_line") or "FOLLOW FOR THE NEXT RULE",
         **({"variation": var} if var else {}),
+        **({"story": script["story"]} if isinstance(script.get("story"), dict) else {}),
         "sources": [
             f"{script['source']['name']} — {script['source'].get('type', 'book').replace('_', ' ').title()}"
         ] if script.get("source", {}).get("name") else [],
@@ -233,6 +234,56 @@ def beats_to_lines(script: dict) -> dict:
         }
     }
     return out
+
+
+def sub_shots_to_lines(script: dict) -> dict:
+    """Convert Harvey-Bill v2 sub_shots[] script -> renderer-format script.json."""
+    sub_shots = script.get("sub_shots") or []
+    lines = []
+    for idx, sh in enumerate(sub_shots):
+        raw_line = (sh.get("line") or "").strip()
+        has_beat = bool(re.search(r"\[\s*beat\s*\]", raw_line, flags=re.I))
+        spoken = re.sub(r"\[\s*beat\s*\]", "", raw_line, flags=re.I).strip()
+        # Strip punctuation only inside clean caption generation; keep spoken text natural for TTS
+        # Respect per-shot explicit gap if set, otherwise [beat]=0.26s, normal=0.22s
+        default_gap = 0.26 if has_beat else 0.22
+        line_gap = 0.0 if idx == len(sub_shots) - 1 else float(sh.get("gap", default_gap))
+        caps = (sh.get("caps_override") or make_caps(spoken, prefer_danger=False))
+        lines.append({
+            "id": sh.get("id") or f"s{idx+1}",
+            "text": spoken,
+            "caps": caps,
+            "vis": ((sh.get("hand") or {}).get("prop") or "trial_card"),
+            "pose": ((sh.get("bill") or {}).get("pose") or "lean_in"),
+            "emotion": ((sh.get("bill") or {}).get("face") or "smirk_crooked"),
+            "speed": float(sh.get("speed", script.get("speed", 1.04))),
+            "gap": line_gap,
+        })
+
+    return {
+        "director_version": 2,
+        "title": script.get("title", "Untitled"),
+        "hook_title": script.get("opening_screen_hook") or script.get("hook_title") or "",
+        "opening_screen_hook": script.get("opening_screen_hook") or "",
+        "duration_tier": script.get("duration_tier", "A"),
+        "axes": script.get("axes") or {},
+        "hero_prop": script.get("hero_prop") or "",
+        "voice": script.get("voice", "en-US-AndrewNeural"),
+        "speed": float(script.get("speed", 1.04)),
+        "lead": float(script.get("lead", 0.02)),
+        "outro": float(script.get("outro", 0.06)),
+        "gap": 0.08,
+        "loop": True,
+        "music": script.get("music", "tension"),
+        "sub_shots": sub_shots,
+        "lines": lines,
+        "_gate_meta": {
+            "arc": (script.get("axes") or {}).get("structure", "paradox"),
+            "setting": ((sub_shots[0].get("setting") or {}).get("scene") if sub_shots else "desk"),
+            "hook_formula": (script.get("axes") or {}).get("hook_formula", "verdict"),
+            "description": script.get("description", {}),
+        },
+    }
 
 
 def validate_renderer_format(script: dict) -> list:
@@ -261,11 +312,19 @@ def main():
 
         raw = json.loads(src.read_text(encoding="utf-8"))
 
-        if "beats" not in raw:
-            print(f"ERROR: {src} has no 'beats' key — is it a gate-format script?")
+        if raw.get("director_version") == 2 or "sub_shots" in raw:
+            from pathlib import Path as _P
+            import subprocess as _sp
+            lint_res = _sp.run([sys.executable, str(PIPE / "gate" / "harvey_lint.py"), str(src)])
+            if lint_res.returncode != 0:
+                print(f"ERROR: {src.name} failed harvey_lint.py (exit {lint_res.returncode})")
+                return lint_res.returncode
+            out = sub_shots_to_lines(raw)
+        elif "beats" not in raw:
+            print(f"ERROR: {src} has no 'beats' or 'sub_shots' key — is it a gate-format script?")
             return 1
-
-        out = beats_to_lines(raw)
+        else:
+            out = beats_to_lines(raw)
         SCRIPT_OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"✓ Converted {src.name} → script.json")
         print(f"  Title : {out['title']}")
