@@ -35,6 +35,9 @@ with open("script.json", "r", encoding="utf-8") as f:
 # Kokoro voices: af_heart, af_bella, af_sarah, am_adam, am_michael, bf_emma, bm_george
 VOICE_MAP = {
     "en-US-AndrewNeural": "am_adam",      # male US, closest to Andrew
+    "en-US-AvaNeural": "af_heart",        # female US conversation partner for Penny
+    "en-US-EmmaNeural": "af_bella",
+    "en-US-JennyNeural": "af_heart",
     "am_michael": "am_michael",
     "am_adam": "am_adam",
     "af_heart": "af_heart",
@@ -46,6 +49,25 @@ VOICE_MAP = {
 
 voice_key = script.get("voice", "en-US-AndrewNeural")
 voice = VOICE_MAP.get(voice_key, "am_adam")
+penny_dialogue_on = False
+speaker_kvoices = {"bill": voice}
+if os.path.exists("data/characters.json"):
+    try:
+        with open("data/characters.json", "r", encoding="utf-8") as cf:
+            _chars = json.load(cf).get("characters", {})
+        penny_dialogue_on = bool(_chars.get("penny", {}).get("dialogue_enabled", False))
+        _bv = _chars.get("bill", {}).get("voice_kokoro") or _chars.get("bill", {}).get("voice")
+        if _bv:
+            speaker_kvoices["bill"] = VOICE_MAP.get(_bv, _bv)
+        if penny_dialogue_on:
+            _pv = _chars.get("penny", {}).get("voice_kokoro") or _chars.get("penny", {}).get("voice")
+            if _pv:
+                speaker_kvoices["penny"] = VOICE_MAP.get(_pv, _pv)
+    except Exception:
+        pass
+if penny_dialogue_on and isinstance(script.get("speaker_voices"), dict):
+    for _k, _v in script["speaker_voices"].items():
+        speaker_kvoices[_k] = VOICE_MAP.get(_v, _v)
 speed = float(script.get("speed", 0.98))
 lead = float(script.get("lead", 0.16))
 outro = float(script.get("outro", 0.16))
@@ -73,10 +95,13 @@ for i, item in enumerate(script["lines"]):
     text = item["text"]
     line_speed = float(item.get("speed", speed))
     line_gap = float(item.get("gap", gap))
-    print(f"  Line {i} (speed={line_speed:.2f}): {text[:60]}...")
+    line_speaker = (item.get("speaker") or "bill").strip().lower()
+    raw_lv = item.get("voice")
+    line_voice = VOICE_MAP.get(raw_lv, raw_lv) if raw_lv else speaker_kvoices.get(line_speaker, voice)
+    print(f"  Line {i} ({line_speaker}:{line_voice}, speed={line_speed:.2f}): {text[:60]}...")
 
     # Generate audio with Kokoro
-    samples, sr = kokoro.create(text, voice=voice, speed=line_speed)
+    samples, sr = kokoro.create(text, voice=line_voice, speed=line_speed)
 
     # Trim dead leading/trailing silence Kokoro adds so loop & line pacing stay tight
     peak_raw = float(np.max(np.abs(samples))) if len(samples) else 0.0

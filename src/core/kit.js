@@ -495,6 +495,14 @@ export function penny(o = {}) {
   } else if (img) {
     const pw = pennyH * (img.width / img.height);
     ctx.drawImage(img, -pw / 2, -pennyH, pw, pennyH);
+    if (o.speaking) {
+      // Animated talking mouth overlay while Penny speaks a line in T8B dialogue
+      const cy = -pennyH + 232 * u;
+      const openH = (5 + Math.abs(Math.sin(t * 17)) * 16) * u;
+      ctx.beginPath(); ctx.ellipse(0, cy + 58 * u, 21 * u, openH, 0, 0, TAU);
+      ctx.fillStyle = P.ink; ctx.fill();
+      ctx.lineWidth = Math.max(1.5, 4 * u); ctx.strokeStyle = P.paper; ctx.stroke();
+    }
   } else {
     drawFallbackBody(false, false);
   }

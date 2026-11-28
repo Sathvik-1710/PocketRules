@@ -879,3 +879,32 @@ Status: **COMPLETE (T8A polish + custom bakery props + check_props relevance gua
     - `tools\qa_check.py renders\t8a_penny_test.mp4`: `QA PASS | 31.92s 1080x1920 | black_frames=0 | mean=-17.2dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0`
     - Contact sheet: `review\t8a_penny_test_sheet.jpg`
 
+---
+
+### 2026-11-28 — T8B PENNY DIALOGUE COMPLETE (TWO-VOICE AUDIO + SPEAKING ANIMATION + CLEAR BEAT-6 PROP)
+
+Status: **COMPLETE (T8B dual-speaker dialogue; zero diff on single-speaker scripts)** | Baseline commit: `f0898d0` (`pre-T8B`)
+
+#### Changes & Verification
+- **Voices & Character Spec (`data\characters.json`):**
+  - Enabled Penny dialogue (`"no_dialogue": false`, `"voice": "en-US-AvaNeural"`, `"voice_kokoro": "af_heart"`, `"max_lines_per_video": 4`), keeping Bill (`"en-US-AndrewNeural"` / `"am_adam"`) untouched.
+- **Per-Line Speaker TTS (`manual_run\build_timing_v2.py`, `manual_run\build_timing_kokoro.py`):**
+  - Added per-line `speaker` (`bill` | `penny`) and `speaker_voices` resolution for both `edge-tts` and Kokoro offline fallback.
+- **Gate & Builder (`pipeline\gate\script_gate.py`, `pipeline\build_script.py`):**
+  - Validated `speaker` (`bill`/`penny`), unknown `penny_pose`, and max `4` Penny speaking lines per Short (`max_lines_per_video`); forwarded `speaker`, `speaker_voices`, and auto `penny_pose="question"` when `speaker=="penny"`.
+- **Dual-Speaker Visuals (`src\core\kit.js`, `src\core\director.js`, `pipeline\gate\queue\t8b_dialogue_test.json`):**
+  - Added speaking mouth animation + cadence bounce in `kit.js` `penny(o)` when `speaking=true`.
+  - Updated `director.js` so Penny renders only on beats with `penny_pose` or `speaker === 'penny'`, leans forward (`s=0.96`) with talking mouth when speaking while Bill listens (`s*0.94`), and verified beat-6 `cart + redX` clarity.
+- **Exact Verification Output:**
+  - Syntax & `py_compile` (`kit.js`, `director.js`, `build_timing_v2.py`, `build_timing_kokoro.py`, `script_gate.py`, `build_script.py`): exit `0`
+  - `script_gate.py`: `t8b_dialogue_test.json` `PASS` (`HOOK HEURISTIC: 5/5`, `91 words, ~34s`); negative tests rejected `speaker='bob'` (`exit 1`) and `>4` Penny lines (`exit 1`)
+  - Old-script regression (`review\t8b_old_script_sheet.jpg` vs `review\t15_after_sheet.jpg`): `OLD_SCRIPT_PIXEL_DIFF=0.0000`
+  - End-to-end TWO-VOICE Short render (`renders\t8b_dialogue_test.mp4`, synthesized via Kokoro `am_adam` + `af_heart` after `edge-tts` DNS failure; original `script.json` & `renders\the_24_option_trap.mp4` untouched):
+    - `STOPFRAME PASS: 0 black/blank/over-bright/wall-occlusion anomalies.`
+    - `OK  30.07s  h264 1080x1920 yuv420p 30/1  audio aac  mean -16.6 dB  max -1 dB`
+    - `tools\qa_check.py renders\t8b_dialogue_test.mp4`: `QA PASS | 30.07s 1080x1920 | black_frames=0 | mean=-16.6dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0`
+    - Contact sheet: `review\t8b_dialogue_test_sheet.jpg`
+
+Changed only: data\characters.json, manual_run\build_timing_v2.py, manual_run\build_timing_kokoro.py, pipeline\gate\script_gate.py, pipeline\build_script.py, src\core\kit.js, src\core\director.js, pipeline\gate\queue\t8b_dialogue_test.json, review\t8b_*, renders\t8b_dialogue_test.mp4, SYNC.md
+Not touched: style.lock.json v1.3.0, Bill voice, caption Style B, script.json, renders\the_24_option_trap.mp4, T12, T17, T18
+

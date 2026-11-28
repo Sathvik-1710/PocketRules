@@ -17,6 +17,21 @@ with open("script.json", "r", encoding="utf-8") as f:
     script = json.load(f)
 
 voice = script.get("voice", "en-US-AndrewNeural")
+penny_dialogue_on = False
+speaker_voices = {"bill": voice}
+if os.path.exists("data/characters.json"):
+    try:
+        with open("data/characters.json", "r", encoding="utf-8") as cf:
+            _chars = json.load(cf).get("characters", {})
+        penny_dialogue_on = bool(_chars.get("penny", {}).get("dialogue_enabled", False))
+        if _chars.get("bill", {}).get("voice"):
+            speaker_voices["bill"] = _chars["bill"]["voice"]
+        if penny_dialogue_on and _chars.get("penny", {}).get("voice"):
+            speaker_voices["penny"] = _chars["penny"]["voice"]
+    except Exception:
+        pass
+if penny_dialogue_on and isinstance(script.get("speaker_voices"), dict):
+    speaker_voices.update(script["speaker_voices"])
 base_speed = float(script.get("speed", 0.98))
 lead = float(script.get("lead", 0.02))
 outro = float(script.get("outro", 0.02))
@@ -171,15 +186,16 @@ def parse_vtt_words(vtt_path):
             words.append({"w": tok, "s": cs + k * step, "e": cs + (k + 1) * step})
     return words
 
-def synth_line_with_retry(text, out_mp3, out_vtt, rate_str="-2%", max_attempts=5):
+def synth_line_with_retry(text, out_mp3, out_vtt, rate_str="-2%", max_attempts=5, line_voice=None):
     for p in (out_mp3, out_vtt):
         if os.path.exists(p):
             os.remove(p)
+    use_voice = line_voice or voice
     last_err = ""
     for attempt in range(1, max_attempts + 1):
         try:
             res = subprocess.run(
-                [sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={rate_str}", "--text", text, "--write-media", out_mp3, "--write-subtitles", out_vtt],
+                [sys.executable, "-m", "edge_tts", "--voice", use_voice, f"--rate={rate_str}", "--text", text, "--write-media", out_mp3, "--write-subtitles", out_vtt],
                 capture_output=True, text=True, timeout=25
             )
             if res.returncode == 0 and os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 0:
@@ -211,8 +227,11 @@ for i, item in enumerate(script["lines"]):
     rate_str = f"{rate_pct:+d}%"
     line_gap = float(item.get("gap", gap))
 
+    line_speaker = (item.get("speaker") or "bill").strip().lower()
+    line_voice = item.get("voice") or speaker_voices.get(line_speaker, voice)
+
     try:
-        synth_line_with_retry(item["text"], line_mp3, line_vtt, rate_str=rate_str)
+        synth_line_with_retry(item["text"], line_mp3, line_vtt, rate_str=rate_str, line_voice=line_voice)
     except RuntimeError as exc:
         print(f"ERROR on line {i}: {exc}")
         sys.exit(1)

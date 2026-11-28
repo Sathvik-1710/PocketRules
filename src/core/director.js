@@ -385,17 +385,20 @@ export function direct(script) {
           const isTell = !!p.line?.tell && kind !== 'outro' && !['resolution', 'punchline_loop', 'payoff', 'loop'].includes(p.line?.id || '');
           const tellProgress = isTell ? eo(seg(lt, 0.04, 0.22)) * (1 - eo(seg(lt, 0.90, 1.18))) : 0;
           const tellLabel = (K.getCharacter && K.getCharacter('bill')?.quirk?.tell_phrase) || 'Trust me';
-          const charOpts = { x: (o.x ?? hx) + slideX, y: 1230, s: (o.s ?? 0.9) * Math.min(1, 0.7 + 0.3 * enter), flip, pose: p.pose || 'hip', emotion: p.emotion || 'neutral', bob: hop + idleBob, t, frame, shotFrame: Math.round(lt * 30), seed, shake: shk, tellProgress, tellLabel, a: o.a ?? 1 };
+          const pennyDlgOn = !!(K.getCharacter && K.getCharacter('penny')?.dialogue_enabled);
+          const pennySpeaking = pennyDlgOn && p.line?.speaker === 'penny';
+          const charOpts = { x: (o.x ?? hx) + slideX, y: 1230, s: (o.s ?? 0.9) * (pennySpeaking ? 0.94 : 1) * Math.min(1, 0.7 + 0.3 * enter), flip, pose: p.pose || 'hip', emotion: p.emotion || 'neutral', bob: (pennySpeaking ? idleBob * 0.4 : hop + idleBob), t, frame, shotFrame: Math.round(lt * 30), seed, shake: shk, tellProgress, tellLabel, a: o.a ?? 1 };
           if (p.character === 'creddy') {
             const cp = ['neutral', 'glasses_slid', 'shock'].includes(p.pose) ? p.pose : (p.danger ? 'shock' : 'neutral');
             K.creddy({ ...charOpts, pose: cp });
           } else {
             K.man(charOpts);
           }
-          if (p.line?.penny_pose) {
+          if (p.line?.penny_pose || pennySpeaking) {
             const px = kind === 'center' ? (side === 'L' ? 890 : 180) : Math.max(170, Math.min(900, hx + (side === 'L' ? 185 : -185)));
             const pSpin = p.line.penny_spin && lt >= 0.35 ? Math.floor((lt - 0.35) * 30) : null;
-            K.penny({ x: px, y: 1230, s: 0.9, flip: side === 'R', pose: p.line.penny_pose, t, frame, spinFrame: pSpin, seed });
+            const pBob = pennySpeaking ? Math.abs(Math.sin(lt * 13)) * -7 : 0;
+            K.penny({ x: px, y: 1230, s: pennySpeaking ? 0.96 : 0.9, flip: side === 'R', pose: p.line.penny_pose || 'question', bob: pBob, speaking: pennySpeaking, t, frame, spinFrame: pSpin, seed });
           }
         };
         const kind = p.kind;

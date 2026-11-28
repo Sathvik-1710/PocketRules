@@ -141,12 +141,22 @@ def _run_check(script, history):
         if script.get(key) not in E[key]:
             errs.append(f"{key} must be one of {E[key]}")
 
-    # beat tags (1 prop per beat + non-repeating pose) and T6/T7 guards
+    # beat tags (1 prop per beat + non-repeating pose) and T6/T7/T8B guards
     CREDDY_POSES = ("neutral", "glasses_slid", "shock")
+    PENNY_POSES = ("neutral", "worried", "question", "arms_cross", "relieved")
+    penny_dialogue_on = False
+    chars_path = HERE.parent.parent / "data" / "characters.json"
+    if chars_path.exists():
+        try:
+            _cp = json.loads(chars_path.read_text(encoding="utf-8")).get("characters", {}).get("penny", {})
+            penny_dialogue_on = bool(_cp.get("dialogue_enabled", False))
+        except Exception:
+            penny_dialogue_on = False
     prev_pose = None
     tell_beats = []
     guest_chars = set()
     creddy_used = False
+    penny_lines = 0
     for b in beats:
         ch = (b.get("character") or "bill").strip().lower()
         if ch not in ("bill", "creddy"):
@@ -155,6 +165,16 @@ def _run_check(script, history):
             guest_chars.add(ch)
             if ch == "creddy":
                 creddy_used = True
+        spk = (b.get("speaker") or "bill").strip().lower()
+        if spk not in ("bill", "penny"):
+            errs.append(f"beat '{b['id']}' unsupported speaker '{spk}' (allowed: bill, penny)")
+        elif spk == "penny":
+            if not penny_dialogue_on:
+                errs.append(f"beat '{b['id']}' speaker='penny' blocked: Penny dialogue is OFF by default (set characters.json penny.dialogue_enabled=true after Rosh confirms APPROVED T8B + second voice)")
+            penny_lines += 1
+        ppose = b.get("penny_pose")
+        if ppose is not None and ppose not in PENNY_POSES:
+            errs.append(f"beat '{b['id']}' unknown penny_pose '{ppose}' (allowed: {list(PENNY_POSES)})")
         pose = b.get("pose")
         valid_poses = CREDDY_POSES if ch == "creddy" else LOCK["character"]["poses"]
         if pose not in valid_poses:
@@ -172,6 +192,8 @@ def _run_check(script, history):
         emo = b.get("emotion")
         if emo is not None and emo not in ("neutral", "shock", "smug", "sweat", "rage", "grief"):
             errs.append(f"beat '{b['id']}' unknown emotion '{emo}' (allowed: neutral, shock, smug, sweat, rage, grief)")
+    if penny_lines > 4:
+        errs.append(f"Penny speaker lines allowed max 4 per video (found {penny_lines})")
     if len(guest_chars) > 1:
         errs.append(f"max 1 guest character per video (found {sorted(guest_chars)})")
     if len(tell_beats) > 1:

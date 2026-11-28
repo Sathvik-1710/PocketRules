@@ -144,6 +144,14 @@ def beats_to_lines(script: dict) -> dict:
         "hook": "clock", "stakes": "wallet", "escalation": "alert", "payoff": "brain", "loop": "bulb",
     }
 
+    penny_dialogue_on = False
+    chars_path = ROOT / "data" / "characters.json"
+    if chars_path.exists():
+        try:
+            penny_dialogue_on = bool(json.loads(chars_path.read_text(encoding="utf-8")).get("characters", {}).get("penny", {}).get("dialogue_enabled", False))
+        except Exception:
+            penny_dialogue_on = False
+
     lines = []
     beats = script.get("beats", [])
     for idx, beat in enumerate(beats):
@@ -183,6 +191,10 @@ def beats_to_lines(script: dict) -> dict:
             line_obj["emotion"] = beat["emotion"]
         if beat.get("character"):
             line_obj["character"] = beat["character"]
+        if penny_dialogue_on and beat.get("speaker"):
+            line_obj["speaker"] = beat["speaker"]
+            if beat["speaker"] == "penny" and not beat.get("penny_pose"):
+                line_obj["penny_pose"] = "question"
         if beat.get("penny_pose"):
             line_obj["penny_pose"] = beat["penny_pose"]
         if beat.get("penny_spin"):
@@ -192,10 +204,12 @@ def beats_to_lines(script: dict) -> dict:
     # Build renderer script
     var = script.get("variation") or {}
     spd_delta = float((var.get("noise") or {}).get("voice_speed_delta", 0.0))
+    has_penny_spk = penny_dialogue_on and any(ln.get("speaker") == "penny" for ln in lines)
     out = {
         "title": script.get("title", "Untitled"),
         "hook_title": script.get("hook_title", "The trap nobody sees"),
         "voice": "en-US-AndrewNeural",
+        **({"speaker_voices": {"bill": "en-US-AndrewNeural", "penny": "en-US-AvaNeural"}} if has_penny_spk else {}),
         "speed": round(1.0 + spd_delta, 3),
         "lead": 0.02,
         "outro": 0.02,
