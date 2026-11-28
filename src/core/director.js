@@ -327,17 +327,28 @@ export function direct(script) {
     const panDir = side === 'L' ? 1 : -1;
     const camMove = p.kind === 'hook' ? 'hook' : (p.kind === 'slam' || p.kind === 'twist') ? 'shake' : i === 1 ? 'pull_out' : (i === 3 || i === 8) ? 'push_in' : 'drift';
     const setting = (script._gate_meta && script._gate_meta.setting) || 'office';
+    const pivotBeat = Math.floor(N * 0.5);
+    const headFakeBeat = (script.story && Number.isInteger(script.story.head_fake_beat))
+      ? script.story.head_fake_beat
+      : Math.max(pivotBeat, N - 3);
     return {
       id: 'S' + String(k - seed).padStart(2, '0'),
       at: st,
+      beatIdx: i,
+      totalBeats: N,
+      pivotBeat,
+      headFakeBeat,
+      seed,
       camMove,
       zoom: p.kind === 'hook' ? 0.06 : zBase,
       panX: p.kind === 'hook' ? 0 : panDir * (i % 2 === 0 ? 24 : -20),
       panY: p.kind === 'hook' ? 0 : (i % 2 === 0 ? -12 : 12),
       tilt: p.kind === 'twist' ? 0.012 : (i % 3 === 1 ? -0.008 : 0.006),
       note: `${p.kind}: ${pri.id}${p.neg ? ' !' + (p.neg.label || 'x') : ''}`,
-      drawBg(lt, d, t) {
+      drawPaper() {
         K.paper();
+      },
+      drawBg(lt, d, t) {
         K.settingBg(setting, t);
       },
       drawMid(lt, d, t) {
@@ -356,7 +367,10 @@ export function direct(script) {
           const slideX = isHook ? 0 : (flip ? 1 : -1) * 260 * (1 - eo(seg(lt, 0, 0.4)));
           const hop = Math.max(0, lt - tp) < 0.5 ? -Math.abs(Math.sin((lt - tp) * 9)) * 26 * Math.exp(-(lt - tp) * 5) * (lt > tp ? 1 : 0) : 0;
           const shk = (p.twist || (p.neg && p.neg.kind === 'stamp')) && lt > tn && lt < tn + 0.6 ? Math.sin(lt * 70) * 7 * (1 - (lt - tn) / 0.6) : 0;
-          K.man({ x: (o.x ?? hx) + slideX, y: 1230, s: (o.s ?? 0.9) * Math.min(1, 0.7 + 0.3 * enter), flip, pose: p.pose || 'hip', bob: hop + Math.sin(t * 3.1) * 4, t, shake: shk, a: o.a ?? 1 });
+          const frame = Math.round(t * 30);
+          const idlePhase = ((seed % 997) * 0.61803398875) * 6.28318530718;
+          const idleBob = Math.sin((frame / 30) * 3.1 + idlePhase) * 2.5;
+          K.man({ x: (o.x ?? hx) + slideX, y: 1230, s: (o.s ?? 0.9) * Math.min(1, 0.7 + 0.3 * enter), flip, pose: p.pose || 'hip', bob: hop + idleBob, t, frame, seed, shake: shk, a: o.a ?? 1 });
         };
         const kind = p.kind;
         const curveVal = lerp(0.15, 0.9, eio(seg(lt, tp, tp + 1.3)));

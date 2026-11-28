@@ -6,29 +6,75 @@ import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots } from './shots.js';
 import { loadBrand } from './core/brand.js';
 import { evalCamera, applyParallax } from './core/camera.js';
+import * as K from './core/kit.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
 const OP = (window.OP = { ready: false });
 
+function applyDepthGrade(warmKey, navyCool) {
+  if (warmKey > 0) {
+    const g = ctx.createRadialGradient(W * 0.22, H * 0.18, 40, W * 0.28, H * 0.28, H * 0.80);
+    g.addColorStop(0, `rgba(255, 214, 132, ${(0.15 * warmKey).toFixed(3)})`);
+    g.addColorStop(0.45, `rgba(255, 218, 148, ${(0.06 * warmKey).toFixed(3)})`);
+    g.addColorStop(1, 'rgba(255, 218, 148, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+  if (navyCool > 0) {
+    // Deep navy perimeter shadows from head-fake beat onward while keeping paper center bright
+    const g = ctx.createRadialGradient(W * 0.50, H * 0.45, W * 0.48, W * 0.50, H * 0.45, H * 0.78);
+    g.addColorStop(0, 'rgba(14, 24, 56, 0)');
+    g.addColorStop(0.65, `rgba(14, 24, 56, ${(0.05 * navyCool).toFixed(3)})`);
+    g.addColorStop(1, `rgba(14, 24, 56, ${(0.20 * navyCool).toFixed(3)})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+  // Subtle corner vignette only (paper center stays bright crisp #F2F2F0; never pure #000000)
+  const vig = ctx.createRadialGradient(W * 0.5, H * 0.46, W * 0.50, W * 0.5, H * 0.46, H * 0.78);
+  vig.addColorStop(0, 'rgba(16, 24, 52, 0)');
+  vig.addColorStop(1, 'rgba(16, 24, 52, 0.10)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+}
+
 function draw(t) {
   t = clamp(t, 0, T.dur - 1e-4);
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px'; ctx.filter = 'none';
+  ctx.fillStyle = '#F2F2F0'; ctx.fillRect(0, 0, W, H);
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
-  // 3-layer Parallax CameraRig (bg 0.25, shapes 0.60, hero 1.00, captions UI 0.00)
+  const idx = sh.beatIdx ?? i;
+  const pivot = sh.pivotBeat ?? Math.floor(S.length * 0.5);
+  const headFake = sh.headFakeBeat ?? Math.max(pivot, S.length - 3);
+  const warmKey = idx < pivot ? 1 : 0;
+  const navyCool = idx >= headFake ? 1 : (idx >= pivot ? 0.40 : 0);
+  K.setDepthState({ cool: navyCool });
+  // 4-layer Depth Stack: crisp paper 0.25 -> blurred setting backdrop 0.25 -> shadowed mid 0.60 -> crisp hero 1.00 -> captions 0.00
   const cam = evalCamera(sh, lt, d, t);
+  if (sh.drawPaper) {
+    ctx.save(); applyParallax(cam, 0.25); sh.drawPaper(); ctx.restore();
+  }
   if (sh.drawBg) {
-    ctx.save(); applyParallax(cam, 0.25); sh.drawBg(lt, d, t); ctx.restore();
+    ctx.save(); applyParallax(cam, 0.25); ctx.filter = sh.drawPaper ? 'blur(3.2px)' : 'blur(1.5px)'; sh.drawBg(lt, d, t); ctx.restore();
   }
   if (sh.drawMid) {
-    ctx.save(); applyParallax(cam, 0.60); sh.drawMid(lt, d, t); ctx.restore();
+    ctx.save();
+    applyParallax(cam, 0.60);
+    ctx.shadowColor = `rgba(14, 24, 56, ${(0.18 + navyCool * 0.16).toFixed(3)})`;
+    ctx.shadowBlur = 30;
+    ctx.shadowOffsetX = 9;
+    ctx.shadowOffsetY = 17;
+    sh.drawMid(lt, d, t);
+    ctx.restore();
   }
   ctx.save(); applyParallax(cam, 1.0);
   sh.draw(lt, d, t);
   ctx.restore();
+  K.setDepthState({ cool: 0 });
+  ctx.filter = 'none';
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
+  applyDepthGrade(warmKey, navyCool);
   if (i > 0 && lt < 0.12) { ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.55 * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   // No black fade-in at t=0 so Shorts loop seamlessly from last frame back to frame 0
   drawCaption(t);

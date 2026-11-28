@@ -6,8 +6,13 @@ import { ctx, W, H, clamp, lerp, seg, eo, eio, eob, rnd, TAU } from './lib.js';
 export const P = {
   paper: '#F2F2F0', grid: '#9AA0A6', ink: '#111111', kraft: '#D9A441', kraftDark: '#B8862F', kraftLight: '#EBC878',
   green: '#2F6B1E', teal: '#2E8B6A', tealLight: '#9ED3BC', red: '#C62828', greenDeep: '#0B4F2F', redDark: '#9E1B1B', redLight: '#E8837F',
-  white: '#FFFFFF', pink: '#E9A5A8', bill: '#A8C79A', shadow: 'rgba(17,17,17,0.14)',
+  white: '#FFFFFF', pink: '#E9A5A8', bill: '#A8C79A', shadow: 'rgba(16,26,54,0.18)', shadowNavy: 'rgba(16,26,54,0.24)',
 };
+
+let _depthState = { cool: 0 };
+export function setDepthState(o = {}) {
+  _depthState = { cool: Math.max(0, Math.min(1, Number(o.cool) || 0)) };
+}
 export const FONT = { display: '"Archivo Black", Inter, sans-serif', serif: '"DM Serif Display", Georgia, serif', label: 'Inter, sans-serif' };
 // kind: 'display' (Archivo Black: titles, stamps, banners) Â· 'label' (Inter Black: small labels, numbers, timers) Â· 'serif' (DM Serif: hook headline)
 const F = (size, kind = 'display') => (kind === 'label' ? `900 ${size}px ${FONT.label}` : kind === 'serif' ? `400 ${size}px ${FONT.serif}` : `400 ${size}px ${FONT.display}`);
@@ -163,11 +168,28 @@ const MAN_H = 850, SP = { w: 267, h: 635, cx: 80.5, headW: 162, headH: 239, hand
 export function man(o = {}) {
   const { x = 540, y = 1230, s = 1, flip = false, pose = 'hip', rot = 0, bob = 0, t = 0, shake = 0, a = 1, sway = 0.018 } = o;
   const h = MAN_H * s, u = h / SP.h, w = SP.w * u, hw = SP.headW * u, hh = SP.headH * u;
+  const seed = o.seed ?? 0;
+  const fnum = o.frame !== undefined ? o.frame : Math.round(t * 30);
+  const ft = fnum / 30;
+  const phase = ((seed % 997) * 0.61803398875) * TAU;
+  const breath = 1 + 0.01 * Math.sin((ft * TAU) / 2.5 + phase);
+  const shoulderBob = Math.sin((ft * TAU) / 1.25 + phase * 1.3) * 2.5;
+  const cool = o.cool ?? _depthState.cool;
   const jx = (rnd(Math.floor(t * 8) * 3.1) - 0.5) * 2.2, jy = (rnd(Math.floor(t * 8) * 5.7) - 0.5) * 2.2;   // hand-drawn "boil"
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + jx + shake, y + bob + jy);
-  ctx.fillStyle = P.shadow; ctx.beginPath(); ctx.ellipse(0, 8, hw * 0.48, 14 * Math.max(0.4, s), 0, 0, TAU); ctx.fill();
-  ctx.rotate(rot + Math.sin(t * 2.2) * sway); if (flip) ctx.scale(-1, 1);
-  ctx.shadowColor = 'rgba(17,17,17,0.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 10;
+  const shScale = Math.max(0.4, s);
+  ctx.fillStyle = `rgba(14, 24, 56, ${(0.15 + cool * 0.08).toFixed(3)})`;
+  ctx.beginPath(); ctx.ellipse(0, 9, hw * 0.68, 22 * shScale, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = `rgba(14, 24, 56, ${(0.28 + cool * 0.12).toFixed(3)})`;
+  ctx.beginPath(); ctx.ellipse(0, 8, hw * 0.48, 13 * shScale, 0, 0, TAU); ctx.fill();
+  ctx.translate(0, shoulderBob * 0.45);
+  ctx.rotate(rot + Math.sin(ft * 2.2 + phase * 0.25) * sway);
+  ctx.scale(1 + (breath - 1) * 0.45, breath);
+  if (flip) ctx.scale(-1, 1);
+  ctx.shadowColor = `rgba(14, 24, 56, ${(0.26 + cool * 0.16).toFixed(3)})`;
+  ctx.shadowBlur = 22 + cool * 6;
+  ctx.shadowOffsetX = 8 + cool * 3;
+  ctx.shadowOffsetY = 14 + cool * 4;
 
   const poseImg = A.poses && (A.poses[pose] || A.poses.hip);
   if (poseImg) {
@@ -1297,11 +1319,22 @@ export function focusPrism(x, y, s = 1, o = {}) {
 // bulb target notepad question trap key anchor chart compass eye axe chain bed wall laptop moon_coins trash_can speaker bags slash_tag
 export function prop(id, o = {}) {
   const { x = 540, y = 600, s = 1, a = 1, rot = 0, t = 0, label = '', v = 0.5, glow = 0, pulse = 0, strike = 0 } = o;
+  const cool = o.cool ?? _depthState.cool;
   ctx.save();
-  ctx.shadowColor = 'rgba(17,17,17,0.24)';
-  ctx.shadowBlur = 24;
-  ctx.shadowOffsetX = 10;
-  ctx.shadowOffsetY = 14;
+  if (s >= 0.7 && o.contactShadow !== false) {
+    const rx = 145 * s, ry = 20 * s, sy = y + 150 * s;
+    ctx.save();
+    ctx.globalAlpha *= a;
+    ctx.fillStyle = `rgba(14, 24, 56, ${(0.14 + cool * 0.07).toFixed(3)})`;
+    ctx.beginPath(); ctx.ellipse(x, sy, rx * 1.22, ry * 1.30, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = `rgba(14, 24, 56, ${(0.25 + cool * 0.11).toFixed(3)})`;
+    ctx.beginPath(); ctx.ellipse(x, sy, rx * 0.88, ry * 0.88, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  ctx.shadowColor = `rgba(14, 24, 56, ${(0.28 + cool * 0.14).toFixed(3)})`;
+  ctx.shadowBlur = 30 + cool * 6;
+  ctx.shadowOffsetX = 12 + cool * 3;
+  ctx.shadowOffsetY = 18 + cool * 4;
   switch (id) {
     case 'timer': timer(x, y, s, label || '00:59:59', { a, rot, pulse, cap: o.cap || 'TIME LEFT' }); break;
     case 'clock': clock(x, y, s, o.ang ?? t * 3, { a, rot }); break;

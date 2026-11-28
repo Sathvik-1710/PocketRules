@@ -684,3 +684,41 @@ Pre-task git commit: b5ea6b2 pre-T13
 
 Changed only: pipeline\analytics\weekly_report.py, pipeline\analytics\run_weekly.ps1, pipeline\analytics\tests\fixtures\analytics_latest_sample_t13.json, pipeline\analytics\tests\test_t13_report.py, data\mock\weekly_report.md, data\mock\learnings.json, data\mock\weekly_report_sample.md, data\mock\learnings_sample.json, SYNC.md
 Not touched: style.lock.json v1.3.0, pipeline\analytics\config\metrics.json, data\published.json, live data\analytics*, pipeline\gate\*, tools\*, src\core\*, voice, captions, renders
+
+---
+### CHANGE LOG: T15 DEPTH POLISH — 2026-11-28
+Pre-task git commit: da7cecd pre-T15
+Style Lock Check: Checked `pipeline\gate\style.lock.json` (v1.3.0) first — zero conflicts found (`paper #F2F2F0`, `ink #111111`, `kraft`, `red`, `green`, `deep_green` palette swatches, captions `style B`, voice, timing, 10-beat arc, and bright/crisp `end_frame` loop rule all preserved; shadows/vignette use low-opacity dark navy `rgba(...)`, never `#000000`).
+
+#### Changes Made
+- **1. Contact Shadows (`src\core\kit.js`):**
+  - Updated `P.shadow` (`rgba(16,26,54,0.18)`) and added `P.shadowNavy` (`rgba(16,26,54,0.24)`).
+  - `man()` draws a two-layer soft dark navy contact ellipse under Bill's feet (`0.15..0.40` alpha) and casts dark navy drop shadows (`rgba(14, 24, 56, 0.26..0.42)`).
+  - `prop()` draws a soft dark navy grounded contact ellipse under large props (`s >= 0.7`) and updates `ctx.shadowColor` to deep navy (`0.28..0.42`), modulated via `setDepthState({ cool })`.
+- **2. 4-Layer Depth Separation, Crisp Paper + Light Grade & Vignette (`src\core\director.js`, `src\main.js`):**
+  - `director.js` separates `drawPaper()` (`K.paper()` — signature crisp grid & texture kept unblurred) from `drawBg()` (`K.settingBg()` — blurred `3.2px` for depth separation) and exports `beatIdx`, `totalBeats`, `pivotBeat` (`5`), `headFakeBeat` (`7`), and `seed`.
+  - `main.js` composites: Layer 1 crisp paper (`0.25`) + blurred setting backdrop (`0.25`, `blur(3.2px)`), Layer 2 midground (`0.60`, soft navy drop shadow `shadowBlur=30, offsetY=17`), Layer 3 crisp hero & props (`1.00`), and Layer 4 untouched captions (`0.00`).
+  - `applyDepthGrade(warmKey, navyCool)` applies a sunlit warm upper-left key light before pivot (`beatIdx < 5`), transitions to deep navy outer shadow framing from `head_fake_beat` onward (`beatIdx >= 7`) plus subtle corner vignette (`rgba(16,24,52,0.10)` outer corners, transparent center so signature paper stays bright and crisp) BEFORE `drawCaption(t)`.
+- **3. Idle Life (`src\core\kit.js`, `src\core\director.js`):**
+  - Deterministic ~`1%` breathing scale (`2.5s` period around grounded feet) and tiny shoulder bob driven from `frame = Math.round(t * 30)` and episode `seed`.
+- **4. `tools\stopframe.py` + `run_episode.ps1`:**
+  - Created `tools\stopframe.py` capturing 3 snapshots per shot before full renders and flagging `BLACK`, `BLANK`, `OVER_BRIGHT`, and `CAMERA_IN_WALL`; includes `--selftest` (4 synthetic detectors). Wired before Step 6 Render in `run_episode.ps1`.
+
+#### Exact Test & Verification Output
+- Syntax checks (`node --check src\main.js`, `src\core\kit.js`, `src\core\director.js`; `py_compile tools\stopframe.py`): exit `0`
+- `tools\stopframe.py --selftest`: `STOPFRAME SELFTEST PASSED (4/4 detectors verified).` (exit `0`)
+- `tools\check_props.py`: `All props verified. Safe to render.` (exit `0`)
+- `pipeline\gate\script_gate.py pipeline\gate\queue\the_24_option_trap.json`: `PASS (108 words, ~40s)` (exit `0`)
+- `tools\stopframe.py`: `STOPFRAME CHECK: 10 shots x 3 = 30 frames | luma=189.5..213.5 | contrast=34.4..55.7 | flagged=0` -> `STOPFRAME PASS` (exit `0`)
+- ONE Test Short Rendered: `renders\t15_depth_test.mp4` (`1218 frames, with data/mix.wav, 115 s`)
+- `tools\qa_check.py renders\t15_depth_test.mp4`: `QA PASS | 40.6s 1080x1920 | black_frames=0 | mean=-16.4dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0` (exit `0`)
+
+#### Numbers Before vs After (`the_24_option_trap`, same timestamps)
+- `t=1.5s (S01 warm)`: luma `205.78 -> 202.24`, std `53.64 -> 51.02`, shadow_depth `88.12 -> 91.39`
+- `t=14.5s (S04 warm)`: luma `193.38 -> 190.36`, std `57.06 -> 54.68`, shadow_depth `96.83 -> 99.89`
+- `t=30.5s (S08 navy)`: luma `203.07 -> 194.35`, std `53.22 -> 53.19`, shadow_depth `68.04 -> 81.05`
+- `t=38.5s (S10 navy)`: luma `208.30 -> 198.38`, std `40.98 -> 42.55`, shadow_depth `55.19 -> 73.23`
+- Contact sheets: `review\t15_before_sheet.jpg`, `review\t15_after_sheet.jpg`, `review\t15_before_after_sheet.jpg`
+
+Changed only: src\core\kit.js, src\core\director.js, src\main.js, tools\stopframe.py, run_episode.ps1, review\t15_*, renders\t15_depth_test.mp4, SYNC.md
+Not touched: style.lock.json v1.3.0, props art/geometry, characters/poses, captions, voice, timing, T6, T9, T7, T8A, analytics

@@ -153,7 +153,12 @@ Write-Host $mx.Text
 Fail-IfBad "mix.py" $mx
 if (-not (Test-Path "data\mix.wav") -or (Get-Item "data\mix.wav").Length -lt 100000) { throw "data\mix.wav missing or empty" }
 
-# ---------- 6. RENDER to a temp file, validate, only then publish as out.mp4 ----------
+# ---------- 6. STOPFRAME PRE-FLIGHT + RENDER to a temp file, validate, only then publish ----------
+Write-Host "=== 5b. STOPFRAME CHECK (3 snapshots/shot) ===" -ForegroundColor Cyan
+$sf = Invoke-Native $VENV_PY @("tools\stopframe.py")
+Write-Host $sf.Text
+Fail-IfBad "tools\stopframe.py" $sf
+
 Write-Host "=== 6. RENDER ===" -ForegroundColor Cyan
 Remove-Item $PART_MP4 -ErrorAction SilentlyContinue
 $vargs = @("tools\capture.mjs", "video", $PART_MP4)
