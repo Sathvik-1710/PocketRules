@@ -21,3 +21,5 @@ __pycache__/
 *.bak
 *.bak2
 *.bak3
+state_backup/
+queue.lock
