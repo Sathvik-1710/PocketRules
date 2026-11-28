@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "generated_at_utc": "2026-11-28T06:00:00+00:00",
+  "generated_at_ist": "2026-11-28T11:30:00+05:30",
+  "comparable_episode_count": 5,
+  "episodes": {
+    "ep01_jam_trap": {
+      "title": "The 24-Option Choice Trap",
+      "format": "E",
+      "hook_type": "question",
+      "setting": "supermarket",
+      "pacing": "slow-then-fast",
+      "outro": "WATCH HOW THIS PLAYS OUT",
+      "posted_at_ist": "2026-11-18T23:11:00+05:30",
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "is_mock": true,
+          "metrics": { "views": 1800, "shares": 54, "averageViewPercentage": 61.5 },
+          "null_reason": null
+        },
+        "instagram": {
+          "is_mock": true,
+          "metrics": { "views": 4200, "shares": 84, "reels_skip_rate": 0.36 },
+          "null_reason": null
+        }
+      },
+      "retention": { "retention_1s": 0.94, "retention_3s": 0.84, "retention_end": 0.42, "biggest_drop_sec": 18.0, "biggest_drop_pct": -18.0, "hook_leak": false }
+    },
+    "ep02_cookie_reciprocity": {
+      "title": "The Free Cookie Trap",
+      "format": "D",
+      "hook_type": "shock fact",
+      "setting": "supermarket",
+      "pacing": "fast",
+      "outro": "FOLLOW FOR THE NEXT RULE",
+      "posted_at_ist": "2026-11-19T23:11:00+05:30",
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "is_mock": true,
+          "metrics": { "views": 1200, "shares": 18, "averageViewPercentage": 54.0 },
+          "null_reason": null
+        }
+      },
+      "retention": { "retention_1s": 0.90, "retention_3s": 0.78, "retention_end": 0.36, "biggest_drop_sec": 14.0, "biggest_drop_pct": -21.0, "hook_leak": false }
+    },
+    "ep03_viral_outlier": {
+      "title": "Why 99 Cents Tricks You",
+      "format": "E",
+      "hook_type": "question",
+      "setting": "office",
+      "pacing": "slow-then-fast",
+      "outro": "WATCH HOW THIS PLAYS OUT",
+      "posted_at_ist": "2026-11-20T23:11:00+05:30",
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "is_mock": true,
+          "metrics": { "views": 120000, "shares": 4800, "averageViewPercentage": 74.2 },
+          "null_reason": null
+        },
+        "instagram": {
+          "is_mock": true,
+          "metrics": { "views": 18500, "shares": 555, "reels_skip_rate": 0.28 },
+          "null_reason": null
+        }
+      },
+      "retention": { "retention_1s": 0.96, "retention_3s": 0.89, "retention_end": 0.51, "biggest_drop_sec": 22.0, "biggest_drop_pct": -11.0, "hook_leak": false }
+    },
+    "ep04_hook_leak_tie": {
+      "title": "The Anchoring Price Lie",
+      "format": "B",
+      "hook_type": "bold claim",
+      "setting": "office",
+      "pacing": "medium",
+      "outro": "SAVE THIS FOR LATER",
+      "posted_at_ist": "2026-11-21T23:11:00+05:30",
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "is_mock": true,
+          "metrics": { "views": 1200, "shares": 18, "averageViewPercentage": 41.0 },
+          "null_reason": null
+        }
+      },
+      "retention": { "retention_1s": 0.72, "retention_3s": 0.52, "retention_end": 0.21, "biggest_drop_sec": 3.0, "biggest_drop_pct": -28.0, "hook_leak": true }
+    },
+    "ep05_zero_views_edge": {
+      "title": "Zero View Safe Edge",
+      "format": "A",
+      "hook_type": "mini story",
+      "setting": "bank",
+      "pacing": "fast",
+      "outro": "FOLLOW FOR THE NEXT RULE",
+      "posted_at_ist": "2026-11-22T23:11:00+05:30",
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "is_mock": true,
+          "metrics": { "views": 0, "shares": 0, "averageViewPercentage": 0.0 },
+          "null_reason": null
+        }
+      }
+    },
+    "ep06_too_new": {
+      "title": "Just Posted (<48h)",
+      "format": "E",
+      "hook_type": "question",
+      "setting": "casino",
+      "pacing": "fast",
+      "outro": "WATCH HOW THIS PLAYS OUT",
+      "posted_at_ist": "2026-11-28T10:00:00+05:30",
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": { "is_mock": true, "metrics": null, "null_reason": "too_new" }
+      }
+    }
+  }
+}

@@ -32,7 +32,7 @@ if ($LASTEXITCODE -eq 2) { Write-Host "FATAL CONFIG ERROR in collect_meta.py"; e
 if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: collect_meta.py exited $LASTEXITCODE — continuing" }
 
 Write-Host ""
-Write-Host "--- Step 3: Merge + Retention + Report ---"
+Write-Host "--- Step 3: Merge + Retention + Summary ---"
 if ($mode -eq "--mock") {
     & $PY "$PSScriptRoot\merge.py" --mock --report
 } else {
@@ -42,9 +42,19 @@ if ($LASTEXITCODE -eq 2) { Write-Host "FATAL CONFIG ERROR in merge.py"; exit 2 }
 if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: merge.py exited $LASTEXITCODE" }
 
 Write-Host ""
+Write-Host "--- Step 4: T13 Weekly Report + Learnings ---"
 if ($mode -eq "--mock") {
-    Write-Host "=== Complete (MOCK ONLY). Files: data\mock\analytics.jsonl | data\mock\analytics_latest.json | data\mock\competitor_outliers.md ==="
+    & $PY "$PSScriptRoot\weekly_report.py" --mock
 } else {
-    Write-Host "=== Complete (LIVE). Files: data\analytics.jsonl | data\analytics_latest.json | data\competitor_outliers.md ==="
+    & $PY "$PSScriptRoot\weekly_report.py"
+}
+if ($LASTEXITCODE -eq 2) { Write-Host "FATAL CONFIG ERROR in weekly_report.py"; exit 2 }
+if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: weekly_report.py exited $LASTEXITCODE" }
+
+Write-Host ""
+if ($mode -eq "--mock") {
+    Write-Host "=== Complete (MOCK ONLY). Files: data\mock\analytics.jsonl | data\mock\analytics_latest.json | data\mock\competitor_outliers.md | data\mock\weekly_report.md | data\mock\learnings.json ==="
+} else {
+    Write-Host "=== Complete (LIVE). Files: data\analytics.jsonl | data\analytics_latest.json | data\competitor_outliers.md | data\weekly_report.md | data\learnings.json ==="
 }
 exit 0

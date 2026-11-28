@@ -661,3 +661,26 @@ Pre-task git commit: 0e2eb51 pre-STEP-C
 
 Changed only: pipeline\analytics\common.py, pipeline\analytics\config\metrics.json, pipeline\analytics\collect_youtube.py, pipeline\analytics\collect_meta.py, pipeline\analytics\merge.py, pipeline\analytics\run_weekly.ps1, pipeline\analytics\tests\test_t11_all.py, data\analytics.jsonl, data\analytics_latest.json, data\competitor_outliers.md, data\mock\*, SYNC.md
 Not touched: style.lock.json v1.3.0, data\published.json, pipeline\gate\*, tools\*, src\core\*, voice, captions, renders
+
+---
+### CHANGE LOG: T13 WEEKLY LOOP (REPORT ONLY, NO AUTO-CHANGES) — 2026-11-28
+Pre-task git commit: b5ea6b2 pre-T13
+
+#### Files Created / Updated
+- `pipeline\analytics\weekly_report.py` — plain Python, zero LLM/Claude calls; reads `analytics_latest.json` (or `data\mock\analytics_latest.json` in `--mock`) and outputs `weekly_report.md` + `learnings.json`.
+  - Includes `"n < 50 videos: directional only"` notice, per-episode platform table, `too_new` `<48h` exclusions, retention `(1s/3s/end/drop + HOOK LEAK)`, Top/Bottom 3 by shares/view and YouTube avg % viewed, variable breakdown table (`format`, `hook_type`, `setting`, `pacing`, `outro`) with `n`, `mean`, and `median`, competitor outliers summary, and candidate `learnings.json` proposals (`status="proposed"`, never auto-applied).
+- `pipeline\analytics\tests\fixtures\analytics_latest_sample_t13.json` — 6-episode fixture covering normal, missing-platform, viral outlier (`120000`), ties, `hook_leak`, division-by-zero (`views=0`), and `<48h` `too_new`.
+- `pipeline\analytics\tests\test_t13_report.py` — 10 unit/fixture tests covering zero data, 1 video, ties, outliers, div-by-zero, missing platform, `too_new`, directional banner, `learnings.json` schema, and live mock-ignoring guard.
+- `pipeline\analytics\run_weekly.ps1` — chained `Step 4: T13 Weekly Report + Learnings` after `merge.py` (writing strictly under `data\mock\` in `--mock` mode).
+
+#### Exact Verification Output
+- `py_compile` (`weekly_report.py`, `test_t13_report.py`): `py_compile_exit:0`
+- `pipeline\analytics\tests\test_t13_report.py`: `ALL 10 T13 WEEKLY REPORT TESTS PASSED.` (`t13_suite_exit:0`)
+- `weekly_report.py --mock --input ...analytics_latest_sample_t13.json`: `n=5 comparable, excluded too-new=1, proposals=6` (`sample_report_exit:0`)
+- `powershell -ExecutionPolicy Bypass -File pipeline\analytics\run_weekly.ps1` (`--mock`): `weekly_exit:0` -> wrote `data\mock\{analytics.jsonl, analytics_latest.json, competitor_outliers.md, weekly_report.md, learnings.json}`; live `data\` files untouched.
+- `pipeline\analytics\tests\test_t11_all.py`: `ALL 17 T11 FIXTURE TESTS PASSED.`
+- `tools\check_props.py`: `All props verified. Safe to render.`
+- `pipeline\gate\script_gate.py pipeline\gate\queue\the_24_option_trap.json`: `story: not provided | HOOK HEURISTIC: 4/5 | PASS (108 words, ~40s)`
+
+Changed only: pipeline\analytics\weekly_report.py, pipeline\analytics\run_weekly.ps1, pipeline\analytics\tests\fixtures\analytics_latest_sample_t13.json, pipeline\analytics\tests\test_t13_report.py, data\mock\weekly_report.md, data\mock\learnings.json, data\mock\weekly_report_sample.md, data\mock\learnings_sample.json, SYNC.md
+Not touched: style.lock.json v1.3.0, pipeline\analytics\config\metrics.json, data\published.json, live data\analytics*, pipeline\gate\*, tools\*, src\core\*, voice, captions, renders
