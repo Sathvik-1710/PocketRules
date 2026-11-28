@@ -1,4 +1,4 @@
-﻿# pipeline\analytics\run_weekly.ps1 — Pocket Rules weekly analytics chain
+# pipeline\analytics\run_weekly.ps1 — Pocket Rules weekly analytics chain
 # Safe to run any time; continues if any platform step fails; non-zero only on fatal config error.
 # Usage:
 #   .\pipeline\analytics\run_weekly.ps1           (default: --mock)

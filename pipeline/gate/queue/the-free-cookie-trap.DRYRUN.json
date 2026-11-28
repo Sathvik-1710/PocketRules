@@ -2,13 +2,13 @@
   "title": "The Free Cookie Trap",
   "hook_title": "Why free costs more",
   "source": {
-    "name": "The Richest Man in Babylon by George S. Clason",
+    "name": "Think and Grow Rich by Napoleon Hill",
     "type": "book",
-    "culture": "middle_eastern"
+    "culture": "modern_west"
   },
-  "arc": "debate",
-  "setting": "ancient_court",
-  "hook_formula": "conflict",
+  "arc": "myth_buster",
+  "setting": "bank",
+  "hook_formula": "question",
   "persona_line": "Classic. My own brain sent the bill.",
   "rule_line": "When someone gives first, your brain feels it owes them.",
   "beats": [
@@ -73,6 +73,12 @@
       "vis": "bulb"
     }
   ],
+  "story": {
+    "big_question": "How can one free cookie cost you twelve dollars?",
+    "stakes": "Every shopper risks spending far more than they planned the moment they accept a free gift.",
+    "head_fake": "Most people believe that a free gift means no obligation \u2014 that nothing is owed.",
+    "rehook": "Remembering what free really costs is the only defense against the reciprocity trap."
+  },
   "description": {
     "question": "What is the most expensive free thing you ever took?",
     "hashtags": [
@@ -81,22 +87,22 @@
       "#money",
       "#storytime"
     ],
-    "label": "Dramatized story based on The Richest Man in Babylon by George S. Clason."
+    "label": "Dramatized story based on Think and Grow Rich by Napoleon Hill."
   },
   "variation": {
     "format": "D",
     "format_desc": "Caught-in-act: show everyday moment -> freeze -> name the bias -> how it works",
-    "hook_type": "shock fact",
+    "hook_type": "mini story",
     "layout_set": 0,
     "pose_set": 0,
     "zoom_style": 0,
     "prop_zone": "opposite",
-    "pacing": "fast",
-    "outro_line": "WATCH HOW THIS PLAYS OUT",
+    "pacing": "medium",
+    "outro_line": "SAVE THIS FOR LATER",
     "noise": {
-      "voice_speed_delta": -0.026,
-      "cue_timing_delta": -0.002,
-      "prop_offset_px": 2
+      "voice_speed_delta": -0.001,
+      "cue_timing_delta": 0.032,
+      "prop_offset_px": 1
     }
   },
   "meta": {
