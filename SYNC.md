@@ -597,3 +597,37 @@ Rules followed: no code edits (only SYNC.md CHANGE LOG append), Python UTF-8 wri
 
 Changed only: SYNC.md (this Step A log entry)
 Not touched: all code files, budget.json, variation.py, script_gate.py, qa_check.py, analytics/*
+
+---
+### CHANGE LOG: PATCH BLOCK P v1 — STEP B (T14 PATCH, T16 PATCH & AMENDMENTS A1–A6) — 2026-11-28
+Pre-task git commit: 645852b pre-STEP-B
+
+#### Changes Made
+- **T14 + A1 + A2 (`pipeline\gate\script_gate.py`, `pipeline\gate\write_script.py`, `run_episode.ps1`, `pipeline\gate\sample_good.json`, `pipeline\gate\sample_story_bad.json`):**
+  - Enforced confirmed 0-based beat mapping (`big_question=0`, `stakes=1` in `0..1`, `head_fake_beat=7` in `5..8`, `rehook_beat=9` last beat) with locked `hook_max_words=12`.
+  - Replaced `head_fake` / `rehook` keys in `check_story()` & `sample_good.json` with `head_fake_beat` / `rehook_beat`. Added `"story: not provided"` print when `"story"` is omitted.
+  - Updated `hook_heuristic()` to print explicit 5-item checklist (character, number/time/before-after, hidden how, no money+timeframe promise, no unbacked stat or non-cast/non-source capitalized name) without penalizing non-questions, banner `"heuristic, not a predictor"`, score `0..5`.
+  - Separated soft flags (`FLAGGED FOR ROSH`: viewer-advice guard + story flags) from `errs`: exit `0`=pass, `1`=hard fail, `2`=flagged needs Rosh approval (never auto-pass/auto-fix), `3`=bad input. Updated `write_script.py` and `run_episode.ps1` to stop on exit `2`.
+  - Created `pipeline\gate\sample_story_bad.json` (`stakes_beat=3`, `head_fake_beat=2`, `rehook_beat=7`) -> verified exit `2`.
+- **A3 BUDGET PRICES (`pipeline\budget.json`, `pipeline\budget.py`):**
+  - Left `prices_usd_per_mtok` as `null` in `pipeline\budget.json` because outbound HTTP to `platform.claude.com` / `anthropic.com` is blocked in sandbox (`curl.exe` exit `1`, could not open official pricing HTML directly; `search_web` returned secondary-blended summary only -> per A3 wrote `not found` and kept `null`).
+  - Verified `budget.py` numeric `Est/episode` (`$0.0300`) and `>= 70%` warning (`72.7%`) in memory with synthetic config + fake `$8.00` spend; real `budget.json` and `api_ledger.json` untouched.
+- **A4 AUDIO (`data\audio_license_log.json`, `tools\mix.py`):**
+  - Added `pipeline/test.mp3` with `"status": "not cleared"` in `data\audio_license_log.json`.
+  - Added `require_cleared_audio()` inside `tools\mix.py` (`load_audio()` + `--check-audio`) refusing any non-TTS file missing from `data\audio_license_log.json` or with `status != 'cleared'` (exit `1`).
+- **T16.5 & T16.6 (`tools\qa_check.py`, `tools\test_t16_fixtures.py`):**
+  - Replaced whole-frame luma check with spine ink-pixel check (`luma < 80`) in `CHAR_SPINE_LEFT (140,620,460,1250)` and `CHAR_SPINE_RIGHT (620,620,940,1250)` vs `BG_REF_STRIP (120,40,960,160)`, requiring `>= 1000px` above background. Fixed `silencedetect` by removing `-loglevel error`.
+  - Removed `--fixture-bad` override and unused `_mean_luma_ffmpeg` / `_frame_diff_ffmpeg` aliases from `tools\qa_check.py`. Added `--words`, `--lines`, `--script` args and created `tools\test_t16_fixtures.py` with real ffmpeg `lavfi` blank-silent and text-only MP4 fixtures.
+
+#### Exact Verification Output
+- `py_compile` (`script_gate.py`, `write_script.py`, `mix.py`, `qa_check.py`, `test_t16_fixtures.py`): exit `0`
+- `script_gate.py`: `sample_good.json` -> `5/5 | PASS (92 words, ~34s) exit:0`; `sample_bad.json` -> `story: not provided | FAIL (101 words, ~37s) | 3/5 exit:1`; `sample_story_bad.json` -> `5/5 | FLAGGED FOR ROSH (3 story flags) | NEEDS APPROVAL exit:2`; `the_24_option_trap.json` -> `story: not provided | 4/5 | PASS (108 words, ~40s) exit:0`
+- A2 tests: bare `"buy"` -> `PASS exit=0`; `"you should buy this"` -> `FLAGGED FOR ROSH exit=2`; `write_script` `check_full` -> `errs=[] flags=["FLAGGED FOR ROSH ..."]`
+- A3 test: fake `$8.00` spend -> `Est/episode: $0.0300 (₹2.58) | Month: ₹688.00 / ₹1000 (72.7%) | ⚠ WARNING: Month spend is at 72.7% (>= 70% of $11.00 hard cap)!`
+- A4 tests: `tools\mix.py --check-audio pipeline/test.mp3` -> `REFUSED AUDIO: ... status='not cleared' exit:1`; `audio/fake_unlicensed.mp3` -> `REFUSED AUDIO: ... missing from data/audio_license_log.json exit:1`; `manual_run/sfx/woosh_heavy.wav` -> `AUDIO CLEARED exit:0`
+- `tools\check_props.py` -> `All props verified. Safe to render. exit:0`
+- `tools\qa_check.py renders\the_24_option_trap.mp4` -> `T16a PASS (0.000s) | T16b PASS (0.020s) | T16c PASS (diff 17.25) | T16d PASS f0 left=14756px right=13811px bg_scaled=0px net=14756px | f30 left=14198px right=14789px net=14789px | t16_warns=0 exit:0`
+- `tools\test_t16_fixtures.py` -> Fixture 1 (`0.5s` silence + `0.9s` word + blank): 5 warns, `exit:0`; Fixture 2 (text-only bars): 3 warns (`T16c`, `T16d f0`, `T16d f30`), `exit:0`; `ALL T16 END-TO-END LAVFI FIXTURE ASSERTIONS PASSED.`
+
+Changed only: pipeline\gate\script_gate.py, pipeline\gate\write_script.py, pipeline\gate\sample_good.json, pipeline\gate\sample_story_bad.json, data\audio_license_log.json, tools\mix.py, run_episode.ps1, tools\qa_check.py, tools\test_t16_fixtures.py, SYNC.md
+Not touched: style.lock.json v1.3.0, pipeline\budget.json (prices kept null per A3), pipeline\variation.py, src\core\*, pipeline\analytics\*, voice, captions

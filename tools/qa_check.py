@@ -10,12 +10,11 @@ Checks:
   5. T16 First-3-seconds QA (warnings only, never fail):
      a. Leading silence <= 0.3 s (silencedetect)
      b. First caption word appears by 0.6 s (words.json)
-     c. Visible motion 0-3 s (mean frame diff across frames 0,15,30,60,89)
-     d. Frame 0 not blank, character/prop visible by frame 30 (mean luma check)
+     c. Visible motion 0-3 s (mean frame diff across pairs (0,15),(15,30),(30,60),(60,89))
+     d. Character ink presence at frames 0 and 30 in Bill's spine regions vs background strip
 
 Usage:
-  python tools/qa_check.py renders/the_24_option_trap.mp4
-  python tools/qa_check.py renders/the_24_option_trap.mp4 --fixture-bad  (inject bad fixture values for testing)
+  python tools/qa_check.py renders/the_24_option_trap.mp4 [--words data/words.json]
 """
 
 import json
@@ -84,7 +83,7 @@ def check_loudness(video: Path) -> tuple[dict, list[str]]:
     return {"mean_db": mean_db, "max_db": max_db}, errs
 
 
-def check_captions_and_sync() -> tuple[dict, list[str]]:
+def check_captions_and_sync(script_path: Path | None = None, words_path: Path | None = None) -> tuple[dict, list[str]]:
     errs = []
     cap_txt = (ROOT / "src" / "core" / "captions.js").read_text(encoding="utf-8")
     m_cap = re.search(r"CAP\s*=\s*\{\s*y:\s*(\d+),\s*size:\s*(\d+),\s*maxW:\s*(\d+)\s*\}", cap_txt)
@@ -102,8 +101,8 @@ def check_captions_and_sync() -> tuple[dict, list[str]]:
             errs.append(f"caption right margin {right_margin:.0f}px < 110px safe zone")
         cap_info = {"bottom_margin_px": round(bottom_margin), "right_margin_px": round(right_margin)}
 
-    sc = json.loads((ROOT / "script.json").read_text(encoding="utf-8"))
-    ws = json.loads((ROOT / "data" / "words.json").read_text(encoding="utf-8"))
+    sc = json.loads((script_path or (ROOT / "script.json")).read_text(encoding="utf-8"))
+    ws = json.loads((words_path or (ROOT / "data" / "words.json")).read_text(encoding="utf-8"))
     st = [w for ln in sc.get("lines", []) for w in ln.get("text", "").split()]
     wt = [w["w"] for w in ws]
     if st != wt:
@@ -122,72 +121,76 @@ def check_captions_and_sync() -> tuple[dict, list[str]]:
 SILENCE_MAX_S = 0.3        # leading silence must be <= this
 FIRST_WORD_MAX_S = 0.6     # first caption word must appear by this time
 MOTION_THRESHOLD = 2.0     # mean frame-diff (0-255 scale) below this -> warn
-LUMA_BLANK_THRESHOLD = 230 # mean luma above this -> likely blank/white frame
+
+# T16d: Character ink-pixel detection in Bill's spine regions (1080x1920 frame)
+# Left spine region: x=140..460, y=620..1250 (Bill left hx=300, above CAP.y=1400, below hook_title y=450)
+# Right spine region: x=620..940, y=620..1250 (Bill right hx=790)
+# Background paper reference strip: x=120..960, y=40..160
+INK_LUMA_THRESHOLD = 80    # dark ink pixels below this gray luma count as drawn ink
+CHAR_MIN_INK_PX = 1000     # minimum dark ink pixels above background-only baseline
+CHAR_SPINE_LEFT = (140, 620, 460, 1250)
+CHAR_SPINE_RIGHT = (620, 620, 940, 1250)
+BG_REF_STRIP = (120, 40, 960, 160)
+FRAME_W = 1080
 
 
-def _luma_at_frame(video: Path, frame_n: int) -> float | None:
-    """Return mean luma (Y, 0-255) of frame N via -ss seek + rawvideo pipe."""
-    fps = 30.0
-    t = frame_n / fps
+def _gray_frame(video: Path, frame_n: int) -> bytes | None:
+    """Return raw 1080x1920 gray plane bytes at frame_n (30fps) via -ss seek."""
+    t = frame_n / 30.0
     res = subprocess.run(
         ["ffmpeg", "-hide_banner", "-loglevel", "error",
          "-ss", str(t), "-i", str(video),
          "-frames:v", "1", "-pix_fmt", "gray", "-f", "rawvideo", "pipe:1"],
         capture_output=True,
     )
-    data = res.stdout
-    return round(sum(data) / len(data), 1) if data else None
+    return res.stdout if len(res.stdout) >= FRAME_W * 1920 else None
+
+
+def _count_dark_pixels(buf: bytes, box: tuple[int, int, int, int], thr: int = INK_LUMA_THRESHOLD) -> int:
+    x0, y0, x1, y1 = box
+    cnt = 0
+    for y in range(y0, y1):
+        off = y * FRAME_W
+        for x in range(x0, x1):
+            if buf[off + x] < thr:
+                cnt += 1
+    return cnt
+
+
+def _box_area(box: tuple[int, int, int, int]) -> int:
+    return (box[2] - box[0]) * (box[3] - box[1])
 
 
 def _frame_diff(video: Path, frame_a: int, frame_b: int) -> float | None:
     """Return mean absolute pixel diff (0-255 scale) between two frames via seek."""
-    fps = 30.0
-    ta, tb = frame_a / fps, frame_b / fps
-    ra = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-loglevel", "error",
-         "-ss", str(ta), "-i", str(video),
-         "-frames:v", "1", "-pix_fmt", "gray", "-f", "rawvideo", "pipe:1"],
-        capture_output=True,
-    )
-    rb = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-loglevel", "error",
-         "-ss", str(tb), "-i", str(video),
-         "-frames:v", "1", "-pix_fmt", "gray", "-f", "rawvideo", "pipe:1"],
-        capture_output=True,
-    )
-    da, db = ra.stdout, rb.stdout
+    da = _gray_frame(video, frame_a)
+    db = _gray_frame(video, frame_b)
     if not da or not db or len(da) != len(db):
         return None
-    diff = sum(abs(int(a) - int(b)) for a, b in zip(da, db)) / len(da)
+    diff = sum(abs(a - b) for a, b in zip(da, db)) / len(da)
     return round(diff, 2)
 
 
-# Legacy aliases kept for any external caller
-_mean_luma_ffmpeg = _luma_at_frame
-_frame_diff_ffmpeg = _frame_diff
-
-
-def check_first3s(video: Path, words_json_path: Path, fixture_bad: bool = False) -> tuple[dict, list[str]]:
+def check_first3s(video: Path, words_json_path: Path) -> tuple[dict, list[str]]:
     """T16: First-3-seconds QA. Returns (info dict, list of WARN strings)."""
     warns = []
     info = {}
 
-    # (a) Leading silence
+    # (a) Leading silence (note: must NOT pass -loglevel error, or silencedetect info lines are hidden)
     res = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-loglevel", "error",
+        ["ffmpeg", "-hide_banner",
          "-i", str(video),
          "-af", "silencedetect=n=-50dB:d=0.05",
          "-f", "null", "-"],
         capture_output=True, text=True,
     )
-    # Find first silence_end (= end of leading silence = start of audio)
+    # Leading silence: silencedetect prints silence_start: 0 (or near 0) then silence_end: <t>
+    m_start = re.search(r"silence_start:\s*([0-9.]+)", res.stderr)
     m_end = re.search(r"silence_end:\s*([0-9.]+)", res.stderr)
-    if fixture_bad:
-        leading_silence = 0.5  # inject bad value
-    elif m_end:
+    if m_start and float(m_start.group(1)) <= 0.05 and m_end:
         leading_silence = float(m_end.group(1))
     else:
-        leading_silence = 0.0  # no silence detected = starts immediately
+        leading_silence = 0.0
     info["leading_silence_s"] = round(leading_silence, 3)
     info["leading_silence_threshold_s"] = SILENCE_MAX_S
     if leading_silence > SILENCE_MAX_S:
@@ -199,20 +202,15 @@ def check_first3s(video: Path, words_json_path: Path, fixture_bad: bool = False)
         print(f"  T16a PASS: leading silence {leading_silence:.3f}s <= {SILENCE_MAX_S}s")
 
     # (b) First caption word by 0.6 s
-    if fixture_bad:
-        first_word_t = 0.9
-        first_word_w = "FIXTURE"
-    elif words_json_path.exists():
+    if words_json_path.exists():
         ws = json.loads(words_json_path.read_text(encoding="utf-8"))
         if ws:
             first_word_t = ws[0]["s"]
             first_word_w = ws[0]["w"]
         else:
-            first_word_t = None
-            first_word_w = None
+            first_word_t, first_word_w = None, None
     else:
-        first_word_t = None
-        first_word_w = None
+        first_word_t, first_word_w = None, None
     info["first_caption_word_s"] = first_word_t
     info["first_caption_word"] = first_word_w
     info["first_caption_threshold_s"] = FIRST_WORD_MAX_S
@@ -226,22 +224,19 @@ def check_first3s(video: Path, words_json_path: Path, fixture_bad: bool = False)
     else:
         print(f"  T16b PASS: first caption word '{first_word_w}' at {first_word_t:.3f}s <= {FIRST_WORD_MAX_S}s")
 
-    # (c) Visible motion 0-3s — mean frame diff across frame pairs (0,15) (15,30) (30,60) (60,89)
+    # (c) Visible motion 0-3s across frames (0,15), (15,30), (30,60), (60,89)
     frame_pairs = [(0, 15), (15, 30), (30, 60), (60, 89)]
-    if fixture_bad:
-        diffs = [0.1, 0.1, 0.1, 0.1]  # inject near-zero motion
-    else:
-        diffs = []
-        for fa, fb in frame_pairs:
-            d = _frame_diff(video, fa, fb)
-            if d is not None:
-                diffs.append(d)
+    diffs = []
+    for fa, fb in frame_pairs:
+        d = _frame_diff(video, fa, fb)
+        if d is not None:
+            diffs.append(d)
     mean_diff = round(sum(diffs) / len(diffs), 2) if diffs else None
     info["motion_mean_framediff"] = mean_diff
     info["motion_pairs_checked"] = [f"{a},{b}" for a, b in frame_pairs[:len(diffs)]]
     info["motion_threshold"] = MOTION_THRESHOLD
     if mean_diff is None:
-        warns.append("T16c WARN: could not compute frame differences — ffmpeg psnr may be unavailable")
+        warns.append("T16c WARN: could not compute frame differences")
     elif mean_diff < MOTION_THRESHOLD:
         warns.append(
             f"T16c WARN: low motion 0-3s (mean frame diff {mean_diff} < {MOTION_THRESHOLD}) "
@@ -250,62 +245,80 @@ def check_first3s(video: Path, words_json_path: Path, fixture_bad: bool = False)
     else:
         print(f"  T16c PASS: motion 0-3s mean frame diff {mean_diff} >= {MOTION_THRESHOLD}")
 
-    # (d) Frame 0 not blank; character/prop visible by frame 30
-    if fixture_bad:
-        luma_f0 = 240.0
-        luma_f30 = 238.0
-    else:
-        luma_f0 = _luma_at_frame(video, 0)
-        luma_f30 = _luma_at_frame(video, 30)
-    info["luma_frame0"] = luma_f0
-    info["luma_frame30"] = luma_f30
-    info["luma_blank_threshold"] = LUMA_BLANK_THRESHOLD
-    # Method: mean luma near-255 = white/blank; near-0 = black (caught by blackdetect)
-    # We flag very bright frames (likely blank white paper/text-only) or very dark
-    if luma_f0 is None:
-        warns.append("T16d WARN: could not read frame 0 luma")
-    else:
-        if luma_f0 > LUMA_BLANK_THRESHOLD:
+    # (d) Character ink-pixel check in Bill's spine regions vs background strip
+    info["char_ink_regions"] = {"left": CHAR_SPINE_LEFT, "right": CHAR_SPINE_RIGHT, "bg_ref": BG_REF_STRIP}
+    info["ink_luma_threshold"] = INK_LUMA_THRESHOLD
+    info["char_min_ink_px"] = CHAR_MIN_INK_PX
+    spine_area = _box_area(CHAR_SPINE_LEFT)
+    bg_area = _box_area(BG_REF_STRIP)
+
+    for fn in (0, 30):
+        buf = _gray_frame(video, fn)
+        if buf is None:
+            warns.append(f"T16d WARN: could not decode frame {fn}")
+            continue
+        left_px = _count_dark_pixels(buf, CHAR_SPINE_LEFT)
+        right_px = _count_dark_pixels(buf, CHAR_SPINE_RIGHT)
+        bg_px = _count_dark_pixels(buf, BG_REF_STRIP)
+        bg_scaled = round(bg_px * (spine_area / bg_area))
+        char_max_px = max(left_px, right_px)
+        ink_above_bg = char_max_px - bg_scaled
+        info[f"frame_{fn}_ink"] = {
+            "left_px": left_px,
+            "right_px": right_px,
+            "bg_ref_px": bg_px,
+            "bg_scaled_px": bg_scaled,
+            "ink_above_bg_px": ink_above_bg,
+        }
+        if ink_above_bg < CHAR_MIN_INK_PX:
             warns.append(
-                f"T16d WARN: frame 0 luma={luma_f0:.1f} > {LUMA_BLANK_THRESHOLD} "
-                "(likely blank/white — character may not be visible at start)"
+                f"T16d WARN: frame {fn} lacks character ink in spine zones "
+                f"(max={char_max_px}px, bg_scaled={bg_scaled}px, net={ink_above_bg}px < {CHAR_MIN_INK_PX}px; blank or text-only)"
             )
         else:
-            print(f"  T16d PASS: frame 0 luma={luma_f0:.1f} (not blank)")
-    if luma_f30 is None:
-        warns.append("T16d WARN: could not read frame 30 luma")
-    else:
-        if luma_f30 > LUMA_BLANK_THRESHOLD:
-            warns.append(
-                f"T16d WARN: frame 30 luma={luma_f30:.1f} > {LUMA_BLANK_THRESHOLD} "
-                "(character/prop may not be visible by frame 30)"
+            print(
+                f"  T16d PASS: frame {fn} character ink present "
+                f"(left={left_px}px, right={right_px}px, bg_scaled={bg_scaled}px, net={ink_above_bg}px >= {CHAR_MIN_INK_PX}px)"
             )
-        else:
-            print(f"  T16d PASS: frame 30 luma={luma_f30:.1f} (not blank)")
 
     return info, warns
 
 
 def main():
     if len(sys.argv) < 2:
-        sys.exit("Usage: python tools/qa_check.py <path/to/video.mp4> [--fixture-bad]")
+        sys.exit("Usage: python tools/qa_check.py <path/to/video.mp4> [--words <words.json>]")
     video = Path(sys.argv[1])
     if not video.exists():
         sys.exit(f"❌ Video not found: {video}")
-    fixture_bad = "--fixture-bad" in sys.argv
+
+    words_json_path = ROOT / "data" / "words.json"
+    if "--words" in sys.argv:
+        idx = sys.argv.index("--words")
+        if idx + 1 < len(sys.argv):
+            words_json_path = Path(sys.argv[idx + 1])
 
     lines_path = ROOT / "data" / "lines.json"
+    if "--lines" in sys.argv:
+        idx = sys.argv.index("--lines")
+        if idx + 1 < len(sys.argv):
+            lines_path = Path(sys.argv[idx + 1])
+
+    script_path = ROOT / "script.json"
+    if "--script" in sys.argv:
+        idx = sys.argv.index("--script")
+        if idx + 1 < len(sys.argv):
+            script_path = Path(sys.argv[idx + 1])
+
     expected_dur = float(json.loads(lines_path.read_text(encoding="utf-8"))["duration"]) if lines_path.exists() else None
-    words_json_path = ROOT / "data" / "words.json"
 
     probe, e1  = check_ffprobe(video, expected_dur)
     blacks, e2 = check_black_frames(video)
     loud, e3   = check_loudness(video)
-    caps, e4   = check_captions_and_sync()
+    caps, e4   = check_captions_and_sync(script_path=script_path, words_path=words_json_path)
 
     # T16: first-3s checks (warnings only)
     print("\n--- T16 First-3-seconds QA ---")
-    f3s, t16_warns = check_first3s(video, words_json_path, fixture_bad=fixture_bad)
+    f3s, t16_warns = check_first3s(video, words_json_path)
     if t16_warns:
         for w in t16_warns:
             print(f"  {w}")

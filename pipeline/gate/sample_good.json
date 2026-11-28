@@ -21,9 +21,9 @@
   ],
   "story": {
     "big_question": "How can one free cookie cost you twelve dollars?",
-    "stakes": "Every shopper risks spending far more than they planned the moment they accept a free gift.",
-    "head_fake": "Most people believe that a free gift means no obligation — that nothing is owed.",
-    "rehook": "Remembering what free really costs is the only defense against the reciprocity trap."
+    "stakes": "A shopper walks in expecting a free snack and risks an unplanned expensive checkout.",
+    "head_fake_beat": 7,
+    "rehook_beat": 9
   },
   "description": {
     "question": "What is the most expensive free thing you ever took?",

@@ -87,7 +87,18 @@ function Test-Render([string]$file, [double]$expectedDur) {
     return $summary
 }
 
-# ---------- 1. CHECK PROPS ----------
+# ---------- 1. CHECK GATE (if queued script exists) & PROPS ----------
+$GATE_JSON = Join-Path $PIPE "gate\queue\$Name.json"
+if (Test-Path $GATE_JSON) {
+    Write-Host "=== 0. SCRIPT GATE CHECK ($GATE_JSON) ===" -ForegroundColor Cyan
+    $gt = Invoke-Native $VENV_PY @("pipeline\gate\script_gate.py", $GATE_JSON)
+    Write-Host $gt.Text
+    if ($gt.Code -eq 2) {
+        throw "STOPPED: script_gate.py FLAGGED FOR ROSH (exit 2) - review flags and approve before rendering."
+    } elseif ($gt.Code -ne 0) {
+        throw "script_gate.py failed (exit code $($gt.Code))"
+    }
+}
 Write-Host "=== 1. CHECK PROPS (script.json vs kit.js) ===" -ForegroundColor Cyan
 $chkProps = Invoke-Native $VENV_PY @("tools\check_props.py")
 Write-Host $chkProps.Text

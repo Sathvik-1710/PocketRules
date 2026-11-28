@@ -5,7 +5,7 @@ Usage:
     python script_gate.py script.json
     python script_gate.py script.json --record      # on PASS, append to data/history.json
 
-Exit code 0 = PASS, 1 = FAIL (reasons printed), 2 = bad input.
+Exit code 0 = PASS, 1 = hard rule failure, 2 = FLAGGED FOR ROSH (needs approval), 3 = bad input.
 """
 import json
 import re
@@ -48,7 +48,7 @@ def jaccard(a, b):
     return len(a & b) / len(a | b)
 
 
-def check(script, history):
+def _run_check(script, history):
     errs = []
     beats = script.get("beats", [])
     ids = [b.get("id") for b in beats]
@@ -155,12 +155,13 @@ def check(script, history):
             errs.append(f"beat '{b['id']}' must specify exactly ONE single vis/prop id")
 
     # international, banned jargon, financial advice guard, and readability
+    flags = []
     for term in G["banned_regional_terms"] + G.get("banned_jargon", []):
         if re.search(r"\b" + re.escape(term.lower()) + r"\b", low) if term.isascii() else term.lower() in low:
             errs.append(f"banned term not allowed: '{term}'")
     adv = re.search(r"\b(you should|you need to|invest in|buy this|buy it now|sell your|put your money)\b", low)
     if adv and not script.get("advice_approved"):
-        errs.append(f"FLAGGED FOR ROSH (viewer advice '{adv.group(1)}' found; do not auto-pass)")
+        flags.append(f"FLAGGED FOR ROSH (viewer advice '{adv.group(1)}' found; do not auto-pass)")
     sents = sentences(narration)
     lens = [len(words(s)) for s in sents]
     if lens and max(lens) > G["max_sentence_words"]:
@@ -185,165 +186,242 @@ def check(script, history):
         if sim >= G["similarity_max"]:
             errs.append(f"too similar to '{h.get('title')}' (similarity {sim:.2f})")
 
+    return errs, flags, total, est
+
+
+def check(script, history):
+    """Backward-compatible wrapper returning errs list (on structural fail) or (errs, total, est)."""
+    res = check_full(script, history)
+    if isinstance(res, list):
+        return res
+    errs, _flags, total, est = res
     return errs, total, est
 
 
+def check_full(script, history):
+    """Return structural errs list OR (errs, flags, total, est)."""
+    return _run_check(script, history)
+
+
 # ---------------------------------------------------------------------------
-# T14: Story-block gate (FLAGGED FOR ROSH only — never hard fail)
+# T14: Story-block gate (FLAGGED FOR ROSH only — never auto-fail or auto-fix)
 # ---------------------------------------------------------------------------
-# Beat mapping:
-#   big_question -> climax_hook  (the curiosity gap the hook opens)
-#   stakes       -> context + trigger  (what is at stake early on)
-#   head_fake    -> internal_shift + chain_reaction  (wrong path / false belief)
-#   rehook       -> punchline_loop  (loop back to opening)
+# Confirmed 0-based beat mapping (A1):
+#   big_question   -> beat 0 (climax_hook)
+#   stakes         -> beat 1 (context; valid range beats 0..1)
+#   head_fake_beat -> beat 7 (turning_point; valid second-half range beats 5..8)
+#   rehook_beat    -> beat 9 (punchline_loop; last beat len(beats)-1)
+# Schema:
+#   "story": {"stakes": "...", "big_question": "...", "head_fake_beat": n, "rehook_beat": n}
 # ---------------------------------------------------------------------------
 def check_story(script):
-    """Return list of soft flag strings (FLAGGED FOR ROSH). Empty = nothing to flag."""
+    """Return (present: bool, list of FLAGGED FOR ROSH strings)."""
     flags = []
     story = script.get("story")
     if not story:
-        return flags  # block is optional; absence is never a flag
+        return False, flags
 
-    bq = (story.get("big_question") or "").strip()
-    stakes = (story.get("stakes") or "").strip()
-    head_fake = (story.get("head_fake") or "").strip()
-    rehook = (story.get("rehook") or "").strip()
+    beats = script.get("beats", [])
+    n_beats = len(beats)
+    last_idx = max(0, n_beats - 1)
 
-    if bq and not bq.endswith("?"):
-        flags.append("story.big_question should be a question (ends with '?')")
-    if not bq:
-        flags.append("story.big_question is empty; consider what curiosity gap the hook opens")
-    if not stakes:
-        flags.append("story.stakes is empty; consider what the viewer stands to lose or gain")
-    if not head_fake:
-        flags.append("story.head_fake is empty; consider the false belief the viewer carries in")
-    if not rehook:
-        flags.append("story.rehook is empty; consider how the ending loops back to the opening")
+    stakes = story.get("stakes")
+    bq = story.get("big_question")
+    hf_beat = story.get("head_fake_beat")
+    rh_beat = story.get("rehook_beat")
+    stakes_beat = story.get("stakes_beat")
 
-    # Cross-check: rehook should echo words from the hook beat text
-    beats = {b["id"]: b.get("text", "") for b in script.get("beats", [])}
-    hook_text = beats.get("climax_hook", "")
-    loop_text = beats.get("punchline_loop", "")
-    if rehook and hook_text and loop_text:
-        shared = content_words(hook_text) & content_words(rehook)
-        if not shared:
-            flags.append(
-                "story.rehook shares no content words with the hook beat text "
-                "(check that punchline_loop echoes the climax_hook)"
-            )
+    if not isinstance(stakes, str) or not stakes.strip():
+        flags.append("FLAGGED FOR ROSH: story.stakes is missing or empty")
+    if not isinstance(bq, str) or not bq.strip():
+        flags.append("FLAGGED FOR ROSH: story.big_question is missing or empty")
+    elif not bq.strip().endswith("?"):
+        flags.append("FLAGGED FOR ROSH: story.big_question should end with '?'")
 
-    return flags
+    if stakes_beat is not None:
+        if not isinstance(stakes_beat, int) or isinstance(stakes_beat, bool) or not (0 <= stakes_beat <= 1):
+            flags.append(f"FLAGGED FOR ROSH: story.stakes_beat={stakes_beat!r} must be in first two beats (0..1)")
+
+    if not isinstance(hf_beat, int) or isinstance(hf_beat, bool):
+        flags.append("FLAGGED FOR ROSH: story.head_fake_beat is missing or not an integer beat index")
+    elif not (5 <= hf_beat <= 8):
+        flags.append(f"FLAGGED FOR ROSH: story.head_fake_beat={hf_beat} must be in second half (beats 5..8)")
+
+    if not isinstance(rh_beat, int) or isinstance(rh_beat, bool):
+        flags.append("FLAGGED FOR ROSH: story.rehook_beat is missing or not an integer beat index")
+    elif rh_beat != last_idx:
+        flags.append(f"FLAGGED FOR ROSH: story.rehook_beat={rh_beat} must equal the last beat ({last_idx})")
+
+    return True, flags
 
 
 # ---------------------------------------------------------------------------
-# T14: Hook heuristic (0-5 score; informational only)
+# T14: Hook heuristic (warnings only, max 12 words locked; score 0-5)
 # ---------------------------------------------------------------------------
-SURPRISE_WORDS = {
-    "never", "always", "every", "most", "worst", "best", "only", "zero",
-    "secret", "trap", "real", "true", "actually", "yet", "despite", "though",
-    "shocking", "wrong", "lie", "myth", "trick", "hidden", "almost", "barely",
-    "except", "but", "still", "exact",
+CHARACTER_WORDS = {
+    "bill", "creddy", "penny", "you", "your", "i", "me", "my", "we", "our",
+    "he", "she", "they", "them", "someone", "anyone", "nobody", "everybody",
+    "person", "people", "man", "woman", "guy", "girl", "kid", "child",
+    "shopper", "buyer", "customer", "client", "worker", "boss", "manager",
+    "clerk", "cashier", "investor", "saver", "spender", "friend", "neighbor",
+    "doctor", "teacher", "student", "parent", "founder", "leo",
+}
+NUMBER_WORDS = {
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten", "eleven", "twelve", "twenty", "thirty", "forty", "fifty",
+    "hundred", "thousand", "million", "half", "double", "triple", "once", "twice",
+}
+TIME_BEFORE_AFTER_WORDS = {
+    "today", "yesterday", "tomorrow", "now", "later", "before", "after",
+    "used", "ago", "minute", "minutes", "hour", "hours", "day", "days",
+    "week", "weeks", "month", "months", "year", "years", "morning", "night",
+    "am", "pm", "instant", "instantly", "forever", "first", "last",
+}
+CAST_LIST = {"bill", "creddy", "penny"}
+ALLOWED_PROPER_NON_PEOPLE = {
+    "i", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+    "january", "february", "march", "april", "may", "june", "july", "august",
+    "september", "october", "november", "december", "black", "amazon", "us", "usa",
 }
 
 
 def hook_heuristic(script):
-    """Return (score int 0-5, detail list of str)."""
+    """Return (score int 0-5, checklist list of str, hook_word_count int, max_words int)."""
     beats = {b["id"]: b.get("text", "") for b in script.get("beats", [])}
-    hook_text = beats.get("climax_hook", "")
+    hook_text = (beats.get("climax_hook") or beats.get("hook") or "").strip()
     hook_words_list = words(hook_text)
+    low_words = {w.lower() for w in hook_words_list}
+    max_w = G["hook_max_words"]  # locked at 12
+
     score = 0
-    detail = []
+    checklist = []
 
-    # +1 number in hook
-    if any(any(c.isdigit() for c in w) for w in hook_words_list):
+    # 1. Person or character present
+    has_char = bool(low_words & CHARACTER_WORDS)
+    if has_char:
         score += 1
-        detail.append("+1 number in hook")
+        hits = sorted(low_words & CHARACTER_WORDS)[:2]
+        checklist.append(f"[PASS] +1 person or character present ({', '.join(hits)})")
     else:
-        detail.append(" 0 no number in hook")
+        checklist.append("[WARN]  0 no person or character in hook")
 
-    # +1 hook is a question
-    if hook_text.strip().endswith("?"):
+    # 2. Specific number, time, or clear before/after
+    has_digit = any(any(c.isdigit() for c in w) for w in hook_words_list)
+    has_num_or_time = has_digit or bool(low_words & NUMBER_WORDS) or bool(low_words & TIME_BEFORE_AFTER_WORDS)
+    if has_num_or_time:
         score += 1
-        detail.append("+1 hook is a question")
+        checklist.append("[PASS] +1 specific number, time, or clear before/after")
     else:
-        detail.append(" 0 hook is not a question")
+        checklist.append("[WARN]  0 no specific number, time, or before/after")
 
-    # +1 surprise/contrast word
-    low_hook = {w.lower() for w in hook_words_list}
-    hits = low_hook & SURPRISE_WORDS
-    if hits:
-        score += 1
-        detail.append(f"+1 surprise word ({', '.join(sorted(hits)[:3])})")
-    else:
-        detail.append(" 0 no surprise/contrast word")
-
-    # +1 hook within word limit
-    lock = json.loads((HERE / "style.lock.json").read_text(encoding="utf-8"))
-    max_w = lock["gate"]["hook_max_words"]
-    if len(hook_words_list) <= max_w:
-        score += 1
-        detail.append(f"+1 hook length ok ({len(hook_words_list)}/{max_w} words)")
-    else:
-        detail.append(f" 0 hook too long ({len(hook_words_list)}/{max_w} words)")
-
-    # +1 hook_title withholds the answer (differs from title)
+    # 3. The how is hidden (hook_title differs from title)
     ht = (script.get("hook_title") or "").strip().lower()
     t = (script.get("title") or "").strip().lower()
     if ht and t and ht != t:
         score += 1
-        detail.append("+1 hook_title withholds answer (differs from title)")
+        checklist.append("[PASS] +1 how is hidden (hook_title differs from title)")
     else:
-        detail.append(" 0 hook_title missing or same as title")
+        checklist.append("[WARN]  0 hook_title missing or identical to title")
 
-    return score, detail
+    # 4. No promise of a money outcome with a time frame
+    low_hook = hook_text.lower()
+    has_money_outcome = bool(re.search(
+        r"(\$\d|\d[\d,.]*\s*(?:dollars?|bucks|%)|double\s+your|triple\s+your|make\s+\$?\d|earn\s+\$?\d|get\s+rich|retire\s+in)",
+        low_hook,
+    ))
+    has_timeframe = bool(re.search(r"\bin\s+\d+\s+(?:second|minute|hour|day|week|month|year)s?\b", low_hook))
+    if not (has_money_outcome and has_timeframe):
+        score += 1
+        checklist.append("[PASS] +1 no money-outcome + timeframe promise")
+    else:
+        checklist.append("[WARN]  0 promises money outcome with a timeframe")
+
+    # 5. No invented statistic and no invented named person presented as real
+    has_source = bool((script.get("source") or {}).get("name", "").strip())
+    has_unbacked_stat = (not has_source) and bool(
+        re.search(r"(\d+\s*%|studies\s+show|research\s+(?:proves|shows)|scientists\s+found)", low_hook)
+    )
+    # Non-sentence-start capitalised tokens in hook not in cast list or source name
+    src_words = {w.lower() for w in words((script.get("source") or {}).get("name", ""))}
+    hook_tokens = re.findall(r"\b[A-Z][a-z]{2,}\b", hook_text)
+    invented_names = [
+        tok for idx_tok, tok in enumerate(hook_tokens)
+        if not hook_text.startswith(tok)
+        and tok.lower() not in CAST_LIST
+        and tok.lower() not in ALLOWED_PROPER_NON_PEOPLE
+        and tok.lower() not in src_words
+    ]
+    if not has_unbacked_stat and not invented_names:
+        score += 1
+        checklist.append("[PASS] +1 no unbacked statistic or invented real-person name")
+    else:
+        reasons = []
+        if has_unbacked_stat:
+            reasons.append("stat claim without source")
+        if invented_names:
+            reasons.append(f"name {invented_names} not in cast/source")
+        checklist.append(f"[WARN]  0 {'; '.join(reasons)}")
+
+    # Informational locked word limit (12 max; non-questions NOT penalized)
+    if len(hook_words_list) <= max_w:
+        checklist.append(f"[INFO]    hook length {len(hook_words_list)}/{max_w} words (max locked at {max_w})")
+    else:
+        checklist.append(f"[WARN]    hook length {len(hook_words_list)}/{max_w} words exceeds max {max_w}")
+
+    return score, checklist
 
 
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
-        return 2
+        return 3
     path = Path(sys.argv[1])
     try:
         script = json.loads(path.read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001
         print(f"cannot read {path}: {e}")
-        return 2
+        return 3
     hist_path = HERE / "data" / "history.json"
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
 
-    result = check(script, history)
+    result = check_full(script, history)
     if isinstance(result, list):  # structural failure
         print("FAIL")
         for e in result:
             print(" -", e)
         return 1
-    errs, total, est = result
-    # T14: story + hook always run regardless of PASS/FAIL
-    story_flags = check_story(script)
-    h_score, h_detail = hook_heuristic(script)
+    errs, adv_flags, total, est = result
+
+    story_present, story_flags = check_story(script)
+    all_flags = list(adv_flags) + list(story_flags)
+    h_score, h_checklist = hook_heuristic(script)
+
+    if not story_present:
+        print("story: not provided")
+
     if errs:
         print(f"FAIL ({total} words, ~{est:.0f}s)")
         for e in errs:
             print(" -", e)
-        if story_flags:
-            print("FLAGGED FOR ROSH (story block issues):")
-            for sf in story_flags:
-                print(f"  ! {sf}")
+        if all_flags:
+            print("FLAGGED FOR ROSH (needs Rosh approval):")
+            for f_msg in all_flags:
+                print(f"  ! {f_msg}")
         print(f"HOOK HEURISTIC: {h_score}/5  (heuristic, not a predictor)")
-        for d in h_detail:
-            print(f"  {d}")
+        for item in h_checklist:
+            print(f"  {item}")
         return 1
 
-    # T14: story gate soft flags (PASS path)
-    if story_flags:
-        print("FLAGGED FOR ROSH (story block issues — review before posting):")
-        for sf in story_flags:
-            print(f"  ! {sf}")
-
-    # T14: hook heuristic (informational, never changes exit code)
     print(f"HOOK HEURISTIC: {h_score}/5  (heuristic, not a predictor)")
-    for d in h_detail:
-        print(f"  {d}")
+    for item in h_checklist:
+        print(f"  {item}")
+
+    if all_flags:
+        print("FLAGGED FOR ROSH (needs Rosh approval — exit 2, never auto-pass):")
+        for f_msg in all_flags:
+            print(f"  ! {f_msg}")
+        print(f"NEEDS APPROVAL ({total} words, ~{est:.0f}s)")
+        return 2
 
     print(f"PASS ({total} words, ~{est:.0f}s)")
     if "--record" in sys.argv:

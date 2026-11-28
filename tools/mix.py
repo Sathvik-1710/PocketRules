@@ -16,9 +16,50 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
-P = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
+P = Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else '.')
 SR = 48000
 rng = np.random.default_rng(11)
+
+
+def _norm_rel(path_val: Path | str, root: Path = P) -> str:
+    """Normalize a file path relative to project root with forward slashes."""
+    p = Path(path_val)
+    try:
+        rel = p.resolve().relative_to(root.resolve())
+        return rel.as_posix()
+    except Exception:
+        return str(path_val).replace('\\', '/').lstrip('./')
+
+
+def require_cleared_audio(path_val: Path | str, root: Path = P) -> None:
+    """Refuse any external music or SFX file missing from audio_license_log.json or not 'cleared'."""
+    log_path = root / 'data' / 'audio_license_log.json'
+    rel = _norm_rel(path_val, root)
+    if not log_path.exists():
+        print(f"REFUSED AUDIO: missing license log {log_path} while checking '{rel}'")
+        sys.exit(1)
+    try:
+        entries = json.loads(log_path.read_text(encoding='utf-8')).get('files', [])
+    except Exception as exc:
+        print(f"REFUSED AUDIO: cannot parse {log_path} ({exc})")
+        sys.exit(1)
+    by_file = {_norm_rel(e.get('file', '').split(' (')[0], root): e for e in entries if e.get('file')}
+    entry = by_file.get(rel)
+    if not entry:
+        print(f"REFUSED AUDIO: '{rel}' is missing from data/audio_license_log.json — mark license and clear before using.")
+        sys.exit(1)
+    if entry.get('status') != 'cleared':
+        print(f"REFUSED AUDIO: '{rel}' has status='{entry.get('status')}' (must be 'cleared' in data/audio_license_log.json).")
+        sys.exit(1)
+
+
+if '--check-audio' in sys.argv:
+    idx = sys.argv.index('--check-audio')
+    target = sys.argv[idx + 1] if idx + 1 < len(sys.argv) else ''
+    require_cleared_audio(target, Path('.'))
+    print(f"AUDIO CLEARED: {target}")
+    sys.exit(0)
+
 cj = json.loads((P / 'data/cues.json').read_text())
 script = json.loads((P / 'script.json').read_text())
 DUR = float(cj['duration'])
@@ -147,7 +188,9 @@ def music_tension():
     fade = np.ones(N); fo = int(1.5 * SR); fade[-fo:] = np.linspace(1, 0, fo); fi = int(0.8 * SR); fade[:fi] *= np.linspace(0, 1, fi)
     return x * fade
 
-def load_audio(f):
+def load_audio(f, *, generated_tts: bool = False):
+    if not generated_tts:
+        require_cleared_audio(f, P)
     out = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     a = np.frombuffer(out, dtype=np.float32).reshape(-1, 2).astype(np.float64); return a
 
@@ -177,7 +220,7 @@ mix = np.zeros((N, 2))
 vf = P / 'data/narration.wav'
 voice = None
 if vf.exists():
-    v = load_audio(vf)[:N]
+    v = load_audio(vf, generated_tts=True)[:N]
     # Studio voice warmth: 85Hz high-pass + subtle chest warmth + smooth top-end
     vm = hp(v.mean(1), 85)
     vm = vm + bp(vm, 140, 280) * 0.25

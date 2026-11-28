@@ -303,14 +303,25 @@ def main():
             errors = [f"output was not valid JSON ({e})"]
             print(f"try {attempt}: bad JSON")
             continue
-        result = gate.check(candidate, history)
-        errs = result if isinstance(result, list) else result[0]
+        result = gate.check_full(candidate, history)
+        if isinstance(result, list):
+            errs, flags = result, []
+        else:
+            errs, flags, _tot, _est = result
+        _, story_flags = gate.check_story(candidate) if hasattr(gate, "check_story") else (False, [])
+        all_flags = list(flags) + list(story_flags)
         if errs:
             errors = errs
             print(f"try {attempt}: gate FAIL ({len(errs)} issues)")
             for e in errs:
                 print("   -", e)
             continue
+        if all_flags:
+            print("STOPPED (exit 2): FLAGGED FOR ROSH — needs Rosh approval; never auto-pass or auto-fix.")
+            for fl in all_flags:
+                print("   !", fl)
+            budget.print_report(run_cost)
+            return 2
         print(f"try {attempt}: gate PASS")
         script = candidate
         break

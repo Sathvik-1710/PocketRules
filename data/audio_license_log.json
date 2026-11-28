@@ -64,6 +64,14 @@
       "attribution_needed": false,
       "cleared_for": ["YouTube", "Instagram", "Facebook"],
       "status": "cleared"
+    },
+    {
+      "file": "pipeline/test.mp3",
+      "source_url": "unknown",
+      "license": "unknown",
+      "attribution_needed": false,
+      "cleared_for": [],
+      "status": "not cleared"
     }
   ]
 }
