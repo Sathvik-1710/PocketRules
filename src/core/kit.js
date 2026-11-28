@@ -22,7 +22,8 @@ const F = (size, kind = 'display') => (kind === 'label' ? `900 ${size}px ${FONT.
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€ assets â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export const POSES = ['hip', 'shrug', 'point_up', 'hands_up', 'rub_hands_side', 'arms_cross', 'think', 'facepalm'];
 export const CREDDY_POSES = ['neutral', 'glasses_slid', 'shock'];
-const A = { paper: null, man: null, logo: null, poses: {}, creddyPoses: {}, characters: null };
+export const PENNY_POSES = ['neutral', 'worried', 'question', 'arms_cross', 'relieved'];
+const A = { paper: null, man: null, logo: null, poses: {}, creddyPoses: {}, pennyPoses: {}, characters: null };
 export const getCharacter = (id = 'bill') => (A.characters && A.characters.characters && A.characters.characters[id]) || null;
 const load = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { console.warn('asset missing: ' + src); res(null); }; im.src = src; });
 export async function loadAssets() {
@@ -38,6 +39,10 @@ export async function loadAssets() {
   const creddyMap = (creddyCfg && creddyCfg.poses) || {};
   const creddyImgs = await Promise.all(CREDDY_POSES.map((id) => load(creddyMap[id] || `assets/brand/poses_creddy/${id}.png`)));
   CREDDY_POSES.forEach((id, i) => { A.creddyPoses[id] = creddyImgs[i]; });
+  const pennyCfg = getCharacter('penny');
+  const pennyMap = (pennyCfg && pennyCfg.poses) || {};
+  const pennyImgs = await Promise.all(PENNY_POSES.map((id) => load(pennyMap[id] || `assets/brand/poses_penny/${id}.png`)));
+  PENNY_POSES.forEach((id, i) => { A.pennyPoses[id] = pennyImgs[i]; });
   const fallbackMan = (billCfg && billCfg.fallback_sprite) || 'assets/brand/stickman.png';
   [A.paper, A.man, A.logo] = await Promise.all([load('assets/brand/paper_grid.png'), load(fallbackMan), load('assets/brand/logo.png')]);
   try { await Promise.all([document.fonts.load('400 60px "Archivo Black"'), document.fonts.load('400 60px "DM Serif Display"')]); } catch (e) { /* fonts fall back */ }
@@ -401,6 +406,95 @@ export function creddy(o = {}) {
     ink(5 * u);
     ctx.beginPath(); ctx.moveTo(-38 * u, -h + 482 * u); ctx.lineTo(-44 * u, -12 * u);
     ctx.moveTo(38 * u, -h + 482 * u); ctx.lineTo(44 * u, -12 * u); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+export function penny(o = {}) {
+  const { x = 540, y = 1230, s = 1, flip = false, pose = 'neutral', rot = 0, bob = 0, t = 0, shake = 0, a = 1, sway = 0.018 } = o;
+  // T8A: small copper coin about 40% of Bill's height (850 * 0.4 = 340)
+  const pennyH = ((getCharacter('penny') && getCharacter('penny').height_px) || 340) * s;
+  const u = pennyH / 690, rCoin = 176 * u;
+  const cool = o.cool ?? _depthState.cool;
+  const seed = o.seed ?? 0;
+  const fnum = o.frame !== undefined ? o.frame : Math.round(t * 30);
+  const ft = fnum / 30;
+  const phase = ((seed % 997) * 0.61803398875) * TAU;
+  const breath = 1 + 0.01 * Math.sin((ft * TAU) / 2.5 + phase * 1.1);
+  const shoulderBob = Math.sin((ft * TAU) / 1.25 + phase * 1.4) * 1.6;
+  const jx = (rnd(Math.floor(t * 8) * 3.7) - 0.5) * 1.5, jy = (rnd(Math.floor(t * 8) * 6.1) - 0.5) * 1.5;
+
+  // Spin gag: scaleX = cos(angle) over 12..18 frames (15 frames total)
+  const spinTotal = 15;
+  let spinScaleX = 1;
+  let backFace = false;
+  let edgeOnly = false;
+  if (o.spinFrame !== null && o.spinFrame !== undefined && o.spinFrame >= 0 && o.spinFrame < spinTotal) {
+    const angle = (o.spinFrame / spinTotal) * TAU;
+    const rawCos = Math.cos(angle);
+    backFace = rawCos < 0;
+    spinScaleX = Math.max(0.08, Math.abs(rawCos));
+    edgeOnly = Math.abs(rawCos) < 0.16;
+  }
+
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + jx + shake, y + bob + jy);
+  const shScale = Math.max(0.4, s);
+  const shW = Math.max(rCoin * 0.35, rCoin * 0.92 * spinScaleX);
+  ctx.fillStyle = `rgba(14, 24, 56, ${(0.15 + cool * 0.08).toFixed(3)})`;
+  ctx.beginPath(); ctx.ellipse(0, 7, shW * 1.18, 16 * shScale, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = `rgba(14, 24, 56, ${(0.28 + cool * 0.12).toFixed(3)})`;
+  ctx.beginPath(); ctx.ellipse(0, 6, shW * 0.85, 9 * shScale, 0, 0, TAU); ctx.fill();
+
+  ctx.translate(0, shoulderBob * 0.4);
+  ctx.rotate(rot + Math.sin(ft * 2.2 + phase * 0.25) * sway);
+  ctx.scale((1 + (breath - 1) * 0.45) * spinScaleX, breath);
+  if (flip && !backFace) ctx.scale(-1, 1);
+  ctx.shadowColor = `rgba(14, 24, 56, ${(0.26 + cool * 0.16).toFixed(3)})`;
+  ctx.shadowBlur = 18 + cool * 5;
+  ctx.shadowOffsetX = 6 + cool * 2;
+  ctx.shadowOffsetY = 10 + cool * 3;
+
+  const drawFallbackBody = (isBack = false, isEdge = false) => {
+    const cy = -pennyH + 232 * u;
+    if (isEdge) {
+      ctx.beginPath();
+      ctx.roundRect(-24 * u, cy - rCoin, 48 * u, rCoin * 2, 16 * u);
+      fillStroke('#C77D3A', 10 * u);
+      ink(10 * u);
+      ctx.beginPath(); ctx.moveTo(0, -pennyH + 404 * u); ctx.lineTo(0, -14 * u); ctx.stroke();
+      return;
+    }
+    ink(10 * u);
+    ctx.beginPath();
+    ctx.moveTo(-42 * u, -pennyH + 404 * u); ctx.lineTo(-54 * u, -16 * u);
+    ctx.moveTo(42 * u, -pennyH + 404 * u); ctx.lineTo(54 * u, -16 * u);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, cy, rCoin, 0, TAU);
+    fillStroke('#C77D3A', 10 * u);
+    ctx.beginPath(); ctx.arc(0, cy, rCoin - 20 * u, 0, TAU);
+    ctx.strokeStyle = '#E09E5C'; ctx.lineWidth = 5 * u; ctx.stroke();
+    if (isBack) {
+      ctx.font = F(120 * u, 'display'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = P.ink; ctx.fillText('¢', 0, cy + 4 * u);
+    } else {
+      ink(8 * u);
+      for (const ex of [-44 * u, 44 * u]) {
+        ctx.beginPath(); ctx.ellipse(ex, cy - 22 * u, 21 * u, 23 * u, 0, 0, TAU);
+        fillStroke(P.paper, 7 * u);
+        ctx.beginPath(); ctx.arc(ex, cy - 22 * u, 8 * u, 0, TAU); ctx.fillStyle = P.ink; ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(0, cy + 44 * u, 32 * u, 0.15 * Math.PI, 0.85 * Math.PI); ink(9 * u); ctx.stroke();
+    }
+  };
+
+  const img = A.pennyPoses && (A.pennyPoses[pose] || A.pennyPoses.neutral);
+  if (edgeOnly || backFace) {
+    drawFallbackBody(backFace, edgeOnly);
+  } else if (img) {
+    const pw = pennyH * (img.width / img.height);
+    ctx.drawImage(img, -pw / 2, -pennyH, pw, pennyH);
+  } else {
+    drawFallbackBody(false, false);
   }
   ctx.restore();
 }

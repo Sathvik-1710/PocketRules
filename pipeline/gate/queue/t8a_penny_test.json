@@ -1,0 +1,33 @@
+{
+  "title": "The Free Cookie Trap (T8A Penny Test)",
+  "hook_title": "Why free costs more",
+  "source": { "name": "Influence by Robert Cialdini", "type": "book", "culture": "modern_west" },
+  "arc": "trap_exposed",
+  "setting": "supermarket",
+  "hook_formula": "result_first",
+  "persona_line": "Classic. My own brain sent the bill.",
+  "rule_line": "When someone gives first, your brain feels it owes them.",
+  "beats": [
+    { "id": "climax_hook", "text": "One free cookie costs a shopper twelve dollars today.", "pose": "facepalm", "vis": "tag", "penny_pose": "worried" },
+    { "id": "context", "text": "Ten minutes earlier, Leo walks into a quiet bakery.", "pose": "hip", "vis": "wallet", "penny_pose": "neutral" },
+    { "id": "trigger", "text": "A smiling clerk hands him a warm cookie free.", "pose": "shrug", "vis": "handshake", "penny_pose": "question" },
+    { "id": "internal_shift", "text": "Inside his head, that tiny gift creates instant guilt.", "pose": "think", "vis": "brain", "penny_pose": "worried" },
+    { "id": "chain_reaction", "text": "Classic. My own brain sent the bill.", "pose": "arms_cross", "vis": "receipt", "penny_pose": "arms_cross" },
+    { "id": "no_return", "text": "He picks up bread, coffee, and cake to feel even.", "pose": "hands_up", "vis": "cart", "penny_pose": "neutral", "penny_spin": true },
+    { "id": "peak_tension", "text": "The clerk never asks him to buy a single thing.", "pose": "rub_hands_side", "vis": "trap", "penny_pose": "worried" },
+    { "id": "turning_point", "text": "When someone gives first, your brain feels it owes them.", "pose": "point_up", "vis": "key", "penny_pose": "question" },
+    { "id": "resolution", "text": "Smart stores use small favors to unlock huge checkouts.", "pose": "hip", "vis": "lock", "penny_pose": "relieved" },
+    { "id": "punchline_loop", "text": "Remembering what free really costs is the exact reason why", "pose": "point_up", "vis": "bulb", "penny_pose": "relieved" }
+  ],
+  "story": {
+    "big_question": "How can one free cookie cost you twelve dollars?",
+    "stakes": "A shopper walks in expecting a free snack and risks an unplanned expensive checkout.",
+    "head_fake_beat": 7,
+    "rehook_beat": 9
+  },
+  "description": {
+    "question": "What is the most expensive free thing you ever took?",
+    "hashtags": ["#shorts", "#psychology", "#money", "#storytime"],
+    "label": "Dramatized story based on Influence by Robert Cialdini."
+  }
+}

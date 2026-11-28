@@ -382,6 +382,11 @@ export function direct(script) {
           } else {
             K.man(charOpts);
           }
+          if (p.line?.penny_pose) {
+            const px = side === 'L' ? 880 : 195;
+            const pSpin = p.line.penny_spin && lt >= 0.35 ? Math.floor((lt - 0.35) * 30) : null;
+            K.penny({ x: px, y: 1230, s: 0.9, flip: side === 'L', pose: p.line.penny_pose, t, frame, spinFrame: pSpin, seed });
+          }
         };
         const kind = p.kind;
         const curveVal = lerp(0.15, 0.9, eio(seg(lt, tp, tp + 1.3)));

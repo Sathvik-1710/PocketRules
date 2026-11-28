@@ -824,3 +824,33 @@ Pre-task git commit: dd81b17 pre-T7
 
 Changed only: assets\brand\poses_creddy\*, tools\build_creddy_sprites.py, data\characters.json, src\core\kit.js, src\core\director.js, src\main.js, pipeline\build_script.py, pipeline\gate\script_gate.py, pipeline\gate\queue\t7_creddy_test.json, tools\check_characters.py, review\t7_*, renders\t7_creddy_test.mp4, SYNC.md
 Not touched: style.lock.json v1.3.0, assets\brand\creddy_src\creddy.png, script.json, renders\the_24_option_trap.mp4, T8A, T8B, T12, T17, T18
+
+---
+### CHANGE LOG: T8A PENNY SPRITES (CODE-DRAWN; NO DIALOGUE/VOICE) — 2026-11-28
+Pre-task git commit: 659d059 pre-T8A
+
+#### Changes Made
+- **1. Code-Drawn Penny 440x690 Sprites (`tools\build_penny_sprites.py`, `assets\brand\poses_penny\`):**
+  - Built 5 transparent `440x690` RGBA sprites centered on spine `x=220`, copper fill `#C77D3A` (with `#E09E5C` minted rim), thin `#111111` outlines calibrated so `40%` Bill height (`height_px=340` vs Bill's `850`) matches Bill's `4-5 px` canvas stroke weight: `neutral.png`, `worried.png`, `question.png` (`12 deg` tilt), `arms_cross.png`, and `relieved.png`.
+- **2. Manifest, Loader & Spin Gag (`data\characters.json`, `src\core\kit.js`, `src\core\director.js`, `src\main.js`, `pipeline\build_script.py`):**
+  - Added `"penny"` entry (`height_px=340`, `fill_color="#C77D3A"`, `no_dialogue=true`, `spin_frames=15`) in `data\characters.json`.
+  - Updated `loadAssets()` in `kit.js` (`PENNY_POSES`) using the same loader path + fallback; added `export function penny(o)` with grounded navy contact shadows, T15 breathing/bob, and 15-frame `scaleX = cos(angle)` spin gag (copper edge strip & reverse face mid-spin).
+  - Wired optional visual-only `penny_pose`/`penny_spin` silent partner cameos in `director.js` and `build_script.py`; added `OP.testDualBillPenny()` in `main.js` (`style.lock.json v1.3.0`, dialogue, and second voice untouched).
+- **3. Character Verification (`tools\check_characters.py`, `pipeline\gate\queue\t8a_penny_test.json`):**
+  - Extended `tools\check_characters.py --penny-sheet` checking Penny sprite existence, `440x690`, RGBA transparent corners, spine `x=220`, `#C77D3A` copper fill, 15-frame spin gag, and dual Bill-left / Penny-right graph-paper contact sheet with Shorts UI safe zones (`bottom 300px`, `right 120px`).
+
+#### Exact Verification Output
+- Syntax checks (`node --check kit.js, director.js, main.js`; `py_compile build_penny_sprites.py, check_characters.py, build_script.py`): exit `0`
+- `tools\check_characters.py --penny-sheet`:
+  - `Static character check PASS: 8 Bill + 3 Creddy + 5 Penny poses (440x690 RGBA, spine=220, transparent ok).`
+  - `CHARACTER EMOTION MATRIX PASS: 6 emotions x 8 poses = 48 combinations + right-side x=790 + 3 Creddy + 5 Penny poses verified.`
+  - Checkpoint contact sheet: `review\t8a_penny_sheet.jpg`
+- Old-script identical regression proof (`the_24_option_trap`): `OLD SCRIPT PIXEL DIFF VS T15 BASELINE: 0.0000`
+- ONE Test Short Rendered (`renders\t8a_penny_test.mp4`, original `script.json` & `renders\the_24_option_trap.mp4` untouched):
+  - `tools\stopframe.py`: `STOPFRAME PASS` (`30` frames, `flagged=0`)
+  - `run_episode.ps1 -Name t8a_penny_test -Offline -SkipSfx`: `OK  30.5s  h264 1080x1920 yuv420p 30/1  audio aac  mean -16.8 dB  max -1 dB`
+  - `tools\qa_check.py renders\t8a_penny_test.mp4`: `QA PASS | 30.5s 1080x1920 | black_frames=0 | mean=-16.8dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0`
+  - Test Short sheet: `review\t8a_penny_test_sheet.jpg`
+
+Changed only: assets\brand\poses_penny\*, tools\build_penny_sprites.py, data\characters.json, src\core\kit.js, src\core\director.js, src\main.js, pipeline\build_script.py, pipeline\gate\queue\t8a_penny_test.json, tools\check_characters.py, review\t8a_*, renders\t8a_penny_test.mp4, SYNC.md
+Not touched: style.lock.json v1.3.0, voice, dialogue/T8B, T12, T17, T18, script.json, renders\the_24_option_trap.mp4

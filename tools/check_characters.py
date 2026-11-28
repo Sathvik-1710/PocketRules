@@ -106,7 +106,9 @@ try {
   })()`);
   const images = {};
   for (const c of req.cases) {
-    const url = await ev(`OP.testCharacterFrame(${JSON.stringify(c)})`);
+    const url = c.dual
+      ? await ev(`OP.testDualBillPenny(${JSON.stringify(c)})`)
+      : await ev(`OP.testCharacterFrame(${JSON.stringify(c)})`);
     images[c.key] = url.split(',')[1];
   }
   console.log(JSON.stringify({ drawerCheck, images }));
@@ -182,6 +184,38 @@ def check_static_assets() -> tuple[dict, list[str]]:
                 if len(opaque_x) == 0 or abs(((opaque_x.min() + opaque_x.max()) / 2.0) - 220.0) > 15.0:
                     errs.append(f"creddy pose '{req_p}' card not centered on spine x=220")
 
+    # Verify Penny partner sprites & schema (T8A)
+    penny = (cfg.get("characters") or {}).get("penny")
+    if not penny:
+        errs.append("Missing characters.penny entry in data/characters.json")
+    else:
+        pposes = penny.get("poses") or {}
+        for req_p in ("neutral", "worried", "question", "arms_cross", "relieved"):
+            if req_p not in pposes:
+                errs.append(f"penny missing required pose '{req_p}'")
+                continue
+            fp = ROOT / pposes[req_p]
+            if not fp.exists():
+                errs.append(f"penny pose '{req_p}' missing sprite: {pposes[req_p]}")
+                continue
+            im = Image.open(fp)
+            if im.size != (440, 690):
+                errs.append(f"penny pose '{req_p}' size {im.size}, expected (440, 690)")
+            if im.mode != "RGBA":
+                errs.append(f"penny pose '{req_p}' mode {im.mode}, expected RGBA transparent")
+            else:
+                arr = np.array(im)
+                alpha = arr[..., 3]
+                if int(alpha[0, 0]) != 0 or int(alpha[-1, -1]) != 0:
+                    errs.append(f"penny pose '{req_p}' corners not transparent")
+                opaque_x = np.where(alpha[100:400, :] > 128)[1]
+                if len(opaque_x) == 0 or abs(((opaque_x.min() + opaque_x.max()) / 2.0) - 220.0) > 15.0:
+                    errs.append(f"penny pose '{req_p}' coin not centered on spine x=220")
+                # Verify #C77D3A copper pixels present (R~199, G~125, B~58)
+                copper_px = int(((arr[..., 0] >= 180) & (arr[..., 1] >= 110) & (arr[..., 1] <= 145) & (arr[..., 2] <= 75) & (alpha > 200)).sum())
+                if copper_px < 10000:
+                    errs.append(f"penny pose '{req_p}' missing expected #C77D3A copper fill (found {copper_px}px)")
+
     # Verify src/core/emotions.js defines every allowed emotion
     em_path = ROOT / "src" / "core" / "emotions.js"
     if not em_path.exists():
@@ -246,6 +280,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Verify Pocket Rules character assets, T9 emotions, and T7 Creddy.")
     ap.add_argument("--step3-sheet", action="store_true", help="Generate T9 6x3 contact sheet and 2x face crops.")
     ap.add_argument("--creddy-sheet", action="store_true", help="Generate T7 Creddy 3-pose sheet on graph-paper background.")
+    ap.add_argument("--penny-sheet", action="store_true", help="Generate T8A Bill-left & Penny-right sheet w/ spin gag & safe zones.")
     args = ap.parse_args()
 
     bill, errs = check_static_assets()
@@ -257,8 +292,10 @@ def main() -> int:
     cfg = json.loads((ROOT / "data" / "characters.json").read_text(encoding="utf-8"))
     creddy = cfg["characters"]["creddy"]
     creddy_poses = list(creddy["poses"].keys())
+    penny = cfg["characters"]["penny"]
+    penny_poses = list(penny["poses"].keys())
     poses = list(bill["poses"].keys())
-    print(f"Static character check PASS: {len(poses)} Bill poses + {len(creddy_poses)} Creddy poses (440x690 RGBA, spine=220, transparent ok).")
+    print(f"Static character check PASS: {len(poses)} Bill + {len(creddy_poses)} Creddy + {len(penny_poses)} Penny poses (440x690 RGBA, spine=220, transparent ok).")
 
     # Test all 6 emotions x 8 poses centered (x=540, s=0.9), plus right-edge placement check at x=790
     cases = []
@@ -299,6 +336,34 @@ def main() -> int:
             "y": 1230,
             "s": 0.9,
             "flip": False,
+            "frame": 15,
+            "seed": 42,
+        })
+    for pp in penny_poses:
+        cases.append({
+            "key": f"dual:{pp}",
+            "dual": True,
+            "billPose": "hip",
+            "pennyPose": pp,
+            "billX": 310,
+            "pennyX": 760,
+            "y": 1230,
+            "s": 0.9,
+            "frame": 15,
+            "seed": 42,
+        })
+    # Spin gag keyframes across 15 frames (scaleX = cos(angle))
+    for sf in (0, 4, 7, 11, 14):
+        cases.append({
+            "key": f"dual_spin:{sf}",
+            "dual": True,
+            "billPose": "point_up",
+            "pennyPose": "neutral",
+            "pennySpinFrame": sf,
+            "billX": 310,
+            "pennyX": 760,
+            "y": 1230,
+            "s": 0.9,
             "frame": 15,
             "seed": 42,
         })
@@ -353,7 +418,32 @@ def main() -> int:
     if fail_cnt:
         return 1
 
-    print(f"CHARACTER EMOTION MATRIX PASS: 6 emotions x {len(poses)} poses = {6 * len(poses)} combinations + right-side x=790 + {len(creddy_poses)} Creddy poses verified.")
+    print(f"CHARACTER EMOTION MATRIX PASS: 6 emotions x {len(poses)} poses = {6 * len(poses)} combinations + right-side x=790 + {len(creddy_poses)} Creddy + {len(penny_poses)} Penny poses verified.")
+
+    if args.penny_sheet:
+        tw, th = 270, 480
+        pad = 8
+        cols, rows = 5, 2
+        sheet = Image.new("RGB", (cols * tw + (cols + 1) * pad, rows * th + (rows + 1) * pad + 44), (17, 17, 17))
+        sd = ImageDraw.Draw(sheet)
+        sd.text((pad, 12), "T8A PENNY SPRITES — BILL LEFT + PENNY RIGHT (40% HEIGHT, 5 POSES + 15-FRAME SPIN GAG) + SAFE ZONES", fill=(242, 242, 240))
+        for idx, pp in enumerate(penny_poses):
+            raw_im = Image.fromarray(decoded[f"dual:{pp}"])
+            z_im = draw_safe_zone_overlay(raw_im).resize((tw, th), Image.Resampling.LANCZOS)
+            ox = pad + idx * (tw + pad)
+            oy = 44 + pad
+            sheet.paste(z_im, (ox, oy))
+            sd.text((ox + 8, oy + 8), f"pose: {pp}", fill=(17, 17, 17))
+        for idx, sf in enumerate((0, 4, 7, 11, 14)):
+            raw_im = Image.fromarray(decoded[f"dual_spin:{sf}"])
+            z_im = draw_safe_zone_overlay(raw_im).resize((tw, th), Image.Resampling.LANCZOS)
+            ox = pad + idx * (tw + pad)
+            oy = 44 + pad + th + pad
+            sheet.paste(z_im, (ox, oy))
+            sd.text((ox + 8, oy + 8), f"spin f={sf}/15", fill=(17, 17, 17))
+        out_ps = ROOT / "review" / "t8a_penny_sheet.jpg"
+        sheet.save(out_ps, quality=94)
+        print(f"Saved T8A Penny contact sheet: {out_ps}")
 
     if args.creddy_sheet:
         tw, th = 360, 640

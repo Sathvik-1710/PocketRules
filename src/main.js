@@ -98,14 +98,24 @@ function draw(t) {
     OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
     OP.cues = () => cues.slice().sort((a, b) => a.t - b.t);
     OP.testCharacterFrame = (opts = {}) => {
-      const { character = 'bill', pose = 'hip', emotion = 'neutral', x = 540, y = 1230, s = 0.9, flip = false, frame = 15, shotFrame = 3, seed = 42, q = 0.95 } = opts;
+      const { character = 'bill', pose = 'hip', emotion = 'neutral', x = 540, y = 1230, s = 0.9, flip = false, frame = 15, shotFrame = 3, spinFrame = null, seed = 42, q = 0.95 } = opts;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
       K.paper();
       if (character === 'creddy') {
         K.creddy({ x, y, s, flip, pose, t: frame / 30, frame, seed, bob: 0, sway: 0, rot: 0, a: 1 });
+      } else if (character === 'penny') {
+        K.penny({ x, y, s, flip, pose, t: frame / 30, frame, spinFrame, seed, bob: 0, sway: 0, rot: 0, a: 1 });
       } else {
         K.man({ x, y, s, flip, pose, emotion, t: frame / 30, frame, shotFrame, seed, bob: 0, sway: 0, rot: 0, a: 1 });
       }
+      return cv.toDataURL('image/png', q);
+    };
+    OP.testDualBillPenny = (opts = {}) => {
+      const { billPose = 'hip', pennyPose = 'neutral', pennySpinFrame = null, billX = 310, pennyX = 760, y = 1230, s = 0.9, frame = 15, seed = 42, q = 0.95 } = opts;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+      K.paper();
+      K.man({ x: billX, y, s, flip: false, pose: billPose, emotion: 'neutral', t: frame / 30, frame, seed, bob: 0, sway: 0, rot: 0, a: 1 });
+      K.penny({ x: pennyX, y, s, flip: true, pose: pennyPose, t: frame / 30, frame, spinFrame: pennySpinFrame, seed, bob: 0, sway: 0, rot: 0, a: 1 });
       return cv.toDataURL('image/png', q);
     };
     OP.ready = true;

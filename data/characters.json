@@ -84,6 +84,25 @@
         "max_catchphrase_per_video": 1,
         "no_bank_logos": true
       }
+    },
+    "penny": {
+      "id": "penny",
+      "name": "Penny",
+      "role": "partner",
+      "height_px": 340,
+      "height_ratio_vs_bill": 0.4,
+      "sprite_size": [440, 690],
+      "spine_x": 220,
+      "fill_color": "#C77D3A",
+      "no_dialogue": true,
+      "spin_frames": 15,
+      "poses": {
+        "neutral": "assets/brand/poses_penny/neutral.png",
+        "worried": "assets/brand/poses_penny/worried.png",
+        "question": "assets/brand/poses_penny/question.png",
+        "arms_cross": "assets/brand/poses_penny/arms_cross.png",
+        "relieved": "assets/brand/poses_penny/relieved.png"
+      }
     }
   }
 }
