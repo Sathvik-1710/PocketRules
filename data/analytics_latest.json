@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-11-28T04:06:12.247830+00:00",
+  "generated_at_ist": "2026-11-28T09:36:12.247830+05:30",
+  "comparable_episode_count": 2,
+  "channel_medians": {
+    "youtube_views": 1240.0,
+    "retention_3s": 0.81
+  },
+  "episodes": {
+    "ep_full_3platforms": {
+      "title": "The 24-Option Choice Trap",
+      "format": "E",
+      "hook_type": "question",
+      "setting": "supermarket",
+      "pacing": "slow-then-fast",
+      "outro": "WATCH HOW THIS PLAYS OUT",
+      "posted_at_utc": "2026-11-20T17:41:00+00:00",
+      "posted_at_ist": "2026-11-20T23:11:00+05:30",
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-11-28",
+          "pull_time_utc": "2026-11-28T04:06:11.233101+00:00",
+          "pull_time_ist": "2026-11-28T09:36:11.233101+05:30",
+          "is_mock": true,
+          "metrics": {
+            "views": 1240,
+            "engagedViews": 910,
+            "averageViewDuration": 22.5,
+            "averageViewPercentage": 56.2,
+            "likes": 87,
+            "shares": 34,
+            "comments": 12,
+            "subscribersGained": 23,
+            "retention_summary": {
+              "retention_1s": 0.94,
+              "retention_3s": 0.81,
+              "retention_end": 0.38,
+              "biggest_drop_sec": 18.0,
+              "biggest_drop_pct": -20.0
+            }
+          },
+          "null_reason": null
+        },
+        "instagram": {
+          "pull_date": "2026-11-28",
+          "pull_time_utc": "2026-11-28T04:06:11.665297+00:00",
+          "pull_time_ist": "2026-11-28T09:36:11.665297+05:30",
+          "is_mock": true,
+          "metrics": {
+            "views": 4320,
+            "reach": 3980,
+            "saved": 210,
+            "shares": 88,
+            "total_interactions": 310,
+            "ig_reels_avg_watch_time": 14200,
+            "reels_skip_rate": 0.42
+          },
+          "null_reason": null
+        },
+        "facebook": {
+          "pull_date": "2026-11-28",
+          "pull_time_utc": "2026-11-28T04:06:11.667671+00:00",
+          "pull_time_ist": "2026-11-28T09:36:11.667671+05:30",
+          "is_mock": true,
+          "metrics": {
+            "blue_reels_play_count": 2840,
+            "fb_reels_total_plays": 3120,
+            "fb_reels_replay_count": 280
+          },
+          "null_reason": null
+        }
+      },
+      "retention": {
+        "retention_1s": 0.94,
+        "retention_3s": 0.81,
+        "retention_end": 0.38,
+        "biggest_drop_sec": 18.0,
+        "biggest_drop_pct": -20.0,
+        "hook_leak": false,
+        "channel_median_3s": 0.81
+      }
+    },
+    "ep_yt_ig_only": {
+      "title": "The Free Cookie Trap",
+      "format": "D",
+      "hook_type": "result_first",
+      "setting": "bakery",
+      "pacing": "fast",
+      "outro": "FOLLOW FOR NEXT RULE",
+      "posted_at_utc": "2026-11-21T17:41:00+00:00",
+      "posted_at_ist": "2026-11-21T23:11:00+05:30",
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-11-28",
+          "pull_time_utc": "2026-11-28T04:06:11.234253+00:00",
+          "pull_time_ist": "2026-11-28T09:36:11.234253+05:30",
+          "is_mock": true,
+          "metrics": {
+            "views": 1240,
+            "engagedViews": 910,
+            "averageViewDuration": 22.5,
+            "averageViewPercentage": 56.2,
+            "likes": 87,
+            "shares": 34,
+            "comments": 12,
+            "subscribersGained": 23,
+            "retention_summary": {
+              "retention_1s": 0.94,
+              "retention_3s": 0.81,
+              "retention_end": 0.38,
+              "biggest_drop_sec": 15.3,
+              "biggest_drop_pct": -20.0
+            }
+          },
+          "null_reason": null
+        },
+        "instagram": {
+          "pull_date": "2026-11-28",
+          "pull_time_utc": "2026-11-28T04:06:11.666209+00:00",
+          "pull_time_ist": "2026-11-28T09:36:11.666209+05:30",
+          "is_mock": true,
+          "metrics": {
+            "views": 4320,
+            "reach": 3980,
+            "saved": 210,
+            "shares": 88,
+            "total_interactions": 310,
+            "ig_reels_avg_watch_time": 14200,
+            "reels_skip_rate": 0.42
+          },
+          "null_reason": null
+        }
+      },
+      "retention": {
+        "retention_1s": 0.94,
+        "retention_3s": 0.81,
+        "retention_end": 0.38,
+        "biggest_drop_sec": 15.3,
+        "biggest_drop_pct": -20.0,
+        "hook_leak": false,
+        "channel_median_3s": 0.81
+      }
+    },
+    "ep_too_new": {
+      "title": "Future Too-New Episode (<48h)",
+      "format": "A",
+      "hook_type": "shock_fact",
+      "setting": "office",
+      "pacing": "steady",
+      "outro": "LOOP",
+      "posted_at_utc": "2099-01-01T00:00:00+00:00",
+      "posted_at_ist": "2099-01-01T05:30:00+05:30",
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-11-28",
+          "pull_time_utc": "2026-11-28T04:06:11.235179+00:00",
+          "pull_time_ist": "2026-11-28T09:36:11.235179+05:30",
+          "is_mock": true,
+          "metrics": null,
+          "null_reason": "too_new"
+        },
+        "instagram": {
+          "pull_date": "2026-11-28",
+          "pull_time_utc": "2026-11-28T04:06:11.667325+00:00",
+          "pull_time_ist": "2026-11-28T09:36:11.667325+05:30",
+          "is_mock": true,
+          "metrics": null,
+          "null_reason": "too_new"
+        },
+        "facebook": {
+          "pull_date": "2026-11-28",
+          "pull_time_utc": "2026-11-28T04:06:11.669329+00:00",
+          "pull_time_ist": "2026-11-28T09:36:11.669329+05:30",
+          "is_mock": true,
+          "metrics": null,
+          "null_reason": "too_new"
+        }
+      },
+      "retention": null
+    }
+  }
+}

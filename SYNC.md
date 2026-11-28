@@ -246,7 +246,7 @@ Format:
 - 2026-11-26 SYNC CHECKPOINT (up to now): Phase 1 Audit (audit\pipeline_report.md), Phase 2 Variation Spec v1 (pipeline\variation.py + script_gate.py advice guard + director.js layouts/zones/zooms/pacing + build_script.py), Phase 3 lib.js line() guard + faster-whisper 1.2.1 installed + run_episode.ps1 Kokoro auto-fallback fixed, and new queued episode pipeline\gate\queue\the_24_option_trap.json rendered with real variation. Next pending: Phase 4 (code QA checks) or Creddy v1.1 (waiting creddy.png in assets\brand\creddy_src\).
 
 ---
-### CHANGE LOG: T10 STATUS AUDIT — 2026-11-28
+### CHANGE LOG: T10 STATUS AUDIT ï¿½ 2026-11-28
 Pre-task git state: dff3eca pre-T5, SYNC.md + budget.json + budget.py modified (uncommitted from T5).
 No pre-T10 commit needed (audit only, no file changes).
 
@@ -256,7 +256,7 @@ No pre-T10 commit needed (audit only, no file changes).
 
 **T2 CRITIC/FACT-CHECK DORMANT: DONE**
 - Proof: udget.json has "critic_enabled": false, "fact_check_enabled": false, "fact_check": "claude-sonnet-5-5"
-- write_script.py --dry-run output: critic disabled / act-check disabled / Call: .0000 /   API calls
+- write_script.py --dry-run output: critic disabled / act-check disabled / Call: .0000 /  API calls
 - Git commit: 47edeb6 pre-T2
 
 **T3 ADVICE GUARD: DONE**
@@ -273,16 +273,16 @@ No pre-T10 commit needed (audit only, no file changes).
 - write_script.py --dry-run: Month: Rs0.00 / Rs1000 (0.0%) warning threshold active
 - Git commit: dff3eca pre-T5
 
-**T9: NOT STARTED** — waiting per ADDENDUM v2 (after T13 checkpoint)
+**T9: NOT STARTED** ï¿½ waiting per ADDENDUM v2 (after T13 checkpoint)
 - Proof: Test-Path pipeline\analytics -> False; Test-Path pipeline\gate\write_script_v2.py -> False
 
 **script_gate.py sanity check:** 	he_24_option_trap.json -> PASS (108 words, ~40s)
 
 Changed only: SYNC.md (this log entry)
-Not touched: all pipeline code, style.lock.json, budget.json, variation.py, audio_license_log.json
+Not touched: all pipeline code, style.lock.json, budget.json, variation.py, audio_license_log.json
 
 ---
-### CHANGE LOG: T14 STORY AND HOOK GATE — 2026-11-28
+### CHANGE LOG: T14 STORY AND HOOK GATE ï¿½ 2026-11-28
 Pre-task git commit: 3d42f99 pre-T14
 
 **Beat mapping (reported before coding per Rule A):**
@@ -334,10 +334,10 @@ the_24_option_trap.json:
   exit:0
 
 Changed only: pipeline\gate\script_gate.py, pipeline\gate\sample_good.json (story block added)
-Not touched: style.lock.json v1.3.0, budget.json, variation.py, voice, captions, all renders
+Not touched: style.lock.json v1.3.0, budget.json, variation.py, voice, captions, all renders
 
 ---
-### CHANGE LOG: T16 FIRST-3-SECONDS QA — 2026-11-28
+### CHANGE LOG: T16 FIRST-3-SECONDS QA ï¿½ 2026-11-28
 Pre-task git commit: 9e32ec2 (T14)
 
 **Changes to tools\qa_check.py:**
@@ -350,7 +350,7 @@ Pre-task git commit: 9e32ec2 (T14)
 - Added --fixture-bad flag to inject all 5 bad values for testing
 - main() updated: T16 results in report JSON (t16_first3s, t16_warns); QA PASS still exits 0 even with warns
 
-**Exact test output — REAL VIDEO (the_24_option_trap.mp4):**
+**Exact test output ï¿½ REAL VIDEO (the_24_option_trap.mp4):**
   T16a PASS: leading silence 0.000s <= 0.3s
   T16b PASS: first caption word 'A' at 0.020s <= 0.6s
   T16c PASS: motion 0-3s mean frame diff 17.25 >= 2.0
@@ -358,7 +358,7 @@ Pre-task git commit: 9e32ec2 (T14)
   T16d PASS: frame 30 luma=203.9 (not blank)
   QA PASS | 40.6s 1080x1920 | t16_warns=0  exit:0
 
-**Exact test output — FIXTURE-BAD (all 5 warns fired, exit still 0):**
+**Exact test output ï¿½ FIXTURE-BAD (all 5 warns fired, exit still 0):**
   T16a WARN: leading silence 0.500s > 0.3s
   T16b WARN: first caption word 'FIXTURE' at 0.900s > 0.6s
   T16c WARN: low motion 0-3s (mean frame diff 0.1 < 2.0)
@@ -368,3 +368,33 @@ Pre-task git commit: 9e32ec2 (T14)
 
 Changed only: tools\qa_check.py
 Not touched: style.lock.json v1.3.0, budget.json, variation.py, voice, captions, all renders
+
+---
+### CHANGE LOG: T11 ANALYTICS COLLECTOR (WITH COMPETITOR OUTLIERS + RETENTION) â€” 2026-11-28
+Pre-task git commit: cf5767f pre-T11
+
+**Files created / updated:**
+- pipeline\analytics\common.py (shared config, secret-safe UTC+IST timestamped logging, 429/5xx backoff max 3 tries, jsonl backup & idempotent upsert by episode_id+platform+pull_date, exit code 2 on fatal config error)
+- pipeline\analytics\config\metrics.json (YouTube core + retention metrics; viewed_vs_swiped_away marked "not found"; IG Reels 7 metrics excl. deprecated plays/replays/impressions; FB Reel metrics verified via video_insights + watch_time/skip_rate marked "not found")
+- pipeline\analytics\collect_youtube.py (reuses .secrets\yt_token.json + client_secret.json or YOUTUBE_OAUTH_TOKEN; pulls video metrics + elapsedVideoTimeRatio retention curve + YouTube Data API v3 competitor outliers >=4 videos, >=2.0x -> data\competitor_outliers.md)
+- pipeline\analytics\collect_meta.py (Instagram Reels /insights + Facebook Page /video_insights; failure on one never blocks the other)
+- pipeline\analytics\merge.py (merges analytics.jsonl + published.json + data\retention\*.csv -> data\analytics_latest.json; excludes <48h too_new; computes 1s/3s/end/biggest-drop + hook_leak vs channel median)
+- pipeline\analytics\run_weekly.ps1 (+ thin root wrapper run_weekly.ps1)
+- pipeline\analytics\tests\fixtures\*.json + retention_sample.csv + pipeline\analytics\tests\test_t11_all.py
+- data\published.json, data\competitors.json, data\competitor_notes.md, .gitignore
+
+**Exact test output:**
+- py_compile: exit 0
+- test_t11_all.py: ALL 16 T11 FIXTURE TESTS PASSED (suite_exit:0)
+- collect_youtube.py --dry-run / collect_meta.py --dry-run: planned URLs printed, tokens REDACTED, 0 writes
+- powershell -ExecutionPolicy Bypass -File pipeline\analytics\run_weekly.ps1 (--mock): weekly_exit:0
+  - Comparable episodes: 2 | Medians: yt_views=1240.0, ret_3s=0.81
+  - ep_full_3platforms: YT views=1240, IG views=4320, FB blue_reels_play_count=2840, retention 1s=0.94/3s=0.81/end=0.38/drop=-20.0% @ 18.0s
+  - ep_too_new: null (too_new), excluded from comparisons
+  - ep_yt_ig_only: YT+IG ok, FB skipped gracefully
+  - competitor_outliers.md: 3.50x Zach D. Films outlier written; <4-video channel skipped
+- tools\check_props.py: All props verified (exit 0)
+- pipeline\gate\script_gate.py pipeline\gate\queue\the_24_option_trap.json: PASS (108 words, ~40s)
+
+Changed only: .gitignore, SYNC.md, run_weekly.ps1, data\published.json, data\competitors.json, data\competitor_notes.md, data\competitor_outliers.md, data\analytics.jsonl, data\analytics_latest.json, pipeline\analytics\*
+Not touched: style.lock.json v1.3.0, voice, captions, director.js, kit.js, variation.py, renders

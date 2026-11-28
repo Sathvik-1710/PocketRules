@@ -1,0 +1,48 @@
+{
+  "_note": "Mock Instagram Graph API media insights response for --mock mode testing.",
+  "data": [
+    {
+      "name": "views",
+      "values": [{"value": 4320}],
+      "title": "Views",
+      "id": "17854360229135492/insights/views/lifetime"
+    },
+    {
+      "name": "reach",
+      "values": [{"value": 3980}],
+      "title": "Reach",
+      "id": "17854360229135492/insights/reach/lifetime"
+    },
+    {
+      "name": "saved",
+      "values": [{"value": 210}],
+      "title": "Saves",
+      "id": "17854360229135492/insights/saved/lifetime"
+    },
+    {
+      "name": "shares",
+      "values": [{"value": 88}],
+      "title": "Shares",
+      "id": "17854360229135492/insights/shares/lifetime"
+    },
+    {
+      "name": "total_interactions",
+      "values": [{"value": 310}],
+      "title": "Total Interactions",
+      "id": "17854360229135492/insights/total_interactions/lifetime"
+    },
+    {
+      "name": "ig_reels_avg_watch_time",
+      "values": [{"value": 14200}],
+      "title": "Average Watch Time (ms)",
+      "id": "17854360229135492/insights/ig_reels_avg_watch_time/lifetime"
+    },
+    {
+      "name": "reels_skip_rate",
+      "values": [{"value": 0.42}],
+      "title": "Reel Skip Rate",
+      "id": "17854360229135492/insights/reels_skip_rate/lifetime"
+    }
+  ],
+  "id": "17854360229135492"
+}

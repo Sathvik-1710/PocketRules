@@ -1,0 +1,45 @@
+{
+  "_note": "Mock published episodes covering normal, partial-platform, <48h too_new, and edge cases.",
+  "ep_full_3platforms": {
+    "youtube_id": "abc123XYZ",
+    "instagram_media_id": "17854360229135492",
+    "facebook_video_id": "998877665544",
+    "duration_sec": 40,
+    "posted_at_utc": "2026-11-20T17:41:00+00:00",
+    "posted_at_ist": "2026-11-20T23:11:00+05:30",
+    "title": "The 24-Option Choice Trap",
+    "format": "E",
+    "hook_type": "question",
+    "setting": "supermarket",
+    "pacing": "slow-then-fast",
+    "outro": "WATCH HOW THIS PLAYS OUT"
+  },
+  "ep_yt_ig_only": {
+    "youtube_id": "def456UVW",
+    "instagram_media_id": "17854360229135499",
+    "facebook_video_id": "",
+    "duration_sec": 34,
+    "posted_at_utc": "2026-11-21T17:41:00+00:00",
+    "posted_at_ist": "2026-11-21T23:11:00+05:30",
+    "title": "The Free Cookie Trap",
+    "format": "D",
+    "hook_type": "result_first",
+    "setting": "bakery",
+    "pacing": "fast",
+    "outro": "FOLLOW FOR NEXT RULE"
+  },
+  "ep_too_new": {
+    "youtube_id": "new789RST",
+    "instagram_media_id": "17854360229135999",
+    "facebook_video_id": "112233445566",
+    "duration_sec": 32,
+    "posted_at_utc": "2099-01-01T00:00:00+00:00",
+    "posted_at_ist": "2099-01-01T05:30:00+05:30",
+    "title": "Future Too-New Episode (<48h)",
+    "format": "A",
+    "hook_type": "shock_fact",
+    "setting": "office",
+    "pacing": "steady",
+    "outro": "LOOP"
+  }
+}

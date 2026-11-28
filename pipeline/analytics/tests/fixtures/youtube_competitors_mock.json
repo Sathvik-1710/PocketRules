@@ -1,0 +1,24 @@
+{
+  "_note": "Mock YouTube Data API v3 competitor channel videos (>=4 videos per channel, >=2.0x outlier test).",
+  "channels": [
+    {
+      "name": "Zach D. Films",
+      "channel_id": "UC_MOCK_ZACH",
+      "videos": [
+        {"title": "Why You Overspend With Credit Cards", "views": 100000, "published_at": "2026-11-10T18:00:00Z"},
+        {"title": "The Hidden Grocery Store Trick", "views": 120000, "published_at": "2026-11-12T18:00:00Z"},
+        {"title": "Why Free Trials Cost Double", "views": 110000, "published_at": "2026-11-14T18:00:00Z"},
+        {"title": "The $24 Jam Trap That Stumped Experts", "views": 385000, "published_at": "2026-11-16T18:00:00Z"},
+        {"title": "Why 99 Cents Tricks Your Brain", "views": 95000, "published_at": "2026-11-18T18:00:00Z"}
+      ]
+    },
+    {
+      "name": "Too Few Videos Channel",
+      "channel_id": "UC_MOCK_SMALL",
+      "videos": [
+        {"title": "Only Video 1", "views": 50000, "published_at": "2026-11-15T12:00:00Z"},
+        {"title": "Only Video 2", "views": 200000, "published_at": "2026-11-16T12:00:00Z"}
+      ]
+    }
+  ]
+}

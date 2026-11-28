@@ -1,0 +1,18 @@
+{
+  "_note": "Mock Facebook Page Reel/Video /video_insights response.",
+  "data": [
+    {
+      "name": "blue_reels_play_count",
+      "values": [{"value": 2840}]
+    },
+    {
+      "name": "fb_reels_total_plays",
+      "values": [{"value": 3120}]
+    },
+    {
+      "name": "fb_reels_replay_count",
+      "values": [{"value": 280}]
+    }
+  ],
+  "id": "998877665544"
+}

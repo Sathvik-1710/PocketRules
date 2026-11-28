@@ -1,0 +1,8 @@
+{
+  "_note": "Mock expired/invalid token error response.",
+  "error": {
+    "code": 401,
+    "message": "Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential.",
+    "status": "UNAUTHENTICATED"
+  }
+}

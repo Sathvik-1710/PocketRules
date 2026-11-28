@@ -1,0 +1,7 @@
+{
+  "_note": "Mock empty dataset fixture (e.g., deleted/no rows/too early).",
+  "kind": "youtubeAnalytics#resultTable",
+  "columnHeaders": [],
+  "rows": [],
+  "data": []
+}

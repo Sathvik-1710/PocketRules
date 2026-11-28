@@ -1,0 +1,16 @@
+{
+  "_note": "episode_id -> platform IDs and metadata. Add an entry here before running analytics.",
+  "the_24_option_trap": {
+    "youtube_id": "",
+    "instagram_media_id": "",
+    "facebook_video_id": "",
+    "posted_at_utc": "",
+    "posted_at_ist": "",
+    "title": "The 24-Option Choice Trap",
+    "format": "E",
+    "hook_type": "question",
+    "setting": "supermarket",
+    "pacing": "slow-then-fast",
+    "outro": "WATCH HOW THIS PLAYS OUT"
+  }
+}

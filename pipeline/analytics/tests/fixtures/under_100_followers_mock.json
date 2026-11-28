@@ -1,0 +1,8 @@
+{
+  "_note": "Mock <100 followers / unavailable audience insights response.",
+  "error": {
+    "code": 100,
+    "error_subcode": 2108006,
+    "message": "Not enough viewers or under 100 followers to display metrics."
+  }
+}

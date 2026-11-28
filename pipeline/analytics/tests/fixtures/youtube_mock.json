@@ -1,0 +1,18 @@
+{
+  "_note": "Mock YouTube Analytics API response for --mock mode testing (metrics match config/metrics.json).",
+  "kind": "youtubeAnalytics#resultTable",
+  "columnHeaders": [
+    {"name": "video", "columnType": "DIMENSION"},
+    {"name": "views", "columnType": "METRIC"},
+    {"name": "engagedViews", "columnType": "METRIC"},
+    {"name": "averageViewDuration", "columnType": "METRIC"},
+    {"name": "averageViewPercentage", "columnType": "METRIC"},
+    {"name": "likes", "columnType": "METRIC"},
+    {"name": "shares", "columnType": "METRIC"},
+    {"name": "comments", "columnType": "METRIC"},
+    {"name": "subscribersGained", "columnType": "METRIC"}
+  ],
+  "rows": [
+    ["abc123XYZ", 1240, 910, 22.5, 56.2, 87, 34, 12, 23]
+  ]
+}

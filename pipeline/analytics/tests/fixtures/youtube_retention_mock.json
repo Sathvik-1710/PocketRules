@@ -1,0 +1,18 @@
+{
+  "_note": "Mock YouTube Analytics retention curve response (elapsedVideoTimeRatio + audienceWatchRatio).",
+  "kind": "youtubeAnalytics#resultTable",
+  "columnHeaders": [
+    {"name": "elapsedVideoTimeRatio", "columnType": "DIMENSION", "dataType": "FLOAT"},
+    {"name": "audienceWatchRatio", "columnType": "METRIC", "dataType": "FLOAT"},
+    {"name": "relativeRetentionPerformance", "columnType": "METRIC", "dataType": "FLOAT"}
+  ],
+  "rows": [
+    [0.025, 0.94, 0.55],
+    [0.075, 0.81, 0.52],
+    [0.15,  0.76, 0.50],
+    [0.35,  0.64, 0.48],
+    [0.45,  0.44, 0.35],
+    [0.75,  0.41, 0.42],
+    [1.00,  0.38, 0.45]
+  ]
+}

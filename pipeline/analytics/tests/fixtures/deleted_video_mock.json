@@ -1,0 +1,8 @@
+{
+  "_note": "Mock deleted or private video (404) response.",
+  "error": {
+    "code": 404,
+    "error_subcode": 33,
+    "message": "Unsupported get request. Object with ID was deleted or is private."
+  }
+}

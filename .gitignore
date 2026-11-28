@@ -1,5 +1,11 @@
 .secrets/
 .env
+.secrets/*
+*_token.json
+*token*.txt
+pipeline/analytics/logs/
+pipeline/analytics/.secrets/
+data/analytics.jsonl.bak*
 manual_run/tmp/
 renders/
 review/

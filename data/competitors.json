@@ -1,0 +1,24 @@
+{
+  "_note": "YouTube channel IDs chosen by Rosh for official YouTube Data API v3 outlier scanning (no scraping, no yt-dlp). Require >= 4 videos per channel and >= 2.0x channel median views.",
+  "channels": [
+    {
+      "name": "Zach D. Films (example placeholder — confirm/replace ID)",
+      "channel_id": "",
+      "handle": "@zachdfilms"
+    },
+    {
+      "name": "Nischa (example placeholder — confirm/replace ID)",
+      "channel_id": "",
+      "handle": "@nischa"
+    },
+    {
+      "name": "Humphrey Yang (example placeholder — confirm/replace ID)",
+      "channel_id": "",
+      "handle": "@humphreytalks"
+    }
+  ],
+  "min_videos_per_channel": 4,
+  "min_outlier_multiplier": 2.0,
+  "max_duration_seconds": 90,
+  "max_videos_per_channel": 30
+}

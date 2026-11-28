@@ -1,0 +1,54 @@
+{
+  "_note": "Metric lists live in config, never hard-coded in collectors. Verified against official YouTube Analytics v2 and Meta Graph API docs on 2026-11-28.",
+  "schema_version": "1.0",
+  "youtube": {
+    "video_metrics": [
+      "views",
+      "engagedViews",
+      "averageViewDuration",
+      "averageViewPercentage",
+      "likes",
+      "shares",
+      "comments",
+      "subscribersGained"
+    ],
+    "retention_dimensions": ["elapsedVideoTimeRatio"],
+    "retention_metrics": ["audienceWatchRatio", "relativeRetentionPerformance"],
+    "unavailable_metrics": {
+      "viewed_vs_swiped_away": "not found (YouTube Studio Shorts UI metric only; not exposed as a queryable metric in YouTube Analytics API v2)"
+    }
+  },
+  "instagram": {
+    "reel_metrics": [
+      "views",
+      "reach",
+      "saved",
+      "shares",
+      "total_interactions",
+      "ig_reels_avg_watch_time",
+      "reels_skip_rate"
+    ],
+    "_deprecated_do_not_use": ["plays", "replays", "impressions"],
+    "permissions": {
+      "facebook_login": ["instagram_basic", "instagram_manage_insights"],
+      "instagram_login": ["instagram_business_basic", "instagram_business_manage_insights"]
+    }
+  },
+  "facebook": {
+    "endpoint_note": "/{video-id}/video_insights (requires Page Access Token with ANALYZE task)",
+    "reel_metrics": [
+      "blue_reels_play_count",
+      "fb_reels_total_plays",
+      "fb_reels_replay_count"
+    ],
+    "video_metrics": [
+      "total_video_views",
+      "total_video_views_unique",
+      "total_video_views_autoplayed"
+    ],
+    "unavailable_metrics": {
+      "reel_avg_watch_time_and_skip_rate": "not found (no confirmed Reels skip_rate/avg_watch_time equivalent in official Page video_insights docs)"
+    },
+    "permissions": ["pages_read_engagement", "read_insights"]
+  }
+}
