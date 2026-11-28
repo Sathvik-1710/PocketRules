@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "default_character": "bill",
   "characters": {
     "bill": {
@@ -20,6 +20,29 @@
         "think": "assets/brand/poses/think.png",
         "facepalm": "assets/brand/poses/facepalm.png"
       },
+      "face_anchor": {
+        "rect": [125, 5, 190, 284],
+        "cx": 220,
+        "left_eye": [219, 115],
+        "right_eye": [257, 118],
+        "left_brow": [217, 92],
+        "right_brow": [257, 94],
+        "mouth": [238, 170],
+        "corner": [294, 38],
+        "sweat_x": 282,
+        "sweat_y": 66
+      },
+      "pose_anchors": {
+        "hip":            { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "shrug":          { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "point_up":       { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "hands_up":       { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "rub_hands_side": { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "arms_cross":     { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "think":          { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66, "chin_touch": [206, 261, 86, 28] },
+        "facepalm":       { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [146, 38], "sweat_x": 152, "sweat_y": 66, "hand_occlusion": [224, 112, 108, 176] }
+      },
+      "emotions": ["neutral", "shock", "smug", "sweat", "rage", "grief"],
       "quirk": {
         "tell_name": "tie_straighten",
         "tell_phrase": "Trust me",

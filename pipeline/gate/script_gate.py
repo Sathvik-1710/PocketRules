@@ -158,6 +158,9 @@ def _run_check(script, history):
             tell_beats.append(b["id"])
             if b["id"] in ("turning_point", "resolution", "punchline_loop", "payoff", "loop", "outro"):
                 errs.append(f"beat '{b['id']}' cannot have tell=true on resolution/ending beat")
+        emo = b.get("emotion")
+        if emo is not None and emo not in ("neutral", "shock", "smug", "sweat", "rage", "grief"):
+            errs.append(f"beat '{b['id']}' unknown emotion '{emo}' (allowed: neutral, shock, smug, sweat, rage, grief)")
     if len(tell_beats) > 1:
         errs.append(f"tell=true allowed max once per video (found {len(tell_beats)}: {tell_beats})")
     sig_count = low.count("i get what you want.")
@@ -381,6 +384,24 @@ def hook_heuristic(script):
     return score, checklist
 
 
+def check_emotions_warn(script):
+    """T9 emotion warnings (WARN only, exit 0): >4 non-neutral beats or same emotion on adjacent beats."""
+    warns = []
+    beats = script.get("beats", [])
+    non_neutral = 0
+    prev_emo = "neutral"
+    for b in beats:
+        emo = b.get("emotion") or "neutral"
+        if emo != "neutral":
+            non_neutral += 1
+            if emo == prev_emo:
+                warns.append(f"WARN: same emotion '{emo}' appears on adjacent beats (before/at '{b.get('id')}')")
+        prev_emo = emo
+    if non_neutral > 4:
+        warns.append(f"WARN: {non_neutral} beats use a non-neutral emotion (recommended max 4)")
+    return warns
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -403,11 +424,14 @@ def main():
     errs, adv_flags, total, est = result
 
     story_present, story_flags = check_story(script)
+    emo_warns = check_emotions_warn(script)
     all_flags = list(adv_flags) + list(story_flags)
     h_score, h_checklist = hook_heuristic(script)
 
     if not story_present:
         print("story: not provided")
+    for w_msg in emo_warns:
+        print(w_msg)
 
     if errs:
         print(f"FAIL ({total} words, ~{est:.0f}s)")

@@ -97,6 +97,13 @@ function draw(t) {
     OP.shots = () => shots.map((s, i) => ({ id: s.id, at: +s.at.toFixed(3), end: +(i < shots.length - 1 ? shots[i + 1].at : T.dur).toFixed(3), note: s.note || '' }));
     OP.captions = () => captionList().map((c) => ({ s: +c.s.toFixed(3), e: +c.e.toFixed(3), text: c.words.map((w) => (w.hi ? '*' : '') + w.txt).join(' ') }));
     OP.cues = () => cues.slice().sort((a, b) => a.t - b.t);
+    OP.testCharacterFrame = (opts = {}) => {
+      const { pose = 'hip', emotion = 'neutral', x = 540, y = 1230, s = 0.9, flip = false, frame = 15, shotFrame = 3, seed = 42, q = 0.95 } = opts;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+      K.paper();
+      K.man({ x, y, s, flip, pose, emotion, t: frame / 30, frame, shotFrame, seed, bob: 0, sway: 0, rot: 0, a: 1 });
+      return cv.toDataURL('image/png', q);
+    };
     OP.ready = true;
     // preview mode (not capture): play in real time, ?t=12.3 to hold a frame
     const q = new URLSearchParams(location.search);

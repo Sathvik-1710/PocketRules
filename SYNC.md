@@ -752,3 +752,40 @@ Pre-task git commit: 93d2103 pre-T6
 
 Changed only: data\characters.json, data\variation_log.json, pipeline\build_script.py, pipeline\gate\script_gate.py, pipeline\gate\queue\t6_quirk_test.json, pipeline\variation.py, src\core\director.js, src\core\kit.js, review\t6_*, renders\t6_quirk_test.mp4, SYNC.md
 Not touched: style.lock.json v1.3.0, renders\the_24_option_trap.mp4, T9, T7, T8A, T8B, T12, T17, T18, analytics
+
+---
+### CHANGE LOG: T9 BILL FACE EXPRESSIONS v2 — 2026-11-28
+Pre-task git commit: 870460a pre-T9
+
+#### Step 1 Research & Step 2 Build
+- **Face Anchors (`data\characters.json`):** Measured all 8 `440x690` Bill sprites (`hip`, `shrug`, `point_up`, `hands_up`, `rub_hands_side`, `arms_cross`, `think`, `facepalm`): head rect `(125, 5, 190x284)` centered at `cx=220`, limb stroke `median=4.0 px` (`mean=4.03 px`). Stored shared `face_anchor` + per-pose `pose_anchors` (noting `think` chin touch and `facepalm` hand overlap). Saved 2x crop grid `review\t9_step1_face_grid.png` and baseline frames in `review\t9_baseline\`.
+- **Emotions Module (`src\core\emotions.js`, `src\core\kit.js`, `src\core\director.js`, `src\main.js`):**
+  - Added deterministic `drawEmotion(ctx, emotion, anchor, frame, seed, opts)` + `emotionMotion(emotion, frame, seed, shotFrame)` for `neutral` (no-op, byte-identical), `shock`, `smug`, `sweat`, `rage`, and `grief`.
+  - Uses `#111111` ink (~4.2 px sprite stroke weight, round caps, `<= 1 px` deterministic boil re-seeded every 3 frames from episode seed), `#F2F2F0` paper fills, and `#C62828` rage tint (`alpha=0.15` clipped to face rect). Never redraws portrait eyes (`y=110..122`).
+  - Called inside `man()` immediately after drawing `poseImg` and before `ctx.restore()` so emotions inherit the exact T15 breathing, shoulder bob, boil, and flip transform; `main.js` exposes `OP.testCharacterFrame()` for standalone character verification.
+- **Script Gate, Bridge & Check Tool (`pipeline\gate\script_gate.py`, `pipeline\build_script.py`, `tools\check_characters.py`):**
+  - Unknown `beat["emotion"]` hard-fails (`exit 1`); `> 4` non-neutral beats or same non-neutral emotion on adjacent beats print `WARN:` while staying `exit 0`. Created `sample_emotion_good.json` and `sample_emotion_bad.json`.
+  - Created `tools\check_characters.py` checking static sprite/anchor schema, browser `EMOTION_DRAWERS`, and all `6 x 8 = 48` pose x emotion renders + right-edge `x=790` safety (verifying `face_px > 0` and zero pixels in bottom 300px / right 120px UI zones).
+
+#### Exact Verification & Step 3 Proof Output
+- Syntax checks (`node --check emotions.js, kit.js, director.js, main.js`; `py_compile script_gate.py, build_script.py, check_characters.py`): exit `0`
+- `script_gate.py`:
+  - `sample_emotion_good.json`: `PASS (92 words, ~34s)` (`exit=0`)
+  - `sample_emotion_bad.json`: `FAIL` (`beat 'climax_hook' unknown emotion 'confused_banana'`, `exit=1`)
+  - Adjacent + >4 emotions test: printed 2 `WARN:` lines + `PASS` (`exit=0`)
+- `tools\check_props.py`: `All props verified. Safe to render.` (`exit=0`)
+- `tools\check_characters.py --step3-sheet`:
+  - `Static character check PASS: 8 Bill poses (440x690 RGBA, spine=220, anchors present).`
+  - `Emotion draw functions verified in browser: ['grief', 'neutral', 'rage', 'shock', 'smug', 'sweat']`
+  - `CHARACTER EMOTION MATRIX PASS: 6 emotions x 8 poses = 48 combinations + right-side x=790 verified (face_px > 0, safe zones clear).`
+- **Step 3b Zero-Diff Regression Proof (`the_24_option_trap` with no emotion fields):**
+  - `ffprobe` duration: `40.600000` (identical)
+  - `t0.00.jpg`: `raw_rgb_sha256=d666fed5911a11ceb6a9725a86e77738db6ce80c7729d4c9ae3406f40d186ee6` -> `total_pixel_diff=0`
+  - `t20.30.jpg`: `raw_rgb_sha256=c92e93a597a694818b94baa0a1c86c321ef2adbc26a277e3289a6eacb7732d8a` -> `total_pixel_diff=0`
+- **Step 3c ONE Test Short (`renders\t9_emotions_test.mp4`, copy of `the_24_option_trap` w/ beats 0=`shock`, 4=`sweat`, 7=`smug`; original `script.json` & `renders\the_24_option_trap.mp4` untouched):**
+  - `tools\stopframe.py`: `STOPFRAME PASS` (`30` frames, `flagged=0`)
+  - `tools\qa_check.py renders\t9_emotions_test.mp4`: `QA PASS | 40.6s 1080x1920 | black_frames=0 | mean=-16.4dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0`
+  - Contact sheets: `review\t9_emotions_sheet.jpg`, `review\t9_emotions_2x_crops.png`, `review\t9_test_short_sheet.jpg`
+
+Changed only: data\characters.json, src\core\emotions.js, src\core\kit.js, src\core\director.js, src\main.js, pipeline\build_script.py, pipeline\gate\script_gate.py, pipeline\gate\sample_emotion_good.json, pipeline\gate\sample_emotion_bad.json, tools\check_characters.py, review\t9_*, renders\t9_emotions_test.mp4, SYNC.md
+Not touched: style.lock.json v1.3.0, assets\brand\poses\*.png, voice, captions, timing, script.json, renders\the_24_option_trap.mp4, T7, T8A, T8B, T12, T17, T18

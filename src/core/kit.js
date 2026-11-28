@@ -2,6 +2,8 @@
 // (assets/brand/paper_grid.png, stickman.png, logo.png). Missing images fall back to code, so a render never fails.
 // All props are drawn at scale 1 around (0,0) and placed with x, y, s (and optional rot / alpha).
 import { ctx, W, H, clamp, lerp, seg, eo, eio, eob, rnd, TAU } from './lib.js';
+import { EMOTIONS, EMOTION_DRAWERS, DEFAULT_FACE_ANCHOR, drawEmotion, emotionMotion } from './emotions.js';
+export { EMOTIONS, EMOTION_DRAWERS };
 
 export const P = {
   paper: '#F2F2F0', grid: '#9AA0A6', ink: '#111111', kraft: '#D9A441', kraftDark: '#B8862F', kraftLight: '#EBC878',
@@ -183,18 +185,21 @@ export function man(o = {}) {
   const breath = 1 + 0.01 * Math.sin((ft * TAU) / 2.5 + phase);
   const shoulderBob = Math.sin((ft * TAU) / 1.25 + phase * 1.3) * 2.5;
   const cool = o.cool ?? _depthState.cool;
+  const emotion = o.emotion || 'neutral';
+  const shotFrame = o.shotFrame !== undefined ? o.shotFrame : null;
+  const emMot = emotionMotion(emotion, fnum, seed, shotFrame);
   const tellP = Math.max(0, Math.min(1, Number(o.tellProgress) || 0));
   const tellFlick = tellP > 0 ? Math.sin(tellP * Math.PI * 3) : 0;
   const jx = (rnd(Math.floor(t * 8) * 3.1) - 0.5) * 2.2, jy = (rnd(Math.floor(t * 8) * 5.7) - 0.5) * 2.2;   // hand-drawn "boil"
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + jx + shake, y + bob + jy - (tellP > 0 ? 5 * Math.sin(tellP * Math.PI) : 0));
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + jx + shake + emMot.dx, y + bob + jy + emMot.dy - (tellP > 0 ? 5 * Math.sin(tellP * Math.PI) : 0));
   const shScale = Math.max(0.4, s);
   ctx.fillStyle = `rgba(14, 24, 56, ${(0.15 + cool * 0.08).toFixed(3)})`;
   ctx.beginPath(); ctx.ellipse(0, 9, hw * 0.68, 22 * shScale, 0, 0, TAU); ctx.fill();
   ctx.fillStyle = `rgba(14, 24, 56, ${(0.28 + cool * 0.12).toFixed(3)})`;
   ctx.beginPath(); ctx.ellipse(0, 8, hw * 0.48, 13 * shScale, 0, 0, TAU); ctx.fill();
   ctx.translate(0, shoulderBob * 0.45);
-  ctx.rotate(rot + Math.sin(ft * 2.2 + phase * 0.25) * sway + tellFlick * 0.025);
-  ctx.scale(1 + (breath - 1) * 0.45, breath);
+  ctx.rotate(rot + Math.sin(ft * 2.2 + phase * 0.25) * sway + emMot.rot + tellFlick * 0.025);
+  ctx.scale((1 + (breath - 1) * 0.45) * emMot.scale, breath * emMot.scale);
   if (flip) ctx.scale(-1, 1);
   ctx.shadowColor = `rgba(14, 24, 56, ${(0.26 + cool * 0.16).toFixed(3)})`;
   ctx.shadowBlur = 22 + cool * 6;
@@ -202,9 +207,11 @@ export function man(o = {}) {
   ctx.shadowOffsetY = 14 + cool * 4;
 
   const poseImg = A.poses && (A.poses[pose] || A.poses.hip);
+  let spriteW = w;
   if (poseImg) {
     // All 8 sprites are 440x690 centered identically on spine (x=220, feet at bottom)
     const pw = h * (poseImg.width / poseImg.height);
+    spriteW = pw;
     ctx.drawImage(poseImg, -pw / 2, -h, pw, h);
   } else if (A.man && pose === 'hip') {
     ctx.drawImage(A.man, -SP.cx * u, -h, w, h);
@@ -288,6 +295,11 @@ export function man(o = {}) {
     } else {
       ctx.fillStyle = P.bill; ctx.fillRect(-hw / 2, -h, hw, hh);
     }
+  }
+  if (emotion && emotion !== 'neutral') {
+    const billCfg = getCharacter('bill');
+    const anchor = (billCfg && ((billCfg.pose_anchors && billCfg.pose_anchors[pose]) || billCfg.face_anchor)) || DEFAULT_FACE_ANCHOR;
+    drawEmotion(ctx, emotion, anchor, fnum, seed, { w: spriteW, h });
   }
   if (tellP > 0) {
     // T6 tie-straighten quirk: cartoon hand tug + crisp comic ticks over Bill's tie knot (y=-0.56*h)
