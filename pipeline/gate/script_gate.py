@@ -188,6 +188,116 @@ def check(script, history):
     return errs, total, est
 
 
+# ---------------------------------------------------------------------------
+# T14: Story-block gate (FLAGGED FOR ROSH only — never hard fail)
+# ---------------------------------------------------------------------------
+# Beat mapping:
+#   big_question -> climax_hook  (the curiosity gap the hook opens)
+#   stakes       -> context + trigger  (what is at stake early on)
+#   head_fake    -> internal_shift + chain_reaction  (wrong path / false belief)
+#   rehook       -> punchline_loop  (loop back to opening)
+# ---------------------------------------------------------------------------
+def check_story(script):
+    """Return list of soft flag strings (FLAGGED FOR ROSH). Empty = nothing to flag."""
+    flags = []
+    story = script.get("story")
+    if not story:
+        return flags  # block is optional; absence is never a flag
+
+    bq = (story.get("big_question") or "").strip()
+    stakes = (story.get("stakes") or "").strip()
+    head_fake = (story.get("head_fake") or "").strip()
+    rehook = (story.get("rehook") or "").strip()
+
+    if bq and not bq.endswith("?"):
+        flags.append("story.big_question should be a question (ends with '?')")
+    if not bq:
+        flags.append("story.big_question is empty; consider what curiosity gap the hook opens")
+    if not stakes:
+        flags.append("story.stakes is empty; consider what the viewer stands to lose or gain")
+    if not head_fake:
+        flags.append("story.head_fake is empty; consider the false belief the viewer carries in")
+    if not rehook:
+        flags.append("story.rehook is empty; consider how the ending loops back to the opening")
+
+    # Cross-check: rehook should echo words from the hook beat text
+    beats = {b["id"]: b.get("text", "") for b in script.get("beats", [])}
+    hook_text = beats.get("climax_hook", "")
+    loop_text = beats.get("punchline_loop", "")
+    if rehook and hook_text and loop_text:
+        shared = content_words(hook_text) & content_words(rehook)
+        if not shared:
+            flags.append(
+                "story.rehook shares no content words with the hook beat text "
+                "(check that punchline_loop echoes the climax_hook)"
+            )
+
+    return flags
+
+
+# ---------------------------------------------------------------------------
+# T14: Hook heuristic (0-5 score; informational only)
+# ---------------------------------------------------------------------------
+SURPRISE_WORDS = {
+    "never", "always", "every", "most", "worst", "best", "only", "zero",
+    "secret", "trap", "real", "true", "actually", "yet", "despite", "though",
+    "shocking", "wrong", "lie", "myth", "trick", "hidden", "almost", "barely",
+    "except", "but", "still", "exact",
+}
+
+
+def hook_heuristic(script):
+    """Return (score int 0-5, detail list of str)."""
+    beats = {b["id"]: b.get("text", "") for b in script.get("beats", [])}
+    hook_text = beats.get("climax_hook", "")
+    hook_words_list = words(hook_text)
+    score = 0
+    detail = []
+
+    # +1 number in hook
+    if any(any(c.isdigit() for c in w) for w in hook_words_list):
+        score += 1
+        detail.append("+1 number in hook")
+    else:
+        detail.append(" 0 no number in hook")
+
+    # +1 hook is a question
+    if hook_text.strip().endswith("?"):
+        score += 1
+        detail.append("+1 hook is a question")
+    else:
+        detail.append(" 0 hook is not a question")
+
+    # +1 surprise/contrast word
+    low_hook = {w.lower() for w in hook_words_list}
+    hits = low_hook & SURPRISE_WORDS
+    if hits:
+        score += 1
+        detail.append(f"+1 surprise word ({', '.join(sorted(hits)[:3])})")
+    else:
+        detail.append(" 0 no surprise/contrast word")
+
+    # +1 hook within word limit
+    lock = json.loads((HERE / "style.lock.json").read_text(encoding="utf-8"))
+    max_w = lock["gate"]["hook_max_words"]
+    if len(hook_words_list) <= max_w:
+        score += 1
+        detail.append(f"+1 hook length ok ({len(hook_words_list)}/{max_w} words)")
+    else:
+        detail.append(f" 0 hook too long ({len(hook_words_list)}/{max_w} words)")
+
+    # +1 hook_title withholds the answer (differs from title)
+    ht = (script.get("hook_title") or "").strip().lower()
+    t = (script.get("title") or "").strip().lower()
+    if ht and t and ht != t:
+        score += 1
+        detail.append("+1 hook_title withholds answer (differs from title)")
+    else:
+        detail.append(" 0 hook_title missing or same as title")
+
+    return score, detail
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -208,11 +318,32 @@ def main():
             print(" -", e)
         return 1
     errs, total, est = result
+    # T14: story + hook always run regardless of PASS/FAIL
+    story_flags = check_story(script)
+    h_score, h_detail = hook_heuristic(script)
     if errs:
         print(f"FAIL ({total} words, ~{est:.0f}s)")
         for e in errs:
             print(" -", e)
+        if story_flags:
+            print("FLAGGED FOR ROSH (story block issues):")
+            for sf in story_flags:
+                print(f"  ! {sf}")
+        print(f"HOOK HEURISTIC: {h_score}/5  (heuristic, not a predictor)")
+        for d in h_detail:
+            print(f"  {d}")
         return 1
+
+    # T14: story gate soft flags (PASS path)
+    if story_flags:
+        print("FLAGGED FOR ROSH (story block issues — review before posting):")
+        for sf in story_flags:
+            print(f"  ! {sf}")
+
+    # T14: hook heuristic (informational, never changes exit code)
+    print(f"HOOK HEURISTIC: {h_score}/5  (heuristic, not a predictor)")
+    for d in h_detail:
+        print(f"  {d}")
 
     print(f"PASS ({total} words, ~{est:.0f}s)")
     if "--record" in sys.argv:

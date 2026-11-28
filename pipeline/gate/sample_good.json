@@ -19,6 +19,12 @@
     { "id": "resolution", "text": "Smart stores use small favors to unlock huge checkouts.", "pose": "hip", "vis": "lock" },
     { "id": "punchline_loop", "text": "Remembering what free really costs is the exact reason why", "pose": "point_up", "vis": "bulb" }
   ],
+  "story": {
+    "big_question": "How can one free cookie cost you twelve dollars?",
+    "stakes": "Every shopper risks spending far more than they planned the moment they accept a free gift.",
+    "head_fake": "Most people believe that a free gift means no obligation — that nothing is owed.",
+    "rehook": "Remembering what free really costs is the only defense against the reciprocity trap."
+  },
   "description": {
     "question": "What is the most expensive free thing you ever took?",
     "hashtags": ["#shorts", "#psychology", "#money", "#storytime"],

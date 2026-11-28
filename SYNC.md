@@ -280,3 +280,58 @@ No pre-T10 commit needed (audit only, no file changes).
 
 Changed only: SYNC.md (this log entry)
 Not touched: all pipeline code, style.lock.json, budget.json, variation.py, audio_license_log.json
+
+---
+### CHANGE LOG: T14 STORY AND HOOK GATE — 2026-11-28
+Pre-task git commit: 3d42f99 pre-T14
+
+**Beat mapping (reported before coding per Rule A):**
+- big_question -> climax_hook (curiosity gap the hook opens)
+- stakes       -> context + trigger (what viewer stands to lose/gain)
+- head_fake    -> internal_shift + chain_reaction (false belief / wrong path)
+- rehook       -> punchline_loop (loop back to opening)
+
+**Changes to pipeline\gate\script_gate.py:**
+- Added check_story(script) -> list[str] of FLAGGED FOR ROSH soft flags (never hard fail)
+  - If story block absent: no flags (optional)
+  - Checks: big_question ends with ?, stakes/head_fake/rehook non-empty, rehook echoes hook
+- Added hook_heuristic(script) -> (score 0-5, detail list)
+  - +1 number in hook, +1 question, +1 surprise word, +1 within word limit, +1 hook_title != title
+- main() updated: story flags + heuristic print on BOTH pass and fail paths
+- story block added to sample_good.json for test coverage
+
+**Exact test output:**
+
+sample_good.json:
+  HOOK HEURISTIC: 2/5  (heuristic, not a predictor)
+     0 no number in hook
+     0 hook is not a question
+     0 no surprise/contrast word
+    +1 hook length ok (9/12 words)
+    +1 hook_title withholds answer (differs from title)
+  PASS (92 words, ~34s)
+  exit:0
+
+sample_bad.json:
+  FAIL (101 words, ~37s)
+   - hook has 15 words, max 12
+   - hook has 3 numbers, max 1
+   - forbidden phrase in script: 'subscribe'
+   - loop beat shares no content word with the hook
+   - source.name missing
+   - beat 'escalation' pose must be one of [...]
+   - banned term not allowed: 'rupee'
+   - sentence of 23 words, max 14
+  HOOK HEURISTIC: 1/5  (heuristic, not a predictor)
+  exit:1
+
+the_24_option_trap.json:
+  HOOK HEURISTIC: 3/5  (heuristic, not a predictor)
+    +1 surprise word (almost, zero)
+    +1 hook length ok (11/12 words)
+    +1 hook_title withholds answer (differs from title)
+  PASS (108 words, ~40s)
+  exit:0
+
+Changed only: pipeline\gate\script_gate.py, pipeline\gate\sample_good.json (story block added)
+Not touched: style.lock.json v1.3.0, budget.json, variation.py, voice, captions, all renders
