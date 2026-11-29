@@ -28,7 +28,10 @@
     "outro": "",
     "tts_engine": "edge-tts",
     "tts_voice": "en-US-BrianNeural",
-    "duration_sec": 26
+    "duration_sec": 26,
+    "experiment_id": "exp_w1_baseline",
+    "variant": "A",
+    "is_paid": false
   },
   "q10_decoy-pricing": {
     "episode_id": "q10_decoy-pricing",
@@ -45,7 +48,10 @@
     "outro": "",
     "tts_engine": "edge-tts",
     "tts_voice": "en-US-BrianNeural",
-    "duration_sec": 26
+    "duration_sec": 26,
+    "experiment_id": "exp_w1_baseline",
+    "variant": "A",
+    "is_paid": false
   },
   "q11_free-trial-trap": {
     "episode_id": "q11_free-trial-trap",
@@ -62,7 +68,10 @@
     "outro": "",
     "tts_engine": "edge-tts",
     "tts_voice": "en-US-BrianNeural",
-    "duration_sec": 28
+    "duration_sec": 28,
+    "experiment_id": "exp_w1_baseline",
+    "variant": "A",
+    "is_paid": false
   },
   "q12_left-digit-bias": {
     "episode_id": "q12_left-digit-bias",
@@ -79,7 +88,10 @@
     "outro": "",
     "tts_engine": "edge-tts",
     "tts_voice": "en-US-BrianNeural",
-    "duration_sec": 23
+    "duration_sec": 23,
+    "experiment_id": "exp_w1_baseline",
+    "variant": "A",
+    "is_paid": false
   },
   "q13_pain-of-paying": {
     "episode_id": "q13_pain-of-paying",
@@ -96,7 +108,10 @@
     "outro": "",
     "tts_engine": "edge-tts",
     "tts_voice": "en-US-BrianNeural",
-    "duration_sec": 24
+    "duration_sec": 24,
+    "experiment_id": "exp_w1_baseline",
+    "variant": "A",
+    "is_paid": false
   },
   "q14_default-tip-screen": {
     "episode_id": "q14_default-tip-screen",
@@ -113,7 +128,10 @@
     "outro": "",
     "tts_engine": "edge-tts",
     "tts_voice": "en-US-BrianNeural",
-    "duration_sec": 26
+    "duration_sec": 26,
+    "experiment_id": "exp_w1_baseline",
+    "variant": "A",
+    "is_paid": false
   },
   "q15_anchoring-sale": {
     "episode_id": "q15_anchoring-sale",
@@ -130,6 +148,9 @@
     "outro": "",
     "tts_engine": "edge-tts",
     "tts_voice": "en-US-BrianNeural",
-    "duration_sec": 24
+    "duration_sec": 24,
+    "experiment_id": "exp_w1_baseline",
+    "variant": "A",
+    "is_paid": false
   }
 }

@@ -60,6 +60,69 @@ def _load_secret(env_var: str, filename: str) -> str | None:
     return None
 
 
+def check_meta_connection(config_path: Path = DEFAULT_CONFIG_PATH, published_path: Path = DEFAULT_PUBLISHED_PATH) -> dict[str, Any]:
+    """Check Meta (Instagram + Facebook) analytics readiness without exposing secrets."""
+    cfg = load_config(config_path)
+    pub = load_published(published_path)
+    ig_tok = bool(_load_secret("META_ACCESS_TOKEN", "meta_token.txt"))
+    ig_uid = bool(_load_secret("IG_USER_ID", "ig_user_id.txt"))
+    fb_tok = bool(_load_secret("META_PAGE_ACCESS_TOKEN", "meta_page_token.txt") or ig_tok)
+    ig_ids = sum(1 for ep in pub.values() if str(ep.get("instagram_media_id") or "").isdigit())
+    ig_shortcodes = sum(1 for ep in pub.values() if ep.get("instagram_shortcode") and not str(ep.get("instagram_media_id") or "").isdigit())
+    fb_ids = sum(1 for ep in pub.values() if (ep.get("facebook_video_id") or "").strip())
+    return {
+        "graph_api_version": (cfg.get("meta") or {}).get("graph_api_version"),
+        "instagram_enabled": bool((cfg.get("instagram") or {}).get("enabled", True)),
+        "facebook_enabled": bool((cfg.get("facebook") or {}).get("enabled", False)),
+        "meta_token_present": ig_tok,
+        "ig_user_id_present": ig_uid,
+        "fb_token_present": fb_tok,
+        "episodes_with_ig_id": ig_ids,
+        "episodes_pending_shortcode_resolve": ig_shortcodes,
+        "episodes_with_fb_id": fb_ids,
+    }
+
+
+def _resolve_ig_shortcodes(
+    published_path: Path,
+    published: dict[str, dict[str, Any]],
+    graph_version: str,
+    token: str,
+    log_dir: Path,
+) -> dict[str, dict[str, Any]]:
+    """Auto-resolve Instagram Reel shortcodes in published.json to numeric IG Media IDs when IG_USER_ID exists."""
+    ig_uid = _load_secret("IG_USER_ID", "ig_user_id.txt")
+    pending = [
+        (ep_id, ep.get("instagram_shortcode"))
+        for ep_id, ep in published.items()
+        if ep.get("instagram_shortcode") and not str(ep.get("instagram_media_id") or "").isdigit()
+    ]
+    if not ig_uid or not pending:
+        return published
+
+    url = f"https://graph.facebook.com/{graph_version}/{ig_uid}/media?fields=id,shortcode,permalink&limit=50&access_token={token}"
+    data, err = http_get_json(url, platform="instagram")
+    if not data or not isinstance(data.get("data"), list):
+        log_msg(f"[instagram] Could not resolve {len(pending)} IG shortcode(s): {err or 'empty_media_list'}", level="WARN", log_dir=log_dir)
+        return published
+
+    sc_map = {str(item.get("shortcode")): str(item.get("id")) for item in data["data"] if item.get("shortcode") and str(item.get("id") or "").isdigit()}
+    updated = 0
+    raw_full = json.loads(published_path.read_text(encoding="utf-8")) if published_path.exists() else {}
+    for ep_id, sc in pending:
+        mid = sc_map.get(str(sc))
+        if mid:
+            published[ep_id]["instagram_media_id"] = mid
+            if isinstance(raw_full.get(ep_id), dict):
+                raw_full[ep_id]["instagram_media_id"] = mid
+            updated += 1
+    if updated and raw_full:
+        published_path.with_suffix(".json.bak").write_bytes(published_path.read_bytes())
+        published_path.write_text(json.dumps(raw_full, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        log_msg(f"[instagram] Auto-resolved {updated} IG Reel shortcode(s) -> numeric instagram_media_id.", log_dir=log_dir)
+    return published
+
+
 def _get_graph_api_version(cfg: dict[str, Any], log_dir: Path = DEFAULT_LOG_DIR) -> str:
     ver = ((cfg.get("meta") or {}).get("graph_api_version") or "").strip()
     if not ver or ver.lower() == "not found":
@@ -191,6 +254,18 @@ def collect_meta(
         log_msg("[meta] No published episodes to collect.", log_dir=log_dir)
         return [], []
 
+    if mode == "live":
+        live_tok = _load_secret("META_ACCESS_TOKEN", "meta_token.txt")
+        if live_tok:
+            published = _resolve_ig_shortcodes(published_path, published, graph_version, live_tok, log_dir=log_dir)
+        else:
+            log_msg(
+                "[meta] Meta live token not connected yet. Add META_ACCESS_TOKEN or .secrets/meta_token.txt "
+                "(and optional .secrets/ig_user_id.txt for Reel URL shortcode auto-resolve).",
+                level="WARN",
+                log_dir=log_dir,
+            )
+
     ig_rows: list[dict[str, Any]] = []
     fb_rows: list[dict[str, Any]] = []
 
@@ -248,8 +323,14 @@ def main() -> int:
     ap.add_argument("--mock", action="store_true", help="Use fixture data into data/mock/ (default)")
     ap.add_argument("--dry-run", action="store_true", help="Print planned requests, send nothing")
     ap.add_argument("--live", action="store_true", help="Call live Meta Graph API")
+    ap.add_argument("--check", action="store_true", help="Check Meta credentials and ID readiness without network calls")
     ap.add_argument("--published", type=Path, default=None)
     args = ap.parse_args()
+
+    if args.check:
+        status = check_meta_connection(published_path=args.published or DEFAULT_PUBLISHED_PATH)
+        print(json.dumps(status, indent=2))
+        return 0
 
     mode = "live" if args.live else ("dry-run" if args.dry_run else "mock")
     ig_rows, fb_rows = collect_meta(mode=mode, published_path=args.published)

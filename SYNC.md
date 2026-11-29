@@ -1157,3 +1157,17 @@ CHECKPOINT REACHED: harvey-voice-props-v2. Waiting for Rosh.
   - `run_weekly.ps1 --mock`: exit `0` (mock reports written strictly to `data/mock/`)
   - `.secrets` verified git-ignored (`git check-ignore .secrets`)
   - Pipeline code enforcement (`run_episode.ps1`, `tools/youtube_upload.py`): `run_episode.ps1` writes per-episode `renders/<Name>.validation.json` (`step1_automated_pass=true`) and prints the 2-Step Gate prompt; `tools/youtube_upload.py` runs `verify_two_step_gate()` (`review/<ep>_sheet.jpg >= 30KB`, validation JSON if present, `advice_guard_matches=[]`, SEO fields non-empty) and blocks live upload (`exit 2`) unless `--verified-elements` is passed (`--dry-run` verified `Step1Gate: PASS` and live-block `exit 2`).
+## CHANGE LOG: unified-yt-meta-weekly-loop 2026-11-29 13:13 IST
+- Goal: Treat scheduled Week 1 (`q09`–`q15`) as baseline cohort inside the unified weekly loop, connect Meta (IG + FB) readiness/auto-resolution alongside YouTube, and add Verify 1/2 + YPP 2027 projections onto the existing `pipeline/analytics/` stack.
+- Changes:
+  - `data/published.json` & `tools/mark_published.py`: tagged `q09`–`q15` (schedules/IDs untouched) as `experiment_id="exp_w1_baseline"`, `variant="A"`, `is_paid=False`; added `--experiment-id`, `--variant`, `--paid`, and optional Graph API IG Reel shortcode -> numeric ID auto-resolution (`resolve_ig_shortcode()`).
+  - `pipeline/analytics/config/experiments.json`: added baseline experiment config (`length_band_sec=[18, 32]`, `snapshot_hours=[48, 168]`, `min_valid_per_variant=7`, `guardrail_max_drop_pct=10.0`) + Feb 1, 2027 YPP rules (`1,000` subs + `8,000` hrs or `20M` Shorts views/90d; `10M/90d` pool).
+  - `pipeline/analytics/collect_meta.py` & `pipeline/analytics/run_weekly.ps1`: added `--check` connection readiness check (`check_meta_connection()`, secret-safe), live Reel shortcode -> numeric `instagram_media_id` auto-resolution (`_resolve_ig_shortcodes()`), and Step 2 readiness printout inside `run_weekly.ps1`.
+  - `pipeline/analytics/merge.py`: added per-platform `48h` & `7d` (`>=168h`) snapshot selection (`snapshots`), `is_7d_mature`, `is_paid`/`experiment_id`/`variant` propagation, YouTube Studio `viewed_vs_swiped_pct` (`Stayed to watch`) CSV import (`import_studio_shorts_csv()`), and IG medians.
+  - `pipeline/analytics/weekly_report.py` & `pipeline/analytics/tests/test_weekly_loop.py`: added Section 6 (`evaluate_experiment()` Verify 1 + Verify 2 across YT + Meta with outlier removal, `INCONCLUSIVE`/`KEEP`/`EXTEND`/`REVERT`), Section 7 (`_compute_ypp_projections()` Low/Base/High `[measured]` -> `[estimated]` table), and `verdicts/<week>.md` output (mock-isolated under `data/mock/verdicts/`).
+- Verification Results (all post-edit):
+  - `py_compile`: exit `0`
+  - `pipeline/analytics/tests/test_t11_all.py`: `ALL 17 T11 FIXTURE TESTS PASSED`
+  - `pipeline/analytics/tests/test_t13_report.py`: `ALL 10 T13 WEEKLY REPORT TESTS PASSED`
+  - `pipeline/analytics/tests/test_weekly_loop.py`: `ALL UNIFIED YT+META WEEKLY LOOP TESTS PASSED`
+  - `collect_meta.py --check`, `collect_meta.py --dry-run`, `collect_youtube.py --dry-run`, `run_weekly.ps1 --mock`: all exit `0`; inspected `data/mock/weekly_report.md` and `data/mock/verdicts/week01.md`.

@@ -1,4 +1,4 @@
-# pipeline\analytics\run_weekly.ps1 — Pocket Rules weekly analytics chain
+﻿# pipeline\analytics\run_weekly.ps1 — Pocket Rules weekly analytics chain
 # Safe to run any time; continues if any platform step fails; non-zero only on fatal config error.
 # Mock mode writes strictly to data\mock\ and never modifies live data\ files.
 # Usage:
@@ -27,6 +27,7 @@ if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: collect_youtube.py exited $LASTE
 
 Write-Host ""
 Write-Host "--- Step 2: Meta (Instagram Reels + Facebook Page Video Insights) ---"
+& $PY "$PSScriptRoot\collect_meta.py" --check
 & $PY "$PSScriptRoot\collect_meta.py" $mode
 if ($LASTEXITCODE -eq 2) { Write-Host "FATAL CONFIG ERROR in collect_meta.py"; exit 2 }
 if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: collect_meta.py exited $LASTEXITCODE — continuing" }

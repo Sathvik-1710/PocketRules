@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "active_experiment_id": "exp_w1_baseline",
+  "ypp_rules_2027": {
+    "effective_date": "2027-02-01",
+    "subscribers": 1000,
+    "watch_hours_365d": 8000,
+    "shorts_views_90d": 20000000,
+    "shorts_pool_retention_90d": 10000000,
+    "pre_2027_entry_note": "Before Feb 1, 2027: 1,000 subs + 4,000h or 10M Shorts views / 90d"
+  },
+  "verify_rules": {
+    "snapshot_hours": [48, 168],
+    "maturity_hours": 168,
+    "min_valid_per_variant": 7,
+    "outlier_median_multiplier": 5.0,
+    "guardrail_max_drop_pct": 10.0,
+    "allow_paid_views": false
+  },
+  "experiments": {
+    "exp_w1_baseline": {
+      "name": "Week 1 Baseline (Dynamic 20-30s Brian Shorts)",
+      "status": "active_baseline",
+      "week_label": "week01",
+      "hypothesis": "Establish 7-day baseline across YT + Meta for 7-beat dynamic Shorts (q09-q15) with Brian narration and continuous stage.",
+      "variable_changed": "none (baseline)",
+      "target_metric": "youtube_avg_pct",
+      "win_threshold_pct": 0.0,
+      "length_band_sec": [18, 32],
+      "variants": {
+        "A": "q09-q15 Baseline (20-30s, Brian, loop-cut dynamic tier)"
+      },
+      "episode_ids": [
+        "q09_free-shipping",
+        "q10_decoy-pricing",
+        "q11_free-trial-trap",
+        "q12_left-digit-bias",
+        "q13_pain-of-paying",
+        "q14_default-tip-screen",
+        "q15_anchoring-sale"
+      ]
+    }
+  }
+}

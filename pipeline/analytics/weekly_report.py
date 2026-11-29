@@ -40,9 +40,12 @@ from common import (
 DEFAULT_WEEKLY_MD = ROOT / "data" / "weekly_report.md"
 DEFAULT_LEARNINGS = ROOT / "data" / "learnings.json"
 DEFAULT_OUTLIERS_MD = ROOT / "data" / "competitor_outliers.md"
+DEFAULT_EXPERIMENTS = Path(__file__).resolve().parent / "config" / "experiments.json"
+DEFAULT_VERDICTS_DIR = Path(__file__).resolve().parent / "verdicts"
 
 MOCK_WEEKLY_MD = ROOT / "data" / "mock" / "weekly_report.md"
 MOCK_LEARNINGS = ROOT / "data" / "mock" / "learnings.json"
+MOCK_VERDICTS_DIR = ROOT / "data" / "mock" / "verdicts"
 
 VARIABLES = ("format", "hook_type", "setting", "pacing", "outro")
 
@@ -77,7 +80,9 @@ def _extract_episode_stats(ep_id: str, ep: dict[str, Any]) -> dict[str, Any]:
     yt_views = yt.get("views")
     yt_shares = yt.get("shares")
     yt_avg_pct = yt.get("averageViewPercentage")
+    yt_subs = yt.get("subscribersGained")
     yt_spv = _safe_div(yt_shares, yt_views)
+    yt_subs_per_1k = (_safe_div(yt_subs, yt_views) * 1000.0) if (yt_subs is not None and yt_views) else None
 
     ig_views = ig.get("views")
     ig_shares = ig.get("shares")
@@ -97,6 +102,13 @@ def _extract_episode_stats(ep_id: str, ep: dict[str, Any]) -> dict[str, Any]:
         "title": ep.get("title") or ep_id,
         "excluded": bool(ep.get("excluded_from_comparisons") or ep.get("too_new")),
         "posted_at_ist": ep.get("posted_at_ist") or "unknown",
+        "duration_sec": ep.get("duration_sec"),
+        "experiment_id": ep.get("experiment_id"),
+        "variant": ep.get("variant"),
+        "is_paid": bool(ep.get("is_paid", False)),
+        "is_7d_mature": bool(ep.get("is_7d_mature", False)),
+        "snapshots": ep.get("snapshots") or {},
+        "viewed_vs_swiped_pct": ep.get("viewed_vs_swiped_pct"),
         "format": ep.get("format") or "(unset)",
         "hook_type": ep.get("hook_type") or "(unset)",
         "setting": ep.get("setting") or "(unset)",
@@ -104,6 +116,8 @@ def _extract_episode_stats(ep_id: str, ep: dict[str, Any]) -> dict[str, Any]:
         "outro": ep.get("outro") or "(unset)",
         "yt_views": yt_views,
         "yt_avg_pct": yt_avg_pct,
+        "yt_subs": yt_subs,
+        "yt_subs_per_1k": yt_subs_per_1k,
         "yt_spv": yt_spv,
         "yt_null": (plats.get("youtube") or {}).get("null_reason"),
         "ig_views": ig_views,
@@ -201,6 +215,269 @@ def build_learnings(rows: list[dict[str, Any]], comparable_n: int) -> list[dict[
     return proposals
 
 
+def _load_experiments(experiments_path: Path = DEFAULT_EXPERIMENTS) -> dict[str, Any]:
+    if not experiments_path.exists():
+        return {}
+    try:
+        return json.loads(experiments_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _median_or_none(vals: list[float | int | None]) -> float | None:
+    clean = [float(v) for v in vals if v is not None]
+    return statistics.median(clean) if clean else None
+
+
+def evaluate_experiment(rows: list[dict[str, Any]], exp_cfg: dict[str, Any]) -> dict[str, Any]:
+    """
+    Apply Verify 1 (7d maturity, length band, no paid, outlier removal, n >= min_valid)
+    and Verify 2 (A vs B median lift + <=10% guardrail drops across YT & Meta).
+    """
+    active_id = exp_cfg.get("active_experiment_id")
+    exps = exp_cfg.get("experiments") or {}
+    exp = exps.get(active_id) if active_id else None
+    if not exp:
+        return {"configured": False}
+
+    rules = exp_cfg.get("verify_rules") or {}
+    min_valid = int(rules.get("min_valid_per_variant", 7))
+    outlier_mult = float(rules.get("outlier_median_multiplier", 5.0))
+    max_drop_pct = float(rules.get("guardrail_max_drop_pct", 10.0))
+    allow_paid = bool(rules.get("allow_paid_views", False))
+    band = exp.get("length_band_sec") or [18, 40]
+    target_metric = exp.get("target_metric") or "yt_avg_pct"
+    win_thresh = float(exp.get("win_threshold_pct", 5.0))
+
+    ep_set = set(exp.get("episode_ids") or [])
+    scoped = [r for r in rows if r.get("experiment_id") == active_id or r["episode_id"] in ep_set]
+
+    valid_by_var: dict[str, list[dict[str, Any]]] = {}
+    verify1_rejected: list[dict[str, str]] = []
+    outliers_removed: list[dict[str, Any]] = []
+
+    for r in scoped:
+        reasons: list[str] = []
+        if r["excluded"]:
+            reasons.append("too_new_<48h")
+        elif not r.get("is_7d_mature"):
+            reasons.append("pending_7d_maturity")
+        if r.get("is_paid") and not allow_paid:
+            reasons.append("paid_views")
+        dur = r.get("duration_sec")
+        if dur is not None and not (float(band[0]) <= float(dur) <= float(band[1])):
+            reasons.append(f"length_{dur}s_outside_{band[0]}-{band[1]}s")
+        var = r.get("variant")
+        if not var:
+            reasons.append("missing_variant")
+
+        if reasons:
+            verify1_rejected.append({"episode_id": r["episode_id"], "reasons": ", ".join(reasons)})
+            continue
+        valid_by_var.setdefault(str(var), []).append(r)
+
+    # Remove extreme view outliers (>= 4 rows in variant & primary_views > outlier_mult * median)
+    for var, members in list(valid_by_var.items()):
+        med_v = _median_or_none([m.get("primary_views") for m in members])
+        if med_v and med_v > 0 and len(members) >= 4:
+            kept: list[dict[str, Any]] = []
+            for m in members:
+                pv = m.get("primary_views")
+                if pv is not None and float(pv) > med_v * outlier_mult:
+                    outliers_removed.append({"episode_id": m["episode_id"], "variant": var, "views": pv, "variant_median": round(med_v, 1)})
+                else:
+                    kept.append(m)
+            valid_by_var[var] = kept
+
+    variant_stats: dict[str, dict[str, Any]] = {}
+    for var, members in sorted(valid_by_var.items()):
+        variant_stats[var] = {
+            "n": len(members),
+            "yt_views": _median_or_none([m.get("yt_views") for m in members]),
+            "yt_avg_pct": _median_or_none([m.get("yt_avg_pct") for m in members]),
+            "yt_subs_per_1k": _median_or_none([m.get("yt_subs_per_1k") for m in members]),
+            "yt_spv": _median_or_none([m.get("yt_spv") for m in members]),
+            "viewed_vs_swiped_pct": _median_or_none([m.get("viewed_vs_swiped_pct") for m in members]),
+            "ig_views": _median_or_none([m.get("ig_views") for m in members]),
+            "ig_skip_rate": _median_or_none([m.get("ig_skip_rate") for m in members]),
+            "ig_spv": _median_or_none([m.get("ig_spv") for m in members]),
+        }
+
+    # Verify 2 Verdict
+    a_st, b_st = variant_stats.get("A"), variant_stats.get("B")
+    guardrail_notes: list[str] = []
+    if not b_st:
+        a_n = a_st["n"] if a_st else 0
+        if a_n < min_valid:
+            verdict = "BASELINE_COLLECTING"
+            reason = f"Baseline cohort collecting ({a_n}/{min_valid} valid 7d-matured episodes in A)."
+        else:
+            verdict = "BASELINE_READY"
+            reason = f"Baseline complete ({a_n}/{min_valid} valid 7d episodes). Ready to propose 1 single-variable B change."
+    else:
+        a_n, b_n = (a_st["n"] if a_st else 0), b_st["n"]
+        if a_n < min_valid or b_n < min_valid:
+            verdict = "INCONCLUSIVE"
+            reason = f"Verify 1 under minimum sample size (A={a_n}, B={b_n}; need >= {min_valid} valid 7d videos each)."
+        else:
+            metric_key_map = {
+                "youtube_avg_pct": "yt_avg_pct",
+                "yt_avg_pct": "yt_avg_pct",
+                "youtube_views": "yt_views",
+                "yt_views": "yt_views",
+                "viewed_vs_swiped_pct": "viewed_vs_swiped_pct",
+                "ig_views": "ig_views",
+                "ig_spv": "ig_spv",
+                "yt_spv": "yt_spv",
+            }
+            m_key = metric_key_map.get(target_metric, "yt_avg_pct")
+            va, vb = a_st.get(m_key), b_st.get(m_key)
+            if va is None or vb is None or va == 0:
+                verdict = "INCONCLUSIVE"
+                reason = f"Missing valid baseline for target metric `{target_metric}`."
+            else:
+                lift_pct = ((vb - va) / abs(va)) * 100.0
+                for g_label, g_key in (("YT avg% viewed", "yt_avg_pct"), ("YT subs/1k", "yt_subs_per_1k"), ("IG shares/view", "ig_spv")):
+                    ga, gb = a_st.get(g_key), b_st.get(g_key)
+                    if ga and gb is not None:
+                        drop_pct = ((ga - gb) / abs(ga)) * 100.0
+                        if drop_pct > max_drop_pct:
+                            guardrail_notes.append(f"{g_label} dropped {drop_pct:.1f}% (> {max_drop_pct:.0f}% limit)")
+                if guardrail_notes:
+                    verdict = "REVERT"
+                    reason = f"Guardrail violated despite {lift_pct:+.1f}% on `{target_metric}`: " + "; ".join(guardrail_notes)
+                elif lift_pct >= win_thresh:
+                    verdict = "KEEP"
+                    reason = f"B beat A by {lift_pct:+.1f}% on `{target_metric}` (>= {win_thresh:.1f}% threshold) with core guardrails intact."
+                elif lift_pct > 0:
+                    verdict = "EXTEND"
+                    reason = f"B up {lift_pct:+.1f}% on `{target_metric}` (< {win_thresh:.1f}% win threshold); extend 1 week if clean."
+                else:
+                    verdict = "REVERT"
+                    reason = f"B moved {lift_pct:+.1f}% vs A on `{target_metric}`."
+
+    return {
+        "configured": True,
+        "experiment_id": active_id,
+        "week_label": exp.get("week_label") or "week01",
+        "name": exp.get("name") or active_id,
+        "hypothesis": exp.get("hypothesis") or "",
+        "variable_changed": exp.get("variable_changed") or "",
+        "target_metric": target_metric,
+        "win_threshold_pct": win_thresh,
+        "min_valid_per_variant": min_valid,
+        "scoped_count": len(scoped),
+        "rejected": verify1_rejected,
+        "outliers_removed": outliers_removed,
+        "variants": variant_stats,
+        "verdict": verdict,
+        "verdict_reason": reason,
+    }
+
+
+def _compute_ypp_projections(comparable: list[dict[str, Any]], exp_cfg: dict[str, Any]) -> list[str]:
+    ypp = exp_cfg.get("ypp_rules_2027") or {}
+    sub_goal = int(ypp.get("subscribers", 1000))
+    shorts_90d_goal = int(ypp.get("shorts_views_90d", 20_000_000))
+    pool_90d_goal = int(ypp.get("shorts_pool_retention_90d", 10_000_000))
+    wh_365_goal = int(ypp.get("watch_hours_365d", 8000))
+
+    yt_views_vals = [float(r["yt_views"]) for r in comparable if r.get("yt_views") is not None]
+    subs_1k_vals = [float(r["yt_subs_per_1k"]) for r in comparable if r.get("yt_subs_per_1k") is not None]
+    avg_pct_vals = [float(r["yt_avg_pct"]) for r in comparable if r.get("yt_avg_pct") is not None]
+    dur_vals = [float(r["duration_sec"]) for r in comparable if r.get("duration_sec") is not None]
+    ig_views_vals = [float(r["ig_views"]) for r in comparable if r.get("ig_views") is not None]
+
+    lines: list[str] = [
+        "## 7. Monthly Projection Table (Low / Base / High) — Feb 1, 2027 YPP Rules",
+        "",
+        f"- **2027 YPP Gate:** `{sub_goal:,}` subs + (`{wh_365_goal:,}` valid watch hrs/365d OR `{shorts_90d_goal:,}` Shorts views/90d; `{pool_90d_goal:,}`/90d ongoing Shorts pool).",
+    ]
+    if not yt_views_vals:
+        lines.append("- **Inputs (`[measured]`):** `N/A` (0 comparable YouTube episodes recorded yet — projections stay unpopulated until real data lands).")
+        lines.append("")
+        return lines
+
+    med_yt_v = statistics.median(yt_views_vals)
+    med_s1k = statistics.median(subs_1k_vals) if subs_1k_vals else 0.0
+    med_pct = statistics.median(avg_pct_vals) if avg_pct_vals else 50.0
+    med_dur = statistics.median(dur_vals) if dur_vals else 26.0
+    med_ig_v = statistics.median(ig_views_vals) if ig_views_vals else None
+    est_avg_watch_hr_per_view = (med_dur * (med_pct / 100.0)) / 3600.0
+
+    lines.append(
+        f"- **Inputs `[measured]` (medians across n={len(yt_views_vals)} comparable):** "
+        f"YT views/video=`{med_yt_v:,.0f}`, YT avg%=`{med_pct:.1f}%`, Subs/1k=`{med_s1k:.2f}`, "
+        f"Duration=`{med_dur:.0f}s`, IG views/reel=`{f'{med_ig_v:,.0f}' if med_ig_v is not None else 'N/A'}`."
+    )
+    lines.append("")
+    lines.append("| Scenario (`[estimated]` @ 30 Shorts/mo) | 30d YT Views | 90d YT Views (vs 20M / 10M) | 30d Subs Added | 90d Watch Hrs | 30d IG Views |")
+    lines.append("|---|---|---|---|---|---|")
+    for label, mult in (("Low (0.5x)", 0.5), ("Base (1.0x)", 1.0), ("High (2.0x)", 2.0)):
+        mo_views = med_yt_v * 30.0 * mult
+        views_90d = mo_views * 3.0
+        subs_mo = (mo_views / 1000.0) * med_s1k
+        wh_90d = views_90d * est_avg_watch_hr_per_view
+        ig_mo = f"{med_ig_v * 30.0 * mult:,.0f}" if med_ig_v is not None else "N/A"
+        lines.append(
+            f"| {label} | {mo_views:,.0f} | {views_90d:,.0f} ({views_90d / shorts_90d_goal * 100:.2f}% / {views_90d / pool_90d_goal * 100:.2f}%) | "
+            f"{subs_mo:.1f} | {wh_90d:,.1f}h | {ig_mo} |"
+        )
+    lines.append("")
+    return lines
+
+
+def _format_experiment_section(exp_res: dict[str, Any]) -> tuple[list[str], str]:
+    lines: list[str] = ["## 6. Weekly Experiment Loop — Verify 1 & Verify 2 (YouTube + Meta Unified)", ""]
+    if not exp_res.get("configured"):
+        lines.append("- _No active experiment configured in `pipeline/analytics/config/experiments.json`._")
+        lines.append("")
+        return lines, ""
+
+    lines.extend([
+        f"- **Experiment:** `{exp_res['experiment_id']}` (`{exp_res['week_label']}`) — {exp_res['name']}",
+        f"- **Hypothesis:** {exp_res['hypothesis']}",
+        f"- **Variable Changed:** `{exp_res['variable_changed']}` | **Target Metric:** `{exp_res['target_metric']}` (win threshold `>= {exp_res['win_threshold_pct']:.1f}%`)",
+        f"- **Verdict (`{exp_res['verdict']}`):** {exp_res['verdict_reason']}",
+        "",
+        "| Variant | Valid 7d n `[measured]` | YT Views Med | YT Avg% Med | YT Subs/1k Med | YT Viewed/Swiped% | IG Views Med | IG Skip% Med | IG Shares/View Med |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ])
+    vmap = exp_res.get("variants") or {}
+    if not vmap:
+        lines.append("| (none) | 0 | N/A | N/A | N/A | not collected | N/A | N/A | N/A |")
+    else:
+        for var, st in sorted(vmap.items()):
+            vvs = _fmt_num(st["viewed_vs_swiped_pct"], 1, "%") + " [measured]" if st["viewed_vs_swiped_pct"] is not None else "not collected"
+            lines.append(
+                f"| `{var}` | {st['n']}/{exp_res['min_valid_per_variant']} | "
+                f"{_fmt_num(st['yt_views'], 0)} | {_fmt_num(st['yt_avg_pct'], 1, '%')} | "
+                f"{_fmt_num(st['yt_subs_per_1k'], 2)} | {vvs} | "
+                f"{_fmt_num(st['ig_views'], 0)} | {_fmt_pct(st['ig_skip_rate'], 1)} | {_fmt_pct(st['ig_spv'], 2)} |"
+            )
+    lines.append("")
+
+    rej = exp_res.get("rejected") or []
+    outl = exp_res.get("outliers_removed") or []
+    if rej:
+        lines.append(f"- **Verify 1 Pending / Excluded ({len(rej)}):** " + "; ".join(f"`{x['episode_id']}` ({x['reasons']})" for x in rej[:10]))
+    if outl:
+        lines.append(f"- **Verify 1 Outliers Removed ({len(outl)}):** " + "; ".join(f"`{x['episode_id']}` (variant `{x['variant']}`, views={x['views']} vs med={x['variant_median']})" for x in outl))
+    if rej or outl:
+        lines.append("")
+
+    verdict_md = "\n".join([
+        f"# Verdict: {exp_res['week_label']} (`{exp_res['experiment_id']}`)",
+        "",
+        f"- **Hypothesis:** {exp_res['hypothesis']}",
+        f"- **Single Change:** `{exp_res['variable_changed']}`",
+        f"- **Verdict:** `{exp_res['verdict']}` — {exp_res['verdict_reason']}",
+        "",
+        *lines[6:],
+    ])
+    return lines, verdict_md
+
+
 def generate_weekly_report(
     latest_path: Path = DEFAULT_ANALYTICS_LATEST,
     out_md_path: Path = DEFAULT_WEEKLY_MD,
@@ -208,6 +485,8 @@ def generate_weekly_report(
     outliers_md_path: Path = DEFAULT_OUTLIERS_MD,
     is_mock: bool = False,
     log_dir: Path = DEFAULT_LOG_DIR,
+    experiments_path: Path = DEFAULT_EXPERIMENTS,
+    verdicts_dir: Path | None = None,
 ) -> tuple[str, list[dict[str, Any]]]:
     """Build weekly_report.md + learnings.json deterministically from analytics_latest.json."""
     ts_utc, ts_ist = format_timestamps()
@@ -359,6 +638,19 @@ def generate_weekly_report(
             lines.append(f"   - Proposed change: {item['proposed_change']}")
     lines.append("")
 
+    # 7. Experiment Verify 1/2 (YT + Meta) + Monthly YPP 2027 Projections
+    exp_cfg = _load_experiments(experiments_path)
+    exp_res = evaluate_experiment(rows, exp_cfg)
+    exp_lines, verdict_md = _format_experiment_section(exp_res)
+    lines.extend(exp_lines)
+    ypp_lines = _compute_ypp_projections(comparable, exp_cfg)
+    lines.extend(ypp_lines)
+
+    if verdicts_dir is not None and verdict_md and exp_res.get("configured"):
+        verdicts_dir.mkdir(parents=True, exist_ok=True)
+        v_path = verdicts_dir / f"{exp_res['week_label']}.md"
+        v_path.write_text(verdict_md + "\n" + "\n".join(ypp_lines), encoding="utf-8")
+
     report_md = "\n".join(lines)
     out_md_path.parent.mkdir(parents=True, exist_ok=True)
     out_md_path.write_text(report_md, encoding="utf-8")
@@ -384,11 +676,13 @@ def main() -> int:
         out_md = args.out_md or MOCK_WEEKLY_MD
         out_lrn = args.out_learnings or MOCK_LEARNINGS
         outliers_md = MOCK_OUTLIERS_MD
+        verdicts_dir = MOCK_VERDICTS_DIR
     else:
         inp = args.input or DEFAULT_ANALYTICS_LATEST
         out_md = args.out_md or DEFAULT_WEEKLY_MD
         out_lrn = args.out_learnings or DEFAULT_LEARNINGS
         outliers_md = DEFAULT_OUTLIERS_MD
+        verdicts_dir = DEFAULT_VERDICTS_DIR
 
     md_text, _ = generate_weekly_report(
         latest_path=inp,
@@ -396,6 +690,7 @@ def main() -> int:
         out_learnings_path=out_lrn,
         outliers_md_path=outliers_md,
         is_mock=args.mock,
+        verdicts_dir=verdicts_dir,
     )
     if args.print_stdout:
         print(md_text)

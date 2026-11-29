@@ -11,10 +11,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -178,6 +180,38 @@ def find_episode_meta(episode: str, renders_dir: Path, queue_dir: Path, root_scr
     return meta
 
 
+def resolve_ig_shortcode(shortcode: str) -> str | None:
+    """Resolve an Instagram Reel shortcode to its numeric IG Media ID when Meta credentials exist."""
+    sec_dir = ROOT / ".secrets"
+    tok = os.environ.get("META_ACCESS_TOKEN", "").strip()
+    if not tok and (sec_dir / "meta_token.txt").exists():
+        tok = (sec_dir / "meta_token.txt").read_text(encoding="utf-8").strip()
+    ig_uid = os.environ.get("IG_USER_ID", "").strip()
+    if not ig_uid and (sec_dir / "ig_user_id.txt").exists():
+        ig_uid = (sec_dir / "ig_user_id.txt").read_text(encoding="utf-8").strip()
+    if not tok or not ig_uid or not shortcode:
+        return None
+    ver = "v25.0"
+    cfg_p = ROOT / "pipeline" / "analytics" / "config" / "metrics.json"
+    if cfg_p.exists():
+        try:
+            ver = (json.loads(cfg_p.read_text(encoding="utf-8")).get("meta") or {}).get("graph_api_version") or ver
+        except Exception:
+            pass
+    url = f"https://graph.facebook.com/{ver}/{ig_uid}/media?fields=id,shortcode,permalink&limit=50&access_token={tok}"
+    try:
+        with urllib.request.urlopen(url, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for item in data.get("data") or []:
+            if item.get("shortcode") == shortcode or f"/{shortcode}" in str(item.get("permalink") or ""):
+                mid = str(item.get("id") or "").strip()
+                if IG_NUM_RE.match(mid):
+                    return mid
+    except Exception:
+        return None
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pocket Rules T21 Publish Logger")
     ap.add_argument("--episode", required=True, help="Episode ID / stem (matches renders/<episode>.mp4)")
@@ -187,6 +221,9 @@ def main() -> int:
     ap.add_argument("--posted-at", dest="posted_at", help='Posted time in IST: "YYYY-MM-DD HH:MM"')
     ap.add_argument("--tts-engine", dest="tts_engine", help="Optional TTS engine override (edge-tts|kokoro)")
     ap.add_argument("--tts-voice", dest="tts_voice", help="Optional TTS voice override")
+    ap.add_argument("--experiment-id", dest="experiment_id", help="Optional experiment ID e.g. exp_w1_baseline")
+    ap.add_argument("--variant", choices=("A", "B"), help="Optional experiment variant (A or B)")
+    ap.add_argument("--paid", action="store_true", help="Mark episode as paid/promoted (excluded from organic Verify 1)")
     ap.add_argument("--published", type=Path, default=DEFAULT_PUBLISHED, help="Path to published.json")
     ap.add_argument("--renders-dir", type=Path, default=DEFAULT_RENDERS)
     ap.add_argument("--queue-dir", type=Path, default=DEFAULT_QUEUE)
@@ -214,6 +251,8 @@ def main() -> int:
     try:
         yt_id = parse_youtube(args.youtube) if args.youtube else None
         ig_num, ig_sc = parse_instagram(args.instagram) if args.instagram else (None, None)
+        if ig_sc and not ig_num:
+            ig_num = resolve_ig_shortcode(ig_sc)
         fb_id = parse_facebook(args.facebook) if args.facebook else None
         posted_utc, posted_ist = parse_posted_at(args.posted_at)
     except ValueError as exc:
@@ -252,6 +291,12 @@ def main() -> int:
     }
     if dur:
         entry["duration_sec"] = dur
+    if args.experiment_id or existing.get("experiment_id"):
+        entry["experiment_id"] = args.experiment_id or existing.get("experiment_id")
+    if args.variant or existing.get("variant"):
+        entry["variant"] = args.variant or existing.get("variant")
+    if args.paid or ("is_paid" in existing):
+        entry["is_paid"] = bool(args.paid or existing.get("is_paid", False))
     if ig_sc is not None:
         entry["instagram_shortcode"] = ig_sc
     elif existing.get("instagram_shortcode"):
