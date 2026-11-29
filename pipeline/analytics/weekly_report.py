@@ -70,6 +70,13 @@ def _fmt_pct(val: float | None, digits: int = 2) -> str:
     return f"{val * 100:.{digits}f}%"
 
 
+def _fmt_skip(val: float | None, digits: int = 1) -> str:
+    if val is None:
+        return "N/A"
+    pct = float(val) * 100.0 if 0.0 <= float(val) <= 1.0 else float(val)
+    return f"{pct:.{digits}f}%"
+
+
 def _extract_episode_stats(ep_id: str, ep: dict[str, Any]) -> dict[str, Any]:
     """Extract normalized per-episode metrics across available platforms safely."""
     plats = ep.get("platforms") or {}
@@ -453,7 +460,7 @@ def _format_experiment_section(exp_res: dict[str, Any]) -> tuple[list[str], str]
                 f"| `{var}` | {st['n']}/{exp_res['min_valid_per_variant']} | "
                 f"{_fmt_num(st['yt_views'], 0)} | {_fmt_num(st['yt_avg_pct'], 1, '%')} | "
                 f"{_fmt_num(st['yt_subs_per_1k'], 2)} | {vvs} | "
-                f"{_fmt_num(st['ig_views'], 0)} | {_fmt_pct(st['ig_skip_rate'], 1)} | {_fmt_pct(st['ig_spv'], 2)} |"
+                f"{_fmt_num(st['ig_views'], 0)} | {_fmt_skip(st['ig_skip_rate'], 1)} | {_fmt_pct(st['ig_spv'], 2)} |"
             )
     lines.append("")
 
@@ -540,7 +547,7 @@ def generate_weekly_report(
 
             ig_v = _fmt_num(r["ig_views"], 0) if r["ig_views"] is not None else (r["ig_null"] or "missing")
             ig_s = _fmt_pct(r["ig_spv"], 2) if r["ig_spv"] is not None else "N/A"
-            ig_k = _fmt_pct(r["ig_skip_rate"], 1) if r["ig_skip_rate"] is not None else "N/A"
+            ig_k = _fmt_skip(r["ig_skip_rate"], 1) if r["ig_skip_rate"] is not None else "N/A"
 
             fb_v = _fmt_num(r["fb_views"], 0) if r["fb_views"] is not None else (r["fb_null"] or "disabled/missing")
 

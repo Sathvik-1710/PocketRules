@@ -1183,3 +1183,10 @@ CHECKPOINT REACHED: harvey-voice-props-v2. Waiting for Rosh.
   - `test_t13_report.py`: `ALL 10 T13 WEEKLY REPORT TESTS PASSED`
   - `test_weekly_loop.py`: `ALL UNIFIED YT+META WEEKLY LOOP TESTS PASSED`
   - `collect_meta.py --check` (`exit 0`) & `collect_meta.py --setup` without token (`exit 2`, clear missing message); `ctrl_bytes=[]`.
+## CHANGE LOG: pre-week1-live-log-and-geo-check 2026-11-29 14:38 IST
+- Changes:
+  - `data/published.json`: logged 5 already-live pre-Week-1 videos (`pre01_countdown_47`..`pre05_want_more_money`) under `experiment_id="pre_week1"`, `variant="pre"` (keeping `exp_w1_baseline` `q09`–`q15` completely separate and untouched) and ran live YT + IG + FB collection into `data/weekly_report.md`.
+  - `pipeline/analytics/weekly_report.py`: added `_fmt_skip()` normalizing both fractional (`0..1` mock) and percentage (`0..100` live Meta Graph API `reels_skip_rate`) values cleanly (`32.2%`, `41.2%`, `48.0%`, `50.0%`).
+- Live Diagnostics Observed (2026-11-29):
+  - YouTube Geography (`dimensions=country`, live Analytics API): `[['IN', 255, 95, 50.87, 0]]` — `100%` of measured YT Shorts traffic is `IN` (`0` Tier-1 US/GB/CA/AU yet).
+  - Test suites (`test_t11_all.py` `17/17`, `test_t13_report.py` `10/10`, `test_weekly_loop.py` `4/4`): all PASS; `weekly_report.py` live regeneration clean.
