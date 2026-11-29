@@ -48,6 +48,8 @@ from common import (
 SECRETS_DIR = ROOT / ".secrets"
 REQUIRED_IG_PERMS = ("instagram_basic", "instagram_manage_insights")
 REQUIRED_FB_PERMS = ("pages_show_list", "pages_read_engagement", "read_insights")
+REQUIRED_IG_PUBLISH_PERMS = ("instagram_content_publish",)
+REQUIRED_FB_PUBLISH_PERMS = ("pages_manage_posts",)
 
 
 def _load_secret(env_var: str, filename: str, secrets_dir: Path = SECRETS_DIR) -> str | None:
@@ -136,6 +138,9 @@ def setup_and_verify_meta(
         "granted_permissions": [],
         "missing_ig_permissions": list(REQUIRED_IG_PERMS),
         "missing_fb_permissions": list(REQUIRED_FB_PERMS),
+        "missing_publish_permissions": list(REQUIRED_IG_PUBLISH_PERMS + REQUIRED_FB_PUBLISH_PERMS),
+        "ig_publish_ready": False,
+        "fb_publish_ready": False,
         "ig_account_found": False,
         "fb_page_found": False,
         "ig_live_read_ok": False,
@@ -153,6 +158,10 @@ def setup_and_verify_meta(
     granted = {p["permission"] for p in (perm_data or {}).get("data", []) if p.get("status") == "granted" and p.get("permission")}
     result["granted_permissions"] = sorted(granted)
     result["missing_ig_permissions"] = [p for p in REQUIRED_IG_PERMS if p not in granted]
+    result["missing_fb_permissions"] = [p for p in REQUIRED_FB_PERMS if p not in granted]
+    result["missing_publish_permissions"] = [p for p in (REQUIRED_IG_PUBLISH_PERMS + REQUIRED_FB_PUBLISH_PERMS) if p not in granted]
+    result["ig_publish_ready"] = all(p in granted for p in REQUIRED_IG_PUBLISH_PERMS)
+    result["fb_publish_ready"] = all(p in granted for p in REQUIRED_FB_PUBLISH_PERMS)
     result["missing_fb_permissions"] = [p for p in REQUIRED_FB_PERMS if p not in granted]
 
     acct_data, acct_err = http_get_json(
@@ -248,6 +257,72 @@ def _resolve_ig_shortcodes(
         published_path.with_suffix(".json.bak").write_bytes(published_path.read_bytes())
         published_path.write_text(json.dumps(raw_full, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         log_msg(f"[instagram] Auto-resolved {updated} IG Reel shortcode(s) -> numeric instagram_media_id.", log_dir=log_dir)
+    return published
+
+
+def _norm_title_words(s: str) -> set[str]:
+    return {w for w in "".join(ch.lower() if ch.isalnum() else " " for ch in (s or "")).split() if len(w) > 2}
+
+
+def _sync_unlinked_meta_posts(
+    published_path: Path,
+    published: dict[str, dict[str, Any]],
+    graph_version: str,
+    user_token: str,
+    log_dir: Path,
+    secrets_dir: Path = SECRETS_DIR,
+) -> dict[str, dict[str, Any]]:
+    """Auto-link unlinked IG Reels and FB Videos in published.json by title/caption word match."""
+    raw_full = json.loads(published_path.read_text(encoding="utf-8")) if published_path.exists() else {}
+    changed = 0
+
+    ig_uid = _load_secret("IG_USER_ID", "ig_user_id.txt", secrets_dir=secrets_dir)
+    unlinked_ig = [ep_id for ep_id, ep in published.items() if ep.get("title") and not str(ep.get("instagram_media_id") or "").isdigit()]
+    if ig_uid and unlinked_ig:
+        ig_data, _ = http_get_json(f"https://graph.facebook.com/{graph_version}/{ig_uid}/media?fields=id,caption,shortcode&limit=25&access_token={user_token}", platform="instagram")
+        used_ig = {str(ep.get("instagram_media_id") or "") for ep in published.values()}
+        for item in (ig_data or {}).get("data") or []:
+            mid = str(item.get("id") or "")
+            if not mid or mid in used_ig:
+                continue
+            cap_first = ((item.get("caption") or "").splitlines() or [""])[0]
+            cap_w = _norm_title_words(cap_first)
+            for ep_id in unlinked_ig:
+                tw = _norm_title_words(published[ep_id].get("title") or "")
+                if tw and len(tw & cap_w) >= max(2, len(tw) - 1):
+                    published[ep_id]["instagram_media_id"] = mid
+                    if isinstance(raw_full.get(ep_id), dict):
+                        raw_full[ep_id]["instagram_media_id"] = mid
+                    used_ig.add(mid)
+                    changed += 1
+                    break
+
+    fb_uid = _load_secret("FB_PAGE_ID", "fb_page_id.txt", secrets_dir=secrets_dir)
+    fb_tok = _load_secret("META_PAGE_ACCESS_TOKEN", "meta_page_token.txt", secrets_dir=secrets_dir) or user_token
+    unlinked_fb = [ep_id for ep_id, ep in published.items() if ep.get("title") and not (ep.get("facebook_video_id") or "").strip()]
+    if fb_uid and fb_tok and unlinked_fb:
+        fb_data, _ = http_get_json(f"https://graph.facebook.com/{graph_version}/{fb_uid}/videos?fields=id,title,description&limit=25&access_token={fb_tok}", platform="facebook")
+        used_fb = {str(ep.get("facebook_video_id") or "") for ep in published.values()}
+        for item in (fb_data or {}).get("data") or []:
+            vid = str(item.get("id") or "")
+            if not vid or vid in used_fb:
+                continue
+            v_first = ((item.get("title") or item.get("description") or "").splitlines() or [""])[0]
+            v_w = _norm_title_words(v_first)
+            for ep_id in unlinked_fb:
+                tw = _norm_title_words(published[ep_id].get("title") or "")
+                if tw and len(tw & v_w) >= max(2, len(tw) - 1):
+                    published[ep_id]["facebook_video_id"] = vid
+                    if isinstance(raw_full.get(ep_id), dict):
+                        raw_full[ep_id]["facebook_video_id"] = vid
+                    used_fb.add(vid)
+                    changed += 1
+                    break
+
+    if changed and raw_full:
+        published_path.with_suffix(".json.bak").write_bytes(published_path.read_bytes())
+        published_path.write_text(json.dumps(raw_full, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        log_msg(f"[meta] Auto-linked {changed} IG/FB post ID(s) into {published_path.name}.", log_dir=log_dir)
     return published
 
 
@@ -388,6 +463,7 @@ def collect_meta(
         live_tok = _load_secret("META_ACCESS_TOKEN", "meta_token.txt", secrets_dir=secrets_dir)
         if live_tok:
             published = _resolve_ig_shortcodes(published_path, published, graph_version, live_tok, log_dir=log_dir, secrets_dir=secrets_dir)
+            published = _sync_unlinked_meta_posts(published_path, published, graph_version, live_tok, log_dir=log_dir, secrets_dir=secrets_dir)
         else:
             log_msg(
                 "[meta] Meta live token not connected yet. Add META_ACCESS_TOKEN or .secrets/meta_token.txt "

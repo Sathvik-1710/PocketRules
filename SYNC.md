@@ -1190,3 +1190,15 @@ CHECKPOINT REACHED: harvey-voice-props-v2. Waiting for Rosh.
 - Live Diagnostics Observed (2026-11-29):
   - YouTube Geography (`dimensions=country`, live Analytics API): `[['IN', 255, 95, 50.87, 0]]` — `100%` of measured YT Shorts traffic is `IN` (`0` Tier-1 US/GB/CA/AU yet).
   - Test suites (`test_t11_all.py` `17/17`, `test_t13_report.py` `10/10`, `test_weekly_loop.py` `4/4`): all PASS; `weekly_report.py` live regeneration clean.
+## CHANGE LOG: meta-auto-publisher-and-tier1-yt 2026-11-29 14:53 IST
+- Goal: Automate Facebook Page + Instagram Reels publishing alongside YouTube (2-Step Verified), add Tier-1 (`03:30 IST` / `22:00 UTC`) + `en-US` YT defaults, and auto-link Meta Reels into `published.json`.
+- Changes:
+  - `tools/meta_upload.py`: direct local binary `.mp4` uploads via `rupload.facebook.com` (zero external CDN required) supporting native scheduled Facebook Page Reels (`video_reels` `video_state=SCHEDULED`) and queued/immediate Instagram Reels (`upload_type=resumable` + `media_publish` + `data/meta_schedule.json` `--run-due`), enforcing Step 1 (`review/<ep>_sheet.jpg`, `advice_guard_matches`, captions) + Step 2 (`--verified-elements` required live) + automatic `mark_published.py` sync.
+  - `tools/youtube_upload.py`: added `--tier1` (`22:00 UTC` / `03:30 IST` US/AU evening prime) and `--audio-language` (`default="en-US"`, setting `defaultAudioLanguage` + `defaultLanguage`).
+  - `pipeline/analytics/collect_meta.py`: added `ig_publish_ready`/`fb_publish_ready`/`missing_publish_permissions` status in `--setup`/`--check --verify-live`, and `_sync_unlinked_meta_posts()` auto-linking unlinked IG & FB posts by caption/title match during live pulls.
+  - `pipeline/analytics/META_SETUP.md` & `pipeline/analytics/tests/test_meta_youtube_upload.py`: updated setup checklist to 8 permissions (`+ instagram_content_publish`, `+ pages_manage_posts`) and added full mock + CLI verification suite.
+- Verification Results (all post-edit):
+  - `py_compile`: exit `0`
+  - `test_t11_all.py` (`17/17`), `test_t13_report.py` (`10/10`), `test_weekly_loop.py` (`4/4`), `test_meta_youtube_upload.py` (`4/4`): all PASS
+  - `youtube_upload.py --episode q09_free-shipping --force --tier1 --dry-run`: `Schedule: Tier-1 US/AU prime slot (22:00 UTC / 03:30 IST)`, `defaultAudioLanguage: "en-US"`, `Step1Gate: PASS`
+  - `meta_upload.py --episode q09_free-shipping --dry-run` (`Step1Gate: PASS`) & unverified live block (`exit 2`, `2-STEP GATE BLOCKED (Step 2 required)`).

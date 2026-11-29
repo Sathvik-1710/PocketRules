@@ -16,13 +16,15 @@ You only need **1 Meta User Access Token** manually. Our `--setup` script automa
 2. Open **[Graph API Explorer](https://developers.facebook.com/tools/explorer/)**:
    - **Meta App:** select `Pocket Rules Analytics`.
    - **User or Page:** keep **User Token**.
-   - Under **Permissions**, add **all 6**:
+   - Under **Permissions**, add **all 8** (6 analytics + 2 automated publishing):
      1. `instagram_basic`
      2. `instagram_manage_insights`
-     3. `pages_show_list`
-     4. `pages_read_engagement`
-     5. `read_insights`
-     6. `business_management` *(required if your Page is inside a Meta Business Portfolio)*
+     3. `instagram_content_publish` *(under Instagram API Use Case -> automated IG Reel uploads)*
+     4. `pages_show_list`
+     5. `pages_read_engagement`
+     6. `read_insights`
+     7. `pages_manage_posts` *(under Page Use Case -> automated FB scheduled Reels)*
+     8. `business_management` *(required if your Page is inside a Meta Business Portfolio)*
    - Click **Generate Access Token** -> log in and **Select All / Opt in to your Page + Instagram account**.
 3. **Extend it so it doesn't expire in 1 hour:**
    - Click the blue **`i`** icon next to the generated token -> click **Open in Access Token Tool** (or open [Access Token Debugger](https://developers.facebook.com/tools/debug/accesstoken/)).
@@ -50,9 +52,11 @@ You only need **1 Meta User Access Token** manually. Our `--setup` script automa
 
 ---
 
-## Step 4: Attach Reels After Cross-Posting
-Whenever you cross-post a Short to Instagram Reels or Facebook Reels, run:
+## Step 4: Automated FB Scheduling + IG Publishing (2-Step Verified)
+Facebook Page Reels schedule natively up to 30 days ahead; Instagram Reels queue cleanly in `data\meta_schedule.json` and publish when due via `--run-due`:
 ```powershell
-python tools\mark_published.py --episode q09_free-shipping --instagram "https://www.instagram.com/reel/<CODE>/" --facebook "https://www.facebook.com/reel/<ID>/"
+python tools\meta_upload.py --episode q09_free-shipping --publish-at "2026-11-30T14:00:00Z" --dry-run
+python tools\meta_upload.py --episode q09_free-shipping --publish-at "2026-11-30T14:00:00Z" --verified-elements
+python tools\meta_upload.py --run-due
 ```
-(`mark_published.py` and `collect_meta.py --live` automatically convert the Instagram Reel URL shortcode into the numeric `instagram_media_id` needed for Insights, and `run_weekly.ps1 --live` pulls **YouTube + Instagram + Facebook** into the same experiment loop.)
+(`collect_meta.py --live` also auto-links any manually posted IG/FB Reels by title, and `run_weekly.ps1 --live` pulls **YouTube + Instagram + Facebook** into the same experiment loop.)

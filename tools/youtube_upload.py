@@ -191,8 +191,19 @@ def get_valid_token(interactive_auth: bool = True) -> str:
     return access
 
 
-def recommend_publish_at_from_analytics(analytics_path: Path = DEFAULT_ANALYTICS_LATEST, published_path: Path = DEFAULT_PUBLISHED) -> tuple[str, str]:
-    """Pick optimal future IST publishAt slot based on best comparable episodes' posting hour."""
+def recommend_publish_at_from_analytics(
+    analytics_path: Path = DEFAULT_ANALYTICS_LATEST,
+    published_path: Path = DEFAULT_PUBLISHED,
+    tier1: bool = False,
+) -> tuple[str, str]:
+    """Pick optimal future IST publishAt slot (supports --tier1 03:30 IST / 22:00 UTC US/AU evening prime)."""
+    if tier1:
+        now_utc = datetime.now(timezone.utc).replace(second=0, microsecond=0)
+        cand_utc = now_utc.replace(hour=22, minute=0)
+        if cand_utc <= now_utc + timedelta(minutes=30):
+            cand_utc += timedelta(days=1)
+        return cand_utc.isoformat().replace("+00:00", "Z"), "Tier-1 US/AU prime slot (22:00 UTC / 03:30 IST)"
+
     best_hours: list[int] = []
     if analytics_path.exists() and published_path.exists():
         try:
@@ -247,17 +258,26 @@ def extract_tags_from_packet(pkt: dict) -> list[str]:
     return out
 
 
-def build_insert_body(pkt: dict, publish_at_utc: str | None = None, title_override: str | None = None) -> dict:
+def build_insert_body(
+    pkt: dict,
+    publish_at_utc: str | None = None,
+    title_override: str | None = None,
+    audio_language: str = "en-US",
+) -> dict:
     yt = pkt.get("youtube") or {}
     title = (title_override or yt.get("title") or pkt.get("episode") or "Pocket Rules Short")[:100]
     desc = yt.get("description") or "Animated dramatization for education, not financial advice."
+    snippet = {
+        "title": title,
+        "description": desc,
+        "tags": extract_tags_from_packet(pkt),
+        "categoryId": "27",  # Education
+    }
+    if audio_language:
+        snippet["defaultAudioLanguage"] = audio_language
+        snippet["defaultLanguage"] = audio_language.split("-")[0]
     body = {
-        "snippet": {
-            "title": title,
-            "description": desc,
-            "tags": extract_tags_from_packet(pkt),
-            "categoryId": "27",  # Education
-        },
+        "snippet": snippet,
         "status": {
             "privacyStatus": "private",  # HARD RULE: never public automatically
             "selfDeclaredMadeForKids": False,
@@ -412,6 +432,8 @@ def main() -> int:
     ap.add_argument("--published", type=Path, default=DEFAULT_PUBLISHED, help="Path to published.json")
     ap.add_argument("--publish-at", dest="publish_at", default=None, help="Optional UTC ISO schedule time e.g. 2026-11-29T14:00:00Z")
     ap.add_argument("--schedule-from-analytics", action="store_true", help="Compute publishAt slot from analytics_latest.json")
+    ap.add_argument("--tier1", action="store_true", help="Target Tier-1 US/UK/CA/AU prime window (22:00 UTC / 03:30 IST)")
+    ap.add_argument("--audio-language", default="en-US", help="Default audio language tag (default: en-US)")
     ap.add_argument("--title-override", default=None, help="Optional title override (max 100 chars)")
     ap.add_argument("--dry-run", action="store_true", help="Print exact upload request without sending")
     ap.add_argument("--verified-elements", action="store_true", help="Step 2 sign-off: confirm element-by-element inspection of review/<ep>_sheet.jpg and --dry-run SEO payload")
@@ -440,10 +462,10 @@ def main() -> int:
     pkt = json.loads(pkt_path.read_text(encoding="utf-8"))
     pub_at = args.publish_at
     sched_note = "none (immediate private draft)"
-    if args.schedule_from_analytics and not pub_at:
-        pub_at, sched_note = recommend_publish_at_from_analytics(DEFAULT_ANALYTICS_LATEST, args.published)
+    if (args.schedule_from_analytics or args.tier1) and not pub_at:
+        pub_at, sched_note = recommend_publish_at_from_analytics(DEFAULT_ANALYTICS_LATEST, args.published, tier1=args.tier1)
 
-    body = build_insert_body(pkt, publish_at_utc=pub_at, title_override=args.title_override)
+    body = build_insert_body(pkt, publish_at_utc=pub_at, title_override=args.title_override, audio_language=args.audio_language)
     step1_ok, step1_errs, step1_info = verify_two_step_gate(ep, mp4_path, pkt, body)
 
     if args.dry_run:
