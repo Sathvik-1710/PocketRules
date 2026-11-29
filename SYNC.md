@@ -1219,3 +1219,7 @@ CHECKPOINT REACHED: harvey-voice-props-v2. Waiting for Rosh.
 - Added `tools/run_meta_due.ps1` logging to `pipeline/analytics/logs/meta_schedule.log`.
 - Registered Windows Scheduled Task `PocketRules_Meta_IG_Due` (`Every 30 Minutes`, hidden PowerShell runner, `StartWhenAvailable=True`, `DisallowStartIfOnBatteries=False`, `StopIfGoingOnBatteries=False`) to auto-publish queued Instagram Reels from `data/meta_schedule.json` on schedule with zero double-posting.
 - Verified `run_meta_due.ps1 -DryRun` (`exit 0`, `[meta_upload] --run-due finished (processed=0)`), PS parser clean, `ctrl_bytes=[]`.
+## CHANGE LOG: fix-scheduler-console-flash 2026-11-29 21:28 IST
+- Root Cause: Confirmed `meta_schedule.log` ran at `21:24:03 IST` (1 minute before Rosh noticed the console flash); Windows Task Scheduler launching `powershell.exe` directly creates a brief `conhost.exe` flash before `-WindowStyle Hidden` applies.
+- Fix: Added `tools/run_meta_due_hidden.vbs` (`WScript.Shell.Run ... , 0, True`) and updated `PocketRules_Meta_IG_Due` to launch `wscript.exe //B //Nologo "D:\Roshan\PocketRules	oolsun_meta_due_hidden.vbs"` (GUI subsystem -> zero console flash).
+- Verified: Triggered `Start-ScheduledTask -TaskName "PocketRules_Meta_IG_Due"` live -> `LastTaskResult=0`, `meta_schedule.log` appended `[2026-11-29 21:27:47 IST] (exit=0) [meta_upload] --run-due finished (processed=0).`, `ctrl_bytes=[]`.
