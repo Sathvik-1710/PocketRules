@@ -1215,3 +1215,7 @@ CHECKPOINT REACHED: harvey-voice-props-v2. Waiting for Rosh.
   - `collect_meta.py --setup`: all 9 scopes (`ig_publish_ready=True`, `fb_publish_ready=True`, `episodes_with_fb_id=11`).
   - `meta_upload.py --run-due --dry-run`: `processed=0` (safely waits until `2026-11-30 19:30 IST`).
   - `test_t11_all.py` (`17/17`), `test_t13_report.py` (`10/10`), `test_weekly_loop.py` (`4/4`), `test_meta_youtube_upload.py` (`4/4`): all PASS.
+## CHANGE LOG: windows-scheduler-meta-ig-handsfree 2026-11-29 15:25 IST
+- Added `tools/run_meta_due.ps1` logging to `pipeline/analytics/logs/meta_schedule.log`.
+- Registered Windows Scheduled Task `PocketRules_Meta_IG_Due` (`Every 30 Minutes`, hidden PowerShell runner, `StartWhenAvailable=True`, `DisallowStartIfOnBatteries=False`, `StopIfGoingOnBatteries=False`) to auto-publish queued Instagram Reels from `data/meta_schedule.json` on schedule with zero double-posting.
+- Verified `run_meta_due.ps1 -DryRun` (`exit 0`, `[meta_upload] --run-due finished (processed=0)`), PS parser clean, `ctrl_bytes=[]`.
