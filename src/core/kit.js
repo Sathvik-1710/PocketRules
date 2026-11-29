@@ -651,16 +651,23 @@ export function tag(x, y, s = 1, label = '$47', o = {}) {
   ink(8); ctx.beginPath(); ctx.moveTo(-170, 0); ctx.lineTo(-115, -100); ctx.lineTo(170, -100); ctx.lineTo(170, 100); ctx.lineTo(-115, 100); ctx.closePath(); fillStroke(col, 9);
   ctx.beginPath(); ctx.arc(-112, 0, 15, 0, TAU); ctx.fillStyle = P.paper; ctx.fill(); ink(7); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(-112, 0); ctx.bezierCurveTo(-190, -60, -230, -40, -250, -120); ink(5); ctx.stroke();
-  const fit = Math.min(1, 250 / Math.max(1, textW(label, size, 'label'))); text(label, 30, 8, size * fit, P.ink, 'label');
+  const fit = Math.min(1, 200 / Math.max(1, textW(label, size, 'label'))); text(label, 36, 8, size * fit, P.ink, 'label');
   if (strike > 0) { ctx.strokeStyle = P.red; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-90, 56 - 100 * 0 + 10); ctx.lineTo(-90 + 280 * strike, -40 + 10 - 90 * 0); ctx.stroke(); }
   end();
 }
 export function cart(x, y, s = 1, o = {}) {
-  const { a = 1, rot = 0, items = 2, bounce = 0 } = o; at(x, y, s, rot, a); ink(11);
+  const { a = 1, rot = 0, items = 2, bounce = 0, label = '' } = o; at(x, y, s, rot, a); ink(11);
   ctx.beginPath(); ctx.moveTo(-210, -150); ctx.lineTo(-150, -150); ctx.lineTo(-100, 70); ctx.lineTo(150, 70); ctx.stroke();
   for (let i = 0; i < items; i++) { const ix = -50 + i * 95, iy = -108 - Math.abs(Math.sin(bounce * 5 + i * 1.3)) * 18 * (bounce ? 1 : 0); ctx.beginPath(); ctx.roundRect(ix - 40, iy - 52, 80, 70, 8); fillStroke([P.red, P.kraft, P.teal][i % 3], 8); }
   ctx.beginPath(); ctx.moveTo(-130, -60); ctx.lineTo(210, -60); ctx.lineTo(160, 40); ctx.lineTo(-100, 40); ctx.closePath(); fillStroke(P.white, 10);
   ink(5); ctx.beginPath(); for (let i = 1; i < 4; i++) { ctx.moveTo(-130 + i * 85 + 10, -60 + 6); ctx.lineTo(-100 + i * 64 + 10, 40 - 4); } ctx.stroke();
+  if (label) {
+    const labTxt = String(label).trim();
+    const isAdd = /\+|free|50|ship/i.test(labTxt);
+    const lFit = Math.min(1, 180 / Math.max(1, textW(labTxt, 34, 'label')));
+    ctx.beginPath(); ctx.roundRect(-72, -36, 204, 54, 12); fillStroke(isAdd ? P.red : P.kraft, 6);
+    text(labTxt, 30, -8, 34 * lFit, isAdd ? '#FFFFFF' : P.ink, 'label');
+  }
   ctx.fillStyle = P.ink; for (const wx of [-50, 110]) { ctx.beginPath(); ctx.arc(wx, 112, 24, 0, TAU); ctx.fill(); } end();
 }
 export function bill(x, y, s = 1, rot = 0, a = 1) {
@@ -677,11 +684,67 @@ export function wallet(x, y, s = 1, o = {}) {
   ctx.beginPath(); ctx.roundRect(90, -10, 120, 90, 22); fillStroke(P.kraft, 10); ctx.beginPath(); ctx.arc(140, 35, 14, 0, TAU); ctx.fillStyle = P.ink; ctx.fill(); end();
 }
 export function phone(x, y, s = 1, label = 'SALE!', o = {}) {
-  const { a = 1, rot = 0, buzz = 0 } = o; at(x + Math.sin(buzz * 60) * 6 * (buzz ? 1 : 0), y, s, rot, a);
+  const { a = 1, rot = 0, buzz = 0, t = 0 } = o;
+  const low = String(label || '').toLowerCase();
+  const isBilled = /bill|charged|auto-paid|-\$\d/.test(low);
+  const isTip = /\btip\b|tipping|20%|25%|30%/.test(low);
+  const isReminder = /reminder|protect|scheduled/.test(low);
+  const isAlarm = !isReminder && /alarm|snooze|cancel/.test(low);
+  const isCard = /card|saved/.test(low);
+  const isFree = /free|start|trial/.test(low);
+  const shk = isBilled ? Math.sin(t * 28) * 3.5 : (buzz ? Math.sin(buzz * 60) * 6 : 0);
+  at(x + shk, y, s, rot, a);
   ctx.beginPath(); ctx.roundRect(-130, -260, 260, 520, 38); fillStroke(P.white, 11);
-  ctx.beginPath(); ctx.roundRect(-104, -220, 208, 440, 14); ctx.fillStyle = P.paper; ctx.fill();
-  ctx.beginPath(); ctx.roundRect(-96, -180, 192, 92, 14); fillStroke(P.red, 7); text(label, 0, -132, label.length > 6 ? 38 : 50, '#FFFFFF', 'label');
-  ink(8); ctx.beginPath(); ctx.moveTo(-90, -40); ctx.lineTo(90, -40); ctx.moveTo(-90, 10); ctx.lineTo(50, 10); ctx.moveTo(-90, 60); ctx.lineTo(70, 60); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-70, 120, 140, 60, 12); fillStroke(P.kraft, 7); end();
+  ctx.beginPath(); ctx.roundRect(-104, -220, 208, 440, 14); ctx.fillStyle = isBilled ? '#FFF3F2' : P.paper; ctx.fill();
+  const phFit = Math.min(1, 172 / Math.max(1, textW(label, 50, 'label')));
+  ctx.beginPath(); ctx.roundRect(-96, -180, 192, 92, 14); fillStroke(isCard || isReminder || isTip ? P.teal : P.red, 7); text(label, 0, -132, 50 * phFit, '#FFFFFF', 'label');
+  if (isFree) {
+    text('$0', 0, -18, 92, P.green, 'label');
+    text('TODAY ONLY', 0, 34, 24, P.ink, 'label');
+    text('then auto-renews*', 0, 68, 20, '#666666', 'label');
+    ctx.beginPath(); ctx.roundRect(-78, 112, 156, 66, 14); fillStroke(P.kraft, 7);
+    text('CONTINUE', 0, 147, 26, P.ink, 'label');
+  } else if (isTip) {
+    text('ADD A TIP?', 0, -48, 26, P.ink, 'label');
+    const tips = ['20%', '25%', '30%'];
+    for (let k = 0; k < 3; k++) {
+      const bx = -62 + k * 62, hi = k === 1;
+      const pulseY = hi ? Math.sin(t * 6) * 2.5 : 0;
+      ctx.beginPath(); ctx.roundRect(bx - 26, -8 + pulseY, 52, 64, 10); fillStroke(hi ? P.red : P.kraftLight, hi ? 7 : 5);
+      text(tips[k], bx, 26 + pulseY, 22, hi ? '#FFFFFF' : P.ink, 'label');
+    }
+    text('SKIP / NO TIP', 0, 134, 21, '#666666', 'label');
+  } else if (isReminder) {
+    ctx.beginPath(); ctx.arc(0, -18, 40, 0, TAU); fillStroke(P.kraft, 7);
+    ink(5); ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(0, -40); ctx.moveTo(0, -18); ctx.lineTo(18, -10); ctx.stroke();
+    text('FRIDAY 6:00 PM', 0, 54, 23, P.ink, 'label');
+    ctx.beginPath(); ctx.roundRect(-74, 112, 148, 64, 14); fillStroke(P.green, 7);
+    text('ARMED', 0, 146, 28, '#FFFFFF', 'label');
+  } else if (isCard) {
+    ctx.beginPath(); ctx.roundRect(-78, -50, 156, 98, 14); fillStroke(P.teal, 7);
+    ctx.beginPath(); ctx.roundRect(-58, -18, 34, 24, 5); fillStroke(P.kraft, 4);
+    text('•••• 4829', 8, 24, 22, '#FFFFFF', 'label');
+    ctx.beginPath(); ctx.roundRect(-74, 112, 148, 64, 14); fillStroke(P.green, 7);
+    text('SAVED', 0, 146, 30, '#FFFFFF', 'label');
+  } else if (isAlarm) {
+    const ring = Math.sin(t * 16) * 0.14;
+    ctx.save(); ctx.translate(0, -16); ctx.rotate(ring);
+    ctx.beginPath(); ctx.arc(0, 0, 42, 0, TAU); fillStroke(P.kraft, 7);
+    ink(5); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -24); ctx.moveTo(0, 0); ctx.lineTo(18, 10); ctx.stroke();
+    ctx.restore();
+    text('CANCEL NOW?', 0, 56, 26, P.ink, 'label');
+    ctx.beginPath(); ctx.roundRect(-74, 112, 148, 64, 14); fillStroke(P.red, 7);
+    text('SNOOZE', 0, 146, 28, '#FFFFFF', 'label');
+  } else if (isBilled) {
+    const billedAmt = (String(label).match(/\$\d[\d,.]*/) || ['$$'])[0];
+    text('-' + billedAmt, 0, -14, 72, P.red, 'label');
+    text('AUTO-RENEWED', 0, 52, 22, P.ink, 'label');
+    ctx.beginPath(); ctx.roundRect(-74, 112, 148, 64, 14); fillStroke(P.ink, 7);
+    text('CHARGED', 0, 146, 28, '#FFFFFF', 'label');
+  } else {
+    ink(8); ctx.beginPath(); ctx.moveTo(-90, -40); ctx.lineTo(90, -40); ctx.moveTo(-90, 10); ctx.lineTo(50, 10); ctx.moveTo(-90, 60); ctx.lineTo(70, 60); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-70, 120, 140, 60, 12); fillStroke(P.kraft, 7);
+  }
+  end();
 }
 export function alertSign(x, y, s = 1, o = {}) {
   const { a = 1, rot = 0, shake = 0 } = o; at(x + Math.sin(shake * 50) * 5 * (shake ? 1 : 0), y, s, rot, a);
@@ -846,7 +909,8 @@ export function card(x, y, s = 1, label = 'DEBT', o = {}) {
     }
   }
   // label (debt amount or type)
-  text(label, 90, -88, 32, '#FFFFFF', 'label');
+  const cardFit = Math.min(1, 175 / Math.max(1, textW(label, 30, 'label')));
+  text(label, 86, -96, 30 * cardFit, '#FFFFFF', 'label');
   // name bar
   ctx.beginPath(); ctx.roundRect(-148, 76, 165, 18, 6); ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fill();
   end();
@@ -1448,7 +1512,7 @@ export function speaker(x, y, s = 1, o = {}) {
 
 export function bags(x, y, s = 1, o = {}) {
   // Pile of shopping bags — Black Friday overspend, impulse buys
-  const { a = 1, rot = -0.03, t = 0 } = o;
+  const { a = 1, rot = -0.03, t = 0, label = '' } = o;
   at(x, y, s, rot, a);
   // back bag (green)
   ctx.save(); ctx.translate(-60, 10); ctx.rotate(-0.08);
@@ -1461,8 +1525,14 @@ export function bags(x, y, s = 1, o = {}) {
   ctx.save(); ctx.translate(50, 30); ctx.rotate(0.06);
   ctx.beginPath(); ctx.roundRect(-82, -110, 164, 215, 14);
   ctx.fillStyle = P.kraft; ctx.fill(); ink(9); ctx.stroke();
-  // $ symbol on front bag
-  text('$', 0, 0, 90, P.ink, 'label');
+  if (label) {
+    const bagTxt = String(label).trim();
+    const bFit = Math.min(1, 136 / Math.max(1, textW(bagTxt, 40, 'label')));
+    ctx.beginPath(); ctx.roundRect(-68, -28, 136, 58, 10); fillStroke(P.paper, 5);
+    text(bagTxt, 0, 2, 40 * bFit, P.red, 'label');
+  } else {
+    text('$', 0, 0, 90, P.ink, 'label');
+  }
   // handle
   ctx.beginPath(); ctx.arc(0, -110, 48, Math.PI, 0); ctx.lineWidth = 10; ctx.strokeStyle = P.ink; ctx.stroke();
   ctx.restore();
@@ -1486,7 +1556,7 @@ export function slashTag(x, y, s = 1, o = {}) {
   // Dynamic crossed-out price tag: pass "OLD|NEW" in label (e.g. "$300|$120"), or "50% OFF"
   const { a = 1, rot = -0.08, t = 0, label = '' } = o;
   at(x, y, s, rot, a);
-  let oldTxt = '$600', newTxt = '50% OFF';
+  let oldTxt = 'BEFORE', newTxt = 'COST';
   if (label && label.includes('|')) {
     const parts = label.split('|');
     oldTxt = parts[0].trim() || 'WAS';
@@ -1504,14 +1574,16 @@ export function slashTag(x, y, s = 1, o = {}) {
   // eyelet hole
   ctx.beginPath(); ctx.arc(-125, 0, 16, 0, TAU); ctx.fillStyle = P.paper; ctx.fill(); ink(7); ctx.stroke();
   // top inflated price + bold red slash across it
-  text(oldTxt, 26, -56, oldTxt.length > 5 ? 54 : 72, P.ink, 'label');
+  const oldFit = Math.min(1, 170 / Math.max(1, textW(oldTxt, 68, 'label')));
+  text(oldTxt, 38, -56, 68 * oldFit, P.ink, 'label');
   const slashP = clamp(t * 3.5, 0.35, 1);
   ctx.strokeStyle = P.red; ctx.lineWidth = 14; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(-66, -24); ctx.lineTo(lerp(-66, 120, slashP), lerp(-24, -88, slashP)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-48, -24); ctx.lineTo(lerp(-48, 124, slashP), lerp(-24, -88, slashP)); ctx.stroke();
   // bottom red discount/price badge
   ctx.beginPath(); ctx.roundRect(-80, 14, 240, 88, 14);
   ctx.fillStyle = P.red; ctx.fill(); ink(7); ctx.stroke();
-  text(newTxt, 40, 60, newTxt.length > 6 ? 42 : 52, P.white, 'label');
+  const newFit = Math.min(1, 210 / Math.max(1, textW(newTxt, 50, 'label')));
+  text(newTxt, 40, 60, 50 * newFit, P.white, 'label');
   end();
 }
 
@@ -1790,7 +1862,7 @@ export function theaterSeat(x, y, s = 1, o = {}) {
 }
 
 export function jacket(x, y, s = 1, o = {}) {
-  const { a = 1, rot = 0, t = 0 } = o;
+  const { a = 1, rot = 0, t = 0, label = '' } = o;
   at(x, y, s, rot + Math.sin(t * 2.4) * 0.03, a);
   // Hanger hook + jacket body + lapels + pockets
   ink(8); ctx.beginPath(); ctx.arc(0, -118, 18, Math.PI, 0); ctx.lineTo(18, -96); ctx.stroke();
@@ -1803,6 +1875,13 @@ export function jacket(x, y, s = 1, o = {}) {
   ctx.beginPath(); ctx.moveTo(-28, -76); ctx.lineTo(0, -14); ctx.lineTo(28, -76); ctx.closePath(); fillStroke(P.paper, 6);
   ctx.beginPath(); ctx.roundRect(-52, 42, 34, 40, 6); fillStroke(P.tealLight, 5);
   ctx.beginPath(); ctx.roundRect(18, 42, 34, 40, 6); fillStroke(P.tealLight, 5);
+  if (label) {
+    const jFit = Math.min(1, 102 / Math.max(1, textW(label, 28, 'label')));
+    ctx.save(); ctx.translate(64, 4); ctx.rotate(0.14);
+    ctx.beginPath(); ctx.roundRect(-56, -24, 112, 48, 10); fillStroke(P.red, 6);
+    text(label, 0, 2, 28 * jFit, '#FFFFFF', 'label');
+    ctx.restore();
+  }
   end();
 }
 
@@ -1849,7 +1928,9 @@ export function cardReader(x, y, s = 1, o = {}) {
   at(x, y, s, rot, a);
   ctx.beginPath(); ctx.roundRect(-84, -124, 168, 248, 22); fillStroke(P.ink, 9);
   ctx.beginPath(); ctx.roundRect(-62, -100, 124, 88, 12); fillStroke(P.tealLight, 6);
-  text(label || 'TAP', 0, -56, 34, P.ink, 'display');
+  const crTxt = label || 'TAP';
+  const crFit = Math.min(1, 108 / Math.max(1, textW(crTxt, 34, 'display')));
+  text(crTxt, 0, -56, 34 * crFit, P.ink, 'display');
   // Contactless tap waves
   const wave = Math.sin(t * 5) * 0.15 + 0.85;
   ink(5);
@@ -1966,9 +2047,9 @@ export function prop(id, o = {}) {
     case 'timer': timer(x, y, s, label || '00:59:59', { a, rot, pulse, cap: o.cap || 'TIME LEFT' }); break;
     case 'clock': clock(x, y, s, o.ang ?? t * 3, { a, rot }); break;
     case 'tag': tag(x, y, s, label || '', { a, rot: rot || -0.12, strike }); break;
-    case 'cart': cart(x, y, s, { a, rot, items: o.items ?? 2, bounce: t }); break;
+    case 'cart': cart(x, y, s, { a, rot, items: o.items ?? 2, bounce: t, label }); break;
     case 'wallet': wallet(x, y, s, { a, rot, bills: 2 }); break;
-    case 'phone': phone(x, y, s, label || 'ALERT', { a, rot, buzz: o.buzz || 0 }); break;
+    case 'phone': phone(x, y, s, label || 'ALERT', { a, rot, buzz: o.buzz || 0, t }); break;
     case 'alert': alertSign(x, y, s, { a, rot, shake: o.shake || 0 }); break;
     case 'calendar': calendar(x, y, s, o.num ?? '10', label || 'YEARS', { a, rot: rot || -0.05 }); break;
     case 'brain': brain(x, y, s, { a, rot, glow, t }); break;
@@ -2004,7 +2085,7 @@ export function prop(id, o = {}) {
     case 'moon_coins': moonCoins(x, y, s, { a, t }); break;
     case 'trash_can': trashCan(x, y, s, { a, rot, t }); break;
     case 'speaker': speaker(x, y, s, { a, rot, t }); break;
-    case 'bags': bags(x, y, s, { a, rot, t }); break;
+    case 'bags': bags(x, y, s, { a, rot, t, label }); break;
     case 'slash_tag': slashTag(x, y, s, { a, rot, t, label }); break;
     case 'store_24': store24(x, y, s, { a, rot, t }); break;
     case 'tasting_table': tastingTable(x, y, s, { a, rot, t }); break;
@@ -2021,7 +2102,7 @@ export function prop(id, o = {}) {
     case 'bakery_haul': bakeryHaul(x, y, s, { a, rot, t }); break;
     case 'ticket': ticket(x, y, s, { a, rot, t, label: label || '$200' }); break;
     case 'theater_seat': theaterSeat(x, y, s, { a, rot, t }); break;
-    case 'jacket': jacket(x, y, s, { a, rot, t }); break;
+    case 'jacket': jacket(x, y, s, { a, rot, t, label }); break;
     case 'two_envelopes': twoEnvelopes(x, y, s, { a, rot, t }); break;
     case 'hole_pocket': holePocket(x, y, s, { a, rot, t }); break;
     case 'card_reader': cardReader(x, y, s, { a, rot, t, label: label || 'TAP' }); break;

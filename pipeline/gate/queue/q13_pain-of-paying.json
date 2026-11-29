@@ -1,0 +1,108 @@
+{
+  "approved_by_rosh": true,
+  "title": "Why Card Taps Cost 18% More",
+  "hook_title": "Why Tapping Your Card Drains Cash Faster",
+  "voice": "en-US-BrianNeural",
+  "pitch": "+0Hz",
+  "speed": 1.03,
+  "source": {
+    "name": "Prelec & Simester (2001), \"Always Leave Home Without It\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Prelec & Simester (2001), \"Always Leave Home Without It: A Further Investigation of the Credit-Card Effect on Willingness to Pay\"",
+  "arc": "what_if",
+  "setting": "bank",
+  "setting_hint": "clean graph paper, tap-to-pay reader vs cash wallet",
+  "hook_formula": "conflict",
+  "persona_line": "While one quick tap feels effortless, dropping your guard at checkout.",
+  "rule_line": "Cash hurts when it leaves, while plastic hides every ounce of pain.",
+  "variation": {
+    "format": "C",
+    "hook_type": "shock fact",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Tapping your card makes you spend 18% more without flinching.",
+      "tts_join": ",",
+      "pose": "arms_cross",
+      "vis": "card_reader",
+      "vis_label": "TAP +18%",
+      "emotion": "smirk_crooked"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "Even when the item and receipt are the exact same price.",
+      "pose": "hip",
+      "vis": "card",
+      "vis_label": "$50 ITEM"
+    },
+    {
+      "id": "escalate_1",
+      "text": "Try handing over crisp cash, and your stomach tightens right away.",
+      "tts_join": ",",
+      "pose": "think",
+      "vis": "wallet",
+      "emotion": "brow_raise",
+      "tell": true
+    },
+    {
+      "id": "escalate_2",
+      "text": "While one quick tap feels effortless, dropping your guard at checkout.",
+      "pose": "rub_hands_side",
+      "vis": "card_reader",
+      "vis_label": "SILENT BEEP"
+    },
+    {
+      "id": "head_fake",
+      "text": "Think contactless simply saves five seconds in line at checkout?",
+      "pose": "shrug",
+      "vis": "question",
+      "emotion": "eyes_flat"
+    },
+    {
+      "id": "payoff",
+      "text": "Cash hurts when it leaves, while plastic hides every ounce of pain.",
+      "pose": "point_up",
+      "vis": "slash_tag",
+      "vis_label": "CASH PAIN|TAP +18%",
+      "emotion": "cold_stare"
+    },
+    {
+      "id": "loop",
+      "text": "Pay with bills when a budget matters, because without feeling loss",
+      "pose": "hip",
+      "vis": "card_reader",
+      "vis_label": "TAP +18%"
+    }
+  ],
+  "story": {
+    "big_question": "Why do people spend 18% more tapping a card than handing over cash?",
+    "stakes": "Even when the item and receipt are the exact same price.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "Do you notice yourself spending way more when tapping your phone or card?",
+    "seo_summary": "Why contactless card taps remove the psychological pain of paying compared to handing over physical cash.",
+    "seo_tags": [
+      "pain of paying",
+      "credit card vs cash",
+      "tap to pay spending",
+      "cashless spending psychology",
+      "why cards make you spend more",
+      "overspending habits",
+      "consumer psychology",
+      "money habits",
+      "money rules"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#psychology",
+      "#moneyhabits"
+    ],
+    "label": "Animated dramatized story for education, not financial advice. Based on Prelec & Simester (2001), \"Always Leave Home Without It\"."
+  }
+}

@@ -29,10 +29,14 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 KOKORO_VOICE_MAP = {
     "en-US-AndrewNeural": "am_adam",
+    "en-US-BrianNeural": "am_adam",
+    "en-US-ChristopherNeural": "am_onyx",
+    "en-US-SteffanNeural": "am_michael",
     "en-US-AvaNeural": "af_heart",
     "en-US-EmmaNeural": "af_bella",
     "en-US-JennyNeural": "af_heart",
     "am_adam": "am_adam",
+    "am_onyx": "am_onyx",
     "af_heart": "af_heart",
 }
 

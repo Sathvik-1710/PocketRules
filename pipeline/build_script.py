@@ -58,48 +58,53 @@ def make_caps(text: str, prefer_danger: bool = False) -> str:
         "break", "breaks", "fail", "fails", "failed", "danger", "rush", "urgency"
     }
 
-    clean = re.sub(r"[^\w\s'$%.-]", " ", text)
-    words = [w for w in clean.split() if w]
+    # Split on sentence/ellipsis boundaries first so verdict pauses ("Cute.") become their own caption punch
+    clauses = [c.strip() for c in re.split(r"(?:\.{2,}|(?<=[.!?]))\s+", text) if c.strip()]
+    if not clauses:
+        clauses = [text]
     chunks = []
-    i = 0
-    while i < len(words):
-        # 2-3 word chunks (per SYNC.md Style B max 3 words) so captions stay steady and readable
-        rem = len(words) - i
-        size = 2 if rem == 4 else min(3, rem)
-        chunk = words[i: i + size]
-        i += size
+    for clause in clauses:
+        norm_text = re.sub(r"\.{2,}|[\u2013\u2014]+", " ", clause)
+        clean = re.sub(r"[^\w\s'$%.-]", " ", norm_text)
+        words = [w for w in clean.split() if w]
+        i = 0
+        while i < len(words):
+            # 2-3 word chunks (per SYNC.md Style B max 3 words) so captions stay steady and readable
+            rem = len(words) - i
+            size = 2 if rem == 4 else min(3, rem)
+            chunk = words[i: i + size]
+            i += size
 
-        # Score each word in chunk
-        best_idx, best_score = 0, -1
-        for idx, w in enumerate(chunk):
-            low = w.lower().strip("'.,")
-            if any(ch.isdigit() or ch in "$%" for ch in w):
-                score = 100
-            elif low in DANGER_WORDS:
-                score = 90
-            elif low not in STOPWORDS and len(low) > 3:
-                score = 20 + len(low)
-            else:
-                score = len(low)
-            if score > best_score:
-                best_score = score
-                best_idx = idx
-
-        formatted = []
-        for idx, w in enumerate(chunk):
-            upper = w.upper()
-            if idx == best_idx:
+            # Score each word in chunk
+            best_idx, best_score = 0, -1
+            for idx, w in enumerate(chunk):
                 low = w.lower().strip("'.,")
-                # Use ! for danger words when prefer_danger is on and word is risky
-                if prefer_danger and low in DANGER_WORDS:
-                    formatted.append(f"!{upper}")
-                elif any(ch.isdigit() or ch in "$%" for ch in w):
-                    formatted.append(f"*{upper}")
+                if any(ch.isdigit() or ch in "$%" for ch in w):
+                    score = 100
+                elif low in DANGER_WORDS:
+                    score = 90
+                elif low not in STOPWORDS and len(low) > 3:
+                    score = 20 + len(low)
                 else:
-                    formatted.append(f"*{upper}")
-            else:
-                formatted.append(upper)
-        chunks.append(" ".join(formatted))
+                    score = len(low)
+                if score > best_score:
+                    best_score = score
+                    best_idx = idx
+
+            formatted = []
+            for idx, w in enumerate(chunk):
+                upper = w.upper()
+                if idx == best_idx:
+                    low = w.lower().strip("'.,")
+                    if prefer_danger and low in DANGER_WORDS:
+                        formatted.append(f"!{upper}")
+                    elif any(ch.isdigit() or ch in "$%" for ch in w):
+                        formatted.append(f"*{upper}")
+                    else:
+                        formatted.append(f"*{upper}")
+                else:
+                    formatted.append(upper)
+            chunks.append(" ".join(formatted))
 
     return " | ".join(chunks)
 
@@ -176,15 +181,20 @@ def beats_to_lines(script: dict) -> dict:
         caps = make_caps(text, prefer_danger=(bid in ("escalation", "chain_reaction", "no_return", "peak_tension")))
         # Dramatic pause before twist/tension; natural unhurried storytelling speed (0.95)
         beat_gap = 0.0 if idx == len(beats) - 1 else (0.36 if bid in ("turning_point", "peak_tension") else 0.20)
+        line_default_speed = float(script.get("speed", 0.95))
         line_obj = {
             "id": bid,
             "text": text,
             "caps": caps,
             "vis": vis,
             "pose": pose,
-            "speed": 0.95,
+            "speed": float(beat.get("speed", line_default_speed)),
             "gap": beat_gap,
         }
+        if beat.get("vis_label") is not None and str(beat.get("vis_label")).strip() != "":
+            line_obj["vis_label"] = str(beat["vis_label"]).strip()
+        if beat.get("tts_join") is not None and str(beat.get("tts_join")).strip() != "":
+            line_obj["tts_join"] = str(beat["tts_join"]).strip()
         if beat.get("tell"):
             line_obj["tell"] = True
         if beat.get("emotion"):
@@ -208,9 +218,11 @@ def beats_to_lines(script: dict) -> dict:
     out = {
         "title": script.get("title", "Untitled"),
         "hook_title": script.get("hook_title", "The trap nobody sees"),
-        "voice": "en-US-AndrewNeural",
+        "voice": script.get("voice", "en-US-AndrewNeural"),
+        **({"voice_style": str(script["voice_style"]).strip()} if script.get("voice_style") else {}),
+        **({"pitch": str(script["pitch"]).strip()} if script.get("pitch") else {}),
         **({"speaker_voices": {"bill": "en-US-AndrewNeural", "penny": "en-US-AvaNeural"}} if has_penny_spk else {}),
-        "speed": round(1.0 + spd_delta, 3),
+        "speed": float(script["speed"]) if "speed" in script else round(1.0 + spd_delta, 3),
         "lead": 0.02,
         "outro": 0.02,
         "gap": 0.14,

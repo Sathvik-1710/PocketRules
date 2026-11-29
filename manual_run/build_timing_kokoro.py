@@ -35,6 +35,9 @@ with open("script.json", "r", encoding="utf-8") as f:
 # Kokoro voices: af_heart, af_bella, af_sarah, am_adam, am_michael, bf_emma, bm_george
 VOICE_MAP = {
     "en-US-AndrewNeural": "am_adam",      # male US, closest to Andrew
+    "en-US-BrianNeural": "am_adam",       # conversational US male fallback
+    "en-US-ChristopherNeural": "am_onyx", # authoritative male US baritone
+    "en-US-SteffanNeural": "am_michael",  # rational US male
     "en-US-AvaNeural": "af_heart",        # female US conversation partner for Penny
     "en-US-EmmaNeural": "af_bella",
     "en-US-JennyNeural": "af_heart",

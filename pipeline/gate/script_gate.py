@@ -21,6 +21,7 @@ BEAT_ORDER = [
     "no_return", "peak_tension", "turning_point", "resolution", "punchline_loop",
 ]
 LEGACY_BEAT_ORDER = ["hook", "stakes", "escalation", "payoff", "loop"]
+DYNAMIC_BEAT_ORDER = ["hook", "micro_rehook", "escalate_1", "escalate_2", "head_fake", "payoff", "loop"]
 WORD = re.compile(r"[A-Za-z0-9$%'\u2019]+")
 STOP = set("a an the and or but so to of in on at for with is are was were it its this that you your i me my we our they them he she his her as be by from not no".split())
 
@@ -52,14 +53,18 @@ def _run_check(script, history):
     errs = []
     beats = script.get("beats", [])
     ids = [b.get("id") for b in beats]
+    is_dynamic = (ids == DYNAMIC_BEAT_ORDER)
     if ids == BEAT_ORDER:
         hook_id, loop_id = "climax_hook", "punchline_loop"
         pre_payoff_ids = BEAT_ORDER[:7]
+    elif is_dynamic:
+        hook_id, loop_id = "hook", "loop"
+        pre_payoff_ids = DYNAMIC_BEAT_ORDER[:5]
     elif ids == LEGACY_BEAT_ORDER:
         hook_id, loop_id = "hook", "loop"
         pre_payoff_ids = ["hook", "stakes", "escalation"]
     else:
-        errs.append(f"beats must match {BEAT_ORDER}, got {ids}")
+        errs.append(f"beats must match {BEAT_ORDER} or {DYNAMIC_BEAT_ORDER}, got {ids}")
         return errs  # nothing else is reliable
 
     texts = {b["id"]: b.get("text", "").strip() for b in beats}
@@ -68,12 +73,17 @@ def _run_check(script, history):
     total = sum(counts.values())
 
     # 1. length
-    if not (G["words_min"] <= total <= G["words_max"]):
-        errs.append(f"word count {total} outside {G['words_min']}-{G['words_max']}")
-    est = total / G["words_per_second"]
     v = LOCK["video"]
-    if not (v["min_seconds"] <= est <= v["max_seconds"]):
-        errs.append(f"estimated {est:.0f}s outside {v['min_seconds']}-{v['max_seconds']}s")
+    dyn = v.get("dynamic_short_tier", {}) if is_dynamic else {}
+    w_min = dyn.get("words_min", G["words_min"])
+    w_max = dyn.get("words_max", G["words_max"])
+    s_min = dyn.get("min_seconds", v["min_seconds"])
+    s_max = dyn.get("max_seconds", v["max_seconds"])
+    if not (w_min <= total <= w_max):
+        errs.append(f"word count {total} outside {w_min}-{w_max}")
+    est = total / G["words_per_second"]
+    if not (s_min <= est <= s_max):
+        errs.append(f"estimated {est:.0f}s outside {s_min}-{s_max}s")
 
     # 2. hook + hook_title
     hook_words = words(texts[hook_id])
@@ -195,8 +205,12 @@ def _run_check(script, history):
             if b["id"] in ("turning_point", "resolution", "punchline_loop", "payoff", "loop", "outro"):
                 errs.append(f"beat '{b['id']}' cannot have tell=true on resolution/ending beat")
         emo = b.get("emotion")
-        if emo is not None and emo not in ("neutral", "shock", "smug", "sweat", "rage", "grief"):
-            errs.append(f"beat '{b['id']}' unknown emotion '{emo}' (allowed: neutral, shock, smug, sweat, rage, grief)")
+        ALLOWED_EMOS = (
+            "neutral", "shock", "smug", "sweat", "rage", "grief",
+            "smirk_crooked", "brow_raise", "eyes_flat", "unbothered", "amused", "cold_stare",
+        )
+        if emo is not None and emo not in ALLOWED_EMOS:
+            errs.append(f"beat '{b['id']}' unknown emotion '{emo}' (allowed: {', '.join(ALLOWED_EMOS)})")
     if penny_lines > 4:
         errs.append(f"Penny speaker lines allowed max 4 per video (found {penny_lines})")
     if len(guest_chars) > 1:
@@ -307,8 +321,8 @@ def check_story(script):
 
     if not isinstance(hf_beat, int) or isinstance(hf_beat, bool):
         flags.append("FLAGGED FOR ROSH: story.head_fake_beat is missing or not an integer beat index")
-    elif not (5 <= hf_beat <= 8):
-        flags.append(f"FLAGGED FOR ROSH: story.head_fake_beat={hf_beat} must be in second half (beats 5..8)")
+    elif not ((n_beats // 2) <= hf_beat < last_idx):
+        flags.append(f"FLAGGED FOR ROSH: story.head_fake_beat={hf_beat} must be in second half (beats {n_beats // 2}..{last_idx - 1})")
 
     if not isinstance(rh_beat, int) or isinstance(rh_beat, bool):
         flags.append("FLAGGED FOR ROSH: story.rehook_beat is missing or not an integer beat index")

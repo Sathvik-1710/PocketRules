@@ -41,6 +41,7 @@ LEGACY_CLIENT_SECRET = LEGACY_UPLOAD_DIR / "client_secret.json"
 LEGACY_TOKEN = LEGACY_UPLOAD_DIR / "token.json"
 
 DEFAULT_RENDERS = ROOT / "renders"
+DEFAULT_REVIEW = ROOT / "review"
 DEFAULT_PUBLISHED = ROOT / "data" / "published.json"
 DEFAULT_ANALYTICS_LATEST = ROOT / "data" / "analytics_latest.json"
 MARK_PUBLISHED = ROOT / "tools" / "mark_published.py"
@@ -228,12 +229,22 @@ def recommend_publish_at_from_analytics(analytics_path: Path = DEFAULT_ANALYTICS
 
 
 def extract_tags_from_packet(pkt: dict) -> list[str]:
-    desc = (pkt.get("youtube") or {}).get("description") or ""
-    tags = [t.lstrip("#") for t in desc.split() if t.startswith("#") and len(t) > 1]
-    for base in ("shorts", "psychology", "moneyrules"):
-        if base not in tags:
-            tags.append(base)
-    return tags[:15]
+    yt = pkt.get("youtube") or {}
+    explicit = yt.get("tags") if isinstance(yt.get("tags"), list) else []
+    desc = yt.get("description") or ""
+    hash_tags = [t.lstrip("#") for t in desc.split() if t.startswith("#") and len(t) > 1]
+    out, seen, total_chars = [], set(), 0
+    for raw in list(explicit) + hash_tags + ["shorts", "psychology", "moneyrules"]:
+        clean = str(raw).strip().lstrip("#")
+        low = clean.lower()
+        if not clean or low in seen:
+            continue
+        if len(out) >= 15 or (total_chars + len(clean) + 2) > 460:
+            break
+        seen.add(low)
+        out.append(clean)
+        total_chars += len(clean) + 2
+    return out
 
 
 def build_insert_body(pkt: dict, publish_at_utc: str | None = None, title_override: str | None = None) -> dict:
@@ -355,6 +366,44 @@ def resumable_upload(mp4_path: Path, body: dict, token: str, resume_path: Path) 
     raise RuntimeError("Upload loop ended without 200/201 response")
 
 
+def verify_two_step_gate(ep: str, mp4_path: Path, pkt: dict, body: dict) -> tuple[bool, list[str], dict]:
+    """Step 1 automated gate before upload: verify sheet, validation record (if present), advice guard, and SEO fields."""
+    errs: list[str] = []
+    sheet_path = DEFAULT_REVIEW / f"{ep}_sheet.jpg"
+    sheet_bytes = sheet_path.stat().st_size if sheet_path.exists() else 0
+    if not sheet_path.exists() or sheet_bytes < 30_000:
+        errs.append(f"Step 1 missing/incomplete contact sheet: {sheet_path}")
+
+    val_path = mp4_path.with_suffix(".validation.json")
+    if val_path.exists():
+        try:
+            v = json.loads(val_path.read_text(encoding="utf-8"))
+            if not v.get("ok", False) or not v.get("step1_automated_pass", True):
+                errs.append(f"Step 1 validation failed in {val_path}")
+        except Exception as exc:
+            errs.append(f"Step 1 unreadable validation file {val_path}: {exc}")
+
+    advice_hits = pkt.get("advice_guard_matches") or []
+    if advice_hits:
+        errs.append(f"Step 1 advice guard non-empty: {advice_hits}")
+
+    snip = body.get("snippet") or {}
+    tags = snip.get("tags") or []
+    if not str(snip.get("title") or "").strip():
+        errs.append("Step 1 missing youtube title")
+    if not str(snip.get("description") or "").strip():
+        errs.append("Step 1 missing youtube description")
+    if not tags:
+        errs.append("Step 1 missing youtube tags")
+
+    return len(errs) == 0, errs, {
+        "sheet": str(sheet_path),
+        "sheet_bytes": sheet_bytes,
+        "tags": len(tags),
+        "advice_hits": len(advice_hits),
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pocket Rules T23 Private YouTube Uploader")
     ap.add_argument("--episode", required=True, help="Episode stem (expects renders/<ep>.mp4 and <ep>.publish.json)")
@@ -365,6 +414,7 @@ def main() -> int:
     ap.add_argument("--schedule-from-analytics", action="store_true", help="Compute publishAt slot from analytics_latest.json")
     ap.add_argument("--title-override", default=None, help="Optional title override (max 100 chars)")
     ap.add_argument("--dry-run", action="store_true", help="Print exact upload request without sending")
+    ap.add_argument("--verified-elements", action="store_true", help="Step 2 sign-off: confirm element-by-element inspection of review/<ep>_sheet.jpg and --dry-run SEO payload")
     ap.add_argument("--force", action="store_true", help="Upload even if youtube_id already exists in published.json")
     ap.add_argument("--no-mark-published", action="store_true", help="Skip calling T21 mark_published.py (e.g. disposable smoke test)")
     args = ap.parse_args()
@@ -394,6 +444,7 @@ def main() -> int:
         pub_at, sched_note = recommend_publish_at_from_analytics(DEFAULT_ANALYTICS_LATEST, args.published)
 
     body = build_insert_body(pkt, publish_at_utc=pub_at, title_override=args.title_override)
+    step1_ok, step1_errs, step1_info = verify_two_step_gate(ep, mp4_path, pkt, body)
 
     if args.dry_run:
         ensure_secrets_migrated()
@@ -403,9 +454,26 @@ def main() -> int:
         print(f"  MP4      : {mp4_path} ({mp4_path.stat().st_size} bytes)")
         print(f"  ClientOK : {CLIENT_SECRET.exists()} | TokenOK : {UPLOAD_TOKEN.exists()}")
         print(f"  Schedule : {sched_note}")
+        print(f"  Step1Gate: {'PASS' if step1_ok else 'FAIL'} | Sheet: {step1_info['sheet']} ({step1_info['sheet_bytes']} B) | Tags: {step1_info['tags']} | AdviceHits: {step1_info['advice_hits']}")
+        for e in step1_errs:
+            print(f"    - {e}")
+        print(f"  Step2Gate: {'CONFIRMED (--verified-elements)' if args.verified_elements else 'PENDING (inspect sheet & SEO payload above element-by-element, then pass --verified-elements)'}")
         print("  Body JSON:")
         print(json.dumps(body, indent=2, ensure_ascii=False))
-        return 0
+        return 0 if step1_ok else 2
+
+    if not step1_ok:
+        for e in step1_errs:
+            print(f"2-STEP GATE BLOCKED (Step 1): {e}", file=sys.stderr)
+        return 2
+    if not args.verified_elements:
+        print(
+            f"2-STEP GATE BLOCKED (Step 2 required): inspect {step1_info['sheet']} element-by-element "
+            f"(props, badges/%, eyelet/card text, red-X, safe zones) and --dry-run SEO payload, "
+            f"then re-run with --verified-elements.",
+            file=sys.stderr,
+        )
+        return 2
 
     try:
         token = get_valid_token(interactive_auth=True)

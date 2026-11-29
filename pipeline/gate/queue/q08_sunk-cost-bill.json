@@ -1,0 +1,85 @@
+{
+  "approved_by_rosh": true,
+  "title": "The $200 Ticket Trap",
+  "hook_title": "Why $200 costs you way more",
+  "source": {
+    "name": "Arkes & Blumer (1985), \"The psychology of sunk cost\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Arkes & Blumer (1985), \"The psychology of sunk cost\"",
+  "arc": "trap_exposed",
+  "setting": "office",
+  "setting_hint": "clean graph paper, continuous stage",
+  "hook_formula": "accusation",
+  "persona_line": "Walking away feels like lighting two hundred bucks on fire.",
+  "rule_line": "That $200 died on swipe; staying just steals your night.",
+  "variation": {
+    "format": "A",
+    "hook_type": "bold claim",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "You didn't lose $200 on that terrible ticket.",
+      "pose": "shrug",
+      "vis": "ticket"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "I have a fever, the show stinks, yet I'm dressing up.",
+      "pose": "hip",
+      "vis": "bed",
+      "emotion": "sweat"
+    },
+    {
+      "id": "escalate_1",
+      "text": "Walking away feels like lighting two hundred bucks on fire.",
+      "pose": "rub_hands_side",
+      "vis": "fire"
+    },
+    {
+      "id": "escalate_2",
+      "text": "So I sit three hours shivering, forcing myself to smile.",
+      "pose": "facepalm",
+      "vis": "theater_seat",
+      "emotion": "grief"
+    },
+    {
+      "id": "head_fake",
+      "text": "Think the trap is buying bad tickets? That's rookie stuff.",
+      "pose": "arms_cross",
+      "vis": "question",
+      "emotion": "smug"
+    },
+    {
+      "id": "payoff",
+      "text": "That $200 died on swipe; staying just steals your night.",
+      "pose": "point_up",
+      "vis": "slash_tag",
+      "emotion": "shock"
+    },
+    {
+      "id": "loop",
+      "text": "Follow for the next rule, before I buy sequel tickets.",
+      "pose": "hip",
+      "vis": "ticket"
+    }
+  ],
+  "story": {
+    "big_question": "If you didn't just lose $200 on that terrible ticket, what else did you lose?",
+    "stakes": "I have a fever, the show stinks, yet I'm dressing up.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "Ever sat through a terrible movie just because you already paid?",
+    "hashtags": [
+      "#shorts",
+      "#psychology",
+      "#moneyhabits"
+    ],
+    "label": "Animated dramatized story for education, not financial advice. Based on Arkes & Blumer (1985), \"The psychology of sunk cost\"."
+  }
+}

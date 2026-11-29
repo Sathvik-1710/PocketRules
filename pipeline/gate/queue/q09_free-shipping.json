@@ -1,0 +1,109 @@
+{
+  "approved_by_rosh": true,
+  "title": "Why Free Shipping Costs You $18",
+  "hook_title": "Why You Paid $18 For Free Shipping",
+  "voice": "en-US-BrianNeural",
+  "pitch": "+0Hz",
+  "speed": 1.03,
+  "source": {
+    "name": "Shampanier, Mazar & Ariely (2007), \"Zero as a Special Price\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Shampanier, Mazar & Ariely (2007), \"Zero as a Special Price: The True Value of Free Products\"",
+  "arc": "debate",
+  "setting": "kitchen_table",
+  "setting_hint": "clean graph paper, online shopping cart checkout",
+  "hook_formula": "result_first",
+  "persona_line": "So you dig for random socks just to reach zero fees.",
+  "rule_line": "Paying five feels like losing while $18 of junk feels totally free.",
+  "variation": {
+    "format": "D",
+    "hook_type": "bold claim",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "You just spent $18 extra to save five bucks on shipping.",
+      "tts_join": ",",
+      "pose": "shrug",
+      "vis": "cart",
+      "vis_label": "$50 FREE SHIP",
+      "emotion": "smirk_crooked"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "Because seeing free checkout on screen makes wasting money feel smart.",
+      "pose": "hip",
+      "vis": "cart",
+      "vis_label": "$32 CART"
+    },
+    {
+      "id": "escalate_1",
+      "text": "Your cart sits at $32 when free shipping starts at $50.",
+      "tts_join": ",",
+      "pose": "think",
+      "vis": "cart",
+      "vis_label": "ADD $18",
+      "emotion": "brow_raise",
+      "tell": true
+    },
+    {
+      "id": "escalate_2",
+      "text": "So you dig for random socks just to reach zero fees.",
+      "pose": "rub_hands_side",
+      "vis": "cart",
+      "vis_label": "+$18 SOCKS"
+    },
+    {
+      "id": "head_fake",
+      "text": "Think that shipping fee actually bothered you more than the socks?",
+      "pose": "arms_cross",
+      "vis": "question",
+      "emotion": "eyes_flat"
+    },
+    {
+      "id": "payoff",
+      "text": "Paying five feels like losing while $18 of junk feels totally free.",
+      "pose": "point_up",
+      "vis": "slash_tag",
+      "vis_label": "$5 FEE|$18 JUNK",
+      "emotion": "cold_stare"
+    },
+    {
+      "id": "loop",
+      "text": "Check the real total before adding socks, because somehow",
+      "pose": "hip",
+      "vis": "cart",
+      "vis_label": "$32 CART"
+    }
+  ],
+  "story": {
+    "big_question": "Why did you pay $18 extra just to save five bucks on shipping?",
+    "stakes": "Because seeing free checkout on screen makes wasting money feel smart.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "What is the most useless thing you added to your cart just for free shipping?",
+    "seo_summary": "Why free shipping thresholds trigger the Zero Price Effect and impulse cart spending instead of real savings.",
+    "seo_tags": [
+      "free shipping trick",
+      "zero price effect",
+      "online shopping psychology",
+      "impulse buying habits",
+      "free shipping trap",
+      "dan ariely",
+      "smart spending tips",
+      "consumer psychology",
+      "money rules"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#psychology",
+      "#moneyhabits"
+    ],
+    "label": "Animated dramatized story for education, not financial advice. Based on Shampanier, Mazar & Ariely (2007), \"Zero as a Special Price\"."
+  }
+}

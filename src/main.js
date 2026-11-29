@@ -44,11 +44,10 @@ function draw(t) {
   ctx.fillStyle = '#F2F2F0'; ctx.fillRect(0, 0, W, H);
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
-  const idx = sh.beatIdx ?? i;
-  const pivot = sh.pivotBeat ?? Math.floor(S.length * 0.5);
-  const headFake = sh.headFakeBeat ?? Math.max(pivot, S.length - 3);
-  const warmKey = idx < pivot ? 1 : 0;
-  const navyCool = idx >= headFake ? 1 : (idx >= pivot ? 0.40 : 0);
+  // First-principles continuity: smooth continuous lighting ramp across film time t (zero beat-boundary snap)
+  const prog = clamp(t / Math.max(0.1, T.dur));
+  const warmKey = clamp(1 - prog * 1.8, 0, 1);
+  const navyCool = clamp((prog - 0.45) * 2.0, 0, 1);
   K.setDepthState({ cool: navyCool });
   // 4-layer Depth Stack: crisp paper 0.25 -> blurred setting backdrop 0.25 -> shadowed mid 0.60 -> crisp hero 1.00 -> captions 0.00
   const cam = evalCamera(sh, lt, d, t);
@@ -72,7 +71,12 @@ function draw(t) {
     ctx.restore();
   }
   ctx.save(); applyParallax(cam, 1.0);
-  sh.draw(lt, d, t);
+  const prevSh = i > 0 ? S[i - 1] : null;
+  const sameProp = !!(prevSh && prevSh.propId && sh.propId && prevSh.propId === sh.propId);
+  if (!sameProp && prevSh && prevSh.drawPropOut && lt < 0.22) {
+    prevSh.drawPropOut(lt / 0.22, t);
+  }
+  sh.draw(lt, d, t, prevSh);
   ctx.restore();
   K.setDepthState({ cool: 0 });
   ctx.filter = 'none';
@@ -80,9 +84,8 @@ function draw(t) {
   applyDepthGrade(sh.v2Mode ? 0 : warmKey, sh.v2Mode ? 0 : navyCool * 0.5);
   if (sh.drawTransition) {
     sh.drawTransition(lt, d, t);
-  } else if (i > 0 && lt < 0.12) {
-    ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.55 * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
   }
+  // White flash cut removed for true single-scene continuity
   // No black fade-in at t=0 so Shorts loop seamlessly from last frame back to frame 0
   drawCaption(t);
 }

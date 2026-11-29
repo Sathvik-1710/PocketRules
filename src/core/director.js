@@ -103,7 +103,15 @@ function analyze(ln, i, N, script, prev) {
   const money = amounts.length ? [amounts[0]] : text.match(/\b(\d[\d,.]*)\s?(dollars|rupees|bucks|usd|inr)\b/i);
   let spoken = null;
   {
-    const m = text.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:\s+(hundred|thousand))?(?:\s+(?:and\s+)?(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty))?[\s-]+(?:dollars?|bucks)\b/i);
+    const dec = text.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen|fifteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+(ninety[- ]nine|ninety[- ]five|forty[- ]nine|twenty[- ]five|fifty)\b/i);
+    if (dec) {
+      const f = (x) => (/^\d+$/.test(x) ? +x : NUMW[x.toLowerCase()]);
+      const dMap = { 'ninety-nine': '99', 'ninety nine': '99', 'ninety-five': '95', 'ninety five': '95', 'forty-nine': '49', 'forty nine': '49', 'twenty-five': '25', 'twenty five': '25', 'fifty': '50' };
+      const whole = f(dec[1]);
+      const cents = dMap[dec[2].toLowerCase()];
+      if (whole !== undefined && cents) spoken = `$${whole}.${cents}`;
+    }
+    const m = !spoken && text.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:\s+(hundred|thousand))?(?:\s+(?:and\s+)?(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty))?[\s-]+(?:dollars?|bucks)\b/i);
     if (m) {
       const f = (x) => (/^\d+$/.test(x) ? +x : NUMW[x.toLowerCase()]);
       let n = f(m[1]);
@@ -123,7 +131,7 @@ function analyze(ln, i, N, script, prev) {
     if (!seen.has('tag')) { seen.add('tag'); hits.push({ id: 'tag', p: 9, t: tOf(/^\$?\d/) ?? t0 + 0.3, word: out.amount }); }
     else { const h = hits.find((x) => x.id === 'tag'); h.p = 9; }
   } else if (pct) {
-    out.amount = pct[1] + '% OFF';
+    out.amount = /\b(off|discount|sale|markdown|save)\b/i.test(text) ? `${pct[1]}% OFF` : `${pct[1]}%`;
     if (!seen.has('tag')) { seen.add('tag'); hits.push({ id: 'tag', p: 8, t: tOf(/^\d/) ?? t0 + 0.3, word: out.amount }); }
   }
 
@@ -173,7 +181,7 @@ function analyze(ln, i, N, script, prev) {
   if (i === 0) out.kind = 'hook';
   else if (last && (cta || /pocket rules/i.test(text))) out.kind = 'outro';
   else if (out.twist) out.kind = 'twist';
-  else if (out.neg) out.kind = 'slam';
+  else if (out.neg && !last && out.concepts[0]?.id !== 'slash_tag') out.kind = 'slam';
   else if (out.amount || out.time) out.kind = 'number';
   else out.kind = i % 2 === 0 ? 'center' : 'focus';
   return out;
@@ -210,6 +218,7 @@ const SHAPES = ['disc', 'arch', 'disc', 'slab', 'arch', 'disc'];
 const sz = (id, m = 1) => (SIZE[id] ?? 1) * m;
 
 function labelFor(id, p, lt) {
+  if (p.line && p.line.vis_label && id !== 'timer') return String(p.line.vis_label);
   if (id === 'cookie') return /free/i.test(p.text) ? 'FREE' : '';
   if (id === 'ticket') return p.amount || '$200';
   if (id === 'card_reader') return p.amount ? `TAP ${p.amount}` : 'TAP';
@@ -217,16 +226,18 @@ function labelFor(id, p, lt) {
   if (id === 'sneakers') return p.amount || '$90';
   if (id === 'slash_tag') {
     if (p.amounts && p.amounts.length >= 2) return `${p.amounts[0]}|${p.amounts[1]}`;
-    if (p.amount) return `${p.amount}|OFF`;
-    return '';
+    if (p.amount) return `${p.amount}|COST`;
+    if (p.scriptAmounts && p.scriptAmounts.length >= 2) return `${p.scriptAmounts[0]}|${p.scriptAmounts[1]}`;
+    if (p.scriptAmounts && p.scriptAmounts.length === 1) return `${p.scriptAmounts[0]}|COST`;
+    return 'BEFORE|COST';
   }
   if (id === 'notepad') return /goal|target|plan/i.test(p.text) ? 'GOAL' : 'NOTES';
-  if (id === 'tag') return p.amount || (p.time ? '' : '');
+  if (id === 'tag') return p.amount || (p.scriptAmounts && p.scriptAmounts[0]) || '';
   if (id === 'timer') {
     const tm = p.time, base = tm ? (tm.unit === 'hour' ? tm.n * 3600 : tm.unit === 'minute' ? tm.n * 60 : tm.unit === 'second' ? tm.n : 3599) : 3599;
     return K.fmtTime(base - 1 - Math.floor(Math.max(0, lt) * 3));
   }
-  if (id === 'phone') return /sale|deal|off/i.test(p.text) ? 'ALERT' : 'NEW!';
+  if (id === 'phone') return /free|trial/i.test(p.text) ? 'FREE' : (/sale|deal|off/i.test(p.text) ? 'ALERT' : (p.amount || 'ALERT'));
   if (id === 'box') return '?';
   if (id === 'card') return p.amount || 'DEBT';
   if (id === 'receipt') return p.amount || '';
@@ -270,22 +281,27 @@ export function direct(script) {
     if (a.kind === 'slam' && plan[i - 1] && plan[i - 1].kind === 'slam') a.kind = 'focus';
     plan.push(a);
   });
+  const allAmounts = [];
+  for (const p of plan) for (const am of (p.amounts || [])) if (!allAmounts.includes(am)) allAmounts.push(am);
+  for (const p of plan) p.scriptAmounts = allAmounts;
   const cutT = (i) => (i === 0 ? 0 : L(i) - 0.08);
   let shotNo = 0;
 
   plan.forEach((p, i) => {
     const st = cutT(i), en = i < N - 1 ? cutT(i + 1) : T.dur, len = en - st;
     shotNo++;
-    S.push(makeShot(p, i, 0, 1, st, seed + shotNo));
+    S.push(makeShot(p, i, 0, 1, st, seed + shotNo, S[S.length - 1] || null));
 
     const first = st;
-    // ── varied transition SFX ──
-    const transSfx = ['inhale', 'whoosh', 'zip', 'slide', 'whoosh', 'inhale', 'zip', 'slide'];
-    const transFx = p.kind === 'hook' ? 'inhale' : p.kind === 'twist' ? 'zip' : p.kind === 'outro' ? 'slide' : transSfx[i % transSfx.length];
-    cue(first, transFx, { gain: 0.42 });
-
     const prim = p.concepts[0];
     const sidePan = (i % 2 === 0) ? 0.22 : -0.22;
+    const samePrevProp = i > 0 && plan[i - 1]?.concepts?.[0]?.id === prim.id;
+    // ── varied transition SFX (skip jarring cut whoosh when continuing same prop smoothly) ──
+    const transSfx = ['inhale', 'whoosh', 'zip', 'slide', 'whoosh', 'inhale', 'zip', 'slide'];
+    const transFx = p.kind === 'hook' ? 'inhale' : p.kind === 'twist' ? 'zip' : p.kind === 'outro' ? 'slide' : transSfx[i % transSfx.length];
+    if (!samePrevProp || p.kind === 'twist') {
+      cue(first, transFx, { gain: p.kind === 'twist' ? 0.35 : 0.14 });
+    }
 
     // ── varied prop SFX: each prop type maps to a unique sound ──
     const propFx = (id) => {
@@ -358,6 +374,7 @@ export function direct(script) {
       cue(first + 1.1, 'sparkle', { dur: 0.7, gain: 0.5 });
     } else {
       let fx1 = propFx(prim.id);
+      if (samePrevProp && fx1 === 'bubbles') fx1 = 'tock';
       if (fx1 === direct._lastPropFx) {
         const alt = ['pop', 'slide', 'tock', 'boing', 'sparkle', 'thud'];
         fx1 = alt[(i + 1) % alt.length];
@@ -371,15 +388,16 @@ export function direct(script) {
   });
   return { shots: S, cues: CUES };
 
-  function makeShot(p, i, j, parts, st, k) {
-    const theme = p.danger ? { fill: P.red, dots: P.redDark } : THEMES[(i + seed) % THEMES.length];
-    const shape = SHAPES[(i * 5 + j * 3 + seed) % SHAPES.length];
-    // Break rigid L/R ping-pong when layoutSet is varied
-    const side = ((i + (layoutSet === 1 ? Math.floor(i / 2) : layoutSet === 2 ? (i % 3 === 0 ? 1 : 0) : 0) + (p.kind === 'outro' ? 1 : 0)) % 2 === 0) ? 'L' : 'R';
-    const flip = side === 'R';
-    const hx = side === 'L' ? 300 : 790;
-    const zx = (propZone === 'dynamic' && i % 3 === 1 ? 540 : (side === 'L' ? 760 : 320)) + propPx;
-    const zy = (propZone === 'high' ? 630 : propZone === 'low_center' ? 770 : 700) + propPx;
+  function makeShot(p, i, j, parts, st, k, prevBuiltSh = null) {
+    // Fix A (Continuity): one steady episode palette (red only on danger/twist) & one continuous stage layout
+    const baseTheme = THEMES[seed % THEMES.length];
+    const theme = (p.danger || p.kind === 'twist') ? { fill: P.red, dots: P.redDark } : baseTheme;
+    const shape = 'disc';
+    const side = 'L';
+    const flip = false;
+    const hx = 300;
+    const zx = 760 + propPx;
+    const zy = 700 + propPx;
     const pri = p.concepts[0];
     const tp = Math.max(0.2, pri.t - st);
     const tpop = Math.min(tp, pacing === 'fast' ? 0.25 : pacing === 'slow-then-fast' && i < 4 ? 0.52 : 0.4);
@@ -392,6 +410,16 @@ export function direct(script) {
     const headFakeBeat = (script.story && Number.isInteger(script.story.head_fake_beat))
       ? script.story.head_fake_beat
       : Math.max(pivotBeat, N - 3);
+    const propAnchor = (kind) => {
+      if (kind === 'hook') return { x: zx, y: 840 + propPx, ps: 0.95 };
+      if (kind === 'slam') return { x: zx, y: 700, ps: 1.4 };
+      if (kind === 'twist') return { x: zx, y: 700, ps: 1.3 };
+      if (kind === 'number') return { x: zx, y: 785, ps: 1.08 };
+      if (kind === 'center') return { x: zx, y: 690, ps: 1.25 };
+      return { x: zx, y: zy, ps: 1.2 };
+    };
+    const anchor = propAnchor(p.kind);
+    const propChainAt = (prevBuiltSh && prevBuiltSh.propId === pri.id) ? prevBuiltSh.propChainAt : st;
     return {
       id: 'S' + String(k - seed).padStart(2, '0'),
       at: st,
@@ -414,18 +442,40 @@ export function direct(script) {
       },
       drawMid(lt, d, t) {
         const isHook = p.kind === 'hook';
-        const bgIn = isHook ? (0.85 + 0.15 * eo(seg(lt, 0, 0.22))) : eo(seg(lt, 0, 0.35));
-        if (shape === 'disc') K.disc(zx, 700, 380 * bgIn, theme.fill, { dotCol: theme.dots, dir: [side === 'L' ? 0.7 : -0.7, 0.7], dotMax: 0.6, a: 0.65 });
-        else if (shape === 'arch') K.arch(zx, 1060, 400 * bgIn, { cols: p.danger ? [P.red, P.redLight, P.paper] : [theme.fill, P.kraftLight, P.tealLight], a: 0.55 });
-        else K.slab(540, 1010, 960 * bgIn, 65, side === 'L' ? -0.03 : 0.03, theme.fill === P.red ? P.red : P.kraft, 0.55);
+        // Keep backdrop disc continuously present after Beat 0 + smooth 0.24s palette crossfade
+        const bgIn = isHook ? (0.88 + 0.12 * eo(seg(lt, 0, 0.22))) : 1.0;
+        const breathe = 1 + Math.sin(t * 1.4) * 0.015;
+        const prevTheme = prevBuiltSh?.theme;
+        const mix = !isHook && prevTheme && prevTheme.fill !== theme.fill && lt < 0.24 ? eo(lt / 0.24) : 1;
+        const drawBgShape = (th, alphaMul) => {
+          if (shape === 'disc') K.disc(zx, 700, 380 * bgIn * breathe, th.fill, { dotCol: th.dots, dir: [0.7, 0.7], dotMax: 0.6, a: 0.65 * alphaMul });
+          else if (shape === 'arch') K.arch(zx, 1060, 400 * bgIn, { cols: th.fill === P.red ? [P.red, P.redLight, P.paper] : [th.fill, P.kraftLight, P.tealLight], a: 0.55 * alphaMul });
+          else K.slab(540, 1010, 960 * bgIn, 65, side === 'L' ? -0.03 : 0.03, th.fill === P.red ? P.red : P.kraft, 0.55 * alphaMul);
+        };
+        if (mix < 1) drawBgShape(prevTheme, 1 - mix);
+        drawBgShape(theme, mix);
       },
-      draw(lt, d, t) {
+      theme,
+      poseId: p.pose || 'hip',
+      emotionId: p.emotion || 'neutral',
+      propId: pri.id,
+      propAnchor: anchor,
+      propChainAt,
+      drawPropOut(u, t) {
+        // Smoothly fade & glide outgoing prop out over 0.22s so the stage never flashes empty
+        const aOut = 1 - eo(u);
+        if (aOut <= 0.01) return;
+        const propTOut = Math.max(0, (t ?? st) - propChainAt);
+        K.prop(pri.id, { x: anchor.x, y: anchor.y + eo(u) * 34, s: sz(pri.id, anchor.ps) * (1 - 0.14 * eo(u)), a: aOut, t: propTOut, label: labelFor(pri.id, p, propTOut), num: calNum(p), numLab: calLab(p), ang: propTOut * 2.4, v: 0.9 });
+      },
+      draw(lt, d, t, prevSh = null) {
         const isHook = p.kind === 'hook';
-        const pc = (a, b = 0.32) => eob(seg(lt, a, a + b));
+        const pc = (a, b = 0.24) => eob(seg(lt, a, a + b));
 
         const hero = (o = {}) => {
-          const enter = isHook ? (0.9 + 0.1 * eob(seg(lt, 0, 0.22))) : eob(seg(lt, 0, 0.4));
-          const slideX = isHook ? 0 : (flip ? 1 : -1) * 260 * (1 - eo(seg(lt, 0, 0.4)));
+          // Fix A (Continuity): keep Bill continuously anchored on screen after Beat 0 (zero off-screen slide-in resets)
+          const enter = isHook ? (0.92 + 0.08 * eob(seg(lt, 0, 0.22))) : 1.0;
+          const slideX = 0;
           const hop = Math.max(0, lt - tp) < 0.5 ? -Math.abs(Math.sin((lt - tp) * 9)) * 26 * Math.exp(-(lt - tp) * 5) * (lt > tp ? 1 : 0) : 0;
           const shk = (p.twist || (p.neg && p.neg.kind === 'stamp')) && lt > tn && lt < tn + 0.6 ? Math.sin(lt * 70) * 7 * (1 - (lt - tn) / 0.6) : 0;
           const frame = Math.round(t * 30);
@@ -440,6 +490,11 @@ export function direct(script) {
           if (p.character === 'creddy') {
             const cp = ['neutral', 'glasses_slid', 'shock'].includes(p.pose) ? p.pose : (p.danger ? 'shock' : 'neutral');
             K.creddy({ ...charOpts, pose: cp });
+          } else if (prevSh && prevSh.poseId && prevSh.poseId !== (p.pose || 'hip') && lt < 0.14) {
+            // Smooth 0.14s pose crossfade so Bill's arms never snap in 1 frame
+            const blend = eo(lt / 0.14);
+            K.man({ ...charOpts, pose: prevSh.poseId, emotion: prevSh.emotionId || charOpts.emotion, a: (o.a ?? 1) * (1 - blend) });
+            K.man({ ...charOpts, a: (o.a ?? 1) * blend });
           } else {
             K.man(charOpts);
           }
@@ -452,62 +507,73 @@ export function direct(script) {
         };
         const kind = p.kind;
         const curveVal = lerp(0.15, 0.9, eio(seg(lt, tp, tp + 1.3)));
+        // Persistent prop continuity: keep same prop anchored across beat boundaries (zero scale-0 pop)
+        const sameProp = !!(prevSh && prevSh.propId === pri.id);
+        const propMove = sameProp ? eo(seg(lt, 0, 0.28)) : 1;
+        const propX = (sameProp && prevSh.propAnchor) ? lerp(prevSh.propAnchor.x, anchor.x, propMove) : anchor.x;
+        const propY = (sameProp && prevSh.propAnchor) ? lerp(prevSh.propAnchor.y, anchor.y, propMove) : anchor.y;
+        const propPs = (sameProp && prevSh.propAnchor) ? lerp(prevSh.propAnchor.ps, anchor.ps, propMove) : anchor.ps;
+        const propPop = sameProp ? 1 : (isHook ? (0.85 + 0.15 * eob(seg(lt, 0, 0.24))) : pc(0, 0.24));
+        const propT = sameProp ? Math.max(0, t - propChainAt) : lt;
+        const baseProp = {
+          x: propX,
+          y: propY,
+          s: sz(pri.id, propPs) * propPop,
+          t: propT,
+          label: labelFor(pri.id, p, propT),
+          num: calNum(p),
+          numLab: calLab(p),
+          ang: propT * 2.4,
+          v: curveVal,
+        };
 
         if (kind === 'hook') {
           // Hook: headline + Bill + hero prop ALL visible at t=0.00s across 4 layout_sets
           const words = (script.hook_title || p.text).split(' '); let best = 1, bd = 1e9;
           for (let q = 1; q < words.length; q++) { const dd = Math.abs(words.slice(0, q).join(' ').length - words.slice(q).join(' ').length); if (dd < bd) { bd = dd; best = q; } }
           const l1 = words.slice(0, best).join(' '), l2 = words.slice(best).join(' ');
-          const hookPop = 0.9 + 0.1 * eob(seg(lt, 0, 0.2));
-          if (layoutSet === 1) {
-            K.slab(540, 392, 1010 * (0.88 + 0.12 * eo(seg(lt, 0, 0.18))), 250, 0.012, '#FFFFFF', 0.96);
-            K.serif(l1, 540, 330, 96, { a: 1, s: hookPop });
-            K.serif(l2, 540, 450, 120, { a: 1, s: hookPop, bar: P.tealLight });
-          } else if (layoutSet === 2) {
-            K.serif(l1, 540, 320, 96, { a: 1, s: hookPop });
-            K.serif(l2, 540, 445, 120, { a: 1, s: hookPop, bar: P.kraft });
-          } else if (layoutSet === 3) {
-            K.slab(540, 392, 980 * (0.88 + 0.12 * eo(seg(lt, 0, 0.18))), 255, 0, '#FFFFFF', 0.96);
-            K.serif(l1, 540, 330, 96, { a: 1, s: hookPop });
-            K.serif(l2, 540, 450, 120, { a: 1, s: hookPop, bar: P.red });
-          } else {
-            K.slab(540, 392, 1010 * (0.88 + 0.12 * eo(seg(lt, 0, 0.18))), 250, -0.012, '#FFFFFF', 0.94);
-            K.serif(l1, 540, 330, 96, { a: 1, s: hookPop });
-            K.serif(l2, 540, 450, 120, { a: 1, s: hookPop, bar: P.kraft });
+          const hookPop = 0.92 + 0.08 * eob(seg(lt, 0, 0.2));
+          const hookOut = eo(seg(lt, Math.max(0.4, d - 0.22), d));
+          const hA = 1 - hookOut;
+          const hDy = -hookOut * 48;
+          if (hA > 0.01) {
+            K.slab(540, 392 + hDy, 1010 * (0.90 + 0.10 * eo(seg(lt, 0, 0.18))), 250, -0.012, '#FFFFFF', 0.94 * hA);
+            K.serif(l1, 540, 330 + hDy, 96, { a: hA, s: hookPop });
+            K.serif(l2, 540, 450 + hDy, 120, { a: hA, s: hookPop, bar: P.kraft });
           }
-          hero({ s: 0.8 });
-          K.prop(pri.id, { x: zx, y: 840 + propPx, s: sz(pri.id, 0.95) * (0.85 + 0.15 * eob(seg(lt, 0, 0.24))), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, glow: 0, v: curveVal });
-        } else if (kind === 'outro') {
           hero({ s: 0.85 });
-          const slide = eob(seg(lt, 0.15, 0.7));
-          K.badge(lerp(1350, side === 'L' ? 700 : 380, slide), 700, 1.0, -0.05, 1);
-          K.arrow(side === 'L' ? 560 : 520, 1090, 190, side === 'L' ? -0.55 : -2.6, eo(seg(lt, 0.8, 1.0)));
-          K.pill(script.cta || 'FOLLOW FOR THE NEXT RULE', 540, 1150, 40, P.ink, '#FFFFFF', { a: eo(seg(lt, 0.8, 1.0)), rot: -0.02 });
+          K.prop(pri.id, { ...baseProp, glow: 0 });
+        } else if (kind === 'outro') {
+          // No CTA pill or logo takeover (prevents end-of-video swipe-away drop; loops seamlessly into Beat 0)
+          K.prop(pri.id, baseProp);
+          hero({ s: 0.85 });
         } else if (kind === 'slam') {
           // Single prop, big, with X or stamp
-          K.prop(pri.id, { x: zx, y: 700, s: sz(pri.id, 1.4) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal });
-          hero({ s: 0.8 });
-          if (p.neg.kind === 'x') K.redX(zx, 700, lerp(1.9, 1.15, eo(seg(lt, tn, tn + 0.2))), lt > tn ? 1 : 0, ['heart', 'alert', 'timer', 'phone'].includes(pri.id) ? P.ink : P.red);
-          else K.stamp(p.neg.label, zx, 700, { rot: -0.12, s: lt > tn ? lerp(2.0, 1, eo(seg(lt, tn, tn + 0.18))) : 0, a: lt > tn ? 1 : 0 });
-          if (lt > tn && lt < tn + 0.3) K.burst(zx, 700, 1.1, 1 - (lt - tn) / 0.3, P.red);
+          K.prop(pri.id, baseProp);
+          hero({ s: 0.85 });
+          if (p.neg.kind === 'x') K.redX(propX, propY, lerp(1.9, 1.15, eo(seg(lt, tn, tn + 0.2))), lt > tn ? 1 : 0, ['heart', 'alert', 'timer', 'phone'].includes(pri.id) ? P.ink : P.red);
+          else K.stamp(p.neg.label, propX, propY, { rot: -0.12, s: lt > tn ? lerp(2.0, 1, eo(seg(lt, tn, tn + 0.18))) : 0, a: lt > tn ? 1 : 0 });
+          if (lt > tn && lt < tn + 0.3) K.burst(propX, propY, 1.1, 1 - (lt - tn) / 0.3, P.red);
         } else if (kind === 'twist') {
           K.tape(540, 300, 560, -0.04, P.red, 'BUT WAIT…', 52, eo(seg(lt, 0.05, 0.25)));
-          K.prop(pri.id, { x: zx, y: 700, s: sz(pri.id, 1.3) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 3, glow: eo(seg(lt, tp, tp + 0.4)), v: curveVal, shake: lt > tp ? lt : 0, pulse: 1 });
-          hero({ s: 0.8 });
+          K.prop(pri.id, { ...baseProp, ang: propT * 3, glow: eo(seg(lt, tp, tp + 0.4)), shake: lt > tp ? lt : 0, pulse: 1 });
+          hero({ s: 0.85 });
           K.alertSign(side === 'L' ? 520 : 560, 560, 0.55 * pc(0.1), { shake: lt > 0.3 ? lt : 0 });
         } else if (kind === 'number') {
-          const big = p.amount || (p.time ? `${p.time.n} ${p.time.unit}${p.time.n === 1 ? '' : 's'}` : '');
-          K.serif(big, 540, 430, 200, { a: eo(seg(lt, 0, 0.25)), s: lerp(1.25, 1, eo(seg(lt, 0, 0.3))), bar: P.kraft });
-          K.prop(pri.id, { x: zx, y: 860, s: sz(pri.id, 0.95) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal });
-          hero({ s: 0.78 });
+          const rawBig = p.amount || (p.time ? `${p.time.n} ${p.time.unit}${p.time.n === 1 ? '' : 's'}` : '');
+          const big = String(rawBig).replace(/[,.;:!?]+$/, '');
+          const numOut = 1 - eo(seg(lt, Math.max(0.3, d - 0.20), d));
+          K.serif(big, 540, 345, 172, { a: eo(seg(lt, 0, 0.22)) * numOut, s: lerp(1.14, 1, eo(seg(lt, 0, 0.24))), bar: P.kraft });
+          K.prop(pri.id, baseProp);
+          hero({ s: 0.85 });
         } else if (kind === 'center') {
-          // Single big prop centered, Bill small to the side
-          K.prop(pri.id, { x: 540, y: 690, s: sz(pri.id, 1.3) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
-          hero({ s: 0.55, x: side === 'L' ? 160 : 920 });
+          // Continuous stage: prop prominently on right stage while Bill stays smoothly anchored
+          K.prop(pri.id, { ...baseProp, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
+          hero({ s: 0.85 });
         } else {
           // Focus: single prop at side zone, Bill on opposite side
-          K.prop(pri.id, { x: zx, y: zy, s: sz(pri.id, 1.2) * pc(tpop), t: lt, label: labelFor(pri.id, p, lt), num: calNum(p), numLab: calLab(p), ang: lt * 2.4, v: curveVal, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
-          hero({ s: 0.9 });
+          K.prop(pri.id, { ...baseProp, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
+          hero({ s: 0.85 });
         }
       },
     };

@@ -187,7 +187,12 @@ if (-not $res.ok) {
     throw "validation FAILED: renders\out.part.mp4 was NOT promoted to out.mp4"
 }
 Fail-IfBad "tools\qa_check.py" (Invoke-Native $VENV_PY @("tools\qa_check.py", $PART_MP4))
+$res | Add-Member -NotePropertyName "step1_automated_pass" -NotePropertyValue $true -Force
+$res | Add-Member -NotePropertyName "sheet" -NotePropertyValue $SHEET -Force
+$res | ConvertTo-Json | Set-Content (Join-Path $OUT_DIR "$Name.validation.json") -Encoding UTF8
 Move-Item -Force $PART_MP4 $OUT_MP4
 Write-Host ("OK  {0}s  {1}  audio {2}  mean {3} dB  max {4} dB" -f $res.duration, $res.video, $res.audio, $res.mean_db, $res.max_db) -ForegroundColor Green
+Write-Host "[2-STEP GATE] Step 1 PASS (script_gate + props + stopframe + ffprobe + qa_check)" -ForegroundColor Cyan
+Write-Host "[2-STEP GATE] Step 2 REQUIRED: Inspect $SHEET element-by-element + renders\$Name.publish.json before --verified-elements upload." -ForegroundColor Yellow
 Write-Host "=== DONE: $OUT_MP4 ===" -ForegroundColor Green
 if (Test-Path (Join-Path $ROOT "data\sfx_credits.txt")) { $c = Get-Content (Join-Path $ROOT "data\sfx_credits.txt"); if ($c) { Write-Host "Add to the video description:" -ForegroundColor Yellow; $c | ForEach-Object { Write-Host "  $_" } } }

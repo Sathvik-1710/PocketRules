@@ -225,6 +225,13 @@ Script field: `"story": {"stakes": "...", "big_question": "...", "head_fake_beat
 2. **Setup:** a clear, visible background and props. Muted test: with the sound off, Rosh can name the place and 3 props within 3 seconds.
 3. **Result:** the consequence is shown on screen, not only said (for example the $200 visibly slashed).
 
+**Mandatory 2-Step Verification Gate (every change, every batch):**
+1. **Step 1 — Automated checks:** run `py_compile`, `node --check`, `script_gate.py`, `check_props.py`, `stopframe.py`, `qa_check.py`, and `make_publish_packet.py` (`Advice hits: 0`).
+2. **Step 2 — Element-by-element inspection (before commit, upload, or batch expand):**
+   - Open every rendered contact sheet (`review\*_sheet.jpg`) and inspect every prop, badge/number suffix, eyelet/card-reader text fit, caption safe margin, red-X trigger, and transition.
+   - Inspect every `--dry-run` SEO payload (`title`, `description`, `tags`, `pinned_comment`), beat gap timing, and `git diff` / `git status` line-by-line (never commit runtime render files or zips).
+- **30-Short Data Experiment Lock (2026-11-29):** Shorts-only until 30 published Shorts accumulate analytics (`no long-form pilot` before 30 Shorts data review).
+
 **Visual rules:**
 - One continuous scene per Short. Camera glides (the 3-layer rig). No new "shot modes" every second. The Harvey experience (12 cuts in 20 seconds, mixed art styles) is the thing to avoid.
 - Backgrounds must be readable on a phone: the previous setting backgrounds were drawn at about 9% ink and then blurred, so every place looked the same. First fix to try (change B1): theater only, stroke alpha about 0.30 to 0.45, blur at most 1 px, visible seats, curtains, and exit sign.

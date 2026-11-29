@@ -1008,3 +1008,152 @@ Not touched: style.lock.json v1.3.0, data\tts_config.json, data\published.json, 
 Anything done that was not in the task: None.
 Questions for Rosh (max 1): Run APPLY_PHASE0.ps1 in D:\Roshan\PocketRules and paste the summary line — ready to type GO B1 once all checks pass?
 CHECKPOINT REACHED: Phase 0. Waiting for Rosh.
+---
+
+## CHANGE LOG: continuity-v2 2026-11-29 09:34 IST
+Status: done (rendered locally to renders\q09_free-shipping_v3.mp4; awaiting KEEP/REVERT verdict before commit/push)
+Files changed (full paths):
+- d:\Roshan\PocketRules\src\main.js
+- d:\Roshan\PocketRules\src\core\director.js
+- d:\Roshan\PocketRules\pipeline\gate\queue\q09_free-shipping.json
+- d:\Roshan\PocketRules\manual_run\build_timing_v2.py
+- d:\Roshan\PocketRules\SYNC.md
+Commands run and exact output (pasted):
+- git tag pre-continuity-v2 -> tag created at 8109ce1
+- node --check src/core/director.js; node --check src/main.js; node --check tools/capture.mjs; python -m py_compile manual_run/build_timing_v2.py pipeline/gate/script_gate.py -> exit 0
+- script_gate.py on the_24_option_trap.json (PASS 108 words ~40s, exit 0), sample_good.json (PASS 92 words ~34s, exit 0), sample_bad.json (FAIL 101 words ~37s, exit 1), q09_free-shipping.json (PASS 73 words ~27s, 5/5 hook heuristic, exit 0)
+- Isolated render via run_episode.ps1 -Name q09_free-shipping_v3:
+  TTS_ENGINE=edge-tts | TTS_VOICE=en-US-AndrewNeural | auto probe ok (0.14s)
+  WARN: Whisper alignment guarded (first=63, last=71/72, w0_s=3.44s vs onset=0.12s, cov=12%); falling back to VTT.
+  OK [single-pass (vtt (whisper-guard), trim_s=0.150s, tail=0.200s)]: mp3=163152B, vtt=2845B, dur=26.94s, lines=7, words=72
+  STOPFRAME CHECK: 7 shots x 3 = 21 frames | luma=195.4..205.3 | contrast=42.9..53.0 | flagged=0
+  QA PASS | 26.93s 1080x1920 | black_frames=0 | mean=-17.2dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0
+  MIN_DUR=0.05s, FIRST=0.02s, LAST=26.722s, restored root script.json and data\* in finally block
+What is still broken or untested:
+- Multi-voice per-line branch of build_timing_v2.py untouched in live render (Penny dialogue remains OFF).
+Changed only: src/main.js, src/core/director.js, pipeline/gate/queue/q09_free-shipping.json, manual_run/build_timing_v2.py, SYNC.md
+Not touched: harvey-experiment branch, style.lock.json, data/published.json, T12/T17/T18/T24, uploads (none run)
+Anything done that was not in the task: None.
+Questions for Rosh (max 1): Watch renders\q09_free-shipping_v3.mp4 (and review\q09_free-shipping_v3_sheet.jpg) — verdict: KEEP continuity-v2 or REVERT continuity-v2?
+CHECKPOINT REACHED: continuity-v2. Waiting for Rosh.
+---
+
+## CHANGE LOG: harvey-voice-flagship (q11_free-trial-trap) 2026-11-29 10:24 IST
+Status: done (rendered 1 flagship test renders\q11_free-trial-trap.mp4; awaiting Rosh watch-test verdict before upgrading q10/q12..q15 or scheduling)
+Files changed (full paths):
+- d:\Roshan\PocketRules\pipeline\build_script.py
+- d:\Roshan\PocketRules\src\core\kit.js
+- d:\Roshan\PocketRules\src\core\director.js
+- d:\Roshan\PocketRules\manual_run\build_timing_v2.py
+- d:\Roshan\PocketRules\pipeline\gate\queue\q11_free-trial-trap.json
+- d:\Roshan\PocketRules\SYNC.md
+Commands run and exact output (pasted):
+- git tag pre-harvey-voice -> tag created at 8109ce1 (+ working backup in state_backup\pre-harvey-voice)
+- node --check src/core/director.js src/core/kit.js src/main.js; python -m py_compile pipeline/build_script.py manual_run/build_timing_v2.py -> exit 0
+- script_gate.py on the_24_option_trap.json (PASS 108 words ~40s, exit 0) and q11_free-trial-trap.json (PASS 73 words ~27s, 4/5 hook heuristic, exit 0)
+- Isolated render via run_episode.ps1 -Name q11_free-trial-trap:
+  TTS_ENGINE=edge-tts | TTS_VOICE=en-US-AndrewNeural | auto probe ok (0.20s)
+  OK [single-pass (edge-wb (cov=100%), pitch=-4Hz, rate=-6%, trim_s=0.150s, tail=0.200s)]: mp3=167328B, vtt=2852B, dur=27.22s, lines=7, words=73
+  STOPFRAME CHECK: 7 shots x 3 = 21 frames | luma=187.0..204.0 | contrast=48.7..58.0 | flagged=0
+  QA PASS | 27.22s 1080x1920 | black_frames=0 | mean=-17.5dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0
+  MIN_DUR=0.05s, FIRST=0.02s, LAST=26.914s, restored root script.json and data\* in finally block
+What is still broken or untested:
+- week1 bundle scripts q10, q12, q13, q14, q15 still await Harvey-voice + prop upgrades after Rosh reviews q11_free-trial-trap.mp4.
+Changed only: pipeline/build_script.py, src/core/kit.js, src/core/director.js, manual_run/build_timing_v2.py, pipeline/gate/queue/q11_free-trial-trap.json, SYNC.md
+Not touched: harvey-experiment branch, style.lock.json, data/published.json, q10/q12/q13/q14/q15, T12/T18/T24, uploads (none run)
+Anything done that was not in the task: None.
+Questions for Rosh (max 1): Watch renders\q11_free-trial-trap.mp4 — does Bill's Harvey delivery, pacing, and prop continuity hit the bar so I can upgrade q10, q12, q13, q14, and q15 to match?
+CHECKPOINT REACHED: harvey-voice-flagship. Waiting for Rosh.
+---
+
+## CHANGE LOG: harvey-voice-props-v2 (q11_free-trial-trap) 2026-11-29 10:35 IST
+Status: done (upgraded phone prop UI screen states + tighter Harvey closer script on q11; awaiting Rosh verdict)
+Files changed (full paths):
+- d:\Roshan\PocketRules\src\core\kit.js
+- d:\Roshan\PocketRules\pipeline\gate\queue\q11_free-trial-trap.json
+- d:\Roshan\PocketRules\SYNC.md
+Commands run and exact output (pasted):
+- node --check src/core/kit.js -> exit 0
+- script_gate.py q11_free-trial-trap.json -> PASS (66 words, ~24s, 4/5 hook heuristic), EXIT=0
+- Isolated render via run_episode.ps1 -Name q11_free-trial-trap:
+  TTS_ENGINE=edge-tts | TTS_VOICE=en-US-AndrewNeural | auto probe ok (0.19s)
+  OK [single-pass (edge-wb (cov=100%), pitch=-4Hz, rate=-6%, trim_s=0.150s, tail=0.200s)]: mp3=191952B, vtt=2657B, dur=31.33s, lines=7, words=66
+  STOPFRAME CHECK: 7 shots x 3 = 21 frames | luma=186.5..201.8 | contrast=49.7..58.4 | flagged=0
+  QA PASS | 31.33s 1080x1920 | black_frames=0 | mean=-17.2dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0
+  MIN_DUR=0.067s, FIRST=0.02s, LAST=31.037s, ROOT_STATE_RESTORE_VERIFIED=True
+What is still broken or untested:
+- q10, q12, q13, q14, q15 await same script + prop treatment once Rosh approves q11.
+Changed only: src/core/kit.js, pipeline/gate/queue/q11_free-trial-trap.json, SYNC.md (+ renders\q11_free-trial-trap.mp4, review\q11_free-trial-trap_sheet.jpg)
+Not touched: harvey-experiment branch, style.lock.json, data/published.json, q10/q12..q15, any upload/scheduling
+Anything done that was not in the task: None.
+Questions for Rosh (max 1): Watch renders\q11_free-trial-trap.mp4 now — pass the yes-test to apply this same prop/script upgrade to q10, q12, q13, q14, and q15?
+CHECKPOINT REACHED: harvey-voice-props-v2. Waiting for Rosh.
+## CHANGE LOG: harvey-voice-christopher (q11_free-trial-trap) 2026-11-29 10:55 IST
+- Status: CHECKPOINT PENDING (uncommitted on `master`, HEAD `8109ce1`, tags `pre-continuity-v2` and `pre-harvey-test`; `harvey-experiment` untouched; zero uploads)
+- Flagship Proof (`pipeline/gate/queue/q11_free-trial-trap.json` -> `renders/q11_free-trial-trap.mp4` + `review/q11_free-trial-trap_sheet.jpg`):
+  - Rewrote 7-beat `YOU`-POV Closer script (`70` words, `dur=28.70s`, `voice="en-US-ChristopherNeural"`, `pitch="-3Hz"`, `speed=0.98`).
+  - Structure: Beat 0 `$0` hook (`0.020s..4.435s`) -> Beat 1 ~4.8s rehook (`"They give it free... and they smile."`) -> Beat 2 `"Trust me"` tie tell (`brow_raise`, `6 PM ALARM`) -> Beat 3 `trap` -> Beat 4 `question` (`eyes_flat`) -> Beat 5 delayed `$140` payoff (`phone` red-alert `-$140`, `cold_stare`, `"Zero clicks to stay, four to quit... $140 for stalling."`) -> Beat 6 seamless loop (`"I inspect the exit door first... before anyone sells me"` -> `"$0 for seven days..."`).
+- Pipeline & Visual Upgrades:
+  - `manual_run/build_timing_v2.py`: single-pass `edge_tts.Communicate(..., boundary="WordBoundary")` (`edge-wb (cov=100%)`, `pitch=-3Hz`, `rate=-2%`, true-silence trim `trim_s=0.150s`, `tail=0.200s`, `15ms` cosine edge fades, `MIN_WORD_DUR=0.05s`).
+  - `pipeline/build_script.py`: `make_caps()` sentence/ellipsis verdict splits; forwards `vis_label`, `speed`, `voice`, `voice_style`, `pitch`.
+  - `pipeline/gate/script_gate.py`: allowed existing Bill closer expressions (`smirk_crooked`, `brow_raise`, `eyes_flat`, `unbothered`, `amused`, `cold_stare`) implemented in `src/core/emotions.js` while keeping original stickman Bill locked (`isHarveyPose = false` in `src/core/kit.js`).
+  - `src/core/kit.js`: removed hardcoded `$600` / `50% OFF` fallback in `slashTag()` (replaced with `'BEFORE'` / `'COST'`); upgraded `phone()` with `textW` header auto-fit and label-driven live UI states (`isFree`, `isCard`, `isAlarm`, `isBilled`).
+  - `src/core/director.js` & `src/main.js`: persistent matching-`vis` prop continuity (`propId`, `propAnchor`, `propChainAt`, skip `prevSh.drawPropOut` on same `propId`), `vis_label` priority, `scriptAmounts` fallback, `!last && out.concepts[0]?.id !== 'slash_tag'` guard on `redX`.
+  - `tools/tts_check.py` & `manual_run/build_timing_kokoro.py`: added `en-US-ChristopherNeural -> am_onyx` and `en-US-SteffanNeural -> am_michael`.
+- Verification Results:
+  - `node --check` (`src/core/director.js`, `src/core/kit.js`, `src/main.js`): exit `0`
+  - `py_compile` (`pipeline/build_script.py`, `tools/tts_check.py`, `manual_run/build_timing_kokoro.py`, `pipeline/gate/script_gate.py`): exit `0`
+  - `script_gate.py`: `the_24_option_trap.json` (`108` words, `~40s`, `EXIT=0`) and `q11_free-trial-trap.json` (`70` words, `~26s`, `4/5` hook heuristic, `EXIT=0`)
+  - `renders/q11_free-trial-trap.mp4`: `STOPFRAME CHECK: 7 shots x 3 = 21 frames | luma=187.6..203.6 | contrast=48.9..58.6 | flagged=0`; `QA PASS | 28.7s 1080x1920 | black_frames=0 | mean=-17.9dB max=-1.0dB | safe_margins=(bottom 381px, right 116px) | sync_1to1=True | t16_warns=0`; `MIN_DUR: 0.051`; `ROOT_STATE_RESTORE_VERIFIED=True`
+## CHANGE LOG: continuity-narration-v3 (q11_free-trial-trap) 2026-11-29 11:28 IST
+- Status: CHECKPOINT PENDING (uncommitted on `master`, HEAD `8109ce1`, tags `pre-continuity-v2` and `pre-harvey-test`; `harvey-experiment` untouched; zero uploads; `q10`, `q12`–`q15` untouched)
+- Root Causes Fixed:
+  1. `manual_run/build_timing_v2.py`: fixed `data/characters.json` silently overriding explicit `script["voice"]` (`if not script.get("voice") and ...`), added `tts_join` clause bridging (`tts_full_text`) across continuing beats with `100%` `WordBoundary` sync, and logged exact `voice={single_voice}`.
+  2. `pipeline/build_script.py`, `tools/tts_check.py`, `manual_run/build_timing_kokoro.py`: forwarded optional beat `tts_join` and added `en-US-BrianNeural -> am_adam` Kokoro mapping.
+  3. `src/core/director.js`: suppressed transition cut SFX (`whoosh`/`zip`/`inhale`/`slide`) on `sameProp` consecutive beats (and switched repetitive `sameProp` phone `bubbles` to `tock`), changed `propAnchor('number')` from `y=850, ps=1.0` to `y=785, ps=1.08`, raised `number` `K.serif` to `y=345, size=172`, and added `0.24s` backdrop shape palette crossfade (`drawMid` blending `prevBuiltSh.theme` -> `theme`).
+  4. `src/core/kit.js`: added dedicated `isReminder` screen state (`6 PM REMINDER` / `FRIDAY 6:00 PM` / `ARMED`) inside `phone()` distinct from `isAlarm` (`6 PM SNOOZE`).
+  5. `pipeline/gate/queue/q11_free-trial-trap.json`: rewrote 7-beat `YOU`-POV story (`79` words, `voice="en-US-BrianNeural"`, `pitch="+0Hz"`, `speed=1.03`, `tts_join=","` on beats `0` and `2`, 4 peak non-neutral emotions, delayed `$140` Beat 5 reveal, seamless loop `"because right now"` -> `"You're typing your card..."`).
+- Verification Results (all post-final-edit):
+  - `node --check` (`src/core/director.js`, `src/core/kit.js`, `src/main.js`): exit `0`
+  - `py_compile` (`manual_run/build_timing_v2.py`, `pipeline/build_script.py`, `tools/tts_check.py`, `manual_run/build_timing_kokoro.py`, `pipeline/gate/script_gate.py`): exit `0`
+  - `script_gate.py`: `the_24_option_trap.json` (`108` words, `~40s`, `4/5`, `EXIT=0`) and `q11_free-trial-trap.json` (`79` words, `~29s`, `5/5`, `0` warnings, `EXIT=0`)
+  - `tools/check_props.py`: `7 prop assignments across 7 lines`, `All props verified` (`EXIT=0`)
+  - `renders/q11_free-trial-trap.mp4` + `review/q11_free-trial-trap_sheet.jpg`:
+    - `single-pass (edge-wb (cov=100%), voice=en-US-BrianNeural, pitch=+0Hz, rate=+3%, trim_s=0.150s, tail=0.200s): mp3=168192B, vtt=3183B, dur=27.80s, lines=7, words=79`
+    - `INTER_BEAT_GAPS: [0.037, 0.351, 0.097, 0.352, 0.352, 0.352]`, `MIN_DUR: 0.05`
+    - `data/mix.wav: 27.80 s · voice: yes · music: tension · 14 cues`
+    - `STOPFRAME CHECK: 7 shots x 3 = 21 frames | luma=191.7..202.9 | contrast=48.1..56.5 | flagged=0`
+    - `Validate + tools/qa_check.py`: `OK 27.8s h264 1080x1920 yuv420p 30/1 audio aac mean -16.3 dB max -1.1 dB` (`EXIT=0`)
+  - `tools/check_characters.py`: `CHARACTER EMOTION MATRIX PASS: 6 emotions x 8 poses = 48 combinations + right-side x=790 + 3 Creddy + 5 Penny poses verified` (`EXIT=0`)
+  - Visual inspection of `review/q11_free-trial-trap_sheet.jpg`: verified phone progression (`7-DAY FREE` -> `6 PM REMINDER` -> `6 PM SNOOZE` + `"Trust me"` -> red disc crossfade `trap` -> `question` -> `-$140 BILLED` -> `START TRIAL`) without bounding overlap or snap.
+  - `ROOT_STATE_RESTORE_VERIFIED=True`
+## CHANGE LOG: week1-complete-and-scheduled (q09..q15) 2026-11-29 12:16 IST
+- Status: Week 1 (`q09`–`q15`) rendered, QA-passed, SEO-packed, privately uploaded & scheduled on YouTube (`19:30 IST`, `2026-11-30` to `2026-12-06`), logged in `data/published.json`. Branch `master` (uncommitted working changes, `harvey-experiment` untouched). BLOCKED on YouTube Studio "Related video" UI step because `chrome_devtools` MCP was not available in the browser subagent session.
+- Pipeline & Prop Upgrades:
+  - `src/core/kit.js`: added optional `label` pill support on `cart()`, `bags()`, and `jacket()` (forwarded in `prop()`), added `isTip` UI state (`20% / 25% / 30%`, `ADD A TIP?`, `SKIP / NO TIP`) to `phone()`, added `textW` auto-fit on `card()` and `cardReader()` (`108px` fit for `SILENT BEEP`), and shifted `tag()` / `slashTag()` text rightward away from the left eyelet hole.
+  - `src/core/director.js`: restricted `% OFF` badge suffix strictly to sale/discount contexts (`\b(off|discount|sale|markdown|save)\b`), keeping non-discount percentages (`25%` on tip screen) accurate.
+  - `tools/make_publish_packet.py` & `tools/youtube_upload.py`: added topic `seo_summary` in YT descriptions and `youtube.tags` list (`extract_tags_from_packet()` up to `15` tags, `<= 460` chars, zero advice hits).
+- Week 1 Episodes (`pipeline/gate/queue/q09..q15`, all `5/5` hook heuristic, `en-US-BrianNeural`, `rate=+3%`, `edge-wb cov=100%`, `0` QA warns):
+  - `q09_free-shipping` (`25.53s`, `76w`) -> `PAFiUgtGl_w` (`2026-11-30T14:00:00Z`)
+  - `q10_decoy-pricing` (`25.72s`, `77w`) -> `LHNpV1v_ZK4` (`2026-12-01T14:00:00Z`)
+  - `q11_free-trial-trap` (`27.80s`, `79w`) -> `Fmm2vL7__qE` (`2026-12-02T14:00:00Z`)
+  - `q12_left-digit-bias` (`23.43s`, `76w`) -> `ssoUsOwbDPs` (`2026-12-03T14:00:00Z`)
+  - `q13_pain-of-paying` (`24.42s`, `76w`) -> `ogeZPd0ODDY` (`2026-12-04T14:00:00Z`)
+  - `q14_default-tip-screen` (`25.5s`, `74w`) -> `XWyCty2jbII` (`2026-12-05T14:00:00Z`)
+  - `q15_anchoring-sale` (`24.29s`, `76w`) -> `wOA3OCuFYEk` (`2026-12-06T14:00:00Z`)
+- YT Studio Related Video Blocker:
+  - `browser` subagent reported `chrome_devtools` MCP server tools unavailable in session (`only read_file, send_message, manage_task declared`); `https://studio.youtube.com` could not be automated yet.
+## CHANGE LOG: claude-2step-30short-lock-and-week1-commit 2026-11-29 12:42 IST
+- Governance Updates (`CLAUDE.md`):
+  - Codified **Mandatory 2-Step Verification Gate (every change, every batch)** (Step 1 automated checks + Step 2 element-by-element manual inspection).
+  - Codified **30-Short Data Experiment Lock (2026-11-29)**: 100% Shorts-only until 30 published Shorts accumulate analytics (no long-form pilot before 30-Short data review).
+- Post-Edit Health & Gate Verification (verified before staging/commit on `master`):
+  - Syntax checks (`node --check` on `camera.js`, `director.js`, `kit.js`, `main.js`, `capture.mjs`; `py_compile` on `build_timing_v2.py`, `build_timing_kokoro.py`, `build_script.py`, `script_gate.py`, `make_publish_packet.py`, `tts_check.py`, `youtube_upload.py`): exit `0`
+  - `pipeline/gate/script_gate.py`: `sample_good.json` PASS (`92` words, `5/5`), `sample_bad.json` FAIL (expected), `q08..q15` all PASS (`5/5` hook heuristic)
+  - `tools/check_props.py`: `10 prop assignments across 10 lines`, `All props verified` (`exit 0`)
+  - Restored runtime-dirty root `data/cues.json`, `data/lines.json`, `data/words.json`, `data/tts_last.json` to `HEAD` (`lines: 10`), then ran `tools/check_characters.py`: `CHARACTER EMOTION MATRIX PASS: 6 emotions x 8 poses = 48 combinations + right-side x=790 + 3 Creddy + 5 Penny poses verified` (`exit 0`)
+  - `pipeline/analytics/tests/test_t11_all.py`: `ALL 17 T11 FIXTURE TESTS PASSED` (`exit 0`)
+  - `pipeline/analytics/tests/test_t13_report.py`: `ALL 10 T13 WEEKLY REPORT TESTS PASSED` (`exit 0`)
+  - `run_weekly.ps1 --mock`: exit `0` (mock reports written strictly to `data/mock/`)
+  - `.secrets` verified git-ignored (`git check-ignore .secrets`)
+  - Pipeline code enforcement (`run_episode.ps1`, `tools/youtube_upload.py`): `run_episode.ps1` writes per-episode `renders/<Name>.validation.json` (`step1_automated_pass=true`) and prints the 2-Step Gate prompt; `tools/youtube_upload.py` runs `verify_two_step_gate()` (`review/<ep>_sheet.jpg >= 30KB`, validation JSON if present, `advice_guard_matches=[]`, SEO fields non-empty) and blocks live upload (`exit 2`) unless `--verified-elements` is passed (`--dry-run` verified `Step1Gate: PASS` and live-block `exit 2`).

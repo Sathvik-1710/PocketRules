@@ -172,7 +172,11 @@ def build_packet(mp4_path: Path, script_path: Path, out_prefix: Path | None = No
         ig_tags = ["#psychology", "#moneyhabits", "#pocketrules"]
 
     edu_label = "Animated dramatization for education, not financial advice."
-    yt_desc_parts = [yt_hook_line, edu_label]
+    seo_summary = str(desc_meta.get("seo_summary") or "").strip()
+    yt_desc_parts = [yt_hook_line]
+    if seo_summary:
+        yt_desc_parts.append(seo_summary)
+    yt_desc_parts.append(edu_label)
     if source_line:
         yt_desc_parts.append(f"Source reference: {source_line}")
     if sfx_credits != "None":
@@ -180,6 +184,17 @@ def build_packet(mp4_path: Path, script_path: Path, out_prefix: Path | None = No
     if yt_tags:
         yt_desc_parts.append(" ".join(yt_tags))
     yt_description = strip_links("\n\n".join(yt_desc_parts))
+
+    raw_seo_tags = desc_meta.get("seo_tags") if isinstance(desc_meta.get("seo_tags"), list) else []
+    yt_api_tags = []
+    seen_api_tags = set()
+    for t in list(raw_seo_tags) + [h.lstrip("#") for h in yt_tags] + ["behavioral economics", "money psychology", "pocket rules", "personal finance psychology"]:
+        clean_t = re.sub(r"\s+", " ", str(t).strip().lstrip("#"))
+        if clean_t and clean_t.lower() not in seen_api_tags:
+            seen_api_tags.add(clean_t.lower())
+            yt_api_tags.append(clean_t)
+        if len(yt_api_tags) >= 15:
+            break
 
     big_q = str(story_meta.get("big_question") or "").strip()
     desc_q = str(desc_meta.get("question") or "").strip()
@@ -244,6 +259,7 @@ def build_packet(mp4_path: Path, script_path: Path, out_prefix: Path | None = No
         "youtube": {
             "title": yt_title,
             "description": yt_description,
+            "tags": yt_api_tags,
             "pinned_comment": pinned_q,
             "hashtags_count": len(yt_tags),
         },

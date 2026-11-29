@@ -1,4 +1,4 @@
-// Virtual 2D Camera Rig (2d-camera-cinematography skill)
+// Virtual 2D Camera Rig (Fix A: Continuous single-scene camera glide)
 // Separates depth planes: background (0.25), shapes (0.6), hero stage (1.0), captions UI (0.0).
 // Enforces 8-10% safe margins so subjects never clip at viewport edges.
 import { ctx, W, H, clamp, lerp, eo, eio } from './lib.js';
@@ -26,46 +26,27 @@ export function evalCamera(sh, lt, d, t) {
       rot,
     };
   }
-  const move = sh.camMove || 'drift';
 
-  let zoom = 1.0;
-  let camX = 0;
-  let camY = 0;
-  let rot = 0;
+  // Continuous global-time camera motion: zero snap/jump across beat boundaries
+  const seed = sh.seed || 0;
+  let zoom = 1.02 + Math.sin(t * 0.38 + seed * 0.1) * 0.025 + Math.min(0.035, t * 0.0009);
+  let camX = Math.sin(t * 0.42 + seed * 0.2) * 14 + Math.sin(t * 1.35) * 2.0;
+  let camY = Math.cos(t * 0.34 + seed * 0.15) * 8 + Math.cos(t * 1.1) * 1.5;
+  let rot = Math.sin(t * 0.28) * 0.004;
 
-  if (move === 'pull_out') {
-    zoom = lerp(1.12, 1.0, eo(p));
-    camX = lerp(sh.panX || 0, 0, eio(p));
-    camY = lerp(sh.panY || 0, 0, eio(p));
-  } else if (move === 'push_in') {
-    zoom = lerp(1.0, 1.11, eio(p));
-    camX = lerp(0, sh.panX || 0, eio(p));
-    camY = lerp(0, sh.panY || 0, eio(p));
-  } else if (move === 'shake') {
-    const decay = lt < 0.35 ? Math.exp(-lt * 8) : 0;
-    camX = Math.sin(lt * 72) * 11 * decay + (sh.panX || 0) * eio(p) * 0.5;
-    camY = Math.cos(lt * 58) * 7 * decay;
-    zoom = lerp(1.09, 1.02, eo(p));
-    rot = Math.sin(lt * 40) * 0.012 * decay;
-  } else if (move === 'hook') {
-    // Instant crisp Frame-0 settle with zero edge clipping
-    zoom = 1 + 0.04 * (1 - eo(clamp(lt / 0.25))) + 0.03 * eio(p);
-    camX = Math.sin(t * 1.4) * 2.5;
-    camY = Math.cos(t * 1.1) * 2.0;
-  } else {
-    // Ken Burns drift + subtle handheld micro-drift
-    zoom = 1 + (sh.zoom ?? 0.07) * eio(p);
-    camX = (sh.panX || 0) * eio(p) + Math.sin(t * 1.6) * 2.0;
-    camY = (sh.panY || 0) * eio(p) + Math.cos(t * 1.3) * 1.8;
-    rot = (sh.tilt || 0) * Math.sin(p * Math.PI) + Math.sin(t * 0.9) * 0.002;
+  // Impact emphasis ONLY on head-fake twist or stamp slam (decays smoothly back to continuous glide)
+  if ((sh.camMove || '') === 'shake' && lt < 0.40) {
+    const decay = Math.exp(-lt * 7.5);
+    camX += Math.sin(lt * 68) * 9 * decay;
+    camY += Math.cos(lt * 54) * 6 * decay;
+    zoom += 0.035 * decay;
+    rot += Math.sin(lt * 38) * 0.010 * decay;
   }
 
   // Clamp pan within 8-10% safe viewport margin at peak zoom
-  const maxPanX = 32;
-  const maxPanY = 20;
-  camX = clamp(camX, -maxPanX, maxPanX);
-  camY = clamp(camY, -maxPanY, maxPanY);
-  zoom = clamp(zoom, 0.96, 1.13);
+  camX = clamp(camX, -30, 30);
+  camY = clamp(camY, -18, 18);
+  zoom = clamp(zoom, 0.98, 1.11);
 
   return { camX, camY, zoom, rot };
 }
