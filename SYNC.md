@@ -1171,3 +1171,15 @@ CHECKPOINT REACHED: harvey-voice-props-v2. Waiting for Rosh.
   - `pipeline/analytics/tests/test_t13_report.py`: `ALL 10 T13 WEEKLY REPORT TESTS PASSED`
   - `pipeline/analytics/tests/test_weekly_loop.py`: `ALL UNIFIED YT+META WEEKLY LOOP TESTS PASSED`
   - `collect_meta.py --check`, `collect_meta.py --dry-run`, `collect_youtube.py --dry-run`, `run_weekly.ps1 --mock`: all exit `0`; inspected `data/mock/weekly_report.md` and `data/mock/verdicts/week01.md`.
+## CHANGE LOG: meta-setup-guide-and-verify 2026-11-29 13:22 IST
+- Goal: Make Meta (Instagram + Facebook) token onboarding and live verification clear and single-token simple.
+- Changes:
+  - `pipeline/analytics/META_SETUP.md`: step-by-step setup guide covering IG Professional -> FB Page link, 6 Graph API permissions (`instagram_basic`, `instagram_manage_insights`, `pages_show_list`, `pages_read_engagement`, `read_insights`, `business_management`), 60-day token extension, `--setup`, `--check --verify-live`, and attaching Reel URLs via `mark_published.py`.
+  - `pipeline/analytics/collect_meta.py`: added `_token_sanity_issues()` paste-error check in `--check`, `--setup` (`setup_and_verify_meta()` auto-discovering FB Page ID, never-expiring Page Access Token, and linked IG Business ID from `/me/accounts` + live read smoke tests), `--check --verify-live`, and automatic live/dry-run Facebook activation when `.secrets/meta_page_token.txt` + Page credentials exist (preserving `facebook.enabled=false` default for T11 mock test).
+  - `pipeline/analytics/tests/test_weekly_loop.py`: added Test `[4]` verifying malformed token detection, `--setup` discovery + `.secrets` writes (mocked Graph API), and live FB auto-enablement alongside Instagram.
+- Verification Results (all post-edit):
+  - `py_compile`: exit `0`
+  - `test_t11_all.py`: `ALL 17 T11 FIXTURE TESTS PASSED`
+  - `test_t13_report.py`: `ALL 10 T13 WEEKLY REPORT TESTS PASSED`
+  - `test_weekly_loop.py`: `ALL UNIFIED YT+META WEEKLY LOOP TESTS PASSED`
+  - `collect_meta.py --check` (`exit 0`) & `collect_meta.py --setup` without token (`exit 2`, clear missing message); `ctrl_bytes=[]`.

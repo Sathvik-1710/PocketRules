@@ -9,11 +9,14 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from unittest import mock
+
 ANALYTICS_DIR = Path(__file__).resolve().parent.parent
 ROOT = ANALYTICS_DIR.parent.parent
 sys.path.insert(0, str(ANALYTICS_DIR))
 
-from collect_meta import check_meta_connection  # noqa: E402
+import collect_meta as cm  # noqa: E402
+from collect_meta import check_meta_connection, setup_and_verify_meta  # noqa: E402
 from common import DEFAULT_PUBLISHED_PATH, save_jsonl_and_latest  # noqa: E402
 from merge import import_studio_shorts_csv, merge_latest  # noqa: E402
 from weekly_report import DEFAULT_EXPERIMENTS, evaluate_experiment, generate_weekly_report  # noqa: E402
@@ -176,6 +179,55 @@ def run_all() -> None:
         assert res_bad_ig["verdict"] == "REVERT"
         assert "IG shares/view dropped" in res_bad_ig["verdict_reason"]
         print("PASS [3]: Verify 2 KEEP + Meta guardrail REVERT + verdicts/week02.md + YPP table verified")
+
+        # 5. Meta token sanity, --setup auto-discovery (IG+FB), and live FB auto-enablement
+        sec_dir = tmp / "secrets"
+        sec_dir.mkdir()
+        (sec_dir / "meta_token.txt").write_text('"short"', encoding="utf-8")
+        bad_chk = check_meta_connection(published_path=pub_p, secrets_dir=sec_dir)
+        assert not bad_chk["meta_token_format_ok"] and bad_chk["meta_token_issues"]
+
+        fake_tok = "EAA" + ("x" * 80)
+        (sec_dir / "meta_token.txt").write_text(fake_tok, encoding="utf-8")
+
+        def fake_graph(url: str, platform: str = "meta", **_kw):
+            if "/me/permissions" in url:
+                return {"data": [{"permission": p, "status": "granted"} for p in (
+                    "instagram_basic", "instagram_manage_insights", "pages_show_list", "pages_read_engagement", "read_insights"
+                )]}, None
+            if "/me/accounts" in url:
+                return {"data": [{
+                    "id": "99887766", "name": "Pocket Rules Page", "access_token": "EAAPAGE" + ("y" * 80),
+                    "instagram_business_account": {"id": "178414000011", "username": "pocketrules"},
+                }]}, None
+            if "/me?" in url:
+                return {"id": "123", "name": "Roshan"}, None
+            if "/media?" in url or "/videos?" in url:
+                return {"data": [{"id": "1"}]}, None
+            if "/insights?" in url:
+                return {"data": [{"name": "views", "values": [{"value": 1200}]}]}, None
+            if "/video_insights?" in url:
+                return {"data": [{"name": "blue_reels_play_count", "values": [{"value": 900}]}]}, None
+            return None, "unexpected"
+
+        with mock.patch.object(cm, "http_get_json", side_effect=fake_graph):
+            setup_res = setup_and_verify_meta(save=True, secrets_dir=sec_dir, log_dir=tmp / "logs")
+            assert setup_res["ok"] and setup_res["ig_live_read_ok"] and setup_res["fb_live_read_ok"]
+            assert (sec_dir / "ig_user_id.txt").read_text(encoding="utf-8").strip() == "178414000011"
+            assert (sec_dir / "fb_page_id.txt").read_text(encoding="utf-8").strip() == "99887766"
+            ready_chk = check_meta_connection(published_path=pub_p, secrets_dir=sec_dir)
+            assert ready_chk["facebook_live_ready"] is True and ready_chk["facebook_enabled_default"] is False
+
+            # Live collect_meta now collects BOTH Instagram AND auto-enabled Facebook into the same JSONL
+            pub_meta = json.loads(pub_p.read_text(encoding="utf-8"))
+            pub_meta["a_0"]["facebook_video_id"] = "555666777"
+            pub_p.write_text(json.dumps(pub_meta), encoding="utf-8")
+            ig_live, fb_live = cm.collect_meta(
+                mode="live", published_path=pub_p, jsonl_path=tmp / "m_live.jsonl",
+                latest_path=tmp / "m_latest.json", log_dir=tmp / "logs", secrets_dir=sec_dir,
+            )
+            assert len(ig_live) >= 1 and len(fb_live) == 1 and fb_live[0]["metrics"]["blue_reels_play_count"] == 900
+        print("PASS [4]: Meta token check, --setup IG+FB discovery, and auto-enabled live FB verified")
 
     print("\nALL UNIFIED YT+META WEEKLY LOOP TESTS PASSED.")
 

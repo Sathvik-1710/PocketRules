@@ -46,13 +46,15 @@ from common import (
 )
 
 SECRETS_DIR = ROOT / ".secrets"
+REQUIRED_IG_PERMS = ("instagram_basic", "instagram_manage_insights")
+REQUIRED_FB_PERMS = ("pages_show_list", "pages_read_engagement", "read_insights")
 
 
-def _load_secret(env_var: str, filename: str) -> str | None:
+def _load_secret(env_var: str, filename: str, secrets_dir: Path = SECRETS_DIR) -> str | None:
     val = os.environ.get(env_var, "").strip()
     if val:
         return val
-    p = SECRETS_DIR / filename
+    p = secrets_dir / filename
     if p.exists():
         txt = p.read_text(encoding="utf-8").strip()
         if txt:
@@ -60,27 +62,152 @@ def _load_secret(env_var: str, filename: str) -> str | None:
     return None
 
 
-def check_meta_connection(config_path: Path = DEFAULT_CONFIG_PATH, published_path: Path = DEFAULT_PUBLISHED_PATH) -> dict[str, Any]:
+def _token_sanity_issues(tok: str | None) -> list[str]:
+    """Catch common paste mistakes (quotes, spaces, placeholder text, too-short string)."""
+    if not tok:
+        return ["missing"]
+    issues: list[str] = []
+    if any(ch in tok for ch in ('"', "'", "<", ">", " ", "\n", "\r")):
+        issues.append("contains quotes, spaces, brackets, or line breaks")
+    if tok.lower().startswith(("your_", "paste_", "eaf...")):
+        issues.append("looks like placeholder text")
+    if len(tok) < 40:
+        issues.append(f"too short ({len(tok)} chars; Meta Graph tokens are normally 100+ chars)")
+    return issues
+
+
+def check_meta_connection(
+    config_path: Path = DEFAULT_CONFIG_PATH,
+    published_path: Path = DEFAULT_PUBLISHED_PATH,
+    secrets_dir: Path = SECRETS_DIR,
+) -> dict[str, Any]:
     """Check Meta (Instagram + Facebook) analytics readiness without exposing secrets."""
     cfg = load_config(config_path)
     pub = load_published(published_path)
-    ig_tok = bool(_load_secret("META_ACCESS_TOKEN", "meta_token.txt"))
-    ig_uid = bool(_load_secret("IG_USER_ID", "ig_user_id.txt"))
-    fb_tok = bool(_load_secret("META_PAGE_ACCESS_TOKEN", "meta_page_token.txt") or ig_tok)
+    raw_tok = _load_secret("META_ACCESS_TOKEN", "meta_token.txt", secrets_dir=secrets_dir)
+    ig_tok = bool(raw_tok)
+    tok_issues = _token_sanity_issues(raw_tok) if raw_tok else ["missing"]
+    ig_uid = bool(_load_secret("IG_USER_ID", "ig_user_id.txt", secrets_dir=secrets_dir))
+    fb_uid = bool(_load_secret("FB_PAGE_ID", "fb_page_id.txt", secrets_dir=secrets_dir))
+    fb_page_tok = bool(_load_secret("META_PAGE_ACCESS_TOKEN", "meta_page_token.txt", secrets_dir=secrets_dir))
+    fb_cfg_enabled = bool((cfg.get("facebook") or {}).get("enabled", False))
+    fb_effective_live = fb_cfg_enabled or (fb_page_tok and (fb_uid or any((ep.get("facebook_video_id") or "").strip() for ep in pub.values())))
     ig_ids = sum(1 for ep in pub.values() if str(ep.get("instagram_media_id") or "").isdigit())
     ig_shortcodes = sum(1 for ep in pub.values() if ep.get("instagram_shortcode") and not str(ep.get("instagram_media_id") or "").isdigit())
     fb_ids = sum(1 for ep in pub.values() if (ep.get("facebook_video_id") or "").strip())
     return {
         "graph_api_version": (cfg.get("meta") or {}).get("graph_api_version"),
         "instagram_enabled": bool((cfg.get("instagram") or {}).get("enabled", True)),
-        "facebook_enabled": bool((cfg.get("facebook") or {}).get("enabled", False)),
+        "facebook_enabled_default": fb_cfg_enabled,
+        "facebook_live_ready": fb_effective_live,
         "meta_token_present": ig_tok,
+        "meta_token_format_ok": (ig_tok and not tok_issues),
+        "meta_token_issues": tok_issues if (not ig_tok or tok_issues) else [],
         "ig_user_id_present": ig_uid,
-        "fb_token_present": fb_tok,
+        "fb_page_id_present": fb_uid,
+        "fb_page_token_present": fb_page_tok,
         "episodes_with_ig_id": ig_ids,
         "episodes_pending_shortcode_resolve": ig_shortcodes,
         "episodes_with_fb_id": fb_ids,
     }
+
+
+def setup_and_verify_meta(
+    save: bool = True,
+    config_path: Path = DEFAULT_CONFIG_PATH,
+    secrets_dir: Path = SECRETS_DIR,
+    log_dir: Path = DEFAULT_LOG_DIR,
+) -> dict[str, Any]:
+    """
+    Validate META_ACCESS_TOKEN live against Graph API, inspect granted IG + FB scopes,
+    discover linked FB Page ID + never-expiring Page token + linked IG Business Account ID,
+    optionally save them to .secrets/, and run read-only test reads (zero secrets printed).
+    """
+    cfg = load_config(config_path)
+    ver = _get_graph_api_version(cfg, log_dir=log_dir)
+    token = _load_secret("META_ACCESS_TOKEN", "meta_token.txt", secrets_dir=secrets_dir)
+    issues = _token_sanity_issues(token)
+    if not token or issues:
+        return {"ok": False, "error": f"meta_token invalid/missing: {issues}"}
+
+    result: dict[str, Any] = {
+        "ok": False,
+        "graph_api_version": ver,
+        "granted_permissions": [],
+        "missing_ig_permissions": list(REQUIRED_IG_PERMS),
+        "missing_fb_permissions": list(REQUIRED_FB_PERMS),
+        "ig_account_found": False,
+        "fb_page_found": False,
+        "ig_live_read_ok": False,
+        "fb_live_read_ok": False,
+        "saved_files": [],
+    }
+
+    me_data, me_err = http_get_json(f"https://graph.facebook.com/{ver}/me?fields=id,name&access_token={token}", platform="meta_setup")
+    if not me_data or "error" in me_data:
+        result["error"] = f"/me lookup failed: {me_err or (me_data or {}).get('error', {}).get('message', 'unknown')}"
+        return result
+    result["meta_user_name"] = me_data.get("name") or "ok"
+
+    perm_data, _ = http_get_json(f"https://graph.facebook.com/{ver}/me/permissions?access_token={token}", platform="meta_setup")
+    granted = {p["permission"] for p in (perm_data or {}).get("data", []) if p.get("status") == "granted" and p.get("permission")}
+    result["granted_permissions"] = sorted(granted)
+    result["missing_ig_permissions"] = [p for p in REQUIRED_IG_PERMS if p not in granted]
+    result["missing_fb_permissions"] = [p for p in REQUIRED_FB_PERMS if p not in granted]
+
+    acct_data, acct_err = http_get_json(
+        f"https://graph.facebook.com/{ver}/me/accounts?fields=id,name,access_token,instagram_business_account{{id,username}}&limit=25&access_token={token}",
+        platform="meta_setup",
+    )
+    pages = (acct_data or {}).get("data") or []
+    if not pages:
+        result["warning"] = (
+            "GET /me/accounts returned [] (no Facebook Pages visible). Check `pages_show_list` + `business_management` "
+            "permissions and confirm you hold Page Admin/Full Control on the linked Page."
+        ) if not acct_err else f"/me/accounts failed: {acct_err}"
+    else:
+        chosen = next((p for p in pages if p.get("instagram_business_account")), pages[0])
+        fb_id = str(chosen.get("id") or "").strip()
+        fb_tok = str(chosen.get("access_token") or "").strip()
+        ig_biz = chosen.get("instagram_business_account") or {}
+        ig_id = str(ig_biz.get("id") or "").strip()
+        result["fb_page_name"] = chosen.get("name") or ""
+        result["fb_page_found"] = bool(fb_id and fb_tok)
+        result["ig_account_found"] = bool(ig_id)
+        if ig_biz.get("username"):
+            result["ig_username"] = ig_biz["username"]
+
+        if save:
+            secrets_dir.mkdir(parents=True, exist_ok=True)
+            if fb_id:
+                (secrets_dir / "fb_page_id.txt").write_text(fb_id + "\n", encoding="utf-8")
+                result["saved_files"].append("fb_page_id.txt")
+            if fb_tok:
+                (secrets_dir / "meta_page_token.txt").write_text(fb_tok + "\n", encoding="utf-8")
+                result["saved_files"].append("meta_page_token.txt")
+            if ig_id:
+                (secrets_dir / "ig_user_id.txt").write_text(ig_id + "\n", encoding="utf-8")
+                result["saved_files"].append("ig_user_id.txt")
+
+        # Live read-only smoke test on IG & FB media endpoints
+        ig_check_id = ig_id or _load_secret("IG_USER_ID", "ig_user_id.txt", secrets_dir=secrets_dir)
+        if ig_check_id:
+            ig_res, _ = http_get_json(f"https://graph.facebook.com/{ver}/{ig_check_id}/media?fields=id,shortcode&limit=1&access_token={token}", platform="instagram")
+            result["ig_live_read_ok"] = bool(ig_res and "data" in ig_res and "error" not in ig_res)
+
+        fb_check_id = fb_id or _load_secret("FB_PAGE_ID", "fb_page_id.txt", secrets_dir=secrets_dir)
+        fb_check_tok = fb_tok or _load_secret("META_PAGE_ACCESS_TOKEN", "meta_page_token.txt", secrets_dir=secrets_dir)
+        if fb_check_id and fb_check_tok:
+            fb_res, _ = http_get_json(f"https://graph.facebook.com/{ver}/{fb_check_id}/videos?fields=id&limit=1&access_token={fb_check_tok}", platform="facebook")
+            result["fb_live_read_ok"] = bool(fb_res and "data" in fb_res and "error" not in fb_res)
+
+    result["ok"] = bool(
+        not result["missing_ig_permissions"]
+        and not result["missing_fb_permissions"]
+        and result["ig_live_read_ok"]
+        and result["fb_live_read_ok"]
+    )
+    return result
 
 
 def _resolve_ig_shortcodes(
@@ -89,9 +216,10 @@ def _resolve_ig_shortcodes(
     graph_version: str,
     token: str,
     log_dir: Path,
+    secrets_dir: Path = SECRETS_DIR,
 ) -> dict[str, dict[str, Any]]:
     """Auto-resolve Instagram Reel shortcodes in published.json to numeric IG Media IDs when IG_USER_ID exists."""
-    ig_uid = _load_secret("IG_USER_ID", "ig_user_id.txt")
+    ig_uid = _load_secret("IG_USER_ID", "ig_user_id.txt", secrets_dir=secrets_dir)
     pending = [
         (ep_id, ep.get("instagram_shortcode"))
         for ep_id, ep in published.items()
@@ -162,6 +290,7 @@ def _collect_meta_platform(
     log_dir: Path,
     fixture_override: str | None = None,
     pull_date: str | None = None,
+    secrets_dir: Path = SECRETS_DIR,
 ) -> list[dict[str, Any]]:
     """Shared Meta platform collection loop (Instagram or Facebook)."""
     if not plat_cfg.get("enabled", True):
@@ -172,9 +301,9 @@ def _collect_meta_platform(
     is_mock = (mode == "mock")
     token: str | None = None
     if mode == "live":
-        token = _load_secret(token_env, token_file)
+        token = _load_secret(token_env, token_file, secrets_dir=secrets_dir)
         if not token and platform == "facebook":
-            token = _load_secret("META_ACCESS_TOKEN", "meta_token.txt")
+            token = _load_secret("META_ACCESS_TOKEN", "meta_token.txt", secrets_dir=secrets_dir)
         if not token:
             log_msg(f"[{platform}] {token_env} not set and .secrets/{token_file} missing; skipping {platform}.", level="WARN", log_dir=log_dir)
             return [
@@ -234,6 +363,7 @@ def collect_meta(
     ig_fixture_override: str | None = None,
     fb_fixture_override: str | None = None,
     pull_date: str | None = None,
+    secrets_dir: Path = SECRETS_DIR,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Collect Instagram and Facebook metrics independently; one failing never blocks the other."""
     cfg = load_config(config_path)
@@ -255,9 +385,9 @@ def collect_meta(
         return [], []
 
     if mode == "live":
-        live_tok = _load_secret("META_ACCESS_TOKEN", "meta_token.txt")
+        live_tok = _load_secret("META_ACCESS_TOKEN", "meta_token.txt", secrets_dir=secrets_dir)
         if live_tok:
-            published = _resolve_ig_shortcodes(published_path, published, graph_version, live_tok, log_dir=log_dir)
+            published = _resolve_ig_shortcodes(published_path, published, graph_version, live_tok, log_dir=log_dir, secrets_dir=secrets_dir)
         else:
             log_msg(
                 "[meta] Meta live token not connected yet. Add META_ACCESS_TOKEN or .secrets/meta_token.txt "
@@ -286,14 +416,23 @@ def collect_meta(
             log_dir=log_dir,
             fixture_override=ig_fixture_override,
             pull_date=pull_date,
+            secrets_dir=secrets_dir,
         )
     except Exception as exc:
         log_msg(f"[instagram] unexpected error (continuing to facebook): {exc}", level="WARN", log_dir=log_dir)
 
     try:
+        fb_cfg = dict(cfg["facebook"])
+        # Keep config/metrics.json facebook.enabled=false for T11 mock tests, while auto-enabling live/dry-run FB when Page credentials exist
+        if mode != "mock" and not fb_cfg.get("enabled", False):
+            has_fb_tok = bool(_load_secret("META_PAGE_ACCESS_TOKEN", "meta_page_token.txt", secrets_dir=secrets_dir))
+            has_fb_target = bool(_load_secret("FB_PAGE_ID", "fb_page_id.txt", secrets_dir=secrets_dir) or any((ep.get("facebook_video_id") or "").strip() for ep in published.values()))
+            if has_fb_tok and has_fb_target:
+                fb_cfg["enabled"] = True
+                log_msg("[facebook] Page credentials present -> enabling Facebook collection alongside Instagram.", log_dir=log_dir)
         fb_rows = _collect_meta_platform(
             platform="facebook",
-            plat_cfg=cfg["facebook"],
+            plat_cfg=fb_cfg,
             graph_version=graph_version,
             id_field="facebook_video_id",
             metric_key="reel_metrics",
@@ -307,6 +446,7 @@ def collect_meta(
             log_dir=log_dir,
             fixture_override=fb_fixture_override,
             pull_date=pull_date,
+            secrets_dir=secrets_dir,
         )
     except Exception as exc:
         log_msg(f"[facebook] unexpected error: {exc}", level="WARN", log_dir=log_dir)
@@ -324,12 +464,23 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="Print planned requests, send nothing")
     ap.add_argument("--live", action="store_true", help="Call live Meta Graph API")
     ap.add_argument("--check", action="store_true", help="Check Meta credentials and ID readiness without network calls")
+    ap.add_argument("--verify-live", action="store_true", help="With --check: test live Graph API permissions & IG/FB reads (no writes)")
+    ap.add_argument("--setup", action="store_true", help="Discover and save IG User ID + FB Page ID + Page token from meta_token.txt")
     ap.add_argument("--published", type=Path, default=None)
     args = ap.parse_args()
 
+    if args.setup:
+        res = setup_and_verify_meta(save=True)
+        print(json.dumps(res, indent=2))
+        return 0 if res.get("ok") else 2
+
     if args.check:
         status = check_meta_connection(published_path=args.published or DEFAULT_PUBLISHED_PATH)
+        if args.verify_live:
+            status["live_verify"] = setup_and_verify_meta(save=False)
         print(json.dumps(status, indent=2))
+        if args.verify_live and not (status["live_verify"] or {}).get("ok"):
+            return 2
         return 0
 
     mode = "live" if args.live else ("dry-run" if args.dry_run else "mock")
