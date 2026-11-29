@@ -1202,3 +1202,16 @@ CHECKPOINT REACHED: harvey-voice-props-v2. Waiting for Rosh.
   - `test_t11_all.py` (`17/17`), `test_t13_report.py` (`10/10`), `test_weekly_loop.py` (`4/4`), `test_meta_youtube_upload.py` (`4/4`): all PASS
   - `youtube_upload.py --episode q09_free-shipping --force --tier1 --dry-run`: `Schedule: Tier-1 US/AU prime slot (22:00 UTC / 03:30 IST)`, `defaultAudioLanguage: "en-US"`, `Step1Gate: PASS`
   - `meta_upload.py --episode q09_free-shipping --dry-run` (`Step1Gate: PASS`) & unverified live block (`exit 2`, `2-STEP GATE BLOCKED (Step 2 required)`).
+## CHANGE LOG: week1-meta-synced-fb-scheduled-ig-queued 2026-11-29 15:18 IST
+- Verified Week 1 (`q09`–`q15`, `2026-11-30`..`2026-12-06` `19:30 IST`) synced across YouTube, Facebook Page Reels (`video_reels` `SCHEDULED`), and Instagram Reels (`data/meta_schedule.json` queued for `--run-due`):
+  - `q09_free-shipping`: YT `PAFiUgtGl_w`, FB `2581978608965070`, IG queued `2026-11-30T19:30:00+05:30`
+  - `q10_decoy-pricing`: YT `LHNpV1v_ZK4`, FB `1676809510753559`, IG queued `2026-12-01T19:30:00+05:30`
+  - `q11_free-trial-trap`: YT `Fmm2vL7__qE`, FB `1144728401260837`, IG queued `2026-12-02T19:30:00+05:30`
+  - `q12_left-digit-bias`: YT `ssoUsOwbDPs`, FB `1977436339899195`, IG queued `2026-12-03T19:30:00+05:30`
+  - `q13_pain-of-paying`: YT `ogeZPd0ODDY`, FB `1668197371699414`, IG queued `2026-12-04T19:30:00+05:30`
+  - `q14_default-tip-screen`: YT `XWyCty2jbII`, FB `2523968371700933`, IG queued `2026-12-05T19:30:00+05:30`
+  - `q15_anchoring-sale`: YT `wOA3OCuFYEk`, FB `29201485676179421`, IG queued `2026-12-06T19:30:00+05:30`
+- Post-Sync Checks:
+  - `collect_meta.py --setup`: all 9 scopes (`ig_publish_ready=True`, `fb_publish_ready=True`, `episodes_with_fb_id=11`).
+  - `meta_upload.py --run-due --dry-run`: `processed=0` (safely waits until `2026-11-30 19:30 IST`).
+  - `test_t11_all.py` (`17/17`), `test_t13_report.py` (`10/10`), `test_weekly_loop.py` (`4/4`), `test_meta_youtube_upload.py` (`4/4`): all PASS.
