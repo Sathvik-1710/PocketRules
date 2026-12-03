@@ -23,3 +23,10 @@ __pycache__/
 *.bak3
 state_backup/
 queue.lock
+
+# v6_studio engine lock
+v6_studio/code/node_modules/
+v6_studio/code/out/
+.remotion/
+style3d/
+tall_tale_episodes/
