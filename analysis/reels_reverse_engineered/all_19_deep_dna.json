@@ -1,0 +1,2244 @@
+[
+  {
+    "reel_title": "The Deadliest Samurai Who Can't Lift A Sword",
+    "archetype": "paradox_perspective_flip",
+    "world_building_and_props": {
+      "locations": [
+        "wooden bridge over water with Japanese town and pagoda background",
+        "traditional tatami room with shoji screens and iron tea kettle",
+        "red-orange sunset sky over mountain and feudal village"
+      ],
+      "depth_layers": "foreground railing and foreground character cutouts, midground wooden street/bridge walkways and buildings, background mountain silhouettes, pagodas, and sky boxes",
+      "props_and_interactions": [
+        "blue ceramic tea bowl and wooden tea whisk used for whisking tea",
+        "katana swords in scabbards worn at the waist",
+        "iron tea kettle on portable burner"
+      ],
+      "diegetic_signs_and_boards": [
+        "none"
+      ],
+      "in_world_diagrams_or_overlays": "none"
+    },
+    "lighting_and_feel": {
+      "lighting_style": "clean 2D/3D cel-shaded lighting with soft ambient occlusion shadows and bright daylight or warm sunset highlights",
+      "color_palette": "vibrant green, dark black, crisp white, warm wood tones, and soft blue water",
+      "color_temp_and_lighting_shifts": "bright daylight during comedic bridge setups, cool blue night for the rain duel scene, and blazing warm orange/red gradient at sunrise",
+      "overall_feel_and_atmosphere": "comedic, lighthearted feudal action-parody with high narrative tension and slapstick charm"
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Clumsy Green Tea Master: bald, curly white side hair, green robe, white gloves, perpetually nervous",
+        "Deadliest Samurai: bald head topknot, stern expression, black samurai robes, dual katana swords",
+        "Old Sword Master: white beard, blue robe, calm and wise tea master"
+      ],
+      "costume_changes": "consistent character outfits throughout",
+      "body_poses_and_staging": [
+        "kneeling on tatami mat while whisking tea",
+        "shivering and sweating on wooden bridge",
+        "holding samurai sword completely motionless during sunrise duel"
+      ],
+      "facial_expressions": [
+        "wide shock eyes with squiggly mouth",
+        "smug half-lidded samurai scowl",
+        "pale shocked expression"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "Visual of hot tea splashing onto the deadliest samurai in Japan while he holds a sword never lifted in his life",
+      "rehook_and_midpoint_turns": "0:21 when our guy begs an old master for a lesson, and 0:43 when the sunrise duel reveals the blade doesn't even tremble",
+      "perspective_flip_or_reveal": "0:53 reveal that the whisper was 'you can't win, so when he cuts you, cut him back', turning hand-shaking fear into unstoppable lethal reflex",
+      "why_viewer_relates_and_cares": "Taps into the universal fear of imposter syndrome and awkward social blunders turning into unexpected superpowers",
+      "pov_style": "3rd-person fable/historian narration addressing the viewer directly with 'this man' and 'our guy'",
+      "seamless_loop_mechanic": "The video ends as our guy's hands start shaking again holding tea on the bridge, perfectly feeding back into the opening frame's tea spill hook"
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Engaging, slightly comedic story-time narrator with crisp pacing and dramatic punchline drops",
+      "pacing_rhythm": "Fast snappy setup, deliberate slowing down during the tense whisper and sword reveal beats",
+      "strategic_pauses": "Strategic pauses placed right before key punchline words like 'tea' and 'pale' to maximize comedic tension",
+      "vo_to_visual_sync": "Words like 'spilled', 'shaking', 'whispers', and 'draws' sync on-the-frame with character visual actions"
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold sans-serif font, lowercase style, clean black stroke, white fill with strategic yellow highlight on key action words",
+      "placement_and_chunking": "Centered lower-third placement around 70% vertical screen position, showing 1-3 words at a time with instant pop-in",
+      "cut_boundary_sync": "Captions switch precisely on word boundaries, perfectly synchronized with shot changes",
+      "extra_on_screen_displays": "None"
+    },
+    "camera_direction": {
+      "dominant_style": "Rhythmic cutting alternating between wide establishing master shots and tight expressive character close-ups",
+      "shot_sequence_grammar": "Wide shot of bridge -> Medium shot of characters -> Extreme close-up of tea bowl -> Close-up of samurai eyes",
+      "special_camera_moves": [
+        "rapid whip pans",
+        "smooth zoom-ins on nervous faces",
+        "quick push-ins on swords"
+      ],
+      "viewer_comfort_notes": "Clean framing and centered character placement keep the viewer's eye anchored effortlessly across cuts"
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Traditional Japanese-inspired comedic pizzicato strings and comedic percussion building into cinematic heroic tension",
+      "music_mix_and_ducking": "BGM ducks cleanly under voiceover and drops out entirely on comedic punchline beats",
+      "sfx_palette_and_triggers": [
+        "water splash SFX on tea spill",
+        "sword draw metallic ring",
+        "whisk rattling in bowl",
+        "wind blowing through leaf cut"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use a physical handicap (hand shaking) as the central visual gag that later reveals an overpowered hidden combat mechanic",
+      "Keep caption text chunked to 1-3 lowercase words with instant word-level pops for high mobile retention",
+      "Design a seamless cyclical narrative structure where the ending action directly sets up the opening frame hook"
+    ],
+    "slug": "he_spilled_tea_on_japan_s_deadliest_samurai",
+    "file": "He Spilled Tea on Japan's Deadliest Samurai.mp4",
+    "measured": {
+      "duration": 72.42,
+      "word_count": 246,
+      "wpm": 203.8,
+      "active_wpm": 225.3,
+      "avg_words_per_sentence": 22.4,
+      "pauses_gt_250ms": 11,
+      "you_count": 4,
+      "third_person_count": 22,
+      "cuts_020": 42,
+      "cuts_per_min": 34.8,
+      "avg_shot_sec_est": 1.68,
+      "lufs": -14.1,
+      "lra": 1.9,
+      "silence_pct": 2.1,
+      "audio_spikes_per_min": 0.0,
+      "hook_0_to_4s_words": "This man just spilled his hot tea on the deadliest samurai in Japan and he has never",
+      "close_last_5s_words": "and our guy is so relieved his hands start shaking again and for the second time"
+    }
+  },
+  {
+    "reel_title": "He Walked 1,600 Miles for a Haircut",
+    "archetype": "historical_clever_hack",
+    "world_building_and_props": {
+      "locations": [
+        "Persian palace throne room",
+        "Desert road with mountain gates and watchtowers",
+        "Checkpoint stations with guards and tables",
+        "Governor's hall"
+      ],
+      "depth_layers": "Foreground characters, midground tables/guards/gates, and background columns, mountains, and skies to create multi-plane separation",
+      "props_and_interactions": [
+        "tattoo stylus carving letters into servant's head",
+        "ruler measuring hair growth",
+        "bag lugged across desert",
+        "bread torn in half",
+        "razor shaving stubble"
+      ],
+      "diegetic_signs_and_boards": [
+        "WEEK 3, WEEK 5, WEEK 7 counters at top left",
+        "DAY 3, DAY 30, DAY 60, DAY 93 day counters",
+        "1,600 MILES, 111 STATIONS, 90 DAYS map overlay"
+      ],
+      "in_world_diagrams_or_overlays": "Animated red travel paths on parchment maps connecting home to the king's distant capital across mountains and water"
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Bright, even cel-shaded lighting with clean directional shadows and warm ambient palace tones",
+      "color_palette": "Warm golds, purples, reds, and sandy earth tones contrasted against crisp white character bases and bold blue water",
+      "color_temp_and_lighting_shifts": "Shifts from warm regal palace lighting to sun-bleached desert daylight and tense evening interiors",
+      "overall_feel_and_atmosphere": "Comedic historical fable with dry deadpan wit and high-stakes tension"
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "The King: bearded ruler in purple and white robes with gold belt and crown",
+        "The Servant: round-headed bald servant in a brown tunic with a patch",
+        "Guards: various bearded sentries in red, green, and blue uniforms with spears and axes"
+      ],
+      "costume_changes": "Servant wears the same brown patched tunic throughout his 1,600-mile journey; guards wear color-coded station uniforms",
+      "body_poses_and_staging": [
+        "kneeling before the king during tattooing",
+        "walking cycle with heavy bag across desert",
+        "upside-down shaking at river gate",
+        "kneeling in governor's hall to say the punchline"
+      ],
+      "facial_expressions": [
+        "smug calculating king",
+        "wide shock eyes on servant",
+        "red angry head stamps",
+        "squinting suspicion on guards"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "He tattoos a secret on his servant's head, then waits for the hair to grow back—hooking the viewer immediately with a bizarre paradox",
+      "rehook_and_midpoint_turns": "Timestamp 0:21 with 1,600 miles of guarded checkpoints; midpoint turn at 0:30 where bread is torn and sandals are slit with nothing found",
+      "perspective_flip_or_reveal": "At 0:50, servant reaches destination and says 'Shave me', revealing the hidden tattoo spelling REVOLT",
+      "why_viewer_relates_and_cares": "Explores the universal tension of covert rebellion, bureaucratic paranoia, and an absurdly long journey for a simple haircut",
+      "pov_style": "3rd-person historical fable narrator guiding the viewer through an unbelievable historical anecdote",
+      "seamless_loop_mechanic": "Hard cut between the final burning capital and the opening tattoo scene of the servant's head"
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Dry, deadpan historical storyteller voice with crisp articulation and deadpan comedic timing",
+      "pacing_rhythm": "Brisk narrative pacing that slows down dramatically for comedic pauses before punchlines",
+      "strategic_pauses": "Strategic micro-pauses before reveals like 'haircut' and 'Nothing' to amplify comedic effect",
+      "vo_to_visual_sync": "Words like 'razor', 'shave', and 'revolt' sync precisely with visual cuts and prop animations"
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold sans-serif font with black outline/shadow, lowercase white text with yellow highlight on key action words",
+      "placement_and_chunking": "Centered lower-middle screen position, chunked into 1 to 3 words per flash",
+      "cut_boundary_sync": "Captions cut cleanly with audio phrasing and scene transitions",
+      "extra_on_screen_displays": "Week/day counters, distance/station metric banners, and map overlays"
+    },
+    "camera_direction": {
+      "dominant_style": "Rhythmic cutting between medium character shots, overhead map zooms, and tight close-ups on props",
+      "shot_sequence_grammar": "Alternates smoothly from wide establishing shots of desert roads to tight close-ups of heads, razors, and maps",
+      "special_camera_moves": [
+        "rapid whip pans and zooms on checkpoints",
+        "upside-down camera shake at river gate",
+        "fast push-in on governor's hall"
+      ],
+      "viewer_comfort_notes": "Clean framing and predictable visual focal points prevent any disorientation during fast cuts"
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Pizzicato string-driven historical mystery track with playful, suspenseful tempo shifts",
+      "music_mix_and_ducking": "BGM ducks cleanly under narration and spikes during comedic punchlines and dramatic reveals",
+      "sfx_palette_and_triggers": [
+        "pen scratching on skin",
+        "bell dings on week counters",
+        "whoosh and punch SFX on checkpoint checks",
+        "fire crackling during capital burning"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use progressive time counters (WEEK 3, DAY 30) anchored to the top corner to make long journeys feel fast and digestible",
+      "Incorporate literal text overlays directly on character body parts (tattooed head letters) to visualize abstract plot points",
+      "Utilize sudden tight close-ups and dramatic audio drops on single-word punchlines ('Shave me.') for maximum comedic impact"
+    ],
+    "slug": "wobble_works_haircut",
+    "file": "He Walked 1,600 Miles for a Haircut 😮💇 #animation #history.mp4",
+    "measured": {
+      "duration": 59.95,
+      "word_count": 227,
+      "wpm": 227.2,
+      "active_wpm": 300.0,
+      "avg_words_per_sentence": 14.2,
+      "pauses_gt_250ms": 36,
+      "you_count": 1,
+      "third_person_count": 22,
+      "cuts_020": 13,
+      "cuts_per_min": 13.0,
+      "avg_shot_sec_est": 4.28,
+      "lufs": -14.1,
+      "lra": 2.3,
+      "silence_pct": 0.5,
+      "audio_spikes_per_min": 19.0,
+      "hook_0_to_4s_words": "He tattoos a secret on his servant's head, then waits for the hair to grow back. You see, he's",
+      "close_last_5s_words": "Within a year, the king's western capital is burning. One haircut, 50 years of war."
+    }
+  },
+  {
+    "reel_title": "How Do Buffets Work?",
+    "archetype": "escalation_experiment",
+    "world_building_and_props": {
+      "locations": [
+        "Exterior brick storefront of a buffet restaurant with red awning and 'OPEN' sign",
+        "Interior buffet line with red counter, red-and-white checkered floor, and warm pink walls",
+        "Dining area with small round tables, chairs, and checkerboard floor",
+        "Checkout counter with green cash register and sign"
+      ],
+      "depth_layers": "Rich 3D environments staged with foreground counter edges, midground character interactions, and background walls decorated with neon signs, clocks, and posters.",
+      "props_and_interactions": [
+        "Plates held by stick-figure customers piling up shrimp",
+        "Food trays along the buffet counter holding shrimp, bread, rice, fries",
+        "Green cash register at the checkout desk",
+        "Soda fountain machine with cups and lids",
+        "Chocolate fountain and sneeze guard shields"
+      ],
+      "diegetic_signs_and_boards": [
+        "BUFFET sign in yellow marquee letters over the restaurant entrance (top eye-level)",
+        "TRY OUR WINGS! and CRAB LEGS FRIDAY! posters on pink walls (mid-level)",
+        "ALL YOU CAN EAT $15 DRINKS NOT INCLUDED sign (eye-level behind checkout)",
+        "PLEASE TAKE A CLEAN PLATE blue sign (top eye-level)",
+        "NO TAKE-OUT! ALL FOOD STAYS HERE sign (eye-level)"
+      ],
+      "in_world_diagrams_or_overlays": "Thought bubbles over characters' heads showing miniature food icons (shrimp, eggs, soda cups) and floating price tags ($40, $15, 10¢, $3) popping up to quantify financial metrics."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Bright, even studio lighting with soft diffused shadows and subtle rim highlights on 3D toon-shaded characters, creating clean separation from the pink and white environment.",
+      "color_palette": "Saturated pastel pink walls, vibrant red countertops, red-and-white checkered floors, contrasted by character outfits in primary reds, blues, and greens.",
+      "color_temp_and_lighting_shifts": "Consistently warm, inviting daytime interior lighting that maintains a cheerful, game-like simulation atmosphere.",
+      "overall_feel_and_atmosphere": "Upbeat, humorous, economic strategy simulation vibe combining cozy cartoon aesthetics with ruthless business mechanics."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Restaurant Owner (Green jacket, bun hair, neutral-to-stern expression)",
+        "Big Eater Customer (Round red shirt, mustache, chef hat/employee tag, insatiable appetite)",
+        "Kid / Child Customer (Striped hat, blue shirt)",
+        "Granny Customer (Purple top, glasses, small eater)"
+      ],
+      "costume_changes": "Characters maintain consistent signature outfits throughout to instantly signal their archetype (big eater in red, kids in striped hats, owner in green).",
+      "body_poses_and_staging": [
+        "Walking cycles carrying empty and full plates along the buffet line",
+        "Standing stiffly behind the cash register",
+        "Leaning over tables eating bowls of salad"
+      ],
+      "facial_expressions": [
+        "Smug half-lid smiles when grabbing food",
+        "Wide-eyed shock or frowns when customers cost too much money",
+        "Red angry head steam states when defeated by big eaters"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "Visual contradiction of a wholesome buffet sign instantly juxtaposed with the shocking financial reality of a customer eating $40 worth of shrimp on a $15 flat fee.",
+      "rehook_and_midpoint_turns": "Timestamp ~0:17 (moving cheap food to the front), ~0:31 (making food salty to sell $3 sodas), ~0:41 (targeting grandmas and kids as small eaters).",
+      "perspective_flip_or_reveal": "The entire business model flips from 'providing food for everyone' to 'engineering psychological obstacles and strategic menu placement to outsmart big eaters.'",
+      "why_viewer_relates_and_cares": "Exploits universal curiosity about how buffets actually stay profitable despite endless gluttony, delivered through fast-paced, gamified problem-solving.",
+      "pov_style": "2nd-person YOU immersion ('If you open a restaurant...', 'You charge $15...'), directly placing the viewer in the shoes of the stressed business owner.",
+      "seamless_loop_mechanic": "The video concludes by returning to the outside storefront with the buffet sign, wrapping up the systemic experiment cleanly."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Fast-paced, deadpan comedic narrator with clean articulation and energetic pitch variation that drives the economic simulation forward.",
+      "pacing_rhythm": "Rapid, breathless delivery during setup and escalating fixes, slowing slightly for comedic punchlines on specific price points.",
+      "strategic_pauses": "Short, deliberate pauses before reveals of financial losses ($40 shrimp, 10¢ soda costs) to maximize comedic impact.",
+      "vo_to_visual_sync": "Tight synchronization where spoken nouns ('shrimp', 'cash register', 'chocolate fountain') and price numbers ($40, $15, 10¢) pop onto screen within milliseconds of articulation."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold, thick-stroked sans-serif font in ALL CAPS with high-contrast text and occasional color-coded word highlights (yellow/red for prices).",
+      "placement_and_chunking": "Centered vertically in the lower-middle screen area (% from top varies slightly), chunked into 2-4 word phrases that pop on screen synchronously with speech.",
+      "cut_boundary_sync": "Captions pop in exact synchronization with word delivery, cleanly cutting across camera angle changes.",
+      "extra_on_screen_displays": "Floating price tags (-$40, $15, 10¢, $3), thought bubbles with food icons, and employee-of-the-month posters."
+    },
+    "camera_direction": {
+      "dominant_style": "Continuous directional tour using smooth 3D camera sweeps and tracking shots that glide between the exterior, buffet line, tables, and cash register.",
+      "shot_sequence_grammar": "Fluid alternating sequence between wide establishing shots of the restaurant, medium shots of the buffet counters, and close-ups on plates and characters.",
+      "special_camera_moves": [
+        "Smooth lateral tracking shots following characters along the buffet line",
+        "Dynamic push-ins on price tags and food plates to emphasize economic stakes"
+      ],
+      "viewer_comfort_notes": "Camera movements follow natural character paths and spatial layouts, keeping the restaurant interior easy to parse spatially without motion sickness."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Upbeat, jaunty acoustic and pizzicato string simulation game track with a playful, lighthearted tempo that builds comedic momentum.",
+      "music_mix_and_ducking": "BGM sits clearly under the voiceover without overpowering dialogue, dropping slightly during dramatic pricing reveals.",
+      "sfx_palette_and_triggers": [
+        "Cash register ding on monetary mentions",
+        "Subtle food-grab and plate-clatter foley matching character actions"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use floating 3D price tags and financial counters directly above characters to visualize abstract economic rules in real time.",
+      "Employ strict 2nd-person YOU immersion ('If you open... You charge...') to instantly lock viewer attention in the opening 3 seconds.",
+      "Iterate rapid-fire escalation steps (problem -> fix -> new problem -> bigger fix) to maintain relentless narrative velocity."
+    ],
+    "slug": "how_do_buffets_work",
+    "file": "How Do Buffets Work.mp4",
+    "measured": {
+      "duration": 54.66,
+      "word_count": 193,
+      "wpm": 211.9,
+      "active_wpm": 244.2,
+      "avg_words_per_sentence": 10.7,
+      "pauses_gt_250ms": 15,
+      "you_count": 11,
+      "third_person_count": 7,
+      "cuts_020": 0,
+      "cuts_per_min": 0.0,
+      "avg_shot_sec_est": 54.66,
+      "lufs": -14.4,
+      "lra": 3.2,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 9.9,
+      "hook_0_to_4s_words": "If you open a restaurant and let people eat as much as they want, you have a buffet.",
+      "close_last_5s_words": "guard, and that one guy who's still at the shrimp. Congratulations, you've built a buffet."
+    }
+  },
+  {
+    "reel_title": "How Do You Weigh an Elephant",
+    "archetype": "historical_clever_hack",
+    "world_building_and_props": {
+      "locations": [
+        "courtyard with stone towers and banners",
+        "indoor platform room",
+        "riverside boat dock",
+        "village marketplace",
+        "countryside path"
+      ],
+      "depth_layers": "foreground figures and props framing midground elephant and boat scenes, backed by low-poly distant hills and stylized skyboxes to add depth",
+      "props_and_interactions": [
+        "royal crown worn by kings",
+        "ornate elephant blanket",
+        "wooden scales structure",
+        "wooden boat floating on water",
+        "paintbrush used to mark waterline",
+        "piles of stones carried and loaded into boat",
+        "gold ingots carried by clever boy"
+      ],
+      "diegetic_signs_and_boards": [
+        "scroll poster showing elephant graphic held by courtier in marketplace"
+      ],
+      "in_world_diagrams_or_overlays": "none"
+    },
+    "lighting_and_feel": {
+      "lighting_style": "warm direct sunlight casting crisp hard shadows with soft ambient sky occlusion and subtle rim lighting on characters",
+      "color_palette": "earthy browns, stone grays, vibrant red elephant blanket, blue water, and golden yellow reward ingots with high contrast",
+      "color_temp_and_lighting_shifts": "warm golden hour lighting in the opening and closing scenes, balanced bright daylight during courtyard and river sequences",
+      "overall_feel_and_atmosphere": "storybook warm and playful with comedic tension and clever resolution"
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Rival King: arrogant ruler with crown and patterned tunic",
+        "Challenged King: observant ruler in simple brown tunic",
+        "Courtiers: advisors in black hats and colorful robes",
+        "Clever Boy: young hero in simple blue tunic and hair top-knot"
+      ],
+      "costume_changes": "no wardrobe swaps, character silhouettes remain consistent to reinforce their social roles",
+      "body_poses_and_staging": [
+        "king standing with arms crossed looking unimpressed",
+        "courtiers sweating and bowing in panic",
+        "servant painting a waterline on a rocking boat",
+        "boy stepping forward confidently with hands on hips",
+        "boy walking away happily carrying heavy gold ingots"
+      ],
+      "facial_expressions": [
+        "smug half-lid smirk on kings",
+        "wide shock eyes and sweat drops on panicked courtiers",
+        "grinning happy face on the clever boy",
+        "angry gritted teeth on servants loading heavy stones"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "a gigantic cartoon elephant steps out of a stone building with bold text 'sent his rival the biggest elephant in the world' instantly establishing the high-stakes challenge",
+      "rehook_and_midpoint_turns": "timestamp 0:26 when a young boy steps forward against the laughing court, and 0:46 when stones are piled into the boat",
+      "perspective_flip_or_reveal": "timestamp 0:59 when weighing the stones proves the boat's water displacement exactly matches the elephant's weight",
+      "why_viewer_relates_and_cares": "pulls the viewer in through the universal satisfaction of an underdog outsmarting arrogant authorities using simple physics",
+      "pov_style": "3rd-person fable/historian narration guiding the viewer through a classic folktale",
+      "seamless_loop_mechanic": "thematic callback where the boy walks away with his gold ingots into the sunset, echoing the beginning quest for wealth"
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "warm storyteller voice with playful pitch variation and confident pacing",
+      "pacing_rhythm": "brisk and steady during the setup, slowing down slightly for comedic tension, and delivering a crisp punchline at the reveal",
+      "strategic_pauses": "short comedic beats before major reveals like 'Weigh it.' and 'nobody was laughing anymore'",
+      "vo_to_visual_sync": "words like 'boat', 'stones', and 'gold' hit exact visual appearances on screen"
+    },
+    "captions_and_displays": {
+      "caption_style": "bold sans-serif font, ALL CAPS for emphasis, thick dark outline/shadow, white text with yellow highlight on key nouns",
+      "placement_and_chunking": "centered vertically around 65% from top, 1-3 words per swap for rapid readability, clean hard pop entrance",
+      "cut_boundary_sync": "captions break cleanly between shots and synchronize tightly with speech beats",
+      "extra_on_screen_displays": "none"
+    },
+    "camera_direction": {
+      "dominant_style": "clean axis rhythmic cutting alternating between wide establishing shots and tight character close-ups",
+      "shot_sequence_grammar": "smooth progression from wide establishing shot of elephant to medium shots of kings, close-ups of characters speaking, and panning shots across the river dock",
+      "special_camera_moves": [
+        "gentle pan following the elephant walking around",
+        "push-in on the clever boy stepping forward",
+        "low-angle tracking shot along the boat waterline"
+      ],
+      "viewer_comfort_notes": "stable framing and clear focal points ensure the viewer never feels disoriented during scene transitions"
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "pizzicato strings and playful acoustic melody that builds suspense during the problem-solving phase and resolves cheerfully",
+      "music_mix_and_ducking": "BGM sits clearly under voiceover and swells slightly during comedic beats and the final reveal",
+      "sfx_palette_and_triggers": [
+        "elephant footsteps thudding",
+        "water splashing against the boat hull",
+        "stones clinking and piling into the wooden boat",
+        "laughter sound effect when the court mocks the boy"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "use physical scale comparison (elephant in boat vs stones) as a clear visual metaphor for abstract problem solving",
+      "pair underdog character entrance with immediate skepticism from authority to instantly build narrative stakes",
+      "synchronize bold 1-3 word animated captions with physical action beats to maintain high viewer retention"
+    ],
+    "slug": "how_do_you_weigh_an_elephant",
+    "file": "How Do You Weigh an Elephant.mp4",
+    "measured": {
+      "duration": 67.06,
+      "word_count": 209,
+      "wpm": 187.0,
+      "active_wpm": 242.0,
+      "avg_words_per_sentence": 7.5,
+      "pauses_gt_250ms": 31,
+      "you_count": 1,
+      "third_person_count": 9,
+      "cuts_020": 18,
+      "cuts_per_min": 16.1,
+      "avg_shot_sec_est": 3.53,
+      "lufs": -14.0,
+      "lra": 2.6,
+      "silence_pct": 6.5,
+      "audio_spikes_per_min": 16.1,
+      "hook_0_to_4s_words": "To show off, a king sent his rival the biggest elephant in the world.",
+      "close_last_5s_words": "laughing anymore. And the boy went home with his weight in gold."
+    }
+  },
+  {
+    "reel_title": "How Sharp Can a Sword Get?",
+    "archetype": "escalation_experiment",
+    "world_building_and_props": {
+      "locations": [
+        "Outdoor dojo courtyard with sand ground and stylized low poly trees against pastel mountains",
+        "Traditional wooden interior smithy with forge and water trough",
+        "Polishing workshop with tatami mats and stone counters",
+        "Dark laboratory setting with blue digital monitor screens and metallic table"
+      ],
+      "depth_layers": "Foreground props like tomatoes, bamboo stalks, and sharpening stones sit right at lens plane; midground features characters and weapons; background utilizes gradient pastel skies, stylized mountains, and glowing windows to create rich dimensional separation.",
+      "props_and_interactions": [
+        "Traditional katana handled by stickmen characters with black scabbards and white wraps",
+        "Assorted sharpening stones of varying grit and colors",
+        "Straw mats rolled into cylinders for cutting tests",
+        "Bamboo stalks, hanging sheets of paper, human hair strands, and black obsidian rock",
+        "Tungsten needle on a pedestal under spotlight"
+      ],
+      "diegetic_signs_and_boards": [
+        "LEVEL 1 NOT SHARP YET banner in gold-bordered dark purple UI box",
+        "LEVEL 2 KITCHEN KNIFE about 300 grams to cut a thread banner",
+        "LEVEL 3 REAL KATANA banner",
+        "LEVEL 4 RAZOR 50 grams to cut a thread banner",
+        "LEVEL 5 OBSIDIAN ABOUT 3 NANOMETERS WIDE banner",
+        "LEVEL 6 SHARPEST EVER ONE ATOM banner",
+        "SHARPEST vs SURVIVES comparison chart banner"
+      ],
+      "in_world_diagrams_or_overlays": "3D cross-section atomic structure pyramid visualization showing gold single-atom tip of tungsten needle interacting with underlying atomic grid layers."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Soft ambient overhead lighting with sharp directional key lights creating crisp contact shadows beneath props, bright specular gleams on polished metal blades, and glowing bloom highlights on sharp blade edges.",
+      "color_palette": "Pastel sky blues, warm wooden browns, muted character tans and whites, deep purples for UI banners, and glowing golden accents for high-tier equipment.",
+      "color_temp_and_lighting_shifts": "Shifts from warm daytime sunlight in outdoor training grounds to cozy amber indoor smithy lighting, transitioning to cold clinical blue lighting in the dark laboratory setting for the final tungsten needle demonstration.",
+      "overall_feel_and_atmosphere": "Educational yet humorous viral video essay vibe blending stylized 3D animation with fast-paced narrative progression and satisfying physical cutaway gags."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Apprentice blacksmith: white tunic, black cap, holding hammer",
+        "Sword tester / warrior: blue and white traditional keikogi outfit with topknot hair bun",
+        "Polisher sensei: elderly character with round glasses and purple robe sitting at polishing station",
+        "Aztec warrior: feathered headdress and patterned tunic",
+        "Lab scientist: white lab coat, glasses, seated at high-tech monitor desk"
+      ],
+      "costume_changes": "Characters wear distinct region- and era-appropriate outfits matching the narrative beat (Japanese smith vs Aztec warrior vs modern lab scientist).",
+      "body_poses_and_staging": [
+        "Kneeling stance at sharpening stone moving blades back and forth",
+        "Dynamic sword swing pose slicing tomatoes and straw mats",
+        "Thoughtful seated posture leaning over polishing workbench with resting arms",
+        "Proud stance holding upright katana"
+      ],
+      "facial_expressions": [
+        "Smug half-lidded confidence",
+        "Wide shock eyes during blade failures",
+        "Calm deadpan wisdom from the elderly polisher"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "Visual and verbal paradox showing a sword sharpening endlessly until a point where it fails to cut a ripe tomato, immediately challenging viewer assumptions about blade sharpness.",
+      "rehook_and_midpoint_turns": "At 00:27, escalation jumps from katana to razor cutting hair just by touching it, then immediately breaking on bamboo. At 00:34, switching to obsidian at 3 nanometers wide, and finally to the single-atom tungsten needle at 00:41.",
+      "perspective_flip_or_reveal": "At 00:49, the narrative turns upside down: the ultimate scientific sharpest edge (one atom) is actually flawed because it ruins immediately upon impact, revealing why real masters stop early to leave the edge slightly rounded for durability.",
+      "why_viewer_relates_and_cares": "Leverages universal intellectual curiosity and counter-intuitive engineering truths, explaining complex materials science through visceral visual slicing tests without academic lecturing.",
+      "pov_style": "2nd-person YOU immersion addressing the viewer directly (\"If you keep sharpening a sword...\") combined with an omniscient storyteller fable voice.",
+      "seamless_loop_mechanic": "True thematic and visual callback: the video opens with the blacksmith sharpening a sword and questioning sharpness limits, and concludes by returning to the polisher explaining why slight rounding wins, creating a seamless conceptual loop back to the opening statement."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, engaging storyteller voice with dry deadpan delivery during comedic failures, maintaining a steady conversational cadence and subtle pitch inflections.",
+      "pacing_rhythm": "Fast-paced delivery during rapid escalation levels, slowing down slightly for comedic pauses and the philosophical reveal at the end.",
+      "strategic_pauses": "Strategic pauses placed before major tier reveals (Level 2, Level 4, Level 6) and right before the conceptual twist at 00:49 to let tension build.",
+      "vo_to_visual_sync": "Voiceover words ('tomato', 'razor', 'obsidian', 'tungsten needle') synchronize precisely with visual prop appearances and cutaways on screen."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold sans-serif font in ALL CAPS and lowercase mix, rendered in solid white with high-contrast black outlines and drop shadows, featuring dynamic yellow word highlights on key terms.",
+      "placement_and_chunking": "Positioned centrally in the lower third of the frame (~70% down from top), chunked into fast 1-4 word phrases that pop on screen rhythmically with speech.",
+      "cut_boundary_sync": "Captions break cleanly across sentence and clause boundaries, synchronizing perfectly with vocal cadence and visual action beats.",
+      "extra_on_screen_displays": "Level indicator banners at the top of the frame ('LEVEL 1 NOT SHARP YET', 'LEVEL 2 KITCHEN KNIFE', etc.) with secondary subtitle specs like 'about 300 grams to cut a thread'."
+    },
+    "camera_direction": {
+      "dominant_style": "Continuous directional tour with crisp rhythmic cutting between close-up macro shots of blades and medium shots of character actions.",
+      "shot_sequence_grammar": "Alternates smoothly between wide setting establishing shots, medium character action shots, close-up macro views of cutting tests, and extreme close-ups on atomic structures.",
+      "special_camera_moves": [
+        "Dynamic whip pans following sword swings",
+        "Macro zoom-ins tracking down to nanometer and atomic scales",
+        "Static locked-off tabletop framing for sharpening workbench scenes"
+      ],
+      "viewer_comfort_notes": "Camera movements match the narrative pacing precisely, avoiding disorienting shakes while using clean whip pans and zooms to direct viewer attention directly to the point of impact."
+    },
+    "bgm_and_sfx": {
+      "bgm_and_tempo": "Upbeat, rhythmic pizzicato strings and light percussion building suspense and comedic momentum, shifting to a more thoughtful, gentle acoustic backdrop during the philosophical conclusion.",
+      "music_mix_and_ducking": "Music sits comfortably beneath the voiceover, ducking slightly during dialogue and pausing or dropping out at key comedic punchlines and reveal moments.",
+      "sfx_palette_and_triggers": [
+        "Sharpening stone scratching foley",
+        "Blade swoosh and slice sound effects",
+        "Tomato splat and splitting sound",
+        "Straw mat clean cut slash sound",
+        "Bamboo crumple and foil crunch sound",
+        "Glass shattering impact sound for obsidian and sword breaks"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use level-based progression UI banners (Level 1 through 6) to gamify an informational video and instantly signal escalating stakes to viewers.",
+      "Incorporate macro atomic-scale 3D animations to visualize abstract scientific concepts like nanometer and single-atom edges in an intuitive, engaging way.",
+      "Design a philosophical twist or counter-intuitive reveal near the end that flips the viewer's initial assumption, turning a straightforward demonstration into a memorable story."
+    ],
+    "slug": "johnny_slacks_sword",
+    "file": "How Sharp Can a Sword Get.mp4",
+    "measured": {
+      "duration": 60.98,
+      "word_count": 225,
+      "wpm": 221.4,
+      "active_wpm": 271.5,
+      "avg_words_per_sentence": 10.2,
+      "pauses_gt_250ms": 25,
+      "you_count": 4,
+      "third_person_count": 1,
+      "cuts_020": 1,
+      "cuts_per_min": 1.0,
+      "avg_shot_sec_est": 30.49,
+      "lufs": -14.1,
+      "lra": 2.5,
+      "silence_pct": 0.7,
+      "audio_spikes_per_min": 13.8,
+      "hook_0_to_4s_words": "If you keep sharpening a sword, you eventually reach a point where it can't cut anything. A Smith",
+      "close_last_5s_words": "it could be. Because the best sword in the world isn't the sharpest one. It's the one that's still sharp tomorrow."
+    }
+  },
+  {
+    "reel_title": "3 వారాలు ఆ గోడకు 10,000 బఠానీలు ఎందుకు తినిపించాడు",
+    "archetype": "escalation_experiment",
+    "world_building_and_props": {
+      "locations": [
+        "prison cell interior with green brick wall and crack",
+        "prison corridor with iron bars and brick archways",
+        "warden office with desk and ticket sign",
+        "outdoor open prison yard with green landscape background"
+      ],
+      "depth_layers": "foreground prison bars and foreground character silhouettes framing midground cell walls and background brick archways",
+      "props_and_interactions": [
+        "spoon used by prisoner to feed peas into wall crack",
+        "tea mug used to pour single-cup water onto peas",
+        "sausage dangled by guard in front of prisoner nose",
+        "pan, iron keys, buckets of water, and blue water jugs"
+      ],
+      "diegetic_signs_and_boards": [
+        "SEE THE WALL SPROUT sign with plant arrow graphic mounted on the warden office brick wall at eye-level"
+      ],
+      "in_world_diagrams_or_overlays": "10,000 PEAS counter badge and DOUBLE HELPINGS header banner in high-contrast stylized fonts"
+    },
+    "lighting_and_feel": {
+      "lighting_style": "high-contrast cinematic toon lighting with directional overhead lamps casting hard contact shadows and warm orange jail-bar highlights",
+      "color_palette": "desaturatied teal-green prison blocks contrasted with warm yellow peas, red guard uniforms, and earthy brown corridors",
+      "color_temp_and_lighting_shifts": "shifts from cool blue-green solitary confinement to warm orange guard corridor lighting and nighttime yellow-lamp gloom",
+      "overall_feel_and_atmosphere": "whimsical dark comedy fable with absurd cartoon stakes and mischievous suspense"
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "prisoner in black-and-white striped uniform with cylindrical jar hat",
+        "green-suited guards with caps and billy clubs",
+        "red-coated warden with tricorn hat and massive key ring"
+      ],
+      "costume_changes": "warden and guards maintain uniform across all scenes; prisoner remains in vertical stripes with jar head",
+      "body_poses_and_staging": [
+        "prisoner leaning against crack spooning yellow spheres",
+        "guards doubling over in laughter holding bellies",
+        "warden pointing index finger in authoritative command",
+        "guard dozing off on stool with dangling pea jug"
+      ],
+      "facial_expressions": [
+        "smug half-lidded prisoner smirk",
+        "red angry puffed-up warden face",
+        "wide-eyed shock expression on guard",
+        "drooling sad mouth on hungry prisoner"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "prisoner starving yet feeding his dinner peas into a prison wall crack while guards laugh in disbelief",
+      "rehook_and_midpoint_turns": "at 0:37 warden commands double helpings, escalating the absurd experiment; at 0:53 ticket booth opens as wall sprouts",
+      "perspective_flip_or_reveal": "at 1:21 guard pea jug explodes and giant beanstalk cracks open the entire prison wall",
+      "why_viewer_relates_and_cares": "taps into universal satisfaction of underdog cunning outsmarting rigid authority through quiet, bizarre persistence",
+      "pov_style": "3rd-person fable/historian narration in Telugu addressing the viewer as an amused observer",
+      "seamless_loop_mechanic": "ends with the massive beanstalk destruction, looping back to the prisoner holding his first bowl of peas against the wall"
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "warm dramatic fable storyteller with expressive pitch modulation and deadpan comedic timing",
+      "pacing_rhythm": "deliberate slow setup during pea feeding, accelerating through the laughing guards, dropping to a whisper for the midnight twist",
+      "strategic_pauses": "significant breath pause before the warden's double helping order and right before the beanstalk explosion",
+      "vo_to_visual_sync": "exact verbal hits on numbers (10,000 peas) and action verbs like pours, laughs, and explodes"
+    },
+    "captions_and_displays": {
+      "caption_style": "bold rounded Telugu font in solid black outline with white fill and bright yellow highlight fill on key action words",
+      "placement_and_chunking": "centered in lower-third at 75% vertical height, chunked into 2-4 words per swap with instant hard pop",
+      "cut_boundary_sync": "captions cut cleanly at sentence boundaries without crossing into rapid scene transitions",
+      "extra_on_screen_displays": "floating English title cards like DOUBLE HELPINGS, 10,000 PEAS, and SEE THE WALL SPROUT"
+    },
+    "camera_direction": {
+      "dominant_style": "clean axis rhythmic cutting alternating between medium character shots and dramatic close-ups of the wall crack",
+      "shot_sequence_grammar": "wide cell establishing shot to medium character interaction to macro close-up of peas swelling in the wall",
+      "special_camera_moves": [
+        "quick punch-in zoom on guard expressions",
+        "slow push-in on the swelling yellow bean pods"
+      ],
+      "viewer_comfort_notes": "stable framing and clear focal subjects prevent visual fatigue across rapid comedic beats"
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "pizzicato string mystery theme with playful cartoon marimba swells that build tension toward each comedic reveal",
+      "music_mix_and_ducking": "music ducks smoothly beneath narration voiceover and surges during visual punchlines and explosions",
+      "sfx_palette_and_triggers": [
+        "crunching spoon sounds",
+        "water pouring splash",
+        "explosive pop on jug breaking",
+        "creaking wall sound effects"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "visualizing invisible time jumps through accumulating prop growth (peas swelling in wall crack over weeks)",
+      "pairing deadpan audio narration with absurd visual counterpoint (feeding a wall instead of eating)",
+      "using floating English title cards inside a non-English vertical reel to anchor global viral context"
+    ],
+    "slug": "telugu_10000_peas_wall",
+    "file": "3 వారాలు ఆ గోడకు 10,000 బఠానీలు ఎందుకు తినిపించాడు #shorts #shortsfeed.mp4",
+    "measured": {
+      "duration": 94.11,
+      "word_count": 137,
+      "wpm": 87.3,
+      "active_wpm": 127.0,
+      "avg_words_per_sentence": 137.0,
+      "pauses_gt_250ms": 2,
+      "you_count": 0,
+      "third_person_count": 0,
+      "cuts_020": 57,
+      "cuts_per_min": 36.3,
+      "avg_shot_sec_est": 1.62,
+      "lufs": -21.8,
+      "lra": 4.6,
+      "silence_pct": 19.3,
+      "audio_spikes_per_min": 10.2,
+      "hook_0_to_4s_words": "ஆ큼vitho alemattistunna 이 kaii di tana rathribh hojanni hane ghoda khutternu pithi",
+      "close_last_5s_words": ""
+    }
+  },
+  {
+    "reel_title": "The Ancient Jar That Warned an Empire",
+    "archetype": "historical_clever_hack",
+    "world_building_and_props": {
+      "locations": [
+        "Palace throne room with vaulted stone ceilings and stained glass",
+        "Imperial city courtyard filled with massed red-uniformed soldiers",
+        "Hilltop outside city walls with a humble stone hut and cauldron",
+        "Cutaway cross-section underground layer beneath the palace"
+      ],
+      "depth_layers": "Foreground frogs and bronze dragons, midground characters and jars, background castle walls and mountains creating a rich 3D stereoscopic feel.",
+      "props_and_interactions": [
+        "Giant bronze jar with eight dragon heads and bronze balls",
+        "Small bronze frogs positioned directly beneath each dragon mouth",
+        "Wine goblet held by the emperor during mockery scenes",
+        "Lantern carried by the inventor walking up the hill path"
+      ],
+      "diegetic_signs_and_boards": [],
+      "in_world_diagrams_or_overlays": "An X-ray cutaway showing the interior pendulum and rod mechanism triggering the dragon jaw."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Warm torches and candlelight casting soft golden highlights with distinct contact shadows under props and characters.",
+      "color_palette": "Deep royal blues, reds, and golds contrasted against cool stone gray interiors and bright sunlit pastel outdoor landscapes.",
+      "color_temp_and_lighting_shifts": "Shifts from warm indoor palace torchlight to cool, moonlit night scenes with glowing blue lanterns during the seismic warning.",
+      "overall_feel_and_atmosphere": "Storybook fable tone balancing comic arrogance with high-stakes tension and satisfying underdog redemption."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "The Inventor: Wise, calm protagonist in blue and white robes with a hairpin hat",
+        "The Emperor: Arrogant ruler in dark purple imperial robes with ornate crown",
+        "Court Guards: Uniformed soldiers with helmets and halberds"
+      ],
+      "costume_changes": "Characters maintain consistent signature silhouettes and colors throughout the narrative.",
+      "body_poses_and_staging": [
+        "Inventor holding dragon mouth with bronze ball",
+        "Emperor and court doubling over in exaggerated laughter",
+        "Inventor pushing cart up a steep hill at sunset",
+        "Guards leaning on castle ramparts mocking the inventor"
+      ],
+      "facial_expressions": [
+        "Inventor's deadpan, unflinching stare",
+        "Emperor's crying-with-laughter face with wide open mouth",
+        "Guards' smug grins and squinting eyes",
+        "Sudden wide-eyed shock and sweat drops on inventor"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "The inventor places a bronze ball in a dragon's mouth and calmly tells the emperor 'if this ever falls out, run', instantly sparking court-wide mockery.",
+      "rehook_and_midpoint_turns": "At 0:18, a ball falls with no earthquake, leading to his exile. At 0:33, all eight balls drop simultaneously under moonlight.",
+      "perspective_flip_or_reveal": "At 0:46, the city explodes into a pile of rubble, proving the jar detected an earthquake from hundreds of miles away.",
+      "why_viewer_relates_and_cares": "Taps into the universal frustration of being mocked by powerful authorities while being entirely right.",
+      "pov_style": "3rd-person fable/historian narrative style.",
+      "seamless_loop_mechanic": "The video ends with the underground faultline snapping, visually setting up the initial bronze ball setup."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, confident storyteller with crisp pacing and dry deadpan delivery during comedic beats.",
+      "pacing_rhythm": "Fast-paced WPM (217) with rapid-fire setup, slowing down for dramatic tension during the night sequence.",
+      "strategic_pauses": "Intentional breath pauses before punchlines and reveal beats (e.g., before the palace explodes).",
+      "vo_to_visual_sync": "Words like 'bronze', 'laughing', and 'earthquake' align precisely with visual props and character reactions."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold sans-serif font, lowercase style, thick black stroke outline, bright yellow accent color on key punchwords.",
+      "placement_and_chunking": "Centered lower-third placement around 75% down from top, chunked into 2-4 word bursts with hard pop entrances.",
+      "cut_boundary_sync": "Captions switch cleanly on spoken word boundaries without trailing over scene transitions.",
+      "extra_on_screen_displays": []
+    },
+    "camera_direction": {
+      "dominant_style": "Clean axis rhythmic cutting alternating between wide environmental shots and dramatic close-ups on props.",
+      "shot_sequence_grammar": "Moves fluidly from wide palace exterior to medium shot of emperor, down to macro close-up of dragon jaws and bronze balls.",
+      "special_camera_moves": [
+        "Smooth push-ins on the dragon head and interior pendulum mechanism",
+        "Pan up steep hill tracking cart ascent"
+      ],
+      "viewer_comfort_notes": "Camera movements match narrative focal points, keeping the viewer's eye anchored effortlessly on key mechanical action."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Pizzicato strings and playful orchestral woodwinds building tension into dramatic cinematic percussion drops.",
+      "music_mix_and_ducking": "Music ducks cleanly beneath VO narration and swells dramatically during action peaks.",
+      "sfx_palette_and_triggers": [
+        "Metallic clink of bronze balls dropping into frog mouths",
+        "Rumbling seismic bass drops during earthquake reveals",
+        "Cartoon laughter and cart wheel squeaks"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use dramatic internal mechanical cutaways (like the pendulum jar X-ray) to explain complex systems instantly.",
+      "Pair deadpan protagonist facial expressions with high-energy exaggerated mockery to maximize comedic contrast.",
+      "Anchor narrative tension on a recurring physical prop (the bronze ball) that triggers the story's turning points."
+    ],
+    "slug": "rick_clips_jar",
+    "file": "The Ancient Jar That Warned an Empire (1).mp4",
+    "measured": {
+      "duration": 64.9,
+      "word_count": 235,
+      "wpm": 217.3,
+      "active_wpm": 249.8,
+      "avg_words_per_sentence": 12.4,
+      "pauses_gt_250ms": 13,
+      "you_count": 2,
+      "third_person_count": 7,
+      "cuts_020": 1,
+      "cuts_per_min": 0.9,
+      "avg_shot_sec_est": 32.45,
+      "lufs": -14.1,
+      "lra": 2.1,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 2.8,
+      "hook_0_to_4s_words": "He put a bronze ball in a dragon's mouth and told the Emperor if this ever falls out,",
+      "close_last_5s_words": "away. All eight meant the biggest earthquake the Empire had ever seen was right underneath them."
+    }
+  },
+  {
+    "reel_title": "The Driver Who Wiped Chalk Off His Own Tire",
+    "archetype": "paradox_perspective_flip",
+    "world_building_and_props": {
+      "locations": [
+        "City street with parked vintage cars and brick office buildings",
+        "Office interior viewed through window",
+        "Parking garage all-day zone"
+      ],
+      "depth_layers": "Foreground characters and car wheels/tires, midground storefronts and brick buildings, background stylized blue sky and distant trees",
+      "props_and_interactions": [
+        "Chalk rag wiped on tire whitewall",
+        "Vintage blue car and green car",
+        "Parking enforcement hat, notebook, and pencil",
+        "Tickets tucked under car windshield wipers",
+        "Pocket watch checked by office worker",
+        "Air pump nozzle touching car wheel rim"
+      ],
+      "diegetic_signs_and_boards": [
+        "2 HOUR PARKING 8 AM - 6 PM MON - FRI green sign on pole at eye level",
+        "OFFICES sign above glass doorway",
+        "HARDWARE and BAKERY store signs on storefront awnings",
+        "PARKING GARAGE ALL DAY sign"
+      ],
+      "in_world_diagrams_or_overlays": "Detailed notebook page showing weekly schedule clocks for front and back wheels, rotating red/orange nozzle position indicator on car wheels"
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Bright midday sun casting crisp contact shadows on brickwork and pavement, soft rim light on character silhouettes",
+      "color_palette": "Saturated pastel blues, greens, brick reds, and crisp white shirt/tie combos with high contrast",
+      "color_temp_and_lighting_shifts": "Warm golden daylight shifting to consistent daytime illumination without dark night transitions",
+      "overall_feel_and_atmosphere": "Storybook warm, comic, and slightly satirical urban mystery with clean 3D render aesthetics"
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Office worker protagonist in white shirt, striped yellow tie, brown pants, and pocket watch",
+        "Parking warden in red uniform, black belt, and peaked cap with notebook",
+        "Office colleague with glasses and yellow vest holding a coffee mug"
+      ],
+      "costume_changes": "None for main characters; uniform outfits maintain strong visual silhouette identity across scenes",
+      "body_poses_and_staging": [
+        "Crouching by car wheel to wipe chalk",
+        "Leaning out office window with coffee mug",
+        "Tapping nose knowingly",
+        "Holding a stack of 5 tickets on Friday",
+        "Shouting in frustration with angry expression"
+      ],
+      "facial_expressions": [
+        "Smug half-lid confidence",
+        "Red angry head with puffed cheeks",
+        "Wide shock eyes and squiggly mouth in defeat",
+        "Calm deadpan warden stare"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "Visual of a man meticulously wiping chalk off his own car tire paired with the paradoxical rule-breaking statement that he does it every two hours",
+      "rehook_and_midpoint_turns": "Timestamp 0:33: 'On Friday she tucks five tickets under his wiper, one for every day'; timestamp 0:43: reveal of the warden's notebook schedule proving no wheels moved",
+      "perspective_flip_or_reveal": "Timestamp 0:48: The realization that the tire air valve nozzle acts as a stationary clock hand when parked, betraying his stationary position regardless of chalk wiping",
+      "why_viewer_relates_and_cares": "Taps into the universal frustration of parking rules, bureaucracy, and trying to outsmart a system that ultimately has hidden mechanics",
+      "pov_style": "3rd-person fable/historian narration delivering deadpan commentary with witty timing",
+      "seamless_loop_mechanic": "Hard narrative transition from the realization of failure back to the setup of wheel cleaning"
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Dry deadpan storyteller voice with smooth pacing and crisp articulation",
+      "pacing_rhythm": "Measured cadence during setup, quickening during weekly montage, pausing for dramatic punchlines",
+      "strategic_pauses": "Deliberate 0.5s breaths before reveals and comedic beats to let visual gags land",
+      "vo_to_visual_sync": "Precise word-to-action synchronization hitting nouns like 'chalk', 'ticket', 'wheel', and 'notebook' exactly on frame cuts"
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold sans-serif font, lowercase style, white text with high contrast stroke/shadow",
+      "placement_and_chunking": "Positioned centrally around 75% down from top, 1-3 words per swap with hard pop entrance",
+      "cut_boundary_sync": "Captions break cleanly across scene cuts and sentence boundaries",
+      "extra_on_screen_displays": "Highlighted key terms in orange/white text inside captions"
+    },
+    "camera_direction": {
+      "dominant_style": "Clean axis rhythmic cutting alternating between wide street views, medium character shots, and extreme close-ups on wheels and notebooks",
+      "shot_sequence_grammar": "Establish wide street -> Medium character action -> Close-up on chalk/tire -> Close-up on clock -> Wide reveal",
+      "special_camera_moves": [
+        "Smooth lateral dollies following characters",
+        "Zoom-ins on tire valve and notebook diagrams",
+        "Static wide framing for comedic timing"
+      ],
+      "viewer_comfort_notes": "Camera movements follow clear narrative focal points without unnecessary handheld shake or disorientation"
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Pizzicato strings and light detective-comedy piano track with bouncy, upbeat rhythm matching the narrative twists",
+      "music_mix_and_ducking": "Music sits balanced under voiceover, swelling slightly during comedic reveals and pausing momentarily for punchline emphasis",
+      "sfx_palette_and_triggers": [
+        "Squeaky rubber wiping sound",
+        "Pencil scribbling on paper",
+        "Clock ticking sounds",
+        "Angry shouting vocalization"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use stylized 3D cross-section diagram overlays to explain complex logical riddles instantly without lengthy exposition",
+      "Pair deadpan third-person narration with visual over-confidence to maximize comedic irony",
+      "Synchronize extreme close-up insert shots of micro-details (like tire valves and chalk marks) directly to VO keyword drops"
+    ],
+    "slug": "not_so_dumb_tire",
+    "file": "The Driver Who Wiped Chalk Off His Own Tire.mp4",
+    "measured": {
+      "duration": 64.55,
+      "word_count": 219,
+      "wpm": 203.6,
+      "active_wpm": 256.6,
+      "avg_words_per_sentence": 12.2,
+      "pauses_gt_250ms": 24,
+      "you_count": 3,
+      "third_person_count": 22,
+      "cuts_020": 19,
+      "cuts_per_min": 17.7,
+      "avg_shot_sec_est": 3.23,
+      "lufs": -14.0,
+      "lra": 2.1,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 2.8,
+      "hook_0_to_4s_words": "He wiped the chalk off his own car tire every two hours, then ran back to his office.",
+      "close_last_5s_words": "of trusting chalk. All that wiping was for nothing because his own wheel told on him."
+    }
+  },
+  {
+    "reel_title": "The Jar That Hid Two Nobel Prizes",
+    "archetype": "historical_clever_hack",
+    "world_building_and_props": {
+      "locations": [
+        "Copenhagen cobblestone street with colored gabled houses",
+        "laboratory window looking out",
+        "wooden prize boxes",
+        "chemical lab counter with Aqua Regia jar",
+        "German study with red walls and fireplace",
+        "wooden sign post in park",
+        "professor's office with portrait frames",
+        "Sweden border bridge at night"
+      ],
+      "depth_layers": "Clear separation with foreground objects like window frames, jars, or magnifying glasses cutting past midground characters, backed by detailed 2D/3D cartoon backgrounds with depth blur.",
+      "props_and_interactions": [
+        "gold Nobel medals inside velvet red boxes",
+        "glass jar labeled AQUA REGIA HCl:HNO3 3:1",
+        "magnifying glass hovering over engraved medals",
+        "wall clock with fast-spinning hands",
+        "desk calendar flipping months from April 1940 to May 1945",
+        "pipette extracting liquid from chemical jar"
+      ],
+      "diegetic_signs_and_boards": [
+        "AQUA REGIA HCl:HNO3 3:1 label on glass jar (eye-level)",
+        "NO GOLD LEAVES GERMANY PENALTY: PRISON sign on wooden post",
+        "M. VON LAUE and J. FRANCK portrait nameplates under photo frames",
+        "SVERIGE sign on Swedish border guard booth"
+      ],
+      "in_world_diagrams_or_overlays": "Chemical reaction equation Au + HNO3 + 4HCl -> HAuCl4 + NO + 2H2O written on classroom chalkboard in yellow and white chalk."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Warm ambient interior lighting with soft diffused shadows, clean rim lighting on character silhouettes, and specular glints on gold medals and chemical glassware.",
+      "color_palette": "Saturated historical palette featuring mustard yellows, brick reds, teal greens, warm wood browns, and stark white lab coats.",
+      "color_temp_and_lighting_shifts": "Shifts from bright daylight town square to warm indoor laboratory amber, transitioning to cool blue night tones at the Swedish border crossing.",
+      "overall_feel_and_atmosphere": "Storybook-warm comic tension combining high-stakes historical danger with quirky animated humor."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Nazi soldiers in green uniforms and steel helmets",
+        "Chemist scientist in white lab coat, red tie, and round glasses",
+        "German physicists M. v. Laue and J. Franck in suits with medals"
+      ],
+      "costume_changes": "Scientists wear civilian suits indoors and lab coats in the laboratory; border guard wears navy uniform with cap.",
+      "body_poses_and_staging": [
+        "soldiers marching in tight geometric grid formation",
+        "chemist sweating and peering nervously from a window",
+        "physicists standing stiffly with proud smiles wearing gold medals",
+        "chemist pouring acid with intense concentration"
+      ],
+      "facial_expressions": [
+        "chemist's wide shock eyes and sweat drops",
+        "soldiers' stern flat-mouth scowls",
+        "gold atoms with sleepy Zzz faces being ambushed by red/green acid atoms"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "Visual-verbal contradiction: cheerful cartoon marching soldiers paired with the high-stakes threat of Nazi occupation in Copenhagen.",
+      "rehook_and_midpoint_turns": "Timestamp 0:19 (Gold is so stubborn...) and 0:38 (microscopic atom animation showing how Aqua Regia dissolves gold).",
+      "perspective_flip_or_reveal": "Timestamp 0:52 where dissolved invisible gold is chemically precipitated back out as solid gold dust to recast the medals.",
+      "why_viewer_relates_and_cares": "Underdog defiance against an oppressive authority using clever, accessible science rather than physical violence.",
+      "pov_style": "3rd-person historical fable narrated directly to the viewer in an engaging, fast-paced storytelling tone.",
+      "seamless_loop_mechanic": "The video ends with the recast medals returned to scientists, echoing the opening imagery of soldiers marching past the lab shelf."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, confident storyteller with crisp articulation, steady medium-high pitch, and conspiratorial cadence.",
+      "pacing_rhythm": "Rapid-fire delivery during action sequences (253 WPM), slowing down for dramatic explanatory beats like chemical dissolution.",
+      "strategic_pauses": "Brief narrative breaths before punchlines and high-stakes reveals (e.g., before 'Gold is so stubborn...').",
+      "vo_to_visual_sync": "Words like 'marched', 'acid', 'clock', and 'dust' match visual prop appearance and particle animations frame-for-frame."
+    },
+    "captions_and_displays": {
+      "caption_style": "Clean sans-serif bold font in lowercase white text with black outline and drop shadow; active keywords highlighted in yellow.",
+      "placement_and_chunking": "Centered in the lower-third region (~70% down screen), chunked into 2-4 words per swap with snappy hard pop entrance.",
+      "cut_boundary_sync": "Captions cut cleanly with sentence boundaries and line shifts, avoiding overlap across scene cuts.",
+      "extra_on_screen_displays": "Calendar date flips (APR 1940, MAR 1944, FEB 1945, MAY 1945) marking the passage of wartime years."
+    },
+    "camera_direction": {
+      "dominant_style": "Clean axis rhythmic cutting blending wide establishing frames with tight close-ups on props and macro microscopic animations.",
+      "shot_sequence_grammar": "Alternates smoothly between wide exterior town views, medium lab shots, extreme close-ups on medals/jars, and overhead chemical reaction diagrams.",
+      "special_camera_moves": [
+        "slow push-in on magnifying glass examining medal engravings",
+        "rapid whip pan following soldiers searching institute drawers",
+        "macro zoom into atomic lattice dissolving inside acid"
+      ],
+      "viewer_comfort_notes": "Maintains clear focal points in the center of the frame and uses consistent eyelines during character interactions."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Pizzicato string melody with playful suspense piano, building in urgency during military searches and resolving into a triumphant orchestral swell.",
+      "music_mix_and_ducking": "Music sits perfectly balanced beneath narration, ducking slightly during dialogue and swelling during visual transitions.",
+      "sfx_palette_and_triggers": [
+        "marching boot footsteps on cobblestones",
+        "glass clink and liquid pouring sound",
+        "clock ticking and calendar page flipping",
+        "chemical bubbling and fizzing pops"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use microscopic anthropomorphic atom animations (sleepy gold spheres ambushed by red/green acid) to instantly make complex chemistry visual and memorable.",
+      "Employ calendar date-flipping close-ups as a cinematic shorthand to convey multi-year wartime survival without wasting runtime.",
+      "Anchor high-stakes historical narratives around a single everyday object (a glass jar on a dusty shelf) to ground abstract historical events into tangible physical tension."
+    ],
+    "slug": "segment_zero_jar",
+    "file": "The Jar That Hid Two Nobel Prizes.mp4",
+    "measured": {
+      "duration": 60.19,
+      "word_count": 254,
+      "wpm": 253.2,
+      "active_wpm": 292.7,
+      "avg_words_per_sentence": 15.9,
+      "pauses_gt_250ms": 11,
+      "you_count": 1,
+      "third_person_count": 14,
+      "cuts_020": 15,
+      "cuts_per_min": 15.0,
+      "avg_shot_sec_est": 3.76,
+      "lufs": -14.1,
+      "lra": 1.7,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 0.0,
+      "hook_0_to_4s_words": "When the Nazis marched into Copenhagen, a chemist hid two gold Nobel Prize medals by dropping",
+      "close_last_5s_words": "same gold. Two scientists got their prizes back, made from the gold the soldiers had walked right past."
+    }
+  },
+  {
+    "reel_title": "The Gentleman Thief",
+    "archetype": "paradox_perspective_flip",
+    "world_building_and_props": {
+      "locations": [
+        "City street with tram and storefronts",
+        "Street corner with red pillar mailbox",
+        "Interior desk workspace",
+        "Newspaper stand",
+        "Police station office",
+        "Outdoor sidewalk queue",
+        "City clock tower night sky",
+        "Suburban neighborhood grid at night",
+        "Cozy home kitchen",
+        "Master thief's hidden key board wall"
+      ],
+      "depth_layers": "Clear separation with foreground walking pedestrians, midground buildings/street furniture, and deep background distant architecture and sky domes.",
+      "props_and_interactions": [
+        "Wallet being slid into red mailbox",
+        "Open wooden wallet organizer with coins, photo, ID card, and tram ticket",
+        "Ink pen writing notes on white cards",
+        "The Daily Courier newspaper",
+        "Police desk coffee mug, telephone, and wanted posters",
+        "Candle held in a home kitchen",
+        "Brass house keys soap molds"
+      ],
+      "diegetic_signs_and_boards": [
+        "ROSIE'S BREAD CAKE shop sign at midground right",
+        "LETTERS collection box plate on the red mailbox",
+        "THE DAILY COURIER newspaper masthead and headlines",
+        "WANTED Slick Vince Dubois reward poster on police wall",
+        "WALLETS RETURNED chalkboard counter tracking 100, 200, 300"
+      ],
+      "in_world_diagrams_or_overlays": "City transit route map pinned to police wall with red node pins connecting locations."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Soft cel-shaded day lighting with warm streetlamp glows at night and specular rim lighting on characters.",
+      "color_palette": "Muted storybook pastels (teal, cream, ochre, brick red) with high saturation contrast on yellow key props.",
+      "color_temp_and_lighting_shifts": "Shifts from warm daytime street hues to cool midnight blue tones during the suburban night robbery sequence.",
+      "overall_feel_and_atmosphere": "Storybook cozy-mysterious with a whimsical, ironic comic tension."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "The Gentleman Thief: gray fedora, beige trench coat, white face, mustache",
+        "Inspector Grubb: blue police uniform, cap, mustache, enthusiastic expressions",
+        "Town Citizens: diverse hats, coats, carrying return wallets with ribbons"
+      ],
+      "costume_changes": "Consistent character wardrobe throughout, establishing recognizable silhouettes instantly.",
+      "body_poses_and_staging": [
+        "Thief slipping wallet into mailbox with smug posture",
+        "Inspector Grubb laughing hysterically at desk",
+        "Citizens walking in single-file sidewalk queues with wallets held out",
+        "Victim holding candle nervously in kitchen"
+      ],
+      "facial_expressions": [
+        "Thief's confident half-lidded smug smirk",
+        "Inspector Grubb's wide-eyed laughing face",
+        "Victims' wide shock eyes and nervous sweat drops"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "A pickpocket stole a wallet every day and mailed it back with nothing missing—visualizing an impossible moral contradiction in 4 seconds.",
+      "rehook_and_midpoint_turns": "Timestamp 0:24 ('Months went by. 100 wallets...') escalates the scale; timestamp 0:29 ('Then, one Sunday night, 300 houses were robbed at once') triggers the major mid-point twist.",
+      "perspective_flip_or_reveal": "At 0:42 ('he never wanted the money... every wallet had an address and almost everyone had a spare house key'), flipping the story from crime to benevolent home security auditing.",
+      "why_viewer_relates_and_cares": "Exploits universal curiosity about hidden altruism and the relatable dread of losing house keys or wallets.",
+      "pov_style": "3rd-person fable/historian narration guiding viewer observation like an old-fashioned storybook.",
+      "seamless_loop_mechanic": "The video ends on the wall of returned keys, matching the opening scene's rhythm of calm procedural habits, allowing seamless looping back to 'A pickpocket...'."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, deadpan storybook narrator with a calm, measured cadence and slight British storytelling flavor.",
+      "pacing_rhythm": "Steady and deliberate during setup, building energetic tempo during the chalkboard count-up, and dropping to a conspiratorial slow cadence at the twist reveal.",
+      "strategic_pauses": "Deliberate 0.3s-0.5s pauses before major reveals ('...nothing missing', '...a charity', '...at once') to let punchlines land.",
+      "vo_to_visual_sync": "Poin-of-action sync: exact nouns like 'wallet', 'mailbox', 'newspaper', 'soap' match visual macro close-ups."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold rounded sans-serif font, lower-case styling, white text with black outline and drop shadow for maximum readability.",
+      "placement_and_chunking": "Centered at 75% vertical screen position, chunked into 2-4 dynamic word bursts popping on screen.",
+      "cut_boundary_sync": "Captions pop in sync with spoken syllables and cut cleanly at sentence boundaries.",
+      "extra_on_screen_displays": "Chalkboard counter digits ('100', '200', '300') animating on screen as narrative milestones."
+    },
+    "camera_direction": {
+      "dominant_style": "Clean axis rhythmic cutting alternating between wide tracking shots and macro close-ups of props.",
+      "shot_sequence_grammar": "Establish wide city view -> Medium character action -> Macro extreme close-up on wallet/key/note -> Wide reaction shot.",
+      "special_camera_moves": [
+        "Smooth macro zoom-ins into wallet compartments",
+        "Pan up from street level to clock tower at night",
+        "Fast push-in on newspaper headline"
+      ],
+      "viewer_comfort_notes": "Framing always centers key interactive props dead-center or follows the rule of thirds with clear horizon lines."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Pizzicato strings and quirky detective piano melody, playful and lighthearted, building suspenseful staccato chords at the night raid sequence.",
+      "music_mix_and_ducking": "BGM ducks cleanly underneath voice-over narration and swells during comedic or plot-twist beats.",
+      "sfx_palette_and_triggers": [
+        "Mailbox slot clack when mailing wallet",
+        "Stamp/writing scratch sfx when writing notes",
+        "Clock chime tolling on Sunday night"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Macro prop inserts: Cut instantly from wide character shots to extreme macro close-ups of hands interacting with small items (wallets, keys, notes) to hold attention.",
+      "Midpoint escalation counter: Use accumulating visual counters (chalkboard numbers 100, 200, 300) to visually prove scale and accelerate narrative momentum.",
+      "The Paradox Hook: Open with two completely contradictory facts in one sentence ('stole every day and mailed it back with nothing missing') to instantly lock in retention."
+    ],
+    "slug": "celyxi_pickpocket",
+    "file": "The Pickpocket Who Gave Everything Back.mp4",
+    "measured": {
+      "duration": 58.05,
+      "word_count": 176,
+      "wpm": 181.9,
+      "active_wpm": 232.2,
+      "avg_words_per_sentence": 7.0,
+      "pauses_gt_250ms": 33,
+      "you_count": 2,
+      "third_person_count": 7,
+      "cuts_020": 11,
+      "cuts_per_min": 11.4,
+      "avg_shot_sec_est": 4.84,
+      "lufs": -16.8,
+      "lra": 2.6,
+      "silence_pct": 1.2,
+      "audio_spikes_per_min": 32.0,
+      "hook_0_to_4s_words": "A pickpocket stole a wallet every day, and every evening he mailed it back with",
+      "close_last_5s_words": "so nobody ever changed their locks. 300 families robbed in one night."
+    }
+  },
+  {
+    "reel_title": "The 1949 Mann Gulch Fire Escape Strategy",
+    "archetype": "historical_clever_hack",
+    "world_building_and_props": {
+      "locations": [
+        "Steep golden grass hillside with scattered evergreen trees",
+        "Smoldering scorched black ground pocket",
+        "Stone canyon crack exit"
+      ],
+      "depth_layers": "Foreground dry grass stalks and matches, midground stick-figure smokejumpers and sloping terrain, background distant ridges, pine trees, and billowing orange/black wildfire smoke layers.",
+      "props_and_interactions": [
+        "Wooden supply crate labeled MONTANA 1949",
+        "Red-headed wooden match struck against ground",
+        "Wet handkerchief pressed over firefighter mouth",
+        "Pocket watch swinging and ticking"
+      ],
+      "diegetic_signs_and_boards": [
+        "Cardboard supply crate label reading MONTANA 1949 at bottom-left of opening frame"
+      ],
+      "in_world_diagrams_or_overlays": "3D cross-section diagram showing soil layers and underground rocks during the fire physics explanation"
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Harsh golden hour sunset lighting with intense rim backlighting from the roaring wildfire, projecting long dark contact shadows down the slope.",
+      "color_palette": "Saturated golden-yellow grass, deep burnt blacks, fiery orange-red flames, stark white stick-figure characters with tan/red uniforms.",
+      "color_temp_and_lighting_shifts": "Shifts from warm sunset golden tones to an apocalyptic, glowing fiery orange-red inferno during the peak roar, returning to cool ashen grey after the fire passes.",
+      "overall_feel_and_atmosphere": "Tense, dramatic historical fable blending educational suspense with stark minimalist tragedy."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Fire crew leader in red shirt and tan helmet",
+        "Sixteen smokejumpers in tan uniforms and hard hats"
+      ],
+      "costume_changes": "None, characters wear consistent smokejumper uniforms throughout.",
+      "body_poses_and_staging": [
+        "Single-file uphill hiking march",
+        "Crouching match strike at feet",
+        "Waving crew toward escape fire",
+        "Lying face-down in ashes with handkerchief"
+      ],
+      "facial_expressions": [
+        "Determined furrowed brows on leader",
+        "Shocked wide-open eyes and oval mouth on crew members",
+        "Blank stoic dots for eyes during routine walking"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "A wildfire is chasing sixteen men up a hill, and it's gaining — high-urgency verbal hook combined with immediate high-speed aerial pursuit.",
+      "rehook_and_midpoint_turns": "At 0:19, the leader lies down in his own ashes; at 0:31, he checks his watch and isn't even burned.",
+      "perspective_flip_or_reveal": "At 0:35, the reveal that the safest ground in a fire is ground that's already burned flips prior survival logic.",
+      "why_viewer_relates_and_cares": "Explores counter-intuitive survival logic and the tragic human cost of disobeying brilliant leadership.",
+      "pov_style": "3rd-person historical fable narrated by a dramatic omniscient voice.",
+      "seamless_loop_mechanic": "Hard narrative stop summarizing the tragic outcome of the sixteen men, creating closure rather than an infinite loop."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Engaging historical storyteller, dramatic yet deadpan, crisp pacing with moderate pitch variation.",
+      "pacing_rhythm": "Fast-paced tension building during the chase, slowing down deliberately during the physics explanation of burned ground.",
+      "strategic_pauses": "Brief dramatic pause before revealing the watch and before the final punchline about all sixteen men.",
+      "vo_to_visual_sync": "Words like match, feet, watch, and ashes sync perfectly with exact prop interactions on screen."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold rounded sans-serif font, lowercase, white text with strong black drop shadow and yellow/red word highlight rules.",
+      "placement_and_chunking": "Positioned centrally around 60% down from top, 1-3 words per swap, hard pop entrance/exit animation.",
+      "cut_boundary_sync": "Captions cut cleanly with audio phrases and match visual cuts.",
+      "extra_on_screen_displays": "Supply crate label banner at start and ticking pocket watch face display."
+    },
+    "camera_direction": {
+      "dominant_style": "Dynamic 3D animated virtual camera combining sweeping aerial tracking shots with tight character close-ups.",
+      "shot_sequence_grammar": "Wide aerial chase shot -> Medium character action shot -> Low-angle match strike closeup -> Overhead soil cross-section.",
+      "special_camera_moves": [
+        "Rapid upward tilt following match strike",
+        "Whip pan across single-file line",
+        "Downward tracking shot over burning grass triangle"
+      ],
+      "viewer_comfort_notes": "Smooth motion paths and clear focal subjects prevent spatial disorientation."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Tension-building orchestral suspense track with ticking clock elements and driving string percussion.",
+      "music_mix_and_ducking": "BGM sits clearly under dialogue, swelling dramatically during fire roars and dropping out momentarily on punchlines.",
+      "sfx_palette_and_triggers": [
+        "Match striking sizzle",
+        "Roaring wildfire roar and wind howling",
+        "Pocket watch ticking"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use 3D cross-section earth slices to visually explain abstract physics/survival concepts instantly.",
+      "Highlight key narrative nouns with bright contrasting font colors to anchor viewer attention.",
+      "Pair high-stakes historical events with clean minimalist 3D stick-figure animation for maximum viral clarity."
+    ],
+    "slug": "the_only_way_to_outrun_a_fire",
+    "file": "The Only Way To Outrun A Fire 🔥.mp4",
+    "measured": {
+      "duration": 56.12,
+      "word_count": 197,
+      "wpm": 210.6,
+      "active_wpm": 269.2,
+      "avg_words_per_sentence": 12.3,
+      "pauses_gt_250ms": 24,
+      "you_count": 0,
+      "third_person_count": 19,
+      "cuts_020": 21,
+      "cuts_per_min": 22.5,
+      "avg_shot_sec_est": 2.55,
+      "lufs": -13.9,
+      "lra": 3.2,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 9.6,
+      "hook_0_to_4s_words": "A wildfire is chasing 16 men up a hill, and it's gaining. So the man",
+      "close_last_5s_words": "got out through a crack in the rocks. 13 didn't."
+    }
+  },
+  {
+    "reel_title": "The Pots That Were Meant to Leak",
+    "archetype": "paradox_perspective_flip",
+    "world_building_and_props": {
+      "locations": [
+        "arid desert field with brick walls",
+        "village water well station",
+        "neighboring farmer's dry farm rows",
+        "potter's workshop yard filled with discarded pots"
+      ],
+      "depth_layers": "Staged with layered brick courtyard walls, distant desert sand dunes, foreground sprouting green bean plants around buried terracotta pots, and midground villagers lining up at the well.",
+      "props_and_interactions": [
+        "leaking terracotta pots buried neck-deep in dry dirt",
+        "wooden pulley water well with rope and bucket",
+        "wooden push cart loaded with imperfect clay jars",
+        "soil cross-section diagram showing water absorption through clay"
+      ],
+      "diegetic_signs_and_boards": [],
+      "in_world_diagrams_or_overlays": "An educational cutaway cross-section animation showing water seeping through porous clay and capillary action pulling moisture through dry dirt to roots."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Bright overhead desert sunlight casting crisp contact shadows, warm golden hour warmth with soft diffuse shadows and subtle rim lighting on characters.",
+      "color_palette": "Earthy terracotta orange, dusty sand beige, pale sky blue, and vibrant emerald green shoots contrasting against dead brown crops.",
+      "color_temp_and_lighting_shifts": "Shifts from harsh, desaturated dry daylight during the drought to lush green vitality around the protagonist's pots.",
+      "overall_feel_and_atmosphere": "Charming, storybook satirical fable blending dry deadpan humor with clever agricultural science."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Protagonist woman (blue dress, yellow polka-dot head scarf, clever smug expression)",
+        "Neighboring cowboy farmer (red shirt, cowboy hat, struggling with dry crops)",
+        "Landlord / Inspector (purple Victorian coat, black top hat, holding ledger and quill)",
+        "Village potter (green apron, workshop owner)"
+      ],
+      "costume_changes": "Outfits remain consistent throughout, establishing distinct character archetypes instantly.",
+      "body_poses_and_staging": [
+        "kneeling down carefully burying pots up to their necks",
+        "lugging heavy jars on a wooden cart",
+        "walking dejectedly carrying watering jars down barren rows",
+        "holding ledger and inspecting shriveled crops"
+      ],
+      "facial_expressions": [
+        "smug half-lidded confidence on the protagonist",
+        "frustrated, wide-eyed shock on neighbors and landlord",
+        "squinting confusion when inspecting dead crops"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "Visual shows a woman deliberately burying leaky, cracked clay pots all over a dry desert field, creating immediate contradiction: why bury broken pots in a drought?",
+      "rehook_and_midpoint_turns": "At 0:13, neighbors mock her for buying defective pots 'that sweat,' turning the narrative stakes from foolishness to apparent failure until the scientific reveal at 0:41.",
+      "perspective_flip_or_reveal": "At 0:41, an animated cross-section reveals how dry dirt pulls water through porous clay like a towel, meaning leaking pots self-regulate water delivery exclusively to thirsty roots.",
+      "why_viewer_relates_and_cares": "Pulls the viewer in through the universal satisfaction of an underdog outsmarting critics who mocked an unconventional strategy.",
+      "pov_style": "3rd-person fable narrator speaking directly in a conversational, witty tone.",
+      "seamless_loop_mechanic": "True thematic loop: ends with the whole valley visiting the potter for 'worst pots,' echoing the opening scene where she bought the rejected leaky vessels."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, confident, deadpan storyteller with precise comedic timing and crisp articulation.",
+      "pacing_rhythm": "Fast-paced (212 WPM) with snappy punchlines, slowing down slightly during explanatory scientific beats.",
+      "strategic_pauses": "Strategic pauses placed before key reveals (e.g., before explaining why pots sweat at 0:14 and 0:41) to build anticipation.",
+      "vo_to_visual_sync": "Synchronized perfectly so nouns and verbs ('buried leaking pots', 'sweat', 'ring of green') land precisely on screen actions."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold, thick rounded sans-serif font in ALL CAPS with heavy black outline and drop shadow. Active words highlighted in vibrant yellow.",
+      "placement_and_chunking": "Positioned centrally in the lower third (approx 75% from top), chunked into 2-4 punchy words per pop with hard snap entrance animations.",
+      "cut_boundary_sync": "Captions snap cleanly on syllable beats without overlapping awkward scene boundaries.",
+      "extra_on_screen_displays": []
+    },
+    "camera_direction": {
+      "dominant_style": "Clean axis rhythmic cutting across medium shots, wide landscape establishing shots, close-up object insertions, and 3D cross-section cutaways.",
+      "shot_sequence_grammar": "Fluid transitions between wide desert views, medium character interactions, and tight macro shots of sprouting plants and porous clay.",
+      "special_camera_moves": [
+        "smooth tracking shots following character actions",
+        "pan across barren vs green fields",
+        "zoom into underground cross-section diagram"
+      ],
+      "viewer_comfort_notes": "Camera movements are steady, purposeful, and never jittery, ensuring complete visual clarity of the physical mechanism."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Lighthearted pizzicato string melody with an inquisitive, playful rhythm that swells during comedic moments and explanatory reveals.",
+      "music_mix_and_ducking": "BGM sits cleanly under narration and ducks slightly during key explanatory dialogue lines.",
+      "sfx_palette_and_triggers": [
+        "soil digging squelch foley",
+        "clay pot clinking",
+        "water splashing and seeping sounds",
+        "comic pop/thud accent hits on character reactions"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use 3D animated cross-section cutaways (like the porous pot soil suction diagram) to instantly explain complex physics or life hacks visually.",
+      "Establish immediate cognitive dissonance in the first 3 seconds by showing a character doing something seemingly counterintuitive (burying cracked pots).",
+      "Employ a satisfying underdog narrative arc where mocked unconventional tools turn out to be elite genius solutions."
+    ],
+    "slug": "the_pots_that_were_meant_to_leak",
+    "file": "The Pots That Were Meant to Leak.mp4",
+    "measured": {
+      "duration": 59.42,
+      "word_count": 210,
+      "wpm": 212.0,
+      "active_wpm": 265.2,
+      "avg_words_per_sentence": 15.0,
+      "pauses_gt_250ms": 22,
+      "you_count": 2,
+      "third_person_count": 11,
+      "cuts_020": 0,
+      "cuts_per_min": 0.0,
+      "avg_shot_sec_est": 59.42,
+      "lufs": -14.0,
+      "lra": 1.7,
+      "silence_pct": 0.4,
+      "audio_spikes_per_min": 16.2,
+      "hook_0_to_4s_words": "She buried leaking pots all over her field. In the middle of a drought, the",
+      "close_last_5s_words": "of roots! Now, the whole valley's at the potter, asking for his worst pots."
+    }
+  },
+  {
+    "reel_title": "The Ponytail Stopped at the Gate",
+    "archetype": "paradox_perspective_flip",
+    "world_building_and_props": {
+      "locations": [
+        "school gate with folding metal barrier and hair tie tray",
+        "classroom with wooden desks and chairs",
+        "indoor hallway with windows and lockers",
+        "teachers' office with stacked books and blinds",
+        "gymnasium with wooden floors and basketball hoop"
+      ],
+      "depth_layers": "foreground security table and railings, midground stick-figure students and teachers, background brick school buildings, chain-link fences, and sky with moving clouds",
+      "props_and_interactions": [
+        "hair tie removal tray at school gate",
+        "teacher's metal ruler measuring skirt length against knees",
+        "shirt hanger displaying school sailor uniform top",
+        "stacked textbook blocks on office desk",
+        "yellow pencils in students' hair",
+        "school ID badges worn around necks"
+      ],
+      "diegetic_signs_and_boards": [
+        "school plaque next to gate reading 南中学校 at eye-level",
+        "green classroom chalkboard with schedule 9:00 - at top right",
+        "green exit sign above hallway door at top"
+      ],
+      "in_world_diagrams_or_overlays": "clipboard checklist used by teacher during uniform and hair inspections"
+    },
+    "lighting_and_feel": {
+      "lighting_style": "bright daylight with soft directional shadows, warm interior classroom lighting with window light filtering through blinds, clean contact shadows beneath characters",
+      "color_palette": "pastel pastel-toned green and cream school walls, navy blue sailor uniforms, red sports jackets worn by inspectors, blue athletic jackets on gate teachers",
+      "color_temp_and_lighting_shifts": "consistent warm daytime feel with subtle golden hour warmth in office and classroom interiors",
+      "overall_feel_and_atmosphere": "whimsical yet darkly absurd satirical comedy blending cute 3D stick-figure animation with shocking real-world social commentary"
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "female student protagonista with black bob hair, yellow hair clip, navy sailor uniform",
+        "gate inspection teacher in blue athletic tracksuit with whistle and clipboard",
+        "classroom inspection teacher in red athletic tracksuit with glasses and ruler",
+        "hallway underwear-inspection teacher in red tracksuit checking shirt buttons",
+        "class teacher in beige cardigan sitting at office desk"
+      ],
+      "costume_changes": "inspectors wear distinct colored tracksuits (blue for gate, red for indoor hall/classroom) to signal authority roles",
+      "body_poses_and_staging": [
+        "hunched trembling posture at school gate",
+        "kneeling posture of teacher with ruler",
+        "line-up posture of female students in hallway opening shirts",
+        "slumped defeated sitting posture at school desk"
+      ],
+      "facial_expressions": [
+        "wide shock eyes with teardrops",
+        "squiggled crying mouth",
+        "smug half-lidded teacher expression",
+        "sweat-drop nervous anxiety face"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "In Japan, girls are stopped at the school gate and made to undo their ponytails, pairing a bizarre visual of hair ties confiscated in a tray with a baffling rule about boys.",
+      "rehook_and_midpoint_turns": "At 0:35, the realization that boys have no underwear rules re-hooks curiosity; at 1:04, the 2022 policy shift provides narrative resolution.",
+      "perspective_flip_or_reveal": "At 0:40, asking the teacher why hair can't be tied reveals the absurd pretext that girls' napes might excite boys.",
+      "why_viewer_relates_and_cares": "Taps into universal outrage against petty institutional overreach, arbitrary dress codes, and unfair double standards without sounding like a dry textbook lecture.",
+      "pov_style": "2nd-person YOU immersion ('Imagine you're 13', 'You ask your class teacher'), creating direct personal stakes for the viewer.",
+      "seamless_loop_mechanic": "True infinite loop: ends with students at the gate waiting to be checked, matching the exact visual setup and narration of Frame 0."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "warm, conversational storyteller with dry deadpan delivery, measured pacing, and engaging pitch inflection on absurd revelations",
+      "pacing_rhythm": "steady narrative flow during setup, dropping speed and adding weight during inspection scenes, rising with disbelief on the underwear checks",
+      "strategic_pauses": "micro-pauses before punchlines like 'and it's because of the boys' and 'only low, below your ears'",
+      "vo_to_visual_sync": "words like 'ponytails', 'ruler', 'pink underwear', and '2022' hit precisely on corresponding visual cuts and prop appearances"
+    },
+    "captions_and_displays": {
+      "caption_style": "bold sans-serif font, all-lowercase text, thick black outline/shadow, white text with yellow highlight on key emphasis words",
+      "placement_and_chunking": "lower-middle screen position (~75% from top), 2 to 4 words per chunk, hard pop entrance matching speech rhythm",
+      "cut_boundary_sync": "captions break cleanly across cuts to match the rapid editing tempo",
+      "extra_on_screen_displays": "none"
+    },
+    "camera_direction": {
+      "dominant_style": "clean axis rhythmic cutting alternating between wide tracking shots and tight character close-ups",
+      "shot_sequence_grammar": "wide shot of school gate -> medium shot of hair tie confiscation -> close-up of teacher's face -> over-the-shoulder classroom view -> hallway tracking shot",
+      "special_camera_moves": [
+        "smooth lateral tracking pans down hallway lines",
+        "subtle dolly push-ins on shocked student reactions"
+      ],
+      "viewer_comfort_notes": "stable horizon lines, clear framing hierarchy, and smooth cuts prevent any visual disorientation despite fast pacing"
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "quirky pizzicato string melody with playful plucks and light percussion, building comedic tension and matching the satirical animated tone",
+      "music_mix_and_ducking": "BGM sits clearly under voiceover at balanced volume, dropping slightly during dramatic dialogue beats",
+      "sfx_palette_and_triggers": [
+        "ruler tapping sound on desk",
+        "gate sliding metal squeak",
+        "paper rustling on clipboard"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use 2nd-person YOU immersion ('Imagine you're 13') combined with absurd institutional premises to instantly anchor viewer empathy.",
+      "Pair clean 3D stylized character animation with deadpan, journalistic narration of bizarre real-world facts for viral contrast.",
+      "Design a true seamless loop where the final frame and opening sentence match grammatically and visually to multiply watch time."
+    ],
+    "slug": "the_ponytail_stopped_at_the_gate",
+    "file": "The Ponytail Stopped at the Gate.mp4",
+    "measured": {
+      "duration": 70.26,
+      "word_count": 254,
+      "wpm": 216.9,
+      "active_wpm": 257.0,
+      "avg_words_per_sentence": 16.9,
+      "pauses_gt_250ms": 23,
+      "you_count": 14,
+      "third_person_count": 4,
+      "cuts_020": 26,
+      "cuts_per_min": 22.2,
+      "avg_shot_sec_est": 2.6,
+      "lufs": -15.2,
+      "lra": 2.8,
+      "silence_pct": 0.5,
+      "audio_spikes_per_min": 41.0,
+      "hook_0_to_4s_words": "In Japan, girls are stopped at the school gate and made to undo their ponytails,",
+      "close_last_5s_words": "every school to look again at rules like these, and many schools have dropped the rules."
+    }
+  },
+  {
+    "reel_title": "What If YOU Bring a Machine Gun to the Middle Ages",
+    "archetype": "escalation_experiment",
+    "world_building_and_props": {
+      "locations": [
+        "Medieval village dirt path facing a stone castle",
+        "Castle courtyard interior with stone blocks and wooden furniture",
+        "Castle bedroom with royal blue and yellow bed",
+        "Open field with stone wall and castle backdrop"
+      ],
+      "depth_layers": "Rich staged depth with foreground grass/props, midground characters and weapon mounts, and background medieval villages, castles, and rolling green hills under starry or sunny skies.",
+      "props_and_interactions": [
+        "Heavy machine gun on a tripod operated with ammunition belts",
+        "Wooden picnic tables and king crowns",
+        "Red velvet pedestal displaying the rusting machine gun",
+        "Signage reading 'DO NOT TOUCH' next to weapon exhibits",
+        "Red banners with titles changing as the character's rank escalates"
+      ],
+      "diegetic_signs_and_boards": [
+        "Wooden sign on post reading 'THE LOUD DUKE' at eye-level",
+        "Sign reading 'LORD THUNDER' during winter scene",
+        "Sign reading 'LORD THUNDER EATER OF DRAGONS' at village entrance",
+        "Sign reading 'LORD THUNDER EATER OF DRAGONS BREAKER OF CASTLES' outside castle",
+        "Sign on wooden pedestal reading 'DO NOT TOUCH' beside the antique gun display"
+      ],
+      "in_world_diagrams_or_overlays": "Dynamic animated red banners on wooden poles that update titles in real-time as the character's reputation escalates."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Bright stylized cell-shaded 3D lighting with warm golden sun rays, crisp contact shadows, and soft ambient fill lighting.",
+      "color_palette": "Vibrant medieval fantasy palette dominated by lush greens, stone grays, royal reds, and golden yellows with high color saturation.",
+      "color_temp_and_lighting_shifts": "Transitions from warm sunset fields to cool blue night-time bedroom lighting and crisp daytime castle courtyards.",
+      "overall_feel_and_atmosphere": "Absurdist, comedic, high-stakes medieval satire with a lighthearted yet darkly funny twist."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Main character: Modern soldier in green fatigues, helmet, and goggles, armed with a machine gun, evolving into a crowned king and legendary lord.",
+        "Medieval knights: Silver armor with colorful tabards (red, blue, green), charging in neat rows before being decimated.",
+        "Villagers: Yellow straw hats and simple medieval tunics reacting with awe to the protagonist's growing titles.",
+        "The small boy: Young peasant boy in blue overalls and cap who inspects the rusting gun in the final scene."
+      ],
+      "costume_changes": "Protagonist transitions from a modern military uniform with a pilot cap/goggles to wearing royal gold crowns and green/red royal robes over time.",
+      "body_poses_and_staging": [
+        "Firing machine gun from tripod stance",
+        "Sitting at picnic table eating apples casually",
+        "Standing proudly with gold crown next to wooden pedestals",
+        "Peasant boy leaning over to inspect the rusted barrel"
+      ],
+      "facial_expressions": [
+        "Sweating anxious face with wide eyes while firing",
+        "Smug confident half-lid smile as an apple-eating king",
+        "Wide-eyed shock when discovering mice living in the gun",
+        "Calm deadpan composure during ceremonial title upgrades"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "An impossible historical mashup: a modern soldier with a heavy machine gun firing on charging medieval knights in the year 1400.",
+      "rehook_and_midpoint_turns": "At 0:21 ('One rule. Never shoot.'), the narrative completely flips from an unstoppable conquest to a permanent retirement of absolute restraint.",
+      "perspective_flip_or_reveal": "At 0:43 ('Years pass...'), the weapon rusts, mice infest it, and a new generation approaches, revealing the bittersweet tragedy of legendary pacifism.",
+      "why_viewer_relates_and_cares": "Explores the universal humorous irony of achieving ultimate power through intimidation, only to become trapped by the very myth one created.",
+      "pov_style": "2nd-person 'YOU' immersion directly addressing the viewer as the reluctant conqueror-turned-legend.",
+      "seamless_loop_mechanic": "The final line ('And that is what happens when...') flows directly back into the opening premise of bringing a machine gun to the Middle Ages."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Deadpan, dead-serious historical narrator voice delivering absurdist comedy with dry comedic timing and measured pitch variation.",
+      "pacing_rhythm": "Rapid, punchy delivery during battle sequences, slowing down significantly for comedic beats and philosophical reflections.",
+      "strategic_pauses": "Deliberate 0.3s-0.5s pauses before punchlines and rule reveals (e.g., before 'Ninety-five seconds. Forever.' and 'One rule. Never shoot.').",
+      "vo_to_visual_sync": "Extremely tight synchronization where every spoken noun ('knights', 'pillow', 'apple', 'mice') is precisely punctuated by visual props and character reactions."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold, thick-outlined sans-serif font in bright white with black borders, center-aligned, highly legible against diverse 3D backgrounds.",
+      "placement_and_chunking": "Positioned centrally in the lower third (approx 70% down screen), chunking 2 to 4 words at a time with instant pop-in animation.",
+      "cut_boundary_sync": "Captions break cleanly with phrase cadence, perfectly timed to audio word boundaries without awkward overlaps across cuts.",
+      "extra_on_screen_displays": "In-world signboards and banners displaying upgraded titles ('LOUD DUKE', 'LORD THUNDER', 'EATER OF DRAGONS')."
+    },
+    "camera_direction": {
+      "dominant_style": "Dynamic rhythmic cutting between wide establishing battlefield shots, medium action tracking shots, and close-up character reactions.",
+      "shot_sequence_grammar": "Alternates smoothly from wide shots of charging armies to medium action shots of gunfire, ending in intimate close-ups on props like bullets and beds.",
+      "special_camera_moves": [
+        "Subtle push-ins on character faces during comedic realizations",
+        "Panning shots across village signboards tracking title upgrades",
+        "Low-angle hero shots of the protagonist on the castle wall"
+      ],
+      "viewer_comfort_notes": "Maintains a steady horizon line and clear focal subjects, ensuring fast cuts never feel dizzying or disorienting."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Upbeat, jaunty pizzicato string arrangement reminiscent of comedic historical documentaries, building playful tension during battle scenes.",
+      "music_mix_and_ducking": "BGM sits cleanly under narration, ducking slightly during punchlines and swelling during action peaks.",
+      "sfx_palette_and_triggers": [
+        "Heavy machine gun rapid-fire bursts",
+        "Brass shell casings clinking on the ground",
+        "Explosion and dust impact hits when knights are defeated",
+        "Subtle wood creaks and rustling sounds during quiet retirement scenes"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use in-world diegetic signage (like street banners updating titles) to deliver comedic exposition without flat floating text overlays.",
+      "Contrast hyper-violent action setups with mundane domestic comedy (laying bullets on a tiny pillow) to create instant viral humor.",
+      "Execute a narrative midpoint rule flip that forces characters into passive absurdity, subverting expectations built in the first half."
+    ],
+    "slug": "what_if_you_bring_a_machine_gun_to_the_middle_ag",
+    "file": "What If YOU Bring a Machine Gun to the Middle Ages.mp4",
+    "measured": {
+      "duration": 57.93,
+      "word_count": 185,
+      "wpm": 191.6,
+      "active_wpm": 233.7,
+      "avg_words_per_sentence": 185.0,
+      "pauses_gt_250ms": 21,
+      "you_count": 13,
+      "third_person_count": 7,
+      "cuts_020": 3,
+      "cuts_per_min": 3.1,
+      "avg_shot_sec_est": 14.48,
+      "lufs": -15.0,
+      "lra": 7.7,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 40.4,
+      "hook_0_to_4s_words": "You bring a machine gun to the year 1400, you fire it once,",
+      "close_last_5s_words": "by supper, lord thunder, keeper of the night eating mice, and that is what happens when"
+    }
+  },
+  {
+    "reel_title": "Why Fast Locksmiths Get Paid Less",
+    "archetype": "paradox_perspective_flip",
+    "world_building_and_props": {
+      "locations": [
+        "Suburban yellow/blue wooden house porches at night in the rain",
+        "Inside a locksmith van dashboard/steering wheel view",
+        "Suburban purple house porch",
+        "Cross-section lock mechanism interior 3D cutaway"
+      ],
+      "depth_layers": "Staged with foreground rain particles, midground characters kneeling/standing on wooden porch steps with columns/railings, and background lit house windows and siding.",
+      "props_and_interactions": [
+        "Lock pick tension wrench dropped on wooden planks",
+        "Stopwatch ticking with red pointer",
+        "50 dollar bill paper receipt stuck in door handle",
+        "Red toolbox tossed onto grass",
+        "Phone displaying star ratings and 'THIEF WITH A PAPERCLIP' review",
+        "Cookie plate handed by apprentice",
+        "Red umbrella held by yellow-hooded customer",
+        "Cross-section lock cylinder with 3D orange pin tumblers and springs"
+      ],
+      "diegetic_signs_and_boards": [
+        "LOCKSMITH 24 HR SERVICE on white van side parked at curb (midground/background)",
+        "Lock & Key Service review screen on smartphone at eye-level"
+      ],
+      "in_world_diagrams_or_overlays": "A 3D mechanical cutaway of a lock cylinder showing internal spring-loaded brass pin tumblers lifting when a pick tool applies shear line pressure."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Warm overhead porch sconces casting soft golden pools of light onto characters, contrasted with cold blue ambient night rain and rim lighting on shoulders.",
+      "color_palette": "Deep navy blues, charcoal grays, warm amber porch lights, vibrant red umbrellas/toolboxes, and mustard yellow house siding.",
+      "color_temp_and_lighting_shifts": "Shifts from crisp efficient blue night lighting to warm amber rainy twilight and clinical yellow cutaway diagrams.",
+      "overall_feel_and_atmosphere": "Storybook warm satirical fable with whimsical 3D animated character styling and ironic comedic timing."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Master Locksmith - 10-year veteran - Blue uniform jacket, black beanie, tool belt with picks, mustache, smug/tired expression",
+        "Soaking Wet Customer - Blue raincoat, slicked hair, dripping water drops",
+        "Clumsy Apprentice - Red cap, blue shirt, green apron, tool belt, carrying cookies",
+        "Grandma Customer - Pink cardigan, glasses, holding cat"
+      ],
+      "costume_changes": "Master locksmith changes from professional neat blue jacket/beanie to intentionally sweating, groaning, clumsy posture in the rain.",
+      "body_poses_and_staging": [
+        "Crouching tightly over door lock with tension wrench",
+        "Kneeling in pouring rain groaning and sweating for 20 minutes",
+        "Staring blankly at receipt in shock",
+        "Apprentice sitting on steps eating/holding cookies"
+      ],
+      "facial_expressions": [
+        "Smug half-lidded confidence during 10-second opening",
+        "Wide-eyed shock looking at 50-dollar bill",
+        "Sweating anxious frustration during rainy night struggle",
+        "Subtle sad compliance when faking a struggle"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "Visual shows a locksmith smoothly gliding through a blue door in seconds while narration states: 'The locksmith got so good at his job that people stopped wanting to pay him.'",
+      "rehook_and_midpoint_turns": "At 0:37: 'Wait, why would anyone pay less for a better job?' which flips the entire premise into a masterclass on perceived value versus raw speed.",
+      "perspective_flip_or_reveal": "At 0:39: 'You see, people don't pay for the result, they pay for the effort they can see.'",
+      "why_viewer_relates_and_cares": "Explores the universal professional anxiety of over-delivering value while under-earning because clients mistake efficiency for lack of effort, avoiding textbook lecturing entirely through narrative humor.",
+      "pov_style": "3rd-person fable / omniscient storyteller addressing the viewer directly with relatable psychological insights.",
+      "seamless_loop_mechanic": "Hard cut transition from the locksmith standing outside in the rain back to the opening scene of approaching the blue door."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, confident, slightly deadpan storyteller voice with smooth pitch variation and engaging narrative cadence.",
+      "pacing_rhythm": "Brisk narrative flow during setup, dropping into deliberate, emphasized pauses before revealing philosophical punchlines.",
+      "strategic_pauses": "Deliberate 0.3s-0.5s pauses before key revelations ('Fifty bucks?', 'For ten seconds?', 'for the effort they can see') to let the irony sink in.",
+      "vo_to_visual_sync": "Pings, door openings, receipt drops, and mechanic cutaways sync precisely with spoken nouns and verbs."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold sans-serif font, ALL CAPS or Title Case, high contrast white text with black outline/shadow, highlighted keywords in red or orange.",
+      "placement_and_chunking": "Positioned at lower-middle screen (~70% from top), chunked into 2-4 words per swap, featuring snappy hard-pop entrance animations.",
+      "cut_boundary_sync": "Captions cut cleanly on sentence or clause boundaries to match visual cuts and beat pauses.",
+      "extra_on_screen_displays": "Stopwatch UI overlay counting seconds (0:10), receipt with '$50' handwritten in blue ink, 5-star review card on smartphone ('THIEF WITH A PAPERCLIP')."
+    },
+    "camera_direction": {
+      "dominant_style": "Clean axis rhythmic cutting alternating between medium shots, close-ups on hands/locks, and dynamic push-ins.",
+      "shot_sequence_grammar": "Moves fluidly from Wide establishing porch shot to Medium Character shot, then Extreme Close-Up on lock pins and receipts.",
+      "special_camera_moves": [
+        "Rapid push-in zooms on shocked facial expressions",
+        "Smooth rack focus into the internal lock mechanism cutaway",
+        "Whip pans across street to locksmith van"
+      ],
+      "viewer_comfort_notes": "Maintains a steady horizontal axis with clear focal subjects, preventing any motion sickness despite rapid 23 cuts/minute pacing."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Pizzicato strings and quirky detective-style piano melody that builds comedic tension and matches the animated caper vibe.",
+      "music_mix_and_ducking": "BGM sits cleanly underneath voiceover narration and ducks slightly during comedic dialogue beats, pausing momentarily for dramatic punchlines.",
+      "sfx_palette_and_triggers": [
+        "Rain pitter-patter ambient background",
+        "Metallic click of lock turning",
+        "Stopwatch ticking sound",
+        "Receipt rustle and paper snap"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use 3D mechanical cross-section cutaways (like the pin tumbler mechanism) to instantly visualize abstract psychological concepts mid-story.",
+      "Contrast rapid efficient success with exaggerated laborious struggle (sweating, groaning in rain) to visually prove a counter-intuitive philosophical point.",
+      "Anchor high-retention engagement with a strong conceptual paradox hook in the first 3 seconds ('good at his job... stopped wanting to pay him')."
+    ],
+    "slug": "why_fast_locksmiths_get_paid_less",
+    "file": "Why Fast Locksmiths Get Paid Less.mp4",
+    "measured": {
+      "duration": 58.05,
+      "word_count": 209,
+      "wpm": 216.0,
+      "active_wpm": 272.0,
+      "avg_words_per_sentence": 10.4,
+      "pauses_gt_250ms": 24,
+      "you_count": 2,
+      "third_person_count": 18,
+      "cuts_020": 23,
+      "cuts_per_min": 23.8,
+      "avg_shot_sec_est": 2.42,
+      "lufs": -14.1,
+      "lra": 1.4,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 21.7,
+      "hook_0_to_4s_words": "The locksmith got so good at his job that people stopped wanting to pay him. You see,",
+      "close_last_5s_words": "pays double. Plus a tip. He had it open in the first 10 seconds."
+    }
+  },
+  {
+    "reel_title": "The Infinite Candle Maker",
+    "archetype": "historical_clever_hack",
+    "world_building_and_props": {
+      "locations": [
+        "Throne room with red carpet and brick walls",
+        "Candle maker's workshop interior",
+        "Street outside candle shop at night",
+        "Feast banquet hall"
+      ],
+      "depth_layers": "Foreground characters and props layered in front of midground carpets/walls and background thrones/shelves with strong parallax and shadows.",
+      "props_and_interactions": [
+        "Bucket of white wax",
+        "Golden crown on king's head",
+        "Giant 10ft hollow candle",
+        "Golden measuring rod",
+        "Clock with moving hands",
+        "Stones thrown by angry crowd",
+        "Chalkboard counting tally marks",
+        "Golden goblet during feast"
+      ],
+      "diegetic_signs_and_boards": [
+        "Wooden sign 'CANDLES' above shop door at eye-level",
+        "Chalkboard tally wall inside workshop"
+      ],
+      "in_world_diagrams_or_overlays": "10ft measurement ruler graphic beside candle, tally marks counting days on blackboard."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Soft warm directional light simulating torch and candle flame glows, crisp contact shadows beneath characters, warm rim lighting on heads.",
+      "color_palette": "Rich reds, warm golds, stone grays, and muted browns with high saturation on flames and crowns.",
+      "color_temp_and_lighting_shifts": "Shifts from warm regal throne lighting to cool dark night blues outside the shop, returning to warm golden feast light.",
+      "overall_feel_and_atmosphere": "Storybook warm fable with comic tension and clever underdog triumph."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Candle maker (protagonist) - brown apron, dark tunic, wax-stained fingers",
+        "Old King (first ruler) - white beard, golden crown, red robe",
+        "New King (cruel ruler) - white beard, crown with red/blue jewels, red robe, sweaty expressions",
+        "Royal wax-keeper - white beard, blue headband, grey tunic",
+        "Townspeople / Court guards - blue uniforms, wooden clubs, medieval tunics"
+      ],
+      "costume_changes": "Characters maintain consistent 3D cartoon silhouette and wardrobe throughout.",
+      "body_poses_and_staging": [
+        "Candle maker raising one finger confidently",
+        "New king shaking with purple angry face",
+        "Townspeople throwing stones with raised arms",
+        "Wax-keeper measuring tall candle with golden rod"
+      ],
+      "facial_expressions": [
+        "Smug half-lid smile on candle maker",
+        "Purple-faced enraged scowl on king",
+        "Wide-eyed shock and open mouth on horrified king",
+        "Squinting focused look on wax-keeper"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "A candle maker was told to build a candle that would burn forever, and he asked for just one bucket of wax—instant impossible paradox.",
+      "rehook_and_midpoint_turns": "Timestamp 0:52: Day 41 door opens to reveal an impossibly huge 10ft candle built from one bucket; Timestamp 1:57: The flame suddenly sinks out of sight at the 1-year mark.",
+      "perspective_flip_or_reveal": "Timestamp 2:10: Cross-section reveal showing the outer shell was hollow and thin, with a single narrow wax stick burning down the middle for exactly 365 days.",
+      "why_viewer_relates_and_cares": "Explores the universal satisfaction of outsmarting an arrogant, cruel authority figure using pure logic and patience rather than violence.",
+      "pov_style": "3rd-person fable/historian storytelling with deadpan comic timing.",
+      "seamless_loop_mechanic": "The story wraps neatly with the candle maker's master plan revealed, leading smoothly back into the opening premise of building an impossible candle."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, confident storyteller voice with dry deadpan delivery and rhythmic pitch drops for comedic punctuation.",
+      "pacing_rhythm": "Measured, deliberate pacing during setup, accelerating slightly during the 40-day montage, and slowing down for the twist explanation.",
+      "strategic_pauses": "Deliberate beats of silence before punchlines and visual reveals (e.g., after 'one bucket' and after the crown is lifted).",
+      "vo_to_visual_sync": "Words like 'one bucket', '40 days', and 'hollow' sync precisely with prop appearances and cross-section animations."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold sans-serif font, ALL CAPS, thick dark stroke outline, yellow primary text with white highlights on key words.",
+      "placement_and_chunking": "Centered vertically around 70% from top, chunked into 2-4 punchy words per screen swap with hard pop entrance.",
+      "cut_boundary_sync": "Captions break cleanly on exact syllable boundaries matching hard scene cuts.",
+      "extra_on_screen_displays": "Large yellow text headers ('FOREVER', '1 BUCKET', '365 DAYS') appearing during narrative transitions."
+    },
+    "camera_direction": {
+      "dominant_style": "Clean axis rhythmic cutting alternating between wide master shots and tight character close-ups.",
+      "shot_sequence_grammar": "Moves fluidly from Wide Shot (throne room) to Medium Shot (candle maker) to Close-Up (king's face / candle flame) to emphasize reactions.",
+      "special_camera_moves": [
+        "Horizontal tracking pan across workshop shelves",
+        "Vertical pan up the 10ft candle"
+      ],
+      "viewer_comfort_notes": "Maintains a stable horizontal horizon line and consistent character placement across cuts to prevent spatial disorientation."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Playful, bouncy pizzicato strings and comedic brass building suspense, dropping out entirely at key dramatic realization moments.",
+      "music_mix_and_ducking": "BGM ducks cleanly beneath voiceover narration and spikes in volume during comedic beats.",
+      "sfx_palette_and_triggers": [
+        "Clang/hammering sounds during workshop montage",
+        "Stone impact thuds on shop wall",
+        "Gasps and comedic squeaks for character reactions"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use dramatic cross-section cutaways inside 3D models to instantly explain clever mechanical twists.",
+      "Pair impossible narrative premises (1 bucket wax for a 10ft candle) with deadpan visual proof to hook viewers instantly.",
+      "Synchronize bold all-caps yellow typography highlights with exact rhythmic speech accents."
+    ],
+    "slug": "when_my_friend_said_nothing_will_happen_shorts",
+    "file": "When My Friend Said Nothing Will Happen 😂 #shorts.mp4",
+    "measured": {
+      "duration": 159.52,
+      "word_count": 543,
+      "wpm": 204.2,
+      "active_wpm": 254.9,
+      "avg_words_per_sentence": 9.2,
+      "pauses_gt_250ms": 61,
+      "you_count": 5,
+      "third_person_count": 35,
+      "cuts_020": 69,
+      "cuts_per_min": 26.0,
+      "avg_shot_sec_est": 2.28,
+      "lufs": -14.2,
+      "lra": 3.0,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 1.5,
+      "hook_0_to_4s_words": "A candle maker was told to build a candle that would burn forever and he asked for just one",
+      "close_last_5s_words": "No sword, no army, no poison. He never touched the king. He only measured the wax."
+    }
+  },
+  {
+    "reel_title": "Why He Flooded His Own Submarine To Avoid Drowning",
+    "archetype": "paradox_perspective_flip",
+    "world_building_and_props": {
+      "locations": [
+        "Underwater murky green sea floor with swaying sea grass and small swimming fish",
+        "Interior of the rusty iron submarine cabin with vertical wooden support ribs and pipes",
+        "Surface water harbor with docked wooden cargo buildings, stone walls, and a snowy town"
+      ],
+      "depth_layers": "Foreground reeds and bubbles layer over midground character interactions, backed by soft-focus deep ocean green or distant harbor architecture",
+      "props_and_interactions": [
+        "Metal submarine hatch lifted and wedged with iron pump bars",
+        "Wooden barrels and crates stacked inside the cramped submarine hull",
+        "Air pump handle pumped frantically by the yellow-hatted crewman",
+        "Heavy iron anchor and chains scraping across the top dome"
+      ],
+      "diegetic_signs_and_boards": [
+        "SPEICHER sign on the warehouse wall in the harbor background at eye-level during the surface ending"
+      ],
+      "in_world_diagrams_or_overlays": "Blue downward arrows and yellow upward arrows demonstrating water pressure and air pocket physics during the bathtub explanation animation"
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Subtle top-down caustic light rays filtering through green water, soft interior ambient lighting with rim highlights on characters' shoulders",
+      "color_palette": "Deep sea teals, rusted bronze browns, muted sage greens contrasted with bright character outfits (blue coat, red-orange vest, green tunic)",
+      "color_temp_and_lighting_shifts": "Shifts from bright underwater clarity to gloomy near-darkness as water rises and windows submerge, transitioning to bright daylight at the harbor surface",
+      "overall_feel_and_atmosphere": "Comedic claustrophobia blended with high-stakes cartoon peril and witty conceptual absurdity"
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Captain: blue military-style coat with gold buttons, bow tie, mustache, worried expression",
+        "Nervous Crewman: green vest, curly red hair, sweating, wide-eyed screaming",
+        "Big Crewman: yellow winter cap, red-orange tunic, thick beard, pumping and lifting hatch"
+      ],
+      "costume_changes": "Outfits remain consistent throughout, wet and dripping as water levels rise inside the cabin",
+      "body_poses_and_staging": [
+        "Kneeling and standing knee-deep in rising cabin water",
+        "Lifting hands over head to push against the stuck overhead hatch",
+        "Clutching arms together and shivering as windows submerge",
+        "Floating upward in champagne-cork fashion at the finish"
+      ],
+      "facial_expressions": [
+        "Red angry flushed face when straining",
+        "Wide shock eyes and squiggly crying mouths during panic moments",
+        "Smug half-lid and calm deadpan during captain's explanation"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "Visual of a submarine sinking into the mud combined with the counterintuitive statement: His submarine sank to the bottom, so he let the sea in",
+      "rehook_and_midpoint_turns": "At 0:34 ('Great. Now they're trying to sink us too.') and at 0:40 where the captain's bathtub physics explanation flips understanding",
+      "perspective_flip_or_reveal": "At 0:38: The sea is holding that hatch shut because trapped air compressed like a bathtub glass experiment, necessitating flooding to equalize pressure",
+      "why_viewer_relates_and_cares": "Pulls the viewer in through sheer intellectual curiosity and the universal humor of counterintuitive problem-solving without heavy lecturing",
+      "pov_style": "3rd-person fable/historian narration addressing the viewer directly through fast-paced narrative pacing",
+      "seamless_loop_mechanic": "Hard stop and thematic callback between the final soaring champagne-cork ejection and the opening submarine sinking sequence"
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, fast-paced comedic storyteller with crisp articulation, dramatic pitch inflection, and deadpan dead-serious delivery",
+      "pacing_rhythm": "Rapid-fire narration during action sequences slowing down slightly for the conceptual physics explanation",
+      "strategic_pauses": "Brief micro-pauses before punchlines and narrative turns (e.g., before 'Try it' at 0:15 and 'Perfect' at 0:19)",
+      "vo_to_visual_sync": "Cuts and sound effects snap precisely to spoken action verbs like 'scraped', 'heaves', 'knifes in', and 'floats open'"
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold sans-serif font, ALL CAPS or Title Case, thick black outline/shadow, white text with dynamic color highlights on key punch words",
+      "placement_and_chunking": "Positioned around 70-80% down the vertical screen (lower third), displaying 2-4 words per swap with hard pop entrances",
+      "cut_boundary_sync": "Captions cut cleanly with word boundaries and phrase groups, perfectly synced to speech rhythm",
+      "extra_on_screen_displays": "Diagrammatic blue and yellow arrows illustrating water pressure and air compression during the explanation segment"
+    },
+    "camera_direction": {
+      "dominant_style": "Dynamic rhythmic cutting between wide establishing views and tight interior character close-ups",
+      "shot_sequence_grammar": "Alternates smoothly between exterior wide shots of the submarine on the sea floor and interior medium/close-up tracking shots of the crew",
+      "special_camera_moves": [
+        "Subtle push-ins on character reactions during tense moments",
+        "Vertical tracking shots following rising water levels and floating characters"
+      ],
+      "viewer_comfort_notes": "Maintained clean framing by keeping characters centered in the arched submarine hull geometry, avoiding spatial disorientation"
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Upbeat, suspenseful pizzicato strings and playful detective piano melody that speeds up during action beats",
+      "music_mix_and_ducking": "BGM sits clearly under dialogue and swells during dramatic narrative turns, ducking slightly during dialogue peaks",
+      "sfx_palette_and_triggers": [
+        "Water rushing and gushing sounds when the hatch leaks",
+        "Metallic scraping of chains and anchors against the hull",
+        "Pop and bubble sound effects when characters shoot out of the hatch like champagne corks"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use counterintuitive physics paradoxes as narrative hooks to instantly halt viewer scroll",
+      "Animate simple diagrammatic arrows and thought-bubble mental models to make complex fluid dynamics instantly understandable",
+      "Punctuate comedic character actions with synchronized physical sound effects and snappy 2-4 word captions"
+    ],
+    "slug": "why_he_flooded_his_own_submarine_to_avoid_drowni",
+    "file": "Why He Flooded His Own Submarine To Avoid Drowning.mp4",
+    "measured": {
+      "duration": 59.42,
+      "word_count": 234,
+      "wpm": 236.3,
+      "active_wpm": 305.0,
+      "avg_words_per_sentence": 8.1,
+      "pauses_gt_250ms": 34,
+      "you_count": 4,
+      "third_person_count": 18,
+      "cuts_020": 19,
+      "cuts_per_min": 19.2,
+      "avg_shot_sec_est": 2.97,
+      "lufs": -14.1,
+      "lra": 2.6,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 0.0,
+      "hook_0_to_4s_words": "His submarine sank to the bottom, so he let the sea in. His crewman screamed, are you trying",
+      "close_last_5s_words": "out are fired out like champagne quarts, right in front of a harbor that has given them up for a day."
+    }
+  },
+  {
+    "reel_title": "Why Medieval Castles Built One Step Too Tall",
+    "archetype": "historical_clever_hack",
+    "world_building_and_props": {
+      "locations": [
+        "Spiral stone staircase inside castle tower",
+        "Exterior courtyard of medieval castle",
+        "Nighttime castle gate entrance",
+        "Modern home staircase (for contrast example)"
+      ],
+      "depth_layers": "Clear separation with foreground stone arches/pillars framing the spiral stairs, midground characters interacting with steps, and background showing windows, distant landscape, and torch sconces.",
+      "props_and_interactions": [
+        "Wooden mallet and chisel used by the mason",
+        "Yellow folding ruler used for measuring steps",
+        "King's golden crown and red royal cape",
+        "Soldiers' iron swords, shields, and torches",
+        "Hanging wall lantern"
+      ],
+      "diegetic_signs_and_boards": [
+        "Blue heraldic banner with horseshoe/arch symbol hanging on tower wall"
+      ],
+      "in_world_diagrams_or_overlays": "Red and green curved tracking arcs overlaying the spiral tower steps to demonstrate right-handed sword swing angles and staircase clearance."
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Warm directional sunlight streaming through windows creating soft shadows, supplemented by flickering torch sconces casting warm contact shadows on stone walls.",
+      "color_palette": "Earthy stone grays and browns, royal red and gold, deep blue guard uniforms, contrasted with the King's angry purple face state.",
+      "color_temp_and_lighting_shifts": "Shifts from bright warm daytime lighting during the king's confrontation to moody, cool blue moonlight during the midnight rebel attack.",
+      "overall_feel_and_atmosphere": "Storybook humorous-historical vibe blending slapstick comedy with clever tactical mechanics."
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "The Mason: builder with brown cap, blue overalls, and tool belt",
+        "The King: short ruler in gold crown, red cape, and purple angry head",
+        "Castle Guards: soldiers in blue armor tunics with metal helmets and shields",
+        "Rebel Invaders: attackers in dark leather/metal armor with red crests and drawn swords"
+      ],
+      "costume_changes": "Characters maintain consistent outfits throughout; rebels wear dark stealth armor distinguishing them from royal guards.",
+      "body_poses_and_staging": [
+        "Mason kneeling with mallet",
+        "King pointing angrily with arms akimbo",
+        "Guards bumping elbows in cramped stairway",
+        "Rebels tumbling down stairs like dominoes"
+      ],
+      "facial_expressions": [
+        "Mason's smug half-lidded grin",
+        "King's fiery purple enraged face with steam",
+        "Guards' stressed and sweating expressions",
+        "Rebels' wide-eyed shock during the fall"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "Visual shows a builder deliberately chiseling stone steps crooked while the narrator states he built the king's castle stairs crooked on purpose, immediately sparking curiosity.",
+      "rehook_and_midpoint_turns": "At 0:23, 'That night, the mason doesn't touch a single stone' creates a mystery pivot, followed by the midnight rebel invasion at 0:25.",
+      "perspective_flip_or_reveal": "At 0:40, the narrator reveals why: walking up dark stairs in one's own home relies on clockwork muscle memory, which the two-inch height discrepancy disrupts.",
+      "why_viewer_relates_and_cares": "Taps into the universal human experience of tripping in the dark on an uneven step, turning a relatable annoyance into an ingenious historical design revelation.",
+      "pov_style": "3rd-person historical fable narration combined with direct 2nd-person immersion ('You see, ever walked up your own stairs...')",
+      "seamless_loop_mechanic": "The video concludes with the king staring at step fourteen while the mason keeps his head, closing the narrative loop back to the initial construction premise."
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, engaging storyteller voice with dry comedic delivery and confident cadence.",
+      "pacing_rhythm": "Brisk and snappy during setup, building tension during the midnight raid, and delivering the punchline with measured comedic timing.",
+      "strategic_pauses": "Deliberate brief pauses before key comedic reveals, such as before 'with one step two inches too tall' and before the explanation of home stair walking.",
+      "vo_to_visual_sync": "Words like 'chiseled', 'solid stone', 'smash the front gate', and 'dominoes' synchronize precisely with visual action frames."
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold sans-serif font, lower case with strategic highlighted words in yellow/white, black outline stroke for maximum contrast.",
+      "placement_and_chunking": "Centered in the lower-middle vertical screen area (approx 75% from top), displayed in 2 to 4 word chunks with snappy pop-up entrance animation.",
+      "cut_boundary_sync": "Captions cut cleanly with phrase boundaries, perfectly timed to audio word hits.",
+      "extra_on_screen_displays": "No floating banners or permanent counters; relies entirely on dynamic animated captions and in-world visual diagrams."
+    },
+    "camera_direction": {
+      "dominant_style": "Clean axis rhythmic cutting alternating between wide tower establishing shots and tight character close-ups.",
+      "shot_sequence_grammar": "Smooth transitions from wide shot of the castle tower to medium shots of the staircase confrontation, ending in close-ups of boots and swords.",
+      "special_camera_moves": [
+        "Vertical pan up the spiral tower",
+        "Top-down overhead rotating view of the staircase guard positions"
+      ],
+      "viewer_comfort_notes": "Camera movements follow logical spatial axes inside the spiral tower, keeping the viewer oriented at all times."
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Pizzicato string melody with playful, sneaky acoustic rhythm that builds in tempo during action sequences.",
+      "music_mix_and_ducking": "Music sits comfortably under voiceover and ducks slightly during key dialogue moments, swelling for comedic and action punchlines.",
+      "sfx_palette_and_triggers": [
+        "Mallet hitting stone chisel",
+        "King's angry squeak and fire sound",
+        "Gate smashing sound",
+        "Clattering domino sound effect as guards tumble down stairs"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use top-down schematic overlays (like the red/green sword swing arcs) to instantly explain complex spatial tactics visually.",
+      "Anchor abstract historical facts to everyday relatable experiences (tripping on stairs in the dark) for instant viewer hook-in.",
+      "Coordinate physical slapstick domino falls precisely with audio foley hits for maximum comedic satisfaction."
+    ],
+    "slug": "why_medieval_castles_built_one_step_too_tall",
+    "file": "Why Medieval Castles Built One Step Too Tall.mp4",
+    "measured": {
+      "duration": 59.54,
+      "word_count": 227,
+      "wpm": 228.8,
+      "active_wpm": 276.6,
+      "avg_words_per_sentence": 11.9,
+      "pauses_gt_250ms": 23,
+      "you_count": 6,
+      "third_person_count": 9,
+      "cuts_020": 27,
+      "cuts_per_min": 27.2,
+      "avg_shot_sec_est": 2.13,
+      "lufs": -14.3,
+      "lra": 2.1,
+      "silence_pct": 1.2,
+      "audio_spikes_per_min": 0.0,
+      "hook_0_to_4s_words": "He built the King's castle stairs crooked on purpose, with one step two inches",
+      "close_last_5s_words": "30 down like dominoes. A dawn the King stares at Step 14 and lets the Mason keep his head."
+    }
+  },
+  {
+    "reel_title": "Why Physics Books Use This Kid's Name",
+    "archetype": "underdog_vindication",
+    "world_building_and_props": {
+      "locations": [
+        "School courtyard with blue-white buildings and sandy ground",
+        "School kitchen with long silver counters and boiling pots",
+        "Classroom with green chalkboard and wooden student desks",
+        "Auditorium with red stage curtains and podium",
+        "Science laboratory with night window, calendar, and steel freezer",
+        "Study/office with book open to 'The Mpemba Effect'"
+      ],
+      "depth_layers": "Clear visual separation with foreground character popups, midground action desks/stoves, and background characters moving or reacting with soft-focus school architecture",
+      "props_and_interactions": [
+        "Silver trays filled with hot/cold milk mixture",
+        "Boiling pots on stovetop",
+        "Wooden ice cream sticks",
+        "Pointers against chalkboard",
+        "Science beakers and blue/white cylindrical cups",
+        "Large book with cartoon boy illustration on cover"
+      ],
+      "diegetic_signs_and_boards": [
+        "'UNIVERSAL PHYSICS' written on chalkboard (top center)",
+        "'MPEMBA'S PHYSICS' corrected chalkboard (top center)",
+        "'7 x 8 = 54' wrong math on chalkboard",
+        "'9 + 6 = 13' wrong math on chalkboard",
+        "Wall calendar showing dates 23, 30, 3 in science lab",
+        "'THE MPEMBA EFFECT' book title across open pages"
+      ],
+      "in_world_diagrams_or_overlays": "Animated chalk cross-outs, strikethrough lines on chalkboard text, and page-turning visual transitions"
+    },
+    "lighting_and_feel": {
+      "lighting_style": "Bright directional sunlight with soft ambient bounce in daytime scenes, shifting to clinical cool overhead lighting in the laboratory night scenes",
+      "color_palette": "Warm terracotta earth tones, school green uniforms, crisp white collars, and muted blue classroom walls",
+      "color_temp_and_lighting_shifts": "Shifts from warm daytime optimism to cool blue nighttime laboratory mystery",
+      "overall_feel_and_atmosphere": "Playful, comic storybook atmosphere turning into triumphant underdog vindication"
+    },
+    "characters_acting_costumes": {
+      "cast": [
+        "Mpemba: young boy in green jacket, white collar, dark trousers, holding trays and ice cream",
+        "Classmates: stick-figure / chibi-style schoolboys in blue suits or white shirts",
+        "School Teacher: stern-looking man in brown suit and glasses",
+        "Visiting Professor: bald, bespectacled academic in tan suit",
+        "Laboratory Assistant: scientist in white lab coat and round glasses"
+      ],
+      "costume_changes": "Mpemba wears his student green jacket through school years and later wears a white lab coat in the physics realization scene",
+      "body_poses_and_staging": [
+        "Mpemba holding steaming tray with proud grin",
+        "Bully student leaning with smug half-lidded expression",
+        "Teacher writing and pointing at chalkboard with chalk",
+        "Assistant holding red-capped and blue-capped beakers"
+      ],
+      "facial_expressions": [
+        "Smug gritted-teeth smile at 0:00",
+        "Wide-eyed shock and open mouth at 0:04",
+        "Angry red-faced steam head at 0:12",
+        "Vindicated winking smile at end"
+      ]
+    },
+    "story_and_narration": {
+      "hook_0_to_4s": "A schoolboy declares 'hot milk freezes faster than cold,' triggering immediate laughter and mockery from his entire school",
+      "rehook_and_midpoint_turns": "0:18 Teacher renames physics to 'Mpemba's physics'; 0:26 Professor visits and gets mocked by the hall, leading to the experiment test at 0:31",
+      "perspective_flip_or_reveal": "0:34 Assistant reports 'the hot one froze first,' flipping years of ridicule into scientific fact at 0:40",
+      "why_viewer_relates_and_cares": "Taps into the universal fear of being mocked for a contrarian idea and the ultimate satisfaction of being proven right against all skeptics",
+      "pov_style": "3rd-person fable narrator telling a historical-comedy biographical anecdote",
+      "seamless_loop_mechanic": "The video concludes with the book 'The Mpemba Effect' closing as the teacher smiles, looping naturally back to the initial schoolboy holding the hot tray"
+    },
+    "voice_over_timing": {
+      "vocal_persona_and_tone": "Warm, engaging storyteller with a confident, rhythmic cadence and deadpan comedic timing",
+      "pacing_rhythm": "Fast-paced punchy delivery during setup and mockery, slowing down for emphasis during the laboratory testing sequence",
+      "strategic_pauses": "Deliberate micro-pauses before punchlines ('hot milk freezes faster than cold... his whole school laughed') to let comedic tension land",
+      "vo_to_visual_sync": "Words like 'hot,' 'faster,' 'cold,' 'freezer,' and 'ice cream' lock precisely to prop reveals and facial expressions"
+    },
+    "captions_and_displays": {
+      "caption_style": "Bold lowercase sans-serif font with thick dark stroke, centered on screen with dynamic color highlighting on key action words",
+      "placement_and_chunking": "Positioned centrally in the lower third (~70% from top), chunked into 2-4 words per swap with crisp pop-in entrance animation",
+      "cut_boundary_sync": "Captions synchronize cleanly with spoken word boundaries and cut precisely on speech phrasing",
+      "extra_on_screen_displays": "Watermark handle '@OddLoopClips1' displayed at bottom center"
+    },
+    "camera_direction": {
+      "dominant_style": "Clean axis rhythmic cutting matching the narrative beats between character close-ups and wide classroom/lab master shots",
+      "shot_sequence_grammar": "Alternates smoothly between Medium Shots of characters, Close-ups on trays/chalkboards, and Wide establishing shots of the schoolyard and auditorium",
+      "special_camera_moves": [
+        "Quick zoom-ins on shocked faces and steaming freezer trays",
+        "Pan across chalkboard text adjustments"
+      ],
+      "viewer_comfort_notes": "Maintains a steady eyeline and clear focal subjects, ensuring fast cuts never feel dizzying or confusing"
+    },
+    "bgm_and_sfx": {
+      "bgm_style_and_tempo": "Playful pizzicato string and light comedic piano melody that builds in whimsy and tension during the experiment scenes",
+      "music_mix_and_ducking": "Music sits comfortably under voiceover, ducking slightly for dialogue clarity and swelling during comedic punchline moments",
+      "sfx_palette_and_triggers": [
+        "Steam hiss sound when hot tray is revealed",
+        "Chalk scratching sound on blackboard",
+        "Page turning rustle for book reveal"
+      ]
+    },
+    "top_3_borrowable_secrets": [
+      "Use exaggerated facial emotion shifts (e.g., green-jacket boy's gritted teeth to wide-eyed shock) to instantly signal comedic stakes in the first 3 seconds",
+      "Incorporate diegetic text elements like chalkboards and book covers as storytelling surfaces that characters physically interact with",
+      "Employ a narrative arc built on universal underdog vindication, where early ridicule creates high emotional contrast for the final twist reveal"
+    ],
+    "slug": "why_physics_books_use_this_kid_s_name",
+    "file": "Why Physics Books Use This Kid's Name.mp4",
+    "measured": {
+      "duration": 46.63,
+      "word_count": 131,
+      "wpm": 168.6,
+      "active_wpm": 206.0,
+      "avg_words_per_sentence": 7.7,
+      "pauses_gt_250ms": 19,
+      "you_count": 0,
+      "third_person_count": 11,
+      "cuts_020": 20,
+      "cuts_per_min": 25.7,
+      "avg_shot_sec_est": 2.22,
+      "lufs": -14.4,
+      "lra": 2.0,
+      "silence_pct": 0.0,
+      "audio_spikes_per_min": 37.3,
+      "hook_0_to_4s_words": "A schoolboy said hot milk freezes faster than cold. His whole school",
+      "close_last_5s_words": "the Pemba effect. So his teacher was right. It IS Pemba's physics."
+    }
+  }
+]

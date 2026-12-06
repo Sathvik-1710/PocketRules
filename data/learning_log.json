@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "episodes": {
+    "q09_free-shipping": {
+      "episode": "q09_free-shipping",
+      "posted_at_ist": "2026-11-30T19:30:00+05:30",
+      "age_hours": 138.2,
+      "views": 65,
+      "engaged_views": 21,
+      "avg_view_duration_s": 17.0,
+      "avg_view_pct": 68.1,
+      "shares": 0,
+      "subs_gained": 0,
+      "comments": 0,
+      "shares_per_1k": 0.0,
+      "subs_per_1k": 0.0
+    },
+    "q10_decoy-pricing": {
+      "episode": "q10_decoy-pricing",
+      "posted_at_ist": "2026-12-01T19:30:00+05:30",
+      "age_hours": 114.2,
+      "views": 58,
+      "engaged_views": 20,
+      "avg_view_duration_s": 17.0,
+      "avg_view_pct": 65.6,
+      "shares": 0,
+      "subs_gained": 0,
+      "comments": 0,
+      "shares_per_1k": 0.0,
+      "subs_per_1k": 0.0
+    },
+    "q11_free-trial-trap": {
+      "episode": "q11_free-trial-trap",
+      "posted_at_ist": "2026-12-02T19:30:00+05:30",
+      "age_hours": 90.2,
+      "views": 36,
+      "engaged_views": 5,
+      "avg_view_duration_s": 13.0,
+      "avg_view_pct": 48.5,
+      "shares": 0,
+      "subs_gained": 0,
+      "comments": 0,
+      "shares_per_1k": 0.0,
+      "subs_per_1k": 0.0
+    },
+    "q12_left-digit-bias": {
+      "episode": "q12_left-digit-bias",
+      "posted_at_ist": "2026-12-03T19:30:00+05:30",
+      "age_hours": 66.2,
+      "views": 20,
+      "engaged_views": 9,
+      "avg_view_duration_s": 27.0,
+      "avg_view_pct": 114.9,
+      "shares": 0,
+      "subs_gained": 0,
+      "comments": 0,
+      "shares_per_1k": 0.0,
+      "subs_per_1k": 0.0
+    },
+    "q13_pain-of-paying": {
+      "episode": "q13_pain-of-paying",
+      "posted_at_ist": "2026-12-04T19:30:00+05:30",
+      "age_hours": 42.2
+    },
+    "pre01_countdown_47": {
+      "episode": "pre01_countdown_47",
+      "posted_at_ist": "2026-11-23T10:10:23+05:30",
+      "age_hours": 315.6,
+      "views": 323,
+      "engaged_views": 125,
+      "avg_view_duration_s": 15.0,
+      "avg_view_pct": 43.4,
+      "shares": 1,
+      "subs_gained": 4,
+      "comments": 2,
+      "shares_per_1k": 3.1,
+      "subs_per_1k": 12.38
+    },
+    "pre02_patience": {
+      "episode": "pre02_patience",
+      "posted_at_ist": "2026-11-25T07:56:19+05:30",
+      "age_hours": 269.8,
+      "views": 290,
+      "engaged_views": 86,
+      "avg_view_duration_s": 13.0,
+      "avg_view_pct": 60.6,
+      "shares": 0,
+      "subs_gained": 0,
+      "comments": 1,
+      "shares_per_1k": 0.0,
+      "subs_per_1k": 0.0
+    },
+    "pre03_5000hr_rule": {
+      "episode": "pre03_5000hr_rule",
+      "posted_at_ist": "2026-11-25T12:00:18+05:30",
+      "age_hours": 265.7,
+      "views": 188,
+      "engaged_views": 81,
+      "avg_view_duration_s": 17.0,
+      "avg_view_pct": 47.5,
+      "shares": 0,
+      "subs_gained": 0,
+      "comments": 0,
+      "shares_per_1k": 0.0,
+      "subs_per_1k": 0.0
+    },
+    "pre04_black_friday_300": {
+      "episode": "pre04_black_friday_300",
+      "posted_at_ist": "2026-11-26T23:11:28+05:30",
+      "age_hours": 230.6,
+      "views": 43,
+      "engaged_views": 17,
+      "avg_view_duration_s": 18.0,
+      "avg_view_pct": 49.8,
+      "shares": 0,
+      "subs_gained": 0,
+      "comments": 0,
+      "shares_per_1k": 0.0,
+      "subs_per_1k": 0.0
+    },
+    "pre05_want_more_money": {
+      "episode": "pre05_want_more_money",
+      "posted_at_ist": "2026-11-27T23:11:38+05:30",
+      "age_hours": 206.6,
+      "views": 278,
+      "engaged_views": 134,
+      "avg_view_duration_s": 22.0,
+      "avg_view_pct": 63.3,
+      "shares": 0,
+      "subs_gained": 0,
+      "comments": 0,
+      "shares_per_1k": 0.0,
+      "subs_per_1k": 0.0
+    },
+    "06_grand_slam_offer": {
+      "episode": "06_grand_slam_offer",
+      "posted_at_ist": "2026-12-05T04:48:06.199569+05:30",
+      "archetype": "paradox_flip",
+      "age_hours": 32.9
+    },
+    "07_looking_rich_broke": {
+      "episode": "07_looking_rich_broke",
+      "posted_at_ist": "2026-12-07T12:00:00+05:30",
+      "hook_type": "visual_contradiction",
+      "peak_emotion": "surprise",
+      "premise_score": 13,
+      "archetype": "irony_backfire"
+    },
+    "08_costco_hot_dog": {
+      "episode": "08_costco_hot_dog",
+      "posted_at_ist": "2026-12-09T12:00:00+05:30",
+      "hook_type": "visual_contradiction",
+      "peak_emotion": "indignation_at_system",
+      "premise_score": 10,
+      "archetype": "spatial_walkthrough"
+    }
+  },
+  "updated_at_utc": "2026-12-06T15:27:26.400948+00:00"
+}

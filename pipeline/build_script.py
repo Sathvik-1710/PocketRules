@@ -65,7 +65,8 @@ def make_caps(text: str, prefer_danger: bool = False) -> str:
     chunks = []
     for clause in clauses:
         norm_text = re.sub(r"\.{2,}|[\u2013\u2014]+", " ", clause)
-        clean = re.sub(r"[^\w\s'$%.-]", " ", norm_text)
+        norm_text = re.sub(r"(?<!\d),(?!\d)", " ", norm_text)
+        clean = re.sub(r"[^\w\s'$%,.-]", " ", norm_text)
         words = [w for w in clean.split() if w]
         i = 0
         while i < len(words):
@@ -193,6 +194,10 @@ def beats_to_lines(script: dict) -> dict:
         }
         if beat.get("vis_label") is not None and str(beat.get("vis_label")).strip() != "":
             line_obj["vis_label"] = str(beat["vis_label"]).strip()
+        if beat.get("secondary_vis"):
+            line_obj["secondary_vis"] = str(beat["secondary_vis"]).strip()
+        if beat.get("secondary_label"):
+            line_obj["secondary_label"] = str(beat["secondary_label"]).strip()
         if beat.get("tts_join") is not None and str(beat.get("tts_join")).strip() != "":
             line_obj["tts_join"] = str(beat["tts_join"]).strip()
         if beat.get("tell"):
@@ -209,6 +214,13 @@ def beats_to_lines(script: dict) -> dict:
             line_obj["penny_pose"] = beat["penny_pose"]
         if beat.get("penny_spin"):
             line_obj["penny_spin"] = True
+        for extra_k in (
+            "scene", "shot", "closeup", "amount", "signer",
+            "num", "num_lab", "show_bill", "bill", "npc",
+            "prop_x", "prop_y", "prop_s", "sfx",
+        ):
+            if extra_k in beat and beat[extra_k] is not None:
+                line_obj[extra_k] = beat[extra_k]
         lines.append(line_obj)
 
     # Build renderer script
@@ -219,6 +231,10 @@ def beats_to_lines(script: dict) -> dict:
         "title": script.get("title", "Untitled"),
         "hook_title": script.get("hook_title", "The trap nobody sees"),
         "voice": script.get("voice", "en-US-AndrewNeural"),
+        **({"scene_mode": str(script["scene_mode"]).strip()} if script.get("scene_mode") else {}),
+        **({"caption_style": str(script["caption_style"]).strip()} if script.get("caption_style") else {}),
+        **({"gemini_voice": str(script["gemini_voice"]).strip()} if script.get("gemini_voice") else {}),
+        **({"gemini_tempo": float(script["gemini_tempo"])} if script.get("gemini_tempo") else {}),
         **({"voice_style": str(script["voice_style"]).strip()} if script.get("voice_style") else {}),
         **({"pitch": str(script["pitch"]).strip()} if script.get("pitch") else {}),
         **({"speaker_voices": {"bill": "en-US-AndrewNeural", "penny": "en-US-AvaNeural"}} if has_penny_spk else {}),
@@ -281,6 +297,10 @@ def sub_shots_to_lines(script: dict) -> dict:
         "axes": script.get("axes") or {},
         "hero_prop": script.get("hero_prop") or "",
         "voice": script.get("voice", "en-US-AndrewNeural"),
+        **({"scene_mode": str(script["scene_mode"]).strip()} if script.get("scene_mode") else {}),
+        **({"caption_style": str(script["caption_style"]).strip()} if script.get("caption_style") else {}),
+        **({"gemini_voice": str(script["gemini_voice"]).strip()} if script.get("gemini_voice") else {}),
+        **({"gemini_tempo": float(script["gemini_tempo"])} if script.get("gemini_tempo") else {}),
         "speed": float(script.get("speed", 1.04)),
         "lead": float(script.get("lead", 0.02)),
         "outro": float(script.get("outro", 0.06)),

@@ -1,0 +1,130 @@
+{
+  "approved_by_rosh": false,
+  "title": "Why Messy Prices Feel Cheaper Than Round Ones",
+  "hook_title": "Round Feels Big. Messy Feels Small.",
+  "voice": "en-US-BrianNeural",
+  "pitch": "+0Hz",
+  "speed": 1.03,
+  "source": {
+    "name": "Thomas, Simon & Kadiyali (2010), \"The Price Precision Effect: Evidence from Laboratory and Market Data\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Thomas, Simon & Kadiyali (2010), \"The Price Precision Effect: Evidence from Laboratory and Market Data\"",
+  "arc": "experiment",
+  "setting": "classroom",
+  "setting_hint": "clean graph paper, classroom chalkboard with two price chips side by side, one round and one messy, Bill pointing at them",
+  "hook_formula": "conflict",
+  "persona_line": "When you're unsure what a house is worth, the digits do the guessing.",
+  "rule_line": "Real house sales agree. Round list prices sold for less.",
+  "variation": {
+    "format": "D",
+    "hook_type": "bold claim",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "I'm showing you two prices, and the messier feels cheaper.",
+      "tts_join": ",",
+      "pose": "shrug",
+      "vis": "brain",
+      "vis_label": "$364,578?",
+      "emotion": "smirk_crooked",
+      "sfx_expected": "inhale + boing"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "Same house. Same seller. Just messier digits.",
+      "tts_join": ",",
+      "pose": "hip",
+      "vis": "house",
+      "vis_label": "SAME HOUSE",
+      "emotion": "brow_raise",
+      "sfx_expected": "whoosh + slam"
+    },
+    {
+      "id": "escalate_1",
+      "text": "When you're unsure what a house is worth, the digits do the guessing.",
+      "tts_join": ",",
+      "pose": "think",
+      "vis": "question",
+      "vis_label": "WORTH?",
+      "emotion": "neutral",
+      "sfx_expected": "zip + boing",
+      "tell": true
+    },
+    {
+      "id": "escalate_2",
+      "text": "So you offer closer to the asking price and call it fair.",
+      "tts_join": ".",
+      "pose": "rub_hands_side",
+      "vis": "handshake",
+      "vis_label": "CLOSER TO ASK",
+      "emotion": "neutral",
+      "sfx_expected": "slide + plop"
+    },
+    {
+      "id": "head_fake",
+      "text": "You'd blame the size of the number. Precision is what shrinks it.",
+      "tts_join": ",",
+      "pose": "hands_up",
+      "vis": "eye",
+      "vis_label": "PRECISION",
+      "emotion": "shock",
+      "sfx_expected": "inhale + sparkle"
+    },
+    {
+      "id": "payoff",
+      "text": "Real house sales agree. Round list prices sold for less.",
+      "tts_join": ".",
+      "pose": "point_up",
+      "vis": "slash_tag",
+      "vis_label": "ROUND|PRECISE",
+      "emotion": "smug",
+      "sfx_expected": "whoosh + thud"
+    },
+    {
+      "id": "loop",
+      "text": "A messy price feels small. And right now,",
+      "tts_join": "",
+      "pose": "arms_cross",
+      "vis": "meter",
+      "vis_label": "FEELS SMALL",
+      "emotion": "neutral",
+      "sfx_expected": "zip + sparkle"
+    }
+  ],
+  "story": {
+    "big_question": "Why does a precise price feel smaller than a round one?",
+    "stakes": "A messy list price can end up selling for more.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "Why does $364,578 feel smaller than $365,000?",
+    "seo_summary": "The price precision effect: precise prices are judged smaller than round prices of similar size, and real home sales show precise listings sell for more.",
+    "seo_tags": [
+      "price precision effect",
+      "round vs precise prices",
+      "why messy prices feel cheaper",
+      "number psychology",
+      "house listing price psychology",
+      "pricing psychology",
+      "how shoppers judge prices",
+      "behavioral pricing",
+      "consumer psychology",
+      "money psychology"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#pricingpsychology",
+      "#moneyhabits",
+      "#consumerpsychology"
+    ],
+    "ig_caption_hook": "$364,578 vs $365,000: which one feels cheaper? Save this for your next listing scroll.",
+    "fb_caption_hook": "Two almost identical prices. One feels smaller. Why does your brain do that?",
+    "ai_overview_prompt": "Generate YouTube SEO tags and 4 hashtags for this Short: Title: Why Messy Prices Feel Cheaper Than Round Ones. Topic: The price precision effect: precise prices are judged smaller than round prices of similar size, and real home sales show precise listings sell for more.",
+    "label": "Animated dramatized story for education, not financial advice. Based on Thomas, Simon & Kadiyali (2010), \"The Price Precision Effect: Evidence from Laboratory and Market Data\"."
+  }
+}

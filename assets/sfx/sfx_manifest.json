@@ -1,0 +1,196 @@
+{
+  "core": [
+    {
+      "file": "core\\buzz_low.wav",
+      "dur_s": 0.25
+    },
+    {
+      "file": "core\\coin_drop.wav",
+      "dur_s": 0.45
+    },
+    {
+      "file": "core\\marker_squeak.wav",
+      "dur_s": 0.18
+    },
+    {
+      "file": "core\\paper_rip.wav",
+      "dur_s": 0.22
+    },
+    {
+      "file": "core\\paper_slide.wav",
+      "dur_s": 0.24
+    },
+    {
+      "file": "core\\stamp_heavy.wav",
+      "dur_s": 0.28
+    },
+    {
+      "file": "core\\woosh_heavy.wav",
+      "dur_s": 0.35
+    }
+  ],
+  "ui": [
+    {
+      "file": "ui\\bong_001.wav",
+      "dur_s": 0.132
+    },
+    {
+      "file": "ui\\click_001.wav",
+      "dur_s": 0.115
+    },
+    {
+      "file": "ui\\click_002.wav",
+      "dur_s": 0.012
+    },
+    {
+      "file": "ui\\click_003.wav",
+      "dur_s": 0.019
+    },
+    {
+      "file": "ui\\click_004.wav",
+      "dur_s": 0.022
+    },
+    {
+      "file": "ui\\click_005.wav",
+      "dur_s": 0.019
+    },
+    {
+      "file": "ui\\confirmation_001.wav",
+      "dur_s": 0.295
+    },
+    {
+      "file": "ui\\confirmation_002.wav",
+      "dur_s": 0.562
+    },
+    {
+      "file": "ui\\confirmation_003.wav",
+      "dur_s": 0.324
+    },
+    {
+      "file": "ui\\confirmation_004.wav",
+      "dur_s": 0.501
+    },
+    {
+      "file": "ui\\drop_001.wav",
+      "dur_s": 0.132
+    },
+    {
+      "file": "ui\\drop_002.wav",
+      "dur_s": 0.202
+    },
+    {
+      "file": "ui\\drop_003.wav",
+      "dur_s": 0.199
+    },
+    {
+      "file": "ui\\drop_004.wav",
+      "dur_s": 0.295
+    },
+    {
+      "file": "ui\\error_001.wav",
+      "dur_s": 0.173
+    },
+    {
+      "file": "ui\\error_002.wav",
+      "dur_s": 0.165
+    },
+    {
+      "file": "ui\\error_003.wav",
+      "dur_s": 0.556
+    },
+    {
+      "file": "ui\\error_004.wav",
+      "dur_s": 0.104
+    },
+    {
+      "file": "ui\\error_005.wav",
+      "dur_s": 0.518
+    },
+    {
+      "file": "ui\\error_006.wav",
+      "dur_s": 0.521
+    },
+    {
+      "file": "ui\\error_007.wav",
+      "dur_s": 0.205
+    },
+    {
+      "file": "ui\\error_008.wav",
+      "dur_s": 0.139
+    },
+    {
+      "file": "ui\\glass_001.wav",
+      "dur_s": 0.292
+    },
+    {
+      "file": "ui\\glass_002.wav",
+      "dur_s": 0.129
+    },
+    {
+      "file": "ui\\glass_003.wav",
+      "dur_s": 0.126
+    },
+    {
+      "file": "ui\\glass_004.wav",
+      "dur_s": 0.713
+    },
+    {
+      "file": "ui\\glass_005.wav",
+      "dur_s": 0.132
+    },
+    {
+      "file": "ui\\glass_006.wav",
+      "dur_s": 0.132
+    }
+  ],
+  "ui_extra": [
+    {
+      "file": "ui_extra\\click1.wav",
+      "dur_s": 0.103
+    },
+    {
+      "file": "ui_extra\\click2.wav",
+      "dur_s": 0.057
+    },
+    {
+      "file": "ui_extra\\click3.wav",
+      "dur_s": 0.089
+    },
+    {
+      "file": "ui_extra\\click4.wav",
+      "dur_s": 0.038
+    },
+    {
+      "file": "ui_extra\\click5.wav",
+      "dur_s": 0.035
+    },
+    {
+      "file": "ui_extra\\mouseclick1.wav",
+      "dur_s": 0.077
+    },
+    {
+      "file": "ui_extra\\mouserelease1.wav",
+      "dur_s": 0.086
+    },
+    {
+      "file": "ui_extra\\rollover1.wav",
+      "dur_s": 0.237
+    },
+    {
+      "file": "ui_extra\\rollover2.wav",
+      "dur_s": 0.062
+    },
+    {
+      "file": "ui_extra\\rollover3.wav",
+      "dur_s": 0.086
+    },
+    {
+      "file": "ui_extra\\rollover4.wav",
+      "dur_s": 0.123
+    },
+    {
+      "file": "ui_extra\\rollover5.wav",
+      "dur_s": 0.129
+    }
+  ]
+}

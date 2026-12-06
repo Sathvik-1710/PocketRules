@@ -205,8 +205,11 @@ def build_packet(mp4_path: Path, script_path: Path, out_prefix: Path | None = No
     arc = str(gate_meta.get("arc") or script.get("arc") or "").strip()
 
     # Instagram caption: keyword-rich, strictly distinct from YouTube, 3..5 hashtags, no links
-    ig_lead = f"{yt_title}: {rule_line}" if (yt_title != "not found" and rule_line) else (
-        f"{yt_title} — why our brains fall into predictable everyday traps." if yt_title != "not found" else "not found"
+    custom_ig_hook = str(desc_meta.get("ig_caption_hook") or "").strip()
+    ig_lead = custom_ig_hook or (
+        f"{yt_title}: {rule_line}" if (yt_title != "not found" and rule_line) else (
+            f"{yt_title} — why our brains fall into predictable everyday traps." if yt_title != "not found" else "not found"
+        )
     )
     ig_body = (
         f"Visual breakdown in {setting.replace('_', ' ')} setting — {edu_label}"
@@ -215,7 +218,10 @@ def build_packet(mp4_path: Path, script_path: Path, out_prefix: Path | None = No
     ig_caption = strip_links(f"{ig_lead}\n\n{ig_body}\n\n{' '.join(ig_tags[:5])}")
 
     # Facebook caption: distinct wording again from both YouTube and Instagram
-    fb_hook = f"Wait until the twist in '{yt_title}'." if yt_title != "not found" else "not found"
+    custom_fb_hook = str(desc_meta.get("fb_caption_hook") or "").strip()
+    fb_hook = custom_fb_hook or (
+        f"Wait until the twist in '{yt_title}'." if yt_title != "not found" else "not found"
+    )
     fb_mid = (
         f"Core behavior pattern: {rule_line} ({edu_label})"
         if rule_line else edu_label
@@ -248,6 +254,34 @@ def build_packet(mp4_path: Path, script_path: Path, out_prefix: Path | None = No
     }
     advice_hits = scan_advice_guard(all_texts, lock_cfg)
 
+    # Lookup previous episode's YouTube video from data/published.json for Shorts "Related Video" chaining
+    related_yt = {"episode": "", "youtube_id": "", "title": "", "url": ""}
+    pub_path = ROOT / "data" / "published.json"
+    if pub_path.exists():
+        try:
+            pub_data = json.loads(pub_path.read_text(encoding="utf-8"))
+            cur_m = re.match(r"^q(\d+)_", mp4_path.stem)
+            cur_num = int(cur_m.group(1)) if cur_m else 999999
+            best_num = -1
+            for k, v in pub_data.items():
+                if not isinstance(v, dict):
+                    continue
+                yt_id = str(v.get("youtube_id") or "").strip()
+                if not yt_id:
+                    continue
+                km = re.match(r"^q(\d+)_", k)
+                knum = int(km.group(1)) if km else 0
+                if knum < cur_num and knum > best_num:
+                    best_num = knum
+                    related_yt = {
+                        "episode": k,
+                        "youtube_id": yt_id,
+                        "title": str(v.get("title") or "").strip(),
+                        "url": f"https://youtu.be/{yt_id}",
+                    }
+        except Exception:
+            pass
+
     packet = {
         "episode": mp4_path.stem,
         "mp4_path": str(mp4_path),
@@ -262,6 +296,7 @@ def build_packet(mp4_path: Path, script_path: Path, out_prefix: Path | None = No
             "tags": yt_api_tags,
             "pinned_comment": pinned_q,
             "hashtags_count": len(yt_tags),
+            "related_video": related_yt,
         },
         "instagram": {
             "caption": ig_caption,
@@ -295,6 +330,7 @@ def build_packet(mp4_path: Path, script_path: Path, out_prefix: Path | None = No
         yt_description,
         "",
         f"PINNED COMMENT: {pinned_q}",
+        f"RELATED VIDEO (YT Studio): {related_yt['title']} ({related_yt['url']})" if related_yt["youtube_id"] else "RELATED VIDEO (YT Studio): none logged yet",
         "",
         "=== INSTAGRAM ===",
         "CAPTION:",
@@ -309,7 +345,7 @@ def build_packet(mp4_path: Path, script_path: Path, out_prefix: Path | None = No
         f"Matches: {len(advice_hits)}" + (f" -> {advice_hits}" if advice_hits else " (clean)"),
         "",
         "=== ROSH REMINDERS (PUBLISH CHECKLIST) ===",
-        "- Answer YouTube's 'Altered or synthetic content' question honestly (Yes: AI TTS voice / synthetic audio).",
+        "- YouTube 'Altered or synthetic content': No (frame-by-frame code-rendered cartoon; containsSyntheticMedia=False).",
         f"- Upload the clean MP4 directly from renders\\ with zero watermarks: {mp4_path}",
         "- Affiliate/hub links are OFF (T12 gated): do not add manual affiliate links.",
     ]

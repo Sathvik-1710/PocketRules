@@ -6,7 +6,9 @@
       "publish_at_utc": "2026-11-30T14:00:00Z",
       "publish_at_ist": "2026-11-30T19:30:00+05:30",
       "verified_elements": true,
-      "status": "queued"
+      "status": "published",
+      "instagram_media_id": "18081333065773604",
+      "published_at_utc": "2026-11-30T15:03:59.297507Z"
     },
     "q10_decoy-pricing": {
       "episode": "q10_decoy-pricing",
@@ -14,45 +16,23 @@
       "publish_at_utc": "2026-12-01T14:00:00Z",
       "publish_at_ist": "2026-12-01T19:30:00+05:30",
       "verified_elements": true,
-      "status": "queued"
+      "status": "published",
+      "instagram_media_id": "17991215906881660",
+      "published_at_utc": "2026-12-01T14:24:03.389373Z"
     },
-    "q11_free-trial-trap": {
-      "episode": "q11_free-trial-trap",
+    "07_looking_rich_broke": {
+      "episode": "07_looking_rich_broke",
       "platform": "instagram",
-      "publish_at_utc": "2026-12-02T14:00:00Z",
-      "publish_at_ist": "2026-12-02T19:30:00+05:30",
+      "publish_at_utc": "2026-12-07T06:30:00Z",
+      "publish_at_ist": "2026-12-07T12:00:00+05:30",
       "verified_elements": true,
       "status": "queued"
     },
-    "q12_left-digit-bias": {
-      "episode": "q12_left-digit-bias",
+    "08_costco_hot_dog": {
+      "episode": "08_costco_hot_dog",
       "platform": "instagram",
-      "publish_at_utc": "2026-12-03T14:00:00Z",
-      "publish_at_ist": "2026-12-03T19:30:00+05:30",
-      "verified_elements": true,
-      "status": "queued"
-    },
-    "q13_pain-of-paying": {
-      "episode": "q13_pain-of-paying",
-      "platform": "instagram",
-      "publish_at_utc": "2026-12-04T14:00:00Z",
-      "publish_at_ist": "2026-12-04T19:30:00+05:30",
-      "verified_elements": true,
-      "status": "queued"
-    },
-    "q14_default-tip-screen": {
-      "episode": "q14_default-tip-screen",
-      "platform": "instagram",
-      "publish_at_utc": "2026-12-05T14:00:00Z",
-      "publish_at_ist": "2026-12-05T19:30:00+05:30",
-      "verified_elements": true,
-      "status": "queued"
-    },
-    "q15_anchoring-sale": {
-      "episode": "q15_anchoring-sale",
-      "platform": "instagram",
-      "publish_at_utc": "2026-12-06T14:00:00Z",
-      "publish_at_ist": "2026-12-06T19:30:00+05:30",
+      "publish_at_utc": "2026-12-09T06:30:00Z",
+      "publish_at_ist": "2026-12-09T12:00:00+05:30",
       "verified_elements": true,
       "status": "queued"
     }

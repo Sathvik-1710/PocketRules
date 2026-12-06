@@ -1,0 +1,1110 @@
+{
+  "language": "en",
+  "word_count": 176,
+  "wpm": 181.9,
+  "active_wpm": 232.2,
+  "sentence_count": 25,
+  "avg_words_per_sentence": 7.0,
+  "pauses_gt_250ms": 33,
+  "pause_details": [
+    {
+      "t": 2.16,
+      "gap": 0.36,
+      "after": "day,",
+      "before": "and"
+    },
+    {
+      "t": 5.22,
+      "gap": 0.4,
+      "after": "missing.",
+      "before": "Every"
+    },
+    {
+      "t": 6.1,
+      "gap": 0.36,
+      "after": "coin,",
+      "before": "every"
+    },
+    {
+      "t": 7.02,
+      "gap": 0.4,
+      "after": "photo,",
+      "before": "every"
+    },
+    {
+      "t": 7.96,
+      "gap": 0.32,
+      "after": "ticket,",
+      "before": "still"
+    },
+    {
+      "t": 9.0,
+      "gap": 0.26,
+      "after": "inside.",
+      "before": "Plus,"
+    },
+    {
+      "t": 10.22,
+      "gap": 0.4,
+      "after": "note.",
+      "before": "Found"
+    },
+    {
+      "t": 11.08,
+      "gap": 0.36,
+      "after": "this.",
+      "before": "Be"
+    },
+    {
+      "t": 11.98,
+      "gap": 0.28,
+      "after": "careful.",
+      "before": "The"
+    },
+    {
+      "t": 15.7,
+      "gap": 0.56,
+      "after": "laughed.",
+      "before": "A"
+    },
+    {
+      "t": 17.84,
+      "gap": 0.26,
+      "after": "back?",
+      "before": "That's"
+    },
+    {
+      "t": 18.82,
+      "gap": 0.38,
+      "after": "crime.",
+      "before": "That's"
+    },
+    {
+      "t": 19.76,
+      "gap": 0.48,
+      "after": "charity.",
+      "before": "People"
+    },
+    {
+      "t": 22.9,
+      "gap": 0.34,
+      "after": "pockets,",
+      "before": "just"
+    },
+    {
+      "t": 24.32,
+      "gap": 0.34,
+      "after": "note.",
+      "before": "Months"
+    },
+    {
+      "t": 26.66,
+      "gap": 0.34,
+      "after": "wallets.",
+      "before": "200."
+    },
+    {
+      "t": 27.48,
+      "gap": 0.5,
+      "after": "200.",
+      "before": "300."
+    },
+    {
+      "t": 28.5,
+      "gap": 0.26,
+      "after": "300.",
+      "before": "Then,"
+    },
+    {
+      "t": 30.06,
+      "gap": 0.26,
+      "after": "night,",
+      "before": "300"
+    },
+    {
+      "t": 32.46,
+      "gap": 0.32,
+      "after": "once.",
+      "before": "No"
+    },
+    {
+      "t": 33.58,
+      "gap": 0.46,
+      "after": "windows.",
+      "before": "No"
+    },
+    {
+      "t": 34.82,
+      "gap": 0.38,
+      "after": "doors.",
+      "before": "Every"
+    },
+    {
+      "t": 37.38,
+      "gap": 0.4,
+      "after": "key.",
+      "before": "And"
+    },
+    {
+      "t": 38.96,
+      "gap": 0.3,
+      "after": "table,",
+      "before": "the"
+    },
+    {
+      "t": 41.42,
+      "gap": 0.28,
+      "after": "careful.",
+      "before": "You"
+    }
+  ],
+  "you_count": 2,
+  "third_person_count": 7,
+  "hook_0_to_4s": "A pickpocket stole a wallet every day, and every evening he mailed it back with",
+  "close_last_5s": "so nobody ever changed their locks. 300 families robbed in one night.",
+  "full_text": "A pickpocket stole a wallet every day, and every evening he mailed it back with nothing missing. Every coin, every photo, every ticket, still inside. Plus, a little note. Found this. Be more careful. The newspapers called him The Gentleman Thief. The police just laughed. A thief who gives everything back? That's not a crime. That's a charity. People even started leaving their wallets sticking out of their pockets, just hoping to get a note. Months went by. 100 wallets. 200. 300. Then, once Sunday night, 300 houses were robbed at once. No broken windows. No forced doors. Every lock had been opened with its own key. And on every kitchen table, the same little note told you to be more careful. You see, he never wanted the money. Every wallet had an address, and almost everyone had a spare house key. He'd press the key into a bar of soap, make a copy, and mail the wallet back by evening. Nothing was missing, so nobody ever changed their locks. 300 families robbed in one night.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.22,
+      "text": "A pickpocket stole a wallet every day, and every evening he mailed it back with nothing missing."
+    },
+    {
+      "start": 5.62,
+      "end": 11.98,
+      "text": "Every coin, every photo, every ticket, still inside. Plus, a little note. Found this. Be more careful."
+    },
+    {
+      "start": 12.26,
+      "end": 15.7,
+      "text": "The newspapers called him The Gentleman Thief. The police just laughed."
+    },
+    {
+      "start": 16.26,
+      "end": 19.76,
+      "text": "A thief who gives everything back? That's not a crime. That's a charity."
+    },
+    {
+      "start": 20.24,
+      "end": 24.32,
+      "text": "People even started leaving their wallets sticking out of their pockets, just hoping to get a note."
+    },
+    {
+      "start": 24.66,
+      "end": 25.34,
+      "text": "Months went by."
+    },
+    {
+      "start": 25.34,
+      "end": 32.46,
+      "text": "100 wallets. 200. 300. Then, once Sunday night, 300 houses were robbed at once."
+    },
+    {
+      "start": 32.78,
+      "end": 37.38,
+      "text": "No broken windows. No forced doors. Every lock had been opened with its own key."
+    },
+    {
+      "start": 37.78,
+      "end": 41.42,
+      "text": "And on every kitchen table, the same little note told you to be more careful."
+    },
+    {
+      "start": 41.7,
+      "end": 46.74,
+      "text": "You see, he never wanted the money. Every wallet had an address, and almost everyone had a spare"
+    },
+    {
+      "start": 46.74,
+      "end": 51.76,
+      "text": "house key. He'd press the key into a bar of soap, make a copy, and mail the wallet back by evening."
+    },
+    {
+      "start": 51.76,
+      "end": 57.92,
+      "text": "Nothing was missing, so nobody ever changed their locks. 300 families robbed in one night."
+    }
+  ],
+  "words": [
+    {
+      "w": "A",
+      "s": 0.0,
+      "e": 0.2
+    },
+    {
+      "w": "pickpocket",
+      "s": 0.2,
+      "e": 0.72
+    },
+    {
+      "w": "stole",
+      "s": 0.72,
+      "e": 1.0
+    },
+    {
+      "w": "a",
+      "s": 1.0,
+      "e": 1.16
+    },
+    {
+      "w": "wallet",
+      "s": 1.16,
+      "e": 1.36
+    },
+    {
+      "w": "every",
+      "s": 1.36,
+      "e": 1.88
+    },
+    {
+      "w": "day,",
+      "s": 1.88,
+      "e": 2.16
+    },
+    {
+      "w": "and",
+      "s": 2.52,
+      "e": 2.62
+    },
+    {
+      "w": "every",
+      "s": 2.62,
+      "e": 2.9
+    },
+    {
+      "w": "evening",
+      "s": 2.9,
+      "e": 3.3
+    },
+    {
+      "w": "he",
+      "s": 3.3,
+      "e": 3.58
+    },
+    {
+      "w": "mailed",
+      "s": 3.58,
+      "e": 3.86
+    },
+    {
+      "w": "it",
+      "s": 3.86,
+      "e": 3.94
+    },
+    {
+      "w": "back",
+      "s": 3.94,
+      "e": 4.18
+    },
+    {
+      "w": "with",
+      "s": 4.18,
+      "e": 4.46
+    },
+    {
+      "w": "nothing",
+      "s": 4.46,
+      "e": 4.86
+    },
+    {
+      "w": "missing.",
+      "s": 4.86,
+      "e": 5.22
+    },
+    {
+      "w": "Every",
+      "s": 5.62,
+      "e": 5.78
+    },
+    {
+      "w": "coin,",
+      "s": 5.78,
+      "e": 6.1
+    },
+    {
+      "w": "every",
+      "s": 6.46,
+      "e": 6.64
+    },
+    {
+      "w": "photo,",
+      "s": 6.64,
+      "e": 7.02
+    },
+    {
+      "w": "every",
+      "s": 7.42,
+      "e": 7.64
+    },
+    {
+      "w": "ticket,",
+      "s": 7.64,
+      "e": 7.96
+    },
+    {
+      "w": "still",
+      "s": 8.28,
+      "e": 8.54
+    },
+    {
+      "w": "inside.",
+      "s": 8.54,
+      "e": 9.0
+    },
+    {
+      "w": "Plus,",
+      "s": 9.26,
+      "e": 9.48
+    },
+    {
+      "w": "a",
+      "s": 9.72,
+      "e": 9.82
+    },
+    {
+      "w": "little",
+      "s": 9.82,
+      "e": 9.98
+    },
+    {
+      "w": "note.",
+      "s": 9.98,
+      "e": 10.22
+    },
+    {
+      "w": "Found",
+      "s": 10.62,
+      "e": 10.78
+    },
+    {
+      "w": "this.",
+      "s": 10.78,
+      "e": 11.08
+    },
+    {
+      "w": "Be",
+      "s": 11.44,
+      "e": 11.52
+    },
+    {
+      "w": "more",
+      "s": 11.52,
+      "e": 11.64
+    },
+    {
+      "w": "careful.",
+      "s": 11.64,
+      "e": 11.98
+    },
+    {
+      "w": "The",
+      "s": 12.26,
+      "e": 12.28
+    },
+    {
+      "w": "newspapers",
+      "s": 12.28,
+      "e": 12.58
+    },
+    {
+      "w": "called",
+      "s": 12.58,
+      "e": 13.02
+    },
+    {
+      "w": "him",
+      "s": 13.02,
+      "e": 13.28
+    },
+    {
+      "w": "The",
+      "s": 13.28,
+      "e": 13.5
+    },
+    {
+      "w": "Gentleman",
+      "s": 13.5,
+      "e": 14.04
+    },
+    {
+      "w": "Thief.",
+      "s": 14.04,
+      "e": 14.42
+    },
+    {
+      "w": "The",
+      "s": 14.66,
+      "e": 14.72
+    },
+    {
+      "w": "police",
+      "s": 14.72,
+      "e": 15.04
+    },
+    {
+      "w": "just",
+      "s": 15.04,
+      "e": 15.4
+    },
+    {
+      "w": "laughed.",
+      "s": 15.4,
+      "e": 15.7
+    },
+    {
+      "w": "A",
+      "s": 16.26,
+      "e": 16.36
+    },
+    {
+      "w": "thief",
+      "s": 16.36,
+      "e": 16.68
+    },
+    {
+      "w": "who",
+      "s": 16.68,
+      "e": 16.84
+    },
+    {
+      "w": "gives",
+      "s": 16.84,
+      "e": 17.0
+    },
+    {
+      "w": "everything",
+      "s": 17.0,
+      "e": 17.46
+    },
+    {
+      "w": "back?",
+      "s": 17.46,
+      "e": 17.84
+    },
+    {
+      "w": "That's",
+      "s": 18.1,
+      "e": 18.32
+    },
+    {
+      "w": "not",
+      "s": 18.32,
+      "e": 18.42
+    },
+    {
+      "w": "a",
+      "s": 18.42,
+      "e": 18.52
+    },
+    {
+      "w": "crime.",
+      "s": 18.52,
+      "e": 18.82
+    },
+    {
+      "w": "That's",
+      "s": 19.2,
+      "e": 19.36
+    },
+    {
+      "w": "a",
+      "s": 19.36,
+      "e": 19.4
+    },
+    {
+      "w": "charity.",
+      "s": 19.4,
+      "e": 19.76
+    },
+    {
+      "w": "People",
+      "s": 20.24,
+      "e": 20.4
+    },
+    {
+      "w": "even",
+      "s": 20.4,
+      "e": 20.64
+    },
+    {
+      "w": "started",
+      "s": 20.64,
+      "e": 20.9
+    },
+    {
+      "w": "leaving",
+      "s": 20.9,
+      "e": 21.22
+    },
+    {
+      "w": "their",
+      "s": 21.22,
+      "e": 21.46
+    },
+    {
+      "w": "wallets",
+      "s": 21.46,
+      "e": 21.84
+    },
+    {
+      "w": "sticking",
+      "s": 21.84,
+      "e": 22.14
+    },
+    {
+      "w": "out",
+      "s": 22.14,
+      "e": 22.34
+    },
+    {
+      "w": "of",
+      "s": 22.34,
+      "e": 22.42
+    },
+    {
+      "w": "their",
+      "s": 22.42,
+      "e": 22.52
+    },
+    {
+      "w": "pockets,",
+      "s": 22.52,
+      "e": 22.9
+    },
+    {
+      "w": "just",
+      "s": 23.24,
+      "e": 23.36
+    },
+    {
+      "w": "hoping",
+      "s": 23.36,
+      "e": 23.7
+    },
+    {
+      "w": "to",
+      "s": 23.7,
+      "e": 23.88
+    },
+    {
+      "w": "get",
+      "s": 23.88,
+      "e": 24.0
+    },
+    {
+      "w": "a",
+      "s": 24.0,
+      "e": 24.1
+    },
+    {
+      "w": "note.",
+      "s": 24.1,
+      "e": 24.32
+    },
+    {
+      "w": "Months",
+      "s": 24.66,
+      "e": 24.98
+    },
+    {
+      "w": "went",
+      "s": 24.98,
+      "e": 25.08
+    },
+    {
+      "w": "by.",
+      "s": 25.08,
+      "e": 25.34
+    },
+    {
+      "w": "100",
+      "s": 25.34,
+      "e": 26.16
+    },
+    {
+      "w": "wallets.",
+      "s": 26.16,
+      "e": 26.66
+    },
+    {
+      "w": "200.",
+      "s": 27.0,
+      "e": 27.48
+    },
+    {
+      "w": "300.",
+      "s": 27.98,
+      "e": 28.5
+    },
+    {
+      "w": "Then,",
+      "s": 28.76,
+      "e": 28.94
+    },
+    {
+      "w": "once",
+      "s": 29.18,
+      "e": 29.5
+    },
+    {
+      "w": "Sunday",
+      "s": 29.5,
+      "e": 29.8
+    },
+    {
+      "w": "night,",
+      "s": 29.8,
+      "e": 30.06
+    },
+    {
+      "w": "300",
+      "s": 30.32,
+      "e": 30.88
+    },
+    {
+      "w": "houses",
+      "s": 30.88,
+      "e": 31.32
+    },
+    {
+      "w": "were",
+      "s": 31.32,
+      "e": 31.54
+    },
+    {
+      "w": "robbed",
+      "s": 31.54,
+      "e": 31.84
+    },
+    {
+      "w": "at",
+      "s": 31.84,
+      "e": 32.08
+    },
+    {
+      "w": "once.",
+      "s": 32.08,
+      "e": 32.46
+    },
+    {
+      "w": "No",
+      "s": 32.78,
+      "e": 32.98
+    },
+    {
+      "w": "broken",
+      "s": 32.98,
+      "e": 33.26
+    },
+    {
+      "w": "windows.",
+      "s": 33.26,
+      "e": 33.58
+    },
+    {
+      "w": "No",
+      "s": 34.04,
+      "e": 34.16
+    },
+    {
+      "w": "forced",
+      "s": 34.16,
+      "e": 34.46
+    },
+    {
+      "w": "doors.",
+      "s": 34.46,
+      "e": 34.82
+    },
+    {
+      "w": "Every",
+      "s": 35.2,
+      "e": 35.52
+    },
+    {
+      "w": "lock",
+      "s": 35.52,
+      "e": 35.8
+    },
+    {
+      "w": "had",
+      "s": 35.8,
+      "e": 36.0
+    },
+    {
+      "w": "been",
+      "s": 36.0,
+      "e": 36.1
+    },
+    {
+      "w": "opened",
+      "s": 36.1,
+      "e": 36.42
+    },
+    {
+      "w": "with",
+      "s": 36.42,
+      "e": 36.68
+    },
+    {
+      "w": "its",
+      "s": 36.68,
+      "e": 36.82
+    },
+    {
+      "w": "own",
+      "s": 36.82,
+      "e": 37.12
+    },
+    {
+      "w": "key.",
+      "s": 37.12,
+      "e": 37.38
+    },
+    {
+      "w": "And",
+      "s": 37.78,
+      "e": 37.88
+    },
+    {
+      "w": "on",
+      "s": 37.88,
+      "e": 37.98
+    },
+    {
+      "w": "every",
+      "s": 37.98,
+      "e": 38.34
+    },
+    {
+      "w": "kitchen",
+      "s": 38.34,
+      "e": 38.6
+    },
+    {
+      "w": "table,",
+      "s": 38.6,
+      "e": 38.96
+    },
+    {
+      "w": "the",
+      "s": 39.26,
+      "e": 39.34
+    },
+    {
+      "w": "same",
+      "s": 39.34,
+      "e": 39.66
+    },
+    {
+      "w": "little",
+      "s": 39.66,
+      "e": 39.94
+    },
+    {
+      "w": "note",
+      "s": 39.94,
+      "e": 40.24
+    },
+    {
+      "w": "told",
+      "s": 40.24,
+      "e": 40.54
+    },
+    {
+      "w": "you",
+      "s": 40.54,
+      "e": 40.72
+    },
+    {
+      "w": "to",
+      "s": 40.72,
+      "e": 40.8
+    },
+    {
+      "w": "be",
+      "s": 40.8,
+      "e": 40.9
+    },
+    {
+      "w": "more",
+      "s": 40.9,
+      "e": 41.06
+    },
+    {
+      "w": "careful.",
+      "s": 41.06,
+      "e": 41.42
+    },
+    {
+      "w": "You",
+      "s": 41.7,
+      "e": 41.76
+    },
+    {
+      "w": "see,",
+      "s": 41.76,
+      "e": 41.92
+    },
+    {
+      "w": "he",
+      "s": 42.24,
+      "e": 42.42
+    },
+    {
+      "w": "never",
+      "s": 42.42,
+      "e": 42.62
+    },
+    {
+      "w": "wanted",
+      "s": 42.62,
+      "e": 42.96
+    },
+    {
+      "w": "the",
+      "s": 42.96,
+      "e": 43.12
+    },
+    {
+      "w": "money.",
+      "s": 43.12,
+      "e": 43.36
+    },
+    {
+      "w": "Every",
+      "s": 43.7,
+      "e": 43.96
+    },
+    {
+      "w": "wallet",
+      "s": 43.96,
+      "e": 44.28
+    },
+    {
+      "w": "had",
+      "s": 44.28,
+      "e": 44.5
+    },
+    {
+      "w": "an",
+      "s": 44.5,
+      "e": 44.62
+    },
+    {
+      "w": "address,",
+      "s": 44.62,
+      "e": 44.92
+    },
+    {
+      "w": "and",
+      "s": 45.24,
+      "e": 45.38
+    },
+    {
+      "w": "almost",
+      "s": 45.38,
+      "e": 45.58
+    },
+    {
+      "w": "everyone",
+      "s": 45.58,
+      "e": 46.16
+    },
+    {
+      "w": "had",
+      "s": 46.16,
+      "e": 46.44
+    },
+    {
+      "w": "a",
+      "s": 46.44,
+      "e": 46.54
+    },
+    {
+      "w": "spare",
+      "s": 46.54,
+      "e": 46.74
+    },
+    {
+      "w": "house",
+      "s": 46.74,
+      "e": 47.08
+    },
+    {
+      "w": "key.",
+      "s": 47.08,
+      "e": 47.28
+    },
+    {
+      "w": "He'd",
+      "s": 47.62,
+      "e": 47.82
+    },
+    {
+      "w": "press",
+      "s": 47.82,
+      "e": 47.96
+    },
+    {
+      "w": "the",
+      "s": 47.96,
+      "e": 48.16
+    },
+    {
+      "w": "key",
+      "s": 48.16,
+      "e": 48.36
+    },
+    {
+      "w": "into",
+      "s": 48.36,
+      "e": 48.58
+    },
+    {
+      "w": "a",
+      "s": 48.58,
+      "e": 48.7
+    },
+    {
+      "w": "bar",
+      "s": 48.7,
+      "e": 48.86
+    },
+    {
+      "w": "of",
+      "s": 48.86,
+      "e": 49.02
+    },
+    {
+      "w": "soap,",
+      "s": 49.02,
+      "e": 49.2
+    },
+    {
+      "w": "make",
+      "s": 49.58,
+      "e": 49.64
+    },
+    {
+      "w": "a",
+      "s": 49.64,
+      "e": 49.78
+    },
+    {
+      "w": "copy,",
+      "s": 49.78,
+      "e": 50.06
+    },
+    {
+      "w": "and",
+      "s": 50.36,
+      "e": 50.42
+    },
+    {
+      "w": "mail",
+      "s": 50.42,
+      "e": 50.6
+    },
+    {
+      "w": "the",
+      "s": 50.6,
+      "e": 50.78
+    },
+    {
+      "w": "wallet",
+      "s": 50.78,
+      "e": 51.0
+    },
+    {
+      "w": "back",
+      "s": 51.0,
+      "e": 51.26
+    },
+    {
+      "w": "by",
+      "s": 51.26,
+      "e": 51.46
+    },
+    {
+      "w": "evening.",
+      "s": 51.46,
+      "e": 51.76
+    },
+    {
+      "w": "Nothing",
+      "s": 51.76,
+      "e": 52.38
+    },
+    {
+      "w": "was",
+      "s": 52.38,
+      "e": 52.58
+    },
+    {
+      "w": "missing,",
+      "s": 52.58,
+      "e": 52.86
+    },
+    {
+      "w": "so",
+      "s": 53.16,
+      "e": 53.36
+    },
+    {
+      "w": "nobody",
+      "s": 53.36,
+      "e": 53.84
+    },
+    {
+      "w": "ever",
+      "s": 53.84,
+      "e": 54.04
+    },
+    {
+      "w": "changed",
+      "s": 54.04,
+      "e": 54.32
+    },
+    {
+      "w": "their",
+      "s": 54.32,
+      "e": 54.52
+    },
+    {
+      "w": "locks.",
+      "s": 54.52,
+      "e": 54.78
+    },
+    {
+      "w": "300",
+      "s": 55.2,
+      "e": 55.72
+    },
+    {
+      "w": "families",
+      "s": 55.72,
+      "e": 56.54
+    },
+    {
+      "w": "robbed",
+      "s": 56.54,
+      "e": 57.04
+    },
+    {
+      "w": "in",
+      "s": 57.04,
+      "e": 57.3
+    },
+    {
+      "w": "one",
+      "s": 57.3,
+      "e": 57.6
+    },
+    {
+      "w": "night.",
+      "s": 57.6,
+      "e": 57.92
+    }
+  ]
+}

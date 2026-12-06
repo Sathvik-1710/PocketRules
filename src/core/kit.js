@@ -778,7 +778,24 @@ export function box(x, y, s = 1, label = '?', o = {}) {
   ctx.beginPath(); ctx.moveTo(-130, -40); ctx.lineTo(-60, -110); ctx.lineTo(140, -110); ctx.lineTo(70, -40); ctx.closePath(); fillStroke(P.kraftLight, 9);
   ctx.beginPath(); ctx.moveTo(70, -40); ctx.lineTo(140, -110); ctx.lineTo(140, 90); ctx.lineTo(70, 160); ctx.closePath(); fillStroke(P.kraftDark, 9);
   ctx.beginPath(); ctx.rect(-130, -40, 200, 200); fillStroke(P.kraft, 9);
-  ctx.beginPath(); ctx.roundRect(-100, 20, 140, 90, 10); ctx.fillStyle = P.white; ctx.fill(); ink(5); ctx.stroke(); text(label, -30, 68, label.length > 2 ? 40 : 64, P.ink, 'label'); end();
+  if (/\$|BOX|OZ|LESS|SHRINK/i.test(label)) {
+    // Visual hook: show empty upper space + red dashed actual fill line inside the box
+    ctx.save();
+    ctx.fillStyle = 'rgba(242, 242, 240, 0.52)';
+    ctx.fillRect(-124, -34, 188, 66);
+    ctx.strokeStyle = P.red;
+    ctx.lineWidth = 5;
+    ctx.setLineDash([12, 8]);
+    ctx.beginPath();
+    ctx.moveTo(-124, 32);
+    ctx.lineTo(64, 32);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.roundRect(-100, 42, 140, 82, 10); ctx.fillStyle = P.white; ctx.fill(); ink(5); ctx.stroke();
+  const baseSz = label.length > 2 ? 36 : 60;
+  const fit = Math.min(1, 124 / Math.max(1, textW(label, baseSz, 'label')));
+  text(label, -30, 85, baseSz * fit, P.ink, 'label'); end();
 }
 export function banner(label, x, y, w = 860, o = {}) {
   const { rot = -0.05, a = 1, s = 1, col = P.red } = o; at(x, y, s, rot, a); const h = 130;
@@ -787,17 +804,19 @@ export function banner(label, x, y, w = 860, o = {}) {
 }
 export function meter(x, y, w = 420, h = 60, v = 0.5, o = {}) {
   const { a = 1, col = P.green, label = 'GROWTH' } = o;
+  const isDown = /SMALL|DROP|DOWN|LESS|SHRINK|LOWER|FEWER/i.test(label);
   const cw = 420, ch = 260, p = clamp(v, 0.05, 1);
   at(x, y, 1, 0, a);
   ctx.beginPath(); ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 22); fillStroke(P.white, 9);
   const x0 = -cw / 2 + 44, x1 = cw / 2 - 44, y0 = ch / 2 - 46, y1 = -ch / 2 + 54;
   ink(6); ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+  const yAt = (u) => isDown ? (y1 + 14 + (y0 - y1 - 24) * Math.pow(u, 0.75)) : (y0 - (y0 - y1) * Math.pow(u, 2.2));
   ctx.beginPath();
   const steps = 24;
   for (let s = 0; s <= steps; s++) {
     const u = s / steps;
     const px = x0 + (x1 - x0) * u;
-    const py = y0 - (y0 - y1) * Math.pow(u, 2.2);
+    const py = yAt(u);
     if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
   }
   ctx.strokeStyle = 'rgba(17,17,17,0.22)'; ctx.lineWidth = 7; ctx.stroke();
@@ -807,14 +826,14 @@ export function meter(x, y, w = 420, h = 60, v = 0.5, o = {}) {
   for (let s = 0; s <= activeSteps; s++) {
     const u = (s / steps) * p;
     const px = x0 + (x1 - x0) * u;
-    const py = y0 - (y0 - y1) * Math.pow(u, 2.2);
+    const py = yAt(u);
     if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
   }
-  ctx.strokeStyle = p < 0.25 ? P.kraft : col; ctx.lineWidth = 12; ctx.stroke();
+  ctx.strokeStyle = isDown ? P.red : (p < 0.25 ? P.kraft : col); ctx.lineWidth = 12; ctx.stroke();
 
   const dotX = x0 + (x1 - x0) * p;
-  const dotY = y0 - (y0 - y1) * Math.pow(p, 2.2);
-  ctx.beginPath(); ctx.arc(dotX, dotY, 14, 0, TAU); fillStroke(p < 0.25 ? P.kraft : P.red, 6);
+  const dotY = yAt(p);
+  ctx.beginPath(); ctx.arc(dotX, dotY, 14, 0, TAU); fillStroke(isDown ? P.kraft : (p < 0.25 ? P.kraft : P.red), 6);
   if (label) text(label, 0, -ch / 2 + 26, 26, P.ink, 'label');
   end();
 }

@@ -404,7 +404,7 @@ export function direct(script) {
     const tn = p.neg ? Math.max(0.25, p.neg.t - st) : 0.8;
     const zBase = zoomStyle === 1 ? 0.09 : zoomStyle === 2 ? 0.04 : 0.06;
     const panDir = side === 'L' ? 1 : -1;
-    const camMove = p.kind === 'hook' ? 'hook' : (p.kind === 'slam' || p.kind === 'twist') ? 'shake' : i === 1 ? 'pull_out' : (i === 3 || i === 8) ? 'push_in' : 'drift';
+    const camMove = p.kind === 'hook' ? 'hook' : i === 1 ? 'pull_out' : (i === 3 || i === 8) ? 'push_in' : 'drift';
     const setting = (script._gate_meta && script._gate_meta.setting) || 'office';
     const pivotBeat = Math.floor(N * 0.5);
     const headFakeBeat = (script.story && Number.isInteger(script.story.head_fake_beat))
@@ -429,10 +429,10 @@ export function direct(script) {
       headFakeBeat,
       seed,
       camMove,
-      zoom: p.kind === 'hook' ? 0.06 : zBase,
-      panX: p.kind === 'hook' ? 0 : panDir * (i % 2 === 0 ? 24 : -20),
-      panY: p.kind === 'hook' ? 0 : (i % 2 === 0 ? -12 : 12),
-      tilt: p.kind === 'twist' ? 0.012 : (i % 3 === 1 ? -0.008 : 0.006),
+      zoom: p.kind === 'hook' ? 0.04 : zBase * 0.65,
+      panX: p.kind === 'hook' ? 0 : panDir * (i % 2 === 0 ? 8 : -6),
+      panY: p.kind === 'hook' ? 0 : (i % 2 === 0 ? -4 : 4),
+      tilt: 0,
       note: `${p.kind}: ${pri.id}${p.neg ? ' !' + (p.neg.label || 'x') : ''}`,
       drawPaper() {
         K.paper();
@@ -476,8 +476,8 @@ export function direct(script) {
           // Fix A (Continuity): keep Bill continuously anchored on screen after Beat 0 (zero off-screen slide-in resets)
           const enter = isHook ? (0.92 + 0.08 * eob(seg(lt, 0, 0.22))) : 1.0;
           const slideX = 0;
-          const hop = Math.max(0, lt - tp) < 0.5 ? -Math.abs(Math.sin((lt - tp) * 9)) * 26 * Math.exp(-(lt - tp) * 5) * (lt > tp ? 1 : 0) : 0;
-          const shk = (p.twist || (p.neg && p.neg.kind === 'stamp')) && lt > tn && lt < tn + 0.6 ? Math.sin(lt * 70) * 7 * (1 - (lt - tn) / 0.6) : 0;
+          const hop = 0;
+          const shk = 0;
           const frame = Math.round(t * 30);
           const idlePhase = ((seed % 997) * 0.61803398875) * 6.28318530718;
           const idleBob = Math.sin((frame / 30) * 3.1 + idlePhase) * 2.5;
@@ -526,6 +526,24 @@ export function direct(script) {
           ang: propT * 2.4,
           v: curveVal,
         };
+        const drawSec = () => {
+          const secId = p.line?.secondary_vis;
+          if (!secId || secId === pri.id) return;
+          const secX = side === 'L' ? Math.min(910, propX + 195) : Math.max(170, propX - 195);
+          const secY = Math.max(540, propY - 190);
+          K.prop(secId, {
+            x: secX,
+            y: secY,
+            s: sz(secId, 0.56) * propPop,
+            a: 0.78,
+            t: propT,
+            label: p.line?.secondary_label || '',
+            num: calNum(p),
+            numLab: calLab(p),
+            ang: propT * 1.6,
+            v: curveVal,
+          });
+        };
 
         if (kind === 'hook') {
           // Hook: headline + Bill + hero prop ALL visible at t=0.00s across 4 layout_sets
@@ -542,13 +560,16 @@ export function direct(script) {
             K.serif(l2, 540, 450 + hDy, 120, { a: hA, s: hookPop, bar: P.kraft });
           }
           hero({ s: 0.85 });
+          drawSec();
           K.prop(pri.id, { ...baseProp, glow: 0 });
         } else if (kind === 'outro') {
           // No CTA pill or logo takeover (prevents end-of-video swipe-away drop; loops seamlessly into Beat 0)
+          drawSec();
           K.prop(pri.id, baseProp);
           hero({ s: 0.85 });
         } else if (kind === 'slam') {
           // Single prop, big, with X or stamp
+          drawSec();
           K.prop(pri.id, baseProp);
           hero({ s: 0.85 });
           if (p.neg.kind === 'x') K.redX(propX, propY, lerp(1.9, 1.15, eo(seg(lt, tn, tn + 0.2))), lt > tn ? 1 : 0, ['heart', 'alert', 'timer', 'phone'].includes(pri.id) ? P.ink : P.red);
@@ -564,14 +585,17 @@ export function direct(script) {
           const big = String(rawBig).replace(/[,.;:!?]+$/, '');
           const numOut = 1 - eo(seg(lt, Math.max(0.3, d - 0.20), d));
           K.serif(big, 540, 345, 172, { a: eo(seg(lt, 0, 0.22)) * numOut, s: lerp(1.14, 1, eo(seg(lt, 0, 0.24))), bar: P.kraft });
+          drawSec();
           K.prop(pri.id, baseProp);
           hero({ s: 0.85 });
         } else if (kind === 'center') {
           // Continuous stage: prop prominently on right stage while Bill stays smoothly anchored
+          drawSec();
           K.prop(pri.id, { ...baseProp, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
           hero({ s: 0.85 });
         } else {
-          // Focus: single prop at side zone, Bill on opposite side
+          // Focus: hero prop at side zone (+ optional secondary scene prop), Bill on opposite side
+          drawSec();
           K.prop(pri.id, { ...baseProp, glow: p.danger ? eo(seg(lt, tp, tp + 0.4)) : 0 });
           hero({ s: 0.85 });
         }

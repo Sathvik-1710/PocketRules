@@ -1,0 +1,18 @@
+[
+  {
+    "hypothesis": "Episodes trailing channel 3s retention median have weaker Frame-0 visual/line hooks.",
+    "evidence": "1/5 comparable episodes flagged hook_leak (pre01_countdown_47).",
+    "n": 5,
+    "confidence": "low",
+    "proposed_change": "Review first-3s hook framing on next single script (do not batch-edit existing queue).",
+    "status": "proposed"
+  },
+  {
+    "hypothesis": "Testing hook_type='bold claim' outperforms 'mini story' on median views (323 vs 43).",
+    "evidence": "hook_type 'bold claim' (n=1, median_views=323) vs 'mini story' (n=1, median_views=43).",
+    "n": 5,
+    "confidence": "low",
+    "proposed_change": "One-variable test: prioritize hook_type='bold claim' in next batch (Rosh approves in SYNC.md).",
+    "status": "proposed"
+  }
+]

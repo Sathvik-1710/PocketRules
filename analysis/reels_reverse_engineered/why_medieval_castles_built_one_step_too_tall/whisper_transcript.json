@@ -1,0 +1,1388 @@
+{
+  "language": "en",
+  "word_count": 227,
+  "wpm": 228.8,
+  "active_wpm": 276.6,
+  "sentence_count": 19,
+  "avg_words_per_sentence": 11.9,
+  "pauses_gt_250ms": 23,
+  "pause_details": [
+    {
+      "t": 2.82,
+      "gap": 0.34,
+      "after": "purpose,",
+      "before": "with"
+    },
+    {
+      "t": 4.84,
+      "gap": 0.32,
+      "after": "tall.",
+      "before": "Next"
+    },
+    {
+      "t": 6.54,
+      "gap": 0.26,
+      "after": "tower,",
+      "before": "catches"
+    },
+    {
+      "t": 8.82,
+      "gap": 0.3,
+      "after": "stone.",
+      "before": "His"
+    },
+    {
+      "t": 10.0,
+      "gap": 0.36,
+      "after": "purple.",
+      "before": "Are"
+    },
+    {
+      "t": 12.76,
+      "gap": 0.32,
+      "after": "course?",
+      "before": "Whereas"
+    },
+    {
+      "t": 14.92,
+      "gap": 0.26,
+      "after": "tight,",
+      "before": "the"
+    },
+    {
+      "t": 16.46,
+      "gap": 0.46,
+      "after": "elbows.",
+      "before": "The"
+    },
+    {
+      "t": 19.78,
+      "gap": 0.66,
+      "after": "hang.",
+      "before": "The"
+    },
+    {
+      "t": 22.78,
+      "gap": 0.4,
+      "after": "tower.",
+      "before": "That"
+    },
+    {
+      "t": 25.14,
+      "gap": 0.32,
+      "after": "stone.",
+      "before": "Then,"
+    },
+    {
+      "t": 26.24,
+      "gap": 0.36,
+      "after": "midnight,",
+      "before": "Rebels"
+    },
+    {
+      "t": 30.58,
+      "gap": 0.42,
+      "after": "King.",
+      "before": "Half"
+    },
+    {
+      "t": 32.18,
+      "gap": 0.42,
+      "after": "shut.",
+      "before": "Every"
+    },
+    {
+      "t": 35.9,
+      "gap": 0.32,
+      "after": "pillar.",
+      "before": "Above"
+    },
+    {
+      "t": 39.22,
+      "gap": 0.4,
+      "after": "curve.",
+      "before": "Wait,"
+    },
+    {
+      "t": 39.72,
+      "gap": 0.28,
+      "after": "Wait,",
+      "before": "why?"
+    },
+    {
+      "t": 40.22,
+      "gap": 0.44,
+      "after": "why?",
+      "before": "You"
+    },
+    {
+      "t": 42.64,
+      "gap": 0.3,
+      "after": "dark?",
+      "before": "Your"
+    },
+    {
+      "t": 44.5,
+      "gap": 0.34,
+      "after": "clockwork,",
+      "before": "off"
+    },
+    {
+      "t": 46.46,
+      "gap": 0.38,
+      "after": "floorboards.",
+      "before": "Plus,"
+    },
+    {
+      "t": 50.7,
+      "gap": 0.3,
+      "after": "shut.",
+      "before": "When"
+    },
+    {
+      "t": 51.82,
+      "gap": 0.28,
+      "after": "14,",
+      "before": "that"
+    }
+  ],
+  "you_count": 6,
+  "third_person_count": 9,
+  "hook_0_to_4s": "He built the King's castle stairs crooked on purpose, with one step two inches",
+  "close_last_5s": "30 down like dominoes. A dawn the King stares at Step 14 and lets the Mason keep his head.",
+  "full_text": "He built the King's castle stairs crooked on purpose, with one step two inches too tall. Next morning, the King climbs the tower, catches Step 14 and eats solid stone. His face turns purple. Are you building me a fortress or an obstacle course? Whereas the stairs twist clockwise so tight, the guards keep banging their right elbows. The King barks, fix every step by sunrise or you hang. The whole court laughs and calls it the Drunk Mason's tower. That night, the Mason doesn't touch a single stone. Then, at midnight, Rebels smashed the front gate. 30 men with drawn swords sprint up the dark tower toward the King. Half way up, they jam shut. Every time an attacker swings, his right blade slams straight into the center stone pillar. Above them, one guard backs up and swings freely down the wide outer curve. Wait, why? You see, ever walked up your own stairs in the pitch dark? Your legs count every step like clockwork, off by two inches and you're eating floorboards. Plus, 9 out of 10 nights are right handed, so a clockwise wall pins their sword arm shut. When they hit Step 14, that two-inch ridge clips the lead boot and bowls all 30 down like dominoes. A dawn the King stares at Step 14 and lets the Mason keep his head.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.84,
+      "text": "He built the King's castle stairs crooked on purpose, with one step two inches too tall."
+    },
+    {
+      "start": 5.16,
+      "end": 8.82,
+      "text": "Next morning, the King climbs the tower, catches Step 14 and eats solid stone."
+    },
+    {
+      "start": 9.12,
+      "end": 10.0,
+      "text": "His face turns purple."
+    },
+    {
+      "start": 10.36,
+      "end": 12.76,
+      "text": "Are you building me a fortress or an obstacle course?"
+    },
+    {
+      "start": 13.08,
+      "end": 16.46,
+      "text": "Whereas the stairs twist clockwise so tight, the guards keep banging their right elbows."
+    },
+    {
+      "start": 16.92,
+      "end": 19.78,
+      "text": "The King barks, fix every step by sunrise or you hang."
+    },
+    {
+      "start": 20.44,
+      "end": 22.78,
+      "text": "The whole court laughs and calls it the Drunk Mason's tower."
+    },
+    {
+      "start": 23.18,
+      "end": 25.14,
+      "text": "That night, the Mason doesn't touch a single stone."
+    },
+    {
+      "start": 25.46,
+      "end": 27.6,
+      "text": "Then, at midnight, Rebels smashed the front gate."
+    },
+    {
+      "start": 27.6,
+      "end": 30.58,
+      "text": "30 men with drawn swords sprint up the dark tower toward the King."
+    },
+    {
+      "start": 31.0,
+      "end": 32.18,
+      "text": "Half way up, they jam shut."
+    },
+    {
+      "start": 32.6,
+      "end": 35.9,
+      "text": "Every time an attacker swings, his right blade slams straight into the center stone pillar."
+    },
+    {
+      "start": 36.22,
+      "end": 39.22,
+      "text": "Above them, one guard backs up and swings freely down the wide outer curve."
+    },
+    {
+      "start": 39.62,
+      "end": 40.22,
+      "text": "Wait, why?"
+    },
+    {
+      "start": 40.66,
+      "end": 42.64,
+      "text": "You see, ever walked up your own stairs in the pitch dark?"
+    },
+    {
+      "start": 42.94,
+      "end": 46.46,
+      "text": "Your legs count every step like clockwork, off by two inches and you're eating floorboards."
+    },
+    {
+      "start": 46.84,
+      "end": 50.7,
+      "text": "Plus, 9 out of 10 nights are right handed, so a clockwise wall pins their sword arm shut."
+    },
+    {
+      "start": 51.0,
+      "end": 55.62,
+      "text": "When they hit Step 14, that two-inch ridge clips the lead boot and bowls all 30 down like dominoes."
+    },
+    {
+      "start": 55.62,
+      "end": 58.96,
+      "text": "A dawn the King stares at Step 14 and lets the Mason keep his head."
+    }
+  ],
+  "words": [
+    {
+      "w": "He",
+      "s": 0.0,
+      "e": 0.16
+    },
+    {
+      "w": "built",
+      "s": 0.16,
+      "e": 0.34
+    },
+    {
+      "w": "the",
+      "s": 0.34,
+      "e": 0.5
+    },
+    {
+      "w": "King's",
+      "s": 0.5,
+      "e": 0.82
+    },
+    {
+      "w": "castle",
+      "s": 0.82,
+      "e": 1.06
+    },
+    {
+      "w": "stairs",
+      "s": 1.06,
+      "e": 1.46
+    },
+    {
+      "w": "crooked",
+      "s": 1.46,
+      "e": 1.98
+    },
+    {
+      "w": "on",
+      "s": 1.98,
+      "e": 2.46
+    },
+    {
+      "w": "purpose,",
+      "s": 2.46,
+      "e": 2.82
+    },
+    {
+      "w": "with",
+      "s": 3.16,
+      "e": 3.22
+    },
+    {
+      "w": "one",
+      "s": 3.22,
+      "e": 3.46
+    },
+    {
+      "w": "step",
+      "s": 3.46,
+      "e": 3.7
+    },
+    {
+      "w": "two",
+      "s": 3.7,
+      "e": 4.06
+    },
+    {
+      "w": "inches",
+      "s": 4.06,
+      "e": 4.32
+    },
+    {
+      "w": "too",
+      "s": 4.32,
+      "e": 4.6
+    },
+    {
+      "w": "tall.",
+      "s": 4.6,
+      "e": 4.84
+    },
+    {
+      "w": "Next",
+      "s": 5.16,
+      "e": 5.32
+    },
+    {
+      "w": "morning,",
+      "s": 5.32,
+      "e": 5.58
+    },
+    {
+      "w": "the",
+      "s": 5.76,
+      "e": 5.8
+    },
+    {
+      "w": "King",
+      "s": 5.8,
+      "e": 5.92
+    },
+    {
+      "w": "climbs",
+      "s": 5.92,
+      "e": 6.14
+    },
+    {
+      "w": "the",
+      "s": 6.14,
+      "e": 6.28
+    },
+    {
+      "w": "tower,",
+      "s": 6.28,
+      "e": 6.54
+    },
+    {
+      "w": "catches",
+      "s": 6.8,
+      "e": 6.94
+    },
+    {
+      "w": "Step",
+      "s": 6.94,
+      "e": 7.14
+    },
+    {
+      "w": "14",
+      "s": 7.14,
+      "e": 7.48
+    },
+    {
+      "w": "and",
+      "s": 7.48,
+      "e": 7.78
+    },
+    {
+      "w": "eats",
+      "s": 7.78,
+      "e": 8.02
+    },
+    {
+      "w": "solid",
+      "s": 8.02,
+      "e": 8.42
+    },
+    {
+      "w": "stone.",
+      "s": 8.42,
+      "e": 8.82
+    },
+    {
+      "w": "His",
+      "s": 9.12,
+      "e": 9.22
+    },
+    {
+      "w": "face",
+      "s": 9.22,
+      "e": 9.34
+    },
+    {
+      "w": "turns",
+      "s": 9.34,
+      "e": 9.58
+    },
+    {
+      "w": "purple.",
+      "s": 9.58,
+      "e": 10.0
+    },
+    {
+      "w": "Are",
+      "s": 10.36,
+      "e": 10.46
+    },
+    {
+      "w": "you",
+      "s": 10.46,
+      "e": 10.58
+    },
+    {
+      "w": "building",
+      "s": 10.58,
+      "e": 10.94
+    },
+    {
+      "w": "me",
+      "s": 10.94,
+      "e": 11.16
+    },
+    {
+      "w": "a",
+      "s": 11.16,
+      "e": 11.24
+    },
+    {
+      "w": "fortress",
+      "s": 11.24,
+      "e": 11.54
+    },
+    {
+      "w": "or",
+      "s": 11.54,
+      "e": 11.9
+    },
+    {
+      "w": "an",
+      "s": 11.9,
+      "e": 12.14
+    },
+    {
+      "w": "obstacle",
+      "s": 12.14,
+      "e": 12.4
+    },
+    {
+      "w": "course?",
+      "s": 12.4,
+      "e": 12.76
+    },
+    {
+      "w": "Whereas",
+      "s": 13.08,
+      "e": 13.26
+    },
+    {
+      "w": "the",
+      "s": 13.26,
+      "e": 13.5
+    },
+    {
+      "w": "stairs",
+      "s": 13.5,
+      "e": 13.72
+    },
+    {
+      "w": "twist",
+      "s": 13.72,
+      "e": 13.88
+    },
+    {
+      "w": "clockwise",
+      "s": 13.88,
+      "e": 14.24
+    },
+    {
+      "w": "so",
+      "s": 14.24,
+      "e": 14.66
+    },
+    {
+      "w": "tight,",
+      "s": 14.66,
+      "e": 14.92
+    },
+    {
+      "w": "the",
+      "s": 15.18,
+      "e": 15.24
+    },
+    {
+      "w": "guards",
+      "s": 15.24,
+      "e": 15.4
+    },
+    {
+      "w": "keep",
+      "s": 15.4,
+      "e": 15.66
+    },
+    {
+      "w": "banging",
+      "s": 15.66,
+      "e": 15.92
+    },
+    {
+      "w": "their",
+      "s": 15.92,
+      "e": 16.1
+    },
+    {
+      "w": "right",
+      "s": 16.1,
+      "e": 16.24
+    },
+    {
+      "w": "elbows.",
+      "s": 16.24,
+      "e": 16.46
+    },
+    {
+      "w": "The",
+      "s": 16.92,
+      "e": 17.0
+    },
+    {
+      "w": "King",
+      "s": 17.0,
+      "e": 17.14
+    },
+    {
+      "w": "barks,",
+      "s": 17.14,
+      "e": 17.64
+    },
+    {
+      "w": "fix",
+      "s": 17.64,
+      "e": 17.78
+    },
+    {
+      "w": "every",
+      "s": 17.78,
+      "e": 18.14
+    },
+    {
+      "w": "step",
+      "s": 18.14,
+      "e": 18.44
+    },
+    {
+      "w": "by",
+      "s": 18.44,
+      "e": 18.66
+    },
+    {
+      "w": "sunrise",
+      "s": 18.66,
+      "e": 19.04
+    },
+    {
+      "w": "or",
+      "s": 19.04,
+      "e": 19.36
+    },
+    {
+      "w": "you",
+      "s": 19.36,
+      "e": 19.5
+    },
+    {
+      "w": "hang.",
+      "s": 19.5,
+      "e": 19.78
+    },
+    {
+      "w": "The",
+      "s": 20.44,
+      "e": 20.58
+    },
+    {
+      "w": "whole",
+      "s": 20.58,
+      "e": 20.7
+    },
+    {
+      "w": "court",
+      "s": 20.7,
+      "e": 20.86
+    },
+    {
+      "w": "laughs",
+      "s": 20.86,
+      "e": 21.06
+    },
+    {
+      "w": "and",
+      "s": 21.06,
+      "e": 21.34
+    },
+    {
+      "w": "calls",
+      "s": 21.34,
+      "e": 21.5
+    },
+    {
+      "w": "it",
+      "s": 21.5,
+      "e": 21.64
+    },
+    {
+      "w": "the",
+      "s": 21.64,
+      "e": 21.74
+    },
+    {
+      "w": "Drunk",
+      "s": 21.74,
+      "e": 22.04
+    },
+    {
+      "w": "Mason's",
+      "s": 22.04,
+      "e": 22.54
+    },
+    {
+      "w": "tower.",
+      "s": 22.54,
+      "e": 22.78
+    },
+    {
+      "w": "That",
+      "s": 23.18,
+      "e": 23.28
+    },
+    {
+      "w": "night,",
+      "s": 23.28,
+      "e": 23.48
+    },
+    {
+      "w": "the",
+      "s": 23.54,
+      "e": 23.6
+    },
+    {
+      "w": "Mason",
+      "s": 23.6,
+      "e": 23.8
+    },
+    {
+      "w": "doesn't",
+      "s": 23.8,
+      "e": 24.14
+    },
+    {
+      "w": "touch",
+      "s": 24.14,
+      "e": 24.34
+    },
+    {
+      "w": "a",
+      "s": 24.34,
+      "e": 24.48
+    },
+    {
+      "w": "single",
+      "s": 24.48,
+      "e": 24.8
+    },
+    {
+      "w": "stone.",
+      "s": 24.8,
+      "e": 25.14
+    },
+    {
+      "w": "Then,",
+      "s": 25.46,
+      "e": 25.66
+    },
+    {
+      "w": "at",
+      "s": 25.86,
+      "e": 25.92
+    },
+    {
+      "w": "midnight,",
+      "s": 25.92,
+      "e": 26.24
+    },
+    {
+      "w": "Rebels",
+      "s": 26.6,
+      "e": 26.72
+    },
+    {
+      "w": "smashed",
+      "s": 26.72,
+      "e": 27.02
+    },
+    {
+      "w": "the",
+      "s": 27.02,
+      "e": 27.24
+    },
+    {
+      "w": "front",
+      "s": 27.24,
+      "e": 27.4
+    },
+    {
+      "w": "gate.",
+      "s": 27.4,
+      "e": 27.6
+    },
+    {
+      "w": "30",
+      "s": 27.6,
+      "e": 28.14
+    },
+    {
+      "w": "men",
+      "s": 28.14,
+      "e": 28.42
+    },
+    {
+      "w": "with",
+      "s": 28.42,
+      "e": 28.6
+    },
+    {
+      "w": "drawn",
+      "s": 28.6,
+      "e": 28.78
+    },
+    {
+      "w": "swords",
+      "s": 28.78,
+      "e": 29.04
+    },
+    {
+      "w": "sprint",
+      "s": 29.04,
+      "e": 29.38
+    },
+    {
+      "w": "up",
+      "s": 29.38,
+      "e": 29.52
+    },
+    {
+      "w": "the",
+      "s": 29.52,
+      "e": 29.64
+    },
+    {
+      "w": "dark",
+      "s": 29.64,
+      "e": 29.8
+    },
+    {
+      "w": "tower",
+      "s": 29.8,
+      "e": 30.06
+    },
+    {
+      "w": "toward",
+      "s": 30.06,
+      "e": 30.28
+    },
+    {
+      "w": "the",
+      "s": 30.28,
+      "e": 30.44
+    },
+    {
+      "w": "King.",
+      "s": 30.44,
+      "e": 30.58
+    },
+    {
+      "w": "Half",
+      "s": 31.0,
+      "e": 31.1
+    },
+    {
+      "w": "way",
+      "s": 31.1,
+      "e": 31.22
+    },
+    {
+      "w": "up,",
+      "s": 31.22,
+      "e": 31.38
+    },
+    {
+      "w": "they",
+      "s": 31.56,
+      "e": 31.68
+    },
+    {
+      "w": "jam",
+      "s": 31.68,
+      "e": 31.92
+    },
+    {
+      "w": "shut.",
+      "s": 31.92,
+      "e": 32.18
+    },
+    {
+      "w": "Every",
+      "s": 32.6,
+      "e": 32.8
+    },
+    {
+      "w": "time",
+      "s": 32.8,
+      "e": 32.96
+    },
+    {
+      "w": "an",
+      "s": 32.96,
+      "e": 33.08
+    },
+    {
+      "w": "attacker",
+      "s": 33.08,
+      "e": 33.24
+    },
+    {
+      "w": "swings,",
+      "s": 33.24,
+      "e": 33.58
+    },
+    {
+      "w": "his",
+      "s": 33.78,
+      "e": 33.86
+    },
+    {
+      "w": "right",
+      "s": 33.86,
+      "e": 34.02
+    },
+    {
+      "w": "blade",
+      "s": 34.02,
+      "e": 34.2
+    },
+    {
+      "w": "slams",
+      "s": 34.2,
+      "e": 34.52
+    },
+    {
+      "w": "straight",
+      "s": 34.52,
+      "e": 34.9
+    },
+    {
+      "w": "into",
+      "s": 34.9,
+      "e": 35.08
+    },
+    {
+      "w": "the",
+      "s": 35.08,
+      "e": 35.22
+    },
+    {
+      "w": "center",
+      "s": 35.22,
+      "e": 35.4
+    },
+    {
+      "w": "stone",
+      "s": 35.4,
+      "e": 35.66
+    },
+    {
+      "w": "pillar.",
+      "s": 35.66,
+      "e": 35.9
+    },
+    {
+      "w": "Above",
+      "s": 36.22,
+      "e": 36.4
+    },
+    {
+      "w": "them,",
+      "s": 36.4,
+      "e": 36.56
+    },
+    {
+      "w": "one",
+      "s": 36.7,
+      "e": 36.84
+    },
+    {
+      "w": "guard",
+      "s": 36.84,
+      "e": 37.02
+    },
+    {
+      "w": "backs",
+      "s": 37.02,
+      "e": 37.34
+    },
+    {
+      "w": "up",
+      "s": 37.34,
+      "e": 37.54
+    },
+    {
+      "w": "and",
+      "s": 37.54,
+      "e": 37.72
+    },
+    {
+      "w": "swings",
+      "s": 37.72,
+      "e": 37.92
+    },
+    {
+      "w": "freely",
+      "s": 37.92,
+      "e": 38.26
+    },
+    {
+      "w": "down",
+      "s": 38.26,
+      "e": 38.52
+    },
+    {
+      "w": "the",
+      "s": 38.52,
+      "e": 38.62
+    },
+    {
+      "w": "wide",
+      "s": 38.62,
+      "e": 38.78
+    },
+    {
+      "w": "outer",
+      "s": 38.78,
+      "e": 38.98
+    },
+    {
+      "w": "curve.",
+      "s": 38.98,
+      "e": 39.22
+    },
+    {
+      "w": "Wait,",
+      "s": 39.62,
+      "e": 39.72
+    },
+    {
+      "w": "why?",
+      "s": 40.0,
+      "e": 40.22
+    },
+    {
+      "w": "You",
+      "s": 40.66,
+      "e": 40.8
+    },
+    {
+      "w": "see,",
+      "s": 40.8,
+      "e": 40.94
+    },
+    {
+      "w": "ever",
+      "s": 41.08,
+      "e": 41.22
+    },
+    {
+      "w": "walked",
+      "s": 41.22,
+      "e": 41.38
+    },
+    {
+      "w": "up",
+      "s": 41.38,
+      "e": 41.5
+    },
+    {
+      "w": "your",
+      "s": 41.5,
+      "e": 41.64
+    },
+    {
+      "w": "own",
+      "s": 41.64,
+      "e": 41.8
+    },
+    {
+      "w": "stairs",
+      "s": 41.8,
+      "e": 42.0
+    },
+    {
+      "w": "in",
+      "s": 42.0,
+      "e": 42.18
+    },
+    {
+      "w": "the",
+      "s": 42.18,
+      "e": 42.26
+    },
+    {
+      "w": "pitch",
+      "s": 42.26,
+      "e": 42.42
+    },
+    {
+      "w": "dark?",
+      "s": 42.42,
+      "e": 42.64
+    },
+    {
+      "w": "Your",
+      "s": 42.94,
+      "e": 43.04
+    },
+    {
+      "w": "legs",
+      "s": 43.04,
+      "e": 43.14
+    },
+    {
+      "w": "count",
+      "s": 43.14,
+      "e": 43.34
+    },
+    {
+      "w": "every",
+      "s": 43.34,
+      "e": 43.68
+    },
+    {
+      "w": "step",
+      "s": 43.68,
+      "e": 43.9
+    },
+    {
+      "w": "like",
+      "s": 43.9,
+      "e": 44.1
+    },
+    {
+      "w": "clockwork,",
+      "s": 44.1,
+      "e": 44.5
+    },
+    {
+      "w": "off",
+      "s": 44.84,
+      "e": 44.94
+    },
+    {
+      "w": "by",
+      "s": 44.94,
+      "e": 45.1
+    },
+    {
+      "w": "two",
+      "s": 45.1,
+      "e": 45.26
+    },
+    {
+      "w": "inches",
+      "s": 45.26,
+      "e": 45.42
+    },
+    {
+      "w": "and",
+      "s": 45.42,
+      "e": 45.72
+    },
+    {
+      "w": "you're",
+      "s": 45.72,
+      "e": 45.86
+    },
+    {
+      "w": "eating",
+      "s": 45.86,
+      "e": 46.06
+    },
+    {
+      "w": "floorboards.",
+      "s": 46.06,
+      "e": 46.46
+    },
+    {
+      "w": "Plus,",
+      "s": 46.84,
+      "e": 47.02
+    },
+    {
+      "w": "9",
+      "s": 47.2,
+      "e": 47.32
+    },
+    {
+      "w": "out",
+      "s": 47.32,
+      "e": 47.48
+    },
+    {
+      "w": "of",
+      "s": 47.48,
+      "e": 47.54
+    },
+    {
+      "w": "10",
+      "s": 47.54,
+      "e": 47.7
+    },
+    {
+      "w": "nights",
+      "s": 47.7,
+      "e": 47.86
+    },
+    {
+      "w": "are",
+      "s": 47.86,
+      "e": 48.06
+    },
+    {
+      "w": "right",
+      "s": 48.06,
+      "e": 48.22
+    },
+    {
+      "w": "handed,",
+      "s": 48.22,
+      "e": 48.5
+    },
+    {
+      "w": "so",
+      "s": 48.7,
+      "e": 48.9
+    },
+    {
+      "w": "a",
+      "s": 48.9,
+      "e": 48.98
+    },
+    {
+      "w": "clockwise",
+      "s": 48.98,
+      "e": 49.22
+    },
+    {
+      "w": "wall",
+      "s": 49.22,
+      "e": 49.56
+    },
+    {
+      "w": "pins",
+      "s": 49.56,
+      "e": 49.82
+    },
+    {
+      "w": "their",
+      "s": 49.82,
+      "e": 50.06
+    },
+    {
+      "w": "sword",
+      "s": 50.06,
+      "e": 50.26
+    },
+    {
+      "w": "arm",
+      "s": 50.26,
+      "e": 50.44
+    },
+    {
+      "w": "shut.",
+      "s": 50.44,
+      "e": 50.7
+    },
+    {
+      "w": "When",
+      "s": 51.0,
+      "e": 51.08
+    },
+    {
+      "w": "they",
+      "s": 51.08,
+      "e": 51.18
+    },
+    {
+      "w": "hit",
+      "s": 51.18,
+      "e": 51.28
+    },
+    {
+      "w": "Step",
+      "s": 51.28,
+      "e": 51.48
+    },
+    {
+      "w": "14,",
+      "s": 51.48,
+      "e": 51.82
+    },
+    {
+      "w": "that",
+      "s": 52.1,
+      "e": 52.18
+    },
+    {
+      "w": "two",
+      "s": 52.18,
+      "e": 52.4
+    },
+    {
+      "w": "-inch",
+      "s": 52.4,
+      "e": 52.54
+    },
+    {
+      "w": "ridge",
+      "s": 52.54,
+      "e": 52.74
+    },
+    {
+      "w": "clips",
+      "s": 52.74,
+      "e": 53.02
+    },
+    {
+      "w": "the",
+      "s": 53.02,
+      "e": 53.24
+    },
+    {
+      "w": "lead",
+      "s": 53.24,
+      "e": 53.36
+    },
+    {
+      "w": "boot",
+      "s": 53.36,
+      "e": 53.58
+    },
+    {
+      "w": "and",
+      "s": 53.58,
+      "e": 53.88
+    },
+    {
+      "w": "bowls",
+      "s": 53.88,
+      "e": 54.06
+    },
+    {
+      "w": "all",
+      "s": 54.06,
+      "e": 54.36
+    },
+    {
+      "w": "30",
+      "s": 54.36,
+      "e": 54.6
+    },
+    {
+      "w": "down",
+      "s": 54.6,
+      "e": 54.84
+    },
+    {
+      "w": "like",
+      "s": 54.84,
+      "e": 55.06
+    },
+    {
+      "w": "dominoes.",
+      "s": 55.06,
+      "e": 55.62
+    },
+    {
+      "w": "A",
+      "s": 55.62,
+      "e": 55.96
+    },
+    {
+      "w": "dawn",
+      "s": 55.96,
+      "e": 56.12
+    },
+    {
+      "w": "the",
+      "s": 56.12,
+      "e": 56.28
+    },
+    {
+      "w": "King",
+      "s": 56.28,
+      "e": 56.4
+    },
+    {
+      "w": "stares",
+      "s": 56.4,
+      "e": 56.76
+    },
+    {
+      "w": "at",
+      "s": 56.76,
+      "e": 56.88
+    },
+    {
+      "w": "Step",
+      "s": 56.88,
+      "e": 57.02
+    },
+    {
+      "w": "14",
+      "s": 57.02,
+      "e": 57.34
+    },
+    {
+      "w": "and",
+      "s": 57.34,
+      "e": 57.88
+    },
+    {
+      "w": "lets",
+      "s": 57.88,
+      "e": 58.02
+    },
+    {
+      "w": "the",
+      "s": 58.02,
+      "e": 58.14
+    },
+    {
+      "w": "Mason",
+      "s": 58.14,
+      "e": 58.34
+    },
+    {
+      "w": "keep",
+      "s": 58.34,
+      "e": 58.66
+    },
+    {
+      "w": "his",
+      "s": 58.66,
+      "e": 58.84
+    },
+    {
+      "w": "head.",
+      "s": 58.84,
+      "e": 58.96
+    }
+  ]
+}

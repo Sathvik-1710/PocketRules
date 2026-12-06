@@ -5,7 +5,7 @@ Uses ONLY YouTube Data API v3 resumable `videos.insert` via `requests` + OAuth2
 (`https://www.googleapis.com/auth/youtube.upload`), zero third-party SDK installs.
 
 - Always sets `status.privacyStatus = "private"` (never uploads public automatically).
-- Sets `status.selfDeclaredMadeForKids = False` and `status.containsSyntheticMedia = True`.
+- Sets `status.selfDeclaredMadeForKids = False` and `status.containsSyntheticMedia = False`.
 - Supports `--schedule-from-analytics` / `--publish-at` (in private scheduled mode).
 - Supports resumable upload checkpoints (`.secrets/yt_resume_<episode>.json`).
 - Checks `data/published.json` to block duplicate uploads unless `--force`.
@@ -281,7 +281,7 @@ def build_insert_body(
         "status": {
             "privacyStatus": "private",  # HARD RULE: never public automatically
             "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": True,
+            "containsSyntheticMedia": False,
         },
     }
     if publish_at_utc:
@@ -519,7 +519,7 @@ def main() -> int:
     print(f"  API returned status: {json.dumps(ret_status)}")
 
     if vid and not args.no_mark_published:
-        mark_cmd = [str(PY), str(MARK_PUBLISHED), "--episode", ep, "--youtube", vid, "--published", str(args.published)]
+        mark_cmd = [str(PY), str(MARK_PUBLISHED), "--episode", ep, f"--youtube={vid}", "--published", str(args.published)]
         eff_pub_at = ret_status.get("publishAt") or pub_at
         if eff_pub_at:
             try:

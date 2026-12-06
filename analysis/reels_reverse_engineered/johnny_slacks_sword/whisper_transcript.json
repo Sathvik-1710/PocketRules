@@ -1,0 +1,1405 @@
+{
+  "language": "en",
+  "word_count": 225,
+  "wpm": 221.4,
+  "active_wpm": 271.5,
+  "sentence_count": 22,
+  "avg_words_per_sentence": 10.2,
+  "pauses_gt_250ms": 25,
+  "pause_details": [
+    {
+      "t": 1.28,
+      "gap": 0.3,
+      "after": "sword,",
+      "before": "you"
+    },
+    {
+      "t": 3.78,
+      "gap": 0.3,
+      "after": "anything.",
+      "before": "A"
+    },
+    {
+      "t": 5.32,
+      "gap": 0.28,
+      "after": "Katana,",
+      "before": "quenches"
+    },
+    {
+      "t": 6.7,
+      "gap": 0.28,
+      "after": "over.",
+      "before": "And"
+    },
+    {
+      "t": 7.84,
+      "gap": 0.46,
+      "after": "sharp.",
+      "before": "Paper"
+    },
+    {
+      "t": 8.98,
+      "gap": 0.5,
+      "after": "bends.",
+      "before": "The"
+    },
+    {
+      "t": 11.6,
+      "gap": 0.4,
+      "after": "polisher,",
+      "before": "who"
+    },
+    {
+      "t": 15.1,
+      "gap": 0.32,
+      "after": "finer.",
+      "before": "A"
+    },
+    {
+      "t": 18.5,
+      "gap": 0.38,
+      "after": "half.",
+      "before": "Finish"
+    },
+    {
+      "t": 19.5,
+      "gap": 0.26,
+      "after": "polish,",
+      "before": "and"
+    },
+    {
+      "t": 24.48,
+      "gap": 0.26,
+      "after": "second,",
+      "before": "the"
+    },
+    {
+      "t": 25.92,
+      "gap": 0.66,
+      "after": "there.",
+      "before": "But"
+    },
+    {
+      "t": 28.62,
+      "gap": 0.34,
+      "after": "sharp,",
+      "before": "it"
+    },
+    {
+      "t": 30.62,
+      "gap": 0.28,
+      "after": "it.",
+      "before": "Then"
+    },
+    {
+      "t": 31.84,
+      "gap": 0.3,
+      "after": "bamboo,",
+      "before": "and"
+    },
+    {
+      "t": 33.48,
+      "gap": 0.4,
+      "after": "foil.",
+      "before": "So"
+    },
+    {
+      "t": 34.58,
+      "gap": 0.4,
+      "after": "glass.",
+      "before": "Obsidian"
+    },
+    {
+      "t": 37.5,
+      "gap": 0.28,
+      "after": "wide.",
+      "before": "The"
+    },
+    {
+      "t": 46.54,
+      "gap": 0.38,
+      "after": "atom.",
+      "before": "Bump"
+    },
+    {
+      "t": 47.76,
+      "gap": 0.26,
+      "after": "anything,",
+      "before": "and"
+    },
+    {
+      "t": 48.86,
+      "gap": 0.4,
+      "after": "ruined.",
+      "before": "So"
+    },
+    {
+      "t": 50.42,
+      "gap": 0.3,
+      "after": "part.",
+      "before": "A"
+    },
+    {
+      "t": 52.24,
+      "gap": 0.26,
+      "after": "early.",
+      "before": "He"
+    },
+    {
+      "t": 54.64,
+      "gap": 0.32,
+      "after": "purpose,",
+      "before": "so"
+    },
+    {
+      "t": 58.84,
+      "gap": 0.26,
+      "after": "one.",
+      "before": "It's"
+    }
+  ],
+  "you_count": 4,
+  "third_person_count": 1,
+  "hook_0_to_4s": "If you keep sharpening a sword, you eventually reach a point where it can't cut anything. A Smith",
+  "close_last_5s": "it could be. Because the best sword in the world isn't the sharpest one. It's the one that's still sharp tomorrow.",
+  "full_text": "If you keep sharpening a sword, you eventually reach a point where it can't cut anything. A Smith hammer's out of Katana, quenches it, and hands it over. And it isn't even sharp. Paper just bends. The sharpness comes from someone else, a polisher, who spends weeks on one blade with stones that keep getting finer. A few stones in, it starts to bite, and a tomato falls in half. Finish the polish, and you've got a real Katana. It goes through a roll of soaked straw mats so cleanly that, for a second, the top half just sits there. But keep going. At razor sharp, it cuts a hair just by touching it. Then you swing at bamboo, and the edge crumbles like foil. So switch to glass. Obsidian breaks to an edge about 3 nanometers wide. The Aztecs put it on real swords, and steel shatters it. There's only one step left. The sharpest thing humans have ever made is a tungsten needle, and its tip is a single atom. Bump it into anything, and the point is ruined. So here's the strange part. A real polisher stops early. He leaves the edge slightly rounded, on purpose, so it's less sharp than it could be. Because the best sword in the world isn't the sharpest one. It's the one that's still sharp tomorrow.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.78,
+      "text": "If you keep sharpening a sword, you eventually reach a point where it can't cut anything."
+    },
+    {
+      "start": 4.08,
+      "end": 6.7,
+      "text": "A Smith hammer's out of Katana, quenches it, and hands it over."
+    },
+    {
+      "start": 6.98,
+      "end": 7.84,
+      "text": "And it isn't even sharp."
+    },
+    {
+      "start": 8.3,
+      "end": 8.98,
+      "text": "Paper just bends."
+    },
+    {
+      "start": 9.48,
+      "end": 15.1,
+      "text": "The sharpness comes from someone else, a polisher, who spends weeks on one blade with stones that keep getting finer."
+    },
+    {
+      "start": 15.42,
+      "end": 18.5,
+      "text": "A few stones in, it starts to bite, and a tomato falls in half."
+    },
+    {
+      "start": 18.88,
+      "end": 20.94,
+      "text": "Finish the polish, and you've got a real Katana."
+    },
+    {
+      "start": 21.18,
+      "end": 25.92,
+      "text": "It goes through a roll of soaked straw mats so cleanly that, for a second, the top half just sits there."
+    },
+    {
+      "start": 26.58,
+      "end": 27.58,
+      "text": "But keep going."
+    },
+    {
+      "start": 27.58,
+      "end": 30.62,
+      "text": "At razor sharp, it cuts a hair just by touching it."
+    },
+    {
+      "start": 30.9,
+      "end": 33.48,
+      "text": "Then you swing at bamboo, and the edge crumbles like foil."
+    },
+    {
+      "start": 33.88,
+      "end": 34.58,
+      "text": "So switch to glass."
+    },
+    {
+      "start": 34.98,
+      "end": 37.5,
+      "text": "Obsidian breaks to an edge about 3 nanometers wide."
+    },
+    {
+      "start": 37.78,
+      "end": 40.6,
+      "text": "The Aztecs put it on real swords, and steel shatters it."
+    },
+    {
+      "start": 40.8,
+      "end": 42.04,
+      "text": "There's only one step left."
+    },
+    {
+      "start": 42.28,
+      "end": 46.54,
+      "text": "The sharpest thing humans have ever made is a tungsten needle, and its tip is a single atom."
+    },
+    {
+      "start": 46.92,
+      "end": 48.86,
+      "text": "Bump it into anything, and the point is ruined."
+    },
+    {
+      "start": 49.26,
+      "end": 50.42,
+      "text": "So here's the strange part."
+    },
+    {
+      "start": 50.72,
+      "end": 52.24,
+      "text": "A real polisher stops early."
+    },
+    {
+      "start": 52.5,
+      "end": 56.34,
+      "text": "He leaves the edge slightly rounded, on purpose, so it's less sharp than it could be."
+    },
+    {
+      "start": 56.34,
+      "end": 58.84,
+      "text": "Because the best sword in the world isn't the sharpest one."
+    },
+    {
+      "start": 59.1,
+      "end": 60.58,
+      "text": "It's the one that's still sharp tomorrow."
+    }
+  ],
+  "words": [
+    {
+      "w": "If",
+      "s": 0.0,
+      "e": 0.14
+    },
+    {
+      "w": "you",
+      "s": 0.14,
+      "e": 0.24
+    },
+    {
+      "w": "keep",
+      "s": 0.24,
+      "e": 0.42
+    },
+    {
+      "w": "sharpening",
+      "s": 0.42,
+      "e": 0.88
+    },
+    {
+      "w": "a",
+      "s": 0.88,
+      "e": 1.02
+    },
+    {
+      "w": "sword,",
+      "s": 1.02,
+      "e": 1.28
+    },
+    {
+      "w": "you",
+      "s": 1.58,
+      "e": 1.64
+    },
+    {
+      "w": "eventually",
+      "s": 1.64,
+      "e": 1.98
+    },
+    {
+      "w": "reach",
+      "s": 1.98,
+      "e": 2.24
+    },
+    {
+      "w": "a",
+      "s": 2.24,
+      "e": 2.38
+    },
+    {
+      "w": "point",
+      "s": 2.38,
+      "e": 2.56
+    },
+    {
+      "w": "where",
+      "s": 2.56,
+      "e": 2.72
+    },
+    {
+      "w": "it",
+      "s": 2.72,
+      "e": 2.84
+    },
+    {
+      "w": "can't",
+      "s": 2.84,
+      "e": 3.16
+    },
+    {
+      "w": "cut",
+      "s": 3.16,
+      "e": 3.3
+    },
+    {
+      "w": "anything.",
+      "s": 3.3,
+      "e": 3.78
+    },
+    {
+      "w": "A",
+      "s": 4.08,
+      "e": 4.16
+    },
+    {
+      "w": "Smith",
+      "s": 4.16,
+      "e": 4.38
+    },
+    {
+      "w": "hammer's",
+      "s": 4.38,
+      "e": 4.82
+    },
+    {
+      "w": "out",
+      "s": 4.82,
+      "e": 4.9
+    },
+    {
+      "w": "of",
+      "s": 4.9,
+      "e": 4.98
+    },
+    {
+      "w": "Katana,",
+      "s": 4.98,
+      "e": 5.32
+    },
+    {
+      "w": "quenches",
+      "s": 5.6,
+      "e": 5.82
+    },
+    {
+      "w": "it,",
+      "s": 5.82,
+      "e": 5.96
+    },
+    {
+      "w": "and",
+      "s": 6.12,
+      "e": 6.18
+    },
+    {
+      "w": "hands",
+      "s": 6.18,
+      "e": 6.38
+    },
+    {
+      "w": "it",
+      "s": 6.38,
+      "e": 6.5
+    },
+    {
+      "w": "over.",
+      "s": 6.5,
+      "e": 6.7
+    },
+    {
+      "w": "And",
+      "s": 6.98,
+      "e": 7.06
+    },
+    {
+      "w": "it",
+      "s": 7.06,
+      "e": 7.16
+    },
+    {
+      "w": "isn't",
+      "s": 7.16,
+      "e": 7.38
+    },
+    {
+      "w": "even",
+      "s": 7.38,
+      "e": 7.52
+    },
+    {
+      "w": "sharp.",
+      "s": 7.52,
+      "e": 7.84
+    },
+    {
+      "w": "Paper",
+      "s": 8.3,
+      "e": 8.48
+    },
+    {
+      "w": "just",
+      "s": 8.48,
+      "e": 8.74
+    },
+    {
+      "w": "bends.",
+      "s": 8.74,
+      "e": 8.98
+    },
+    {
+      "w": "The",
+      "s": 9.48,
+      "e": 9.56
+    },
+    {
+      "w": "sharpness",
+      "s": 9.56,
+      "e": 9.92
+    },
+    {
+      "w": "comes",
+      "s": 9.92,
+      "e": 10.14
+    },
+    {
+      "w": "from",
+      "s": 10.14,
+      "e": 10.34
+    },
+    {
+      "w": "someone",
+      "s": 10.34,
+      "e": 10.68
+    },
+    {
+      "w": "else,",
+      "s": 10.68,
+      "e": 10.92
+    },
+    {
+      "w": "a",
+      "s": 11.14,
+      "e": 11.2
+    },
+    {
+      "w": "polisher,",
+      "s": 11.2,
+      "e": 11.6
+    },
+    {
+      "w": "who",
+      "s": 12.0,
+      "e": 12.08
+    },
+    {
+      "w": "spends",
+      "s": 12.08,
+      "e": 12.26
+    },
+    {
+      "w": "weeks",
+      "s": 12.26,
+      "e": 12.62
+    },
+    {
+      "w": "on",
+      "s": 12.62,
+      "e": 12.86
+    },
+    {
+      "w": "one",
+      "s": 12.86,
+      "e": 13.14
+    },
+    {
+      "w": "blade",
+      "s": 13.14,
+      "e": 13.38
+    },
+    {
+      "w": "with",
+      "s": 13.38,
+      "e": 13.76
+    },
+    {
+      "w": "stones",
+      "s": 13.76,
+      "e": 14.04
+    },
+    {
+      "w": "that",
+      "s": 14.04,
+      "e": 14.28
+    },
+    {
+      "w": "keep",
+      "s": 14.28,
+      "e": 14.52
+    },
+    {
+      "w": "getting",
+      "s": 14.52,
+      "e": 14.8
+    },
+    {
+      "w": "finer.",
+      "s": 14.8,
+      "e": 15.1
+    },
+    {
+      "w": "A",
+      "s": 15.42,
+      "e": 15.52
+    },
+    {
+      "w": "few",
+      "s": 15.52,
+      "e": 15.68
+    },
+    {
+      "w": "stones",
+      "s": 15.68,
+      "e": 15.96
+    },
+    {
+      "w": "in,",
+      "s": 15.96,
+      "e": 16.24
+    },
+    {
+      "w": "it",
+      "s": 16.46,
+      "e": 16.56
+    },
+    {
+      "w": "starts",
+      "s": 16.56,
+      "e": 16.72
+    },
+    {
+      "w": "to",
+      "s": 16.72,
+      "e": 16.92
+    },
+    {
+      "w": "bite,",
+      "s": 16.92,
+      "e": 17.12
+    },
+    {
+      "w": "and",
+      "s": 17.36,
+      "e": 17.44
+    },
+    {
+      "w": "a",
+      "s": 17.44,
+      "e": 17.54
+    },
+    {
+      "w": "tomato",
+      "s": 17.54,
+      "e": 17.8
+    },
+    {
+      "w": "falls",
+      "s": 17.8,
+      "e": 18.12
+    },
+    {
+      "w": "in",
+      "s": 18.12,
+      "e": 18.28
+    },
+    {
+      "w": "half.",
+      "s": 18.28,
+      "e": 18.5
+    },
+    {
+      "w": "Finish",
+      "s": 18.88,
+      "e": 19.04
+    },
+    {
+      "w": "the",
+      "s": 19.04,
+      "e": 19.24
+    },
+    {
+      "w": "polish,",
+      "s": 19.24,
+      "e": 19.5
+    },
+    {
+      "w": "and",
+      "s": 19.76,
+      "e": 19.82
+    },
+    {
+      "w": "you've",
+      "s": 19.82,
+      "e": 20.06
+    },
+    {
+      "w": "got",
+      "s": 20.06,
+      "e": 20.16
+    },
+    {
+      "w": "a",
+      "s": 20.16,
+      "e": 20.3
+    },
+    {
+      "w": "real",
+      "s": 20.3,
+      "e": 20.56
+    },
+    {
+      "w": "Katana.",
+      "s": 20.56,
+      "e": 20.94
+    },
+    {
+      "w": "It",
+      "s": 21.18,
+      "e": 21.24
+    },
+    {
+      "w": "goes",
+      "s": 21.24,
+      "e": 21.44
+    },
+    {
+      "w": "through",
+      "s": 21.44,
+      "e": 21.66
+    },
+    {
+      "w": "a",
+      "s": 21.66,
+      "e": 21.78
+    },
+    {
+      "w": "roll",
+      "s": 21.78,
+      "e": 21.94
+    },
+    {
+      "w": "of",
+      "s": 21.94,
+      "e": 22.12
+    },
+    {
+      "w": "soaked",
+      "s": 22.12,
+      "e": 22.4
+    },
+    {
+      "w": "straw",
+      "s": 22.4,
+      "e": 22.7
+    },
+    {
+      "w": "mats",
+      "s": 22.7,
+      "e": 22.86
+    },
+    {
+      "w": "so",
+      "s": 22.86,
+      "e": 23.2
+    },
+    {
+      "w": "cleanly",
+      "s": 23.2,
+      "e": 23.64
+    },
+    {
+      "w": "that,",
+      "s": 23.64,
+      "e": 23.8
+    },
+    {
+      "w": "for",
+      "s": 23.9,
+      "e": 24.08
+    },
+    {
+      "w": "a",
+      "s": 24.08,
+      "e": 24.2
+    },
+    {
+      "w": "second,",
+      "s": 24.2,
+      "e": 24.48
+    },
+    {
+      "w": "the",
+      "s": 24.74,
+      "e": 24.82
+    },
+    {
+      "w": "top",
+      "s": 24.82,
+      "e": 25.04
+    },
+    {
+      "w": "half",
+      "s": 25.04,
+      "e": 25.24
+    },
+    {
+      "w": "just",
+      "s": 25.24,
+      "e": 25.46
+    },
+    {
+      "w": "sits",
+      "s": 25.46,
+      "e": 25.68
+    },
+    {
+      "w": "there.",
+      "s": 25.68,
+      "e": 25.92
+    },
+    {
+      "w": "But",
+      "s": 26.58,
+      "e": 27.02
+    },
+    {
+      "w": "keep",
+      "s": 27.02,
+      "e": 27.26
+    },
+    {
+      "w": "going.",
+      "s": 27.26,
+      "e": 27.58
+    },
+    {
+      "w": "At",
+      "s": 27.58,
+      "e": 27.98
+    },
+    {
+      "w": "razor",
+      "s": 27.98,
+      "e": 28.34
+    },
+    {
+      "w": "sharp,",
+      "s": 28.34,
+      "e": 28.62
+    },
+    {
+      "w": "it",
+      "s": 28.96,
+      "e": 29.04
+    },
+    {
+      "w": "cuts",
+      "s": 29.04,
+      "e": 29.2
+    },
+    {
+      "w": "a",
+      "s": 29.2,
+      "e": 29.4
+    },
+    {
+      "w": "hair",
+      "s": 29.4,
+      "e": 29.62
+    },
+    {
+      "w": "just",
+      "s": 29.62,
+      "e": 29.92
+    },
+    {
+      "w": "by",
+      "s": 29.92,
+      "e": 30.12
+    },
+    {
+      "w": "touching",
+      "s": 30.12,
+      "e": 30.44
+    },
+    {
+      "w": "it.",
+      "s": 30.44,
+      "e": 30.62
+    },
+    {
+      "w": "Then",
+      "s": 30.9,
+      "e": 31.0
+    },
+    {
+      "w": "you",
+      "s": 31.0,
+      "e": 31.16
+    },
+    {
+      "w": "swing",
+      "s": 31.16,
+      "e": 31.4
+    },
+    {
+      "w": "at",
+      "s": 31.4,
+      "e": 31.54
+    },
+    {
+      "w": "bamboo,",
+      "s": 31.54,
+      "e": 31.84
+    },
+    {
+      "w": "and",
+      "s": 32.14,
+      "e": 32.2
+    },
+    {
+      "w": "the",
+      "s": 32.2,
+      "e": 32.3
+    },
+    {
+      "w": "edge",
+      "s": 32.3,
+      "e": 32.56
+    },
+    {
+      "w": "crumbles",
+      "s": 32.56,
+      "e": 32.98
+    },
+    {
+      "w": "like",
+      "s": 32.98,
+      "e": 33.18
+    },
+    {
+      "w": "foil.",
+      "s": 33.18,
+      "e": 33.48
+    },
+    {
+      "w": "So",
+      "s": 33.88,
+      "e": 33.96
+    },
+    {
+      "w": "switch",
+      "s": 33.96,
+      "e": 34.22
+    },
+    {
+      "w": "to",
+      "s": 34.22,
+      "e": 34.36
+    },
+    {
+      "w": "glass.",
+      "s": 34.36,
+      "e": 34.58
+    },
+    {
+      "w": "Obsidian",
+      "s": 34.98,
+      "e": 35.34
+    },
+    {
+      "w": "breaks",
+      "s": 35.34,
+      "e": 35.62
+    },
+    {
+      "w": "to",
+      "s": 35.62,
+      "e": 35.82
+    },
+    {
+      "w": "an",
+      "s": 35.82,
+      "e": 35.92
+    },
+    {
+      "w": "edge",
+      "s": 35.92,
+      "e": 36.12
+    },
+    {
+      "w": "about",
+      "s": 36.12,
+      "e": 36.32
+    },
+    {
+      "w": "3",
+      "s": 36.32,
+      "e": 36.66
+    },
+    {
+      "w": "nanometers",
+      "s": 36.66,
+      "e": 37.1
+    },
+    {
+      "w": "wide.",
+      "s": 37.1,
+      "e": 37.5
+    },
+    {
+      "w": "The",
+      "s": 37.78,
+      "e": 37.86
+    },
+    {
+      "w": "Aztecs",
+      "s": 37.86,
+      "e": 38.36
+    },
+    {
+      "w": "put",
+      "s": 38.36,
+      "e": 38.5
+    },
+    {
+      "w": "it",
+      "s": 38.5,
+      "e": 38.58
+    },
+    {
+      "w": "on",
+      "s": 38.58,
+      "e": 38.72
+    },
+    {
+      "w": "real",
+      "s": 38.72,
+      "e": 39.0
+    },
+    {
+      "w": "swords,",
+      "s": 39.0,
+      "e": 39.3
+    },
+    {
+      "w": "and",
+      "s": 39.54,
+      "e": 39.64
+    },
+    {
+      "w": "steel",
+      "s": 39.64,
+      "e": 39.94
+    },
+    {
+      "w": "shatters",
+      "s": 39.94,
+      "e": 40.38
+    },
+    {
+      "w": "it.",
+      "s": 40.38,
+      "e": 40.6
+    },
+    {
+      "w": "There's",
+      "s": 40.8,
+      "e": 40.98
+    },
+    {
+      "w": "only",
+      "s": 40.98,
+      "e": 41.2
+    },
+    {
+      "w": "one",
+      "s": 41.2,
+      "e": 41.52
+    },
+    {
+      "w": "step",
+      "s": 41.52,
+      "e": 41.76
+    },
+    {
+      "w": "left.",
+      "s": 41.76,
+      "e": 42.04
+    },
+    {
+      "w": "The",
+      "s": 42.28,
+      "e": 42.34
+    },
+    {
+      "w": "sharpest",
+      "s": 42.34,
+      "e": 42.78
+    },
+    {
+      "w": "thing",
+      "s": 42.78,
+      "e": 42.9
+    },
+    {
+      "w": "humans",
+      "s": 42.9,
+      "e": 43.16
+    },
+    {
+      "w": "have",
+      "s": 43.16,
+      "e": 43.38
+    },
+    {
+      "w": "ever",
+      "s": 43.38,
+      "e": 43.68
+    },
+    {
+      "w": "made",
+      "s": 43.68,
+      "e": 43.9
+    },
+    {
+      "w": "is",
+      "s": 43.9,
+      "e": 44.08
+    },
+    {
+      "w": "a",
+      "s": 44.08,
+      "e": 44.2
+    },
+    {
+      "w": "tungsten",
+      "s": 44.2,
+      "e": 44.58
+    },
+    {
+      "w": "needle,",
+      "s": 44.58,
+      "e": 44.86
+    },
+    {
+      "w": "and",
+      "s": 45.06,
+      "e": 45.14
+    },
+    {
+      "w": "its",
+      "s": 45.14,
+      "e": 45.34
+    },
+    {
+      "w": "tip",
+      "s": 45.34,
+      "e": 45.52
+    },
+    {
+      "w": "is",
+      "s": 45.52,
+      "e": 45.74
+    },
+    {
+      "w": "a",
+      "s": 45.74,
+      "e": 45.82
+    },
+    {
+      "w": "single",
+      "s": 45.82,
+      "e": 46.2
+    },
+    {
+      "w": "atom.",
+      "s": 46.2,
+      "e": 46.54
+    },
+    {
+      "w": "Bump",
+      "s": 46.92,
+      "e": 47.04
+    },
+    {
+      "w": "it",
+      "s": 47.04,
+      "e": 47.16
+    },
+    {
+      "w": "into",
+      "s": 47.16,
+      "e": 47.34
+    },
+    {
+      "w": "anything,",
+      "s": 47.34,
+      "e": 47.76
+    },
+    {
+      "w": "and",
+      "s": 48.02,
+      "e": 48.08
+    },
+    {
+      "w": "the",
+      "s": 48.08,
+      "e": 48.16
+    },
+    {
+      "w": "point",
+      "s": 48.16,
+      "e": 48.38
+    },
+    {
+      "w": "is",
+      "s": 48.38,
+      "e": 48.58
+    },
+    {
+      "w": "ruined.",
+      "s": 48.58,
+      "e": 48.86
+    },
+    {
+      "w": "So",
+      "s": 49.26,
+      "e": 49.42
+    },
+    {
+      "w": "here's",
+      "s": 49.42,
+      "e": 49.86
+    },
+    {
+      "w": "the",
+      "s": 49.86,
+      "e": 49.94
+    },
+    {
+      "w": "strange",
+      "s": 49.94,
+      "e": 50.2
+    },
+    {
+      "w": "part.",
+      "s": 50.2,
+      "e": 50.42
+    },
+    {
+      "w": "A",
+      "s": 50.72,
+      "e": 50.82
+    },
+    {
+      "w": "real",
+      "s": 50.82,
+      "e": 51.1
+    },
+    {
+      "w": "polisher",
+      "s": 51.1,
+      "e": 51.52
+    },
+    {
+      "w": "stops",
+      "s": 51.52,
+      "e": 51.82
+    },
+    {
+      "w": "early.",
+      "s": 51.82,
+      "e": 52.24
+    },
+    {
+      "w": "He",
+      "s": 52.5,
+      "e": 52.62
+    },
+    {
+      "w": "leaves",
+      "s": 52.62,
+      "e": 52.84
+    },
+    {
+      "w": "the",
+      "s": 52.84,
+      "e": 53.02
+    },
+    {
+      "w": "edge",
+      "s": 53.02,
+      "e": 53.22
+    },
+    {
+      "w": "slightly",
+      "s": 53.22,
+      "e": 53.58
+    },
+    {
+      "w": "rounded,",
+      "s": 53.58,
+      "e": 54.0
+    },
+    {
+      "w": "on",
+      "s": 54.22,
+      "e": 54.32
+    },
+    {
+      "w": "purpose,",
+      "s": 54.32,
+      "e": 54.64
+    },
+    {
+      "w": "so",
+      "s": 54.96,
+      "e": 55.1
+    },
+    {
+      "w": "it's",
+      "s": 55.1,
+      "e": 55.26
+    },
+    {
+      "w": "less",
+      "s": 55.26,
+      "e": 55.46
+    },
+    {
+      "w": "sharp",
+      "s": 55.46,
+      "e": 55.74
+    },
+    {
+      "w": "than",
+      "s": 55.74,
+      "e": 55.88
+    },
+    {
+      "w": "it",
+      "s": 55.88,
+      "e": 56.0
+    },
+    {
+      "w": "could",
+      "s": 56.0,
+      "e": 56.14
+    },
+    {
+      "w": "be.",
+      "s": 56.14,
+      "e": 56.34
+    },
+    {
+      "w": "Because",
+      "s": 56.34,
+      "e": 56.74
+    },
+    {
+      "w": "the",
+      "s": 56.74,
+      "e": 56.88
+    },
+    {
+      "w": "best",
+      "s": 56.88,
+      "e": 57.16
+    },
+    {
+      "w": "sword",
+      "s": 57.16,
+      "e": 57.4
+    },
+    {
+      "w": "in",
+      "s": 57.4,
+      "e": 57.5
+    },
+    {
+      "w": "the",
+      "s": 57.5,
+      "e": 57.58
+    },
+    {
+      "w": "world",
+      "s": 57.58,
+      "e": 57.78
+    },
+    {
+      "w": "isn't",
+      "s": 57.78,
+      "e": 58.16
+    },
+    {
+      "w": "the",
+      "s": 58.16,
+      "e": 58.24
+    },
+    {
+      "w": "sharpest",
+      "s": 58.24,
+      "e": 58.66
+    },
+    {
+      "w": "one.",
+      "s": 58.66,
+      "e": 58.84
+    },
+    {
+      "w": "It's",
+      "s": 59.1,
+      "e": 59.26
+    },
+    {
+      "w": "the",
+      "s": 59.26,
+      "e": 59.36
+    },
+    {
+      "w": "one",
+      "s": 59.36,
+      "e": 59.54
+    },
+    {
+      "w": "that's",
+      "s": 59.54,
+      "e": 59.84
+    },
+    {
+      "w": "still",
+      "s": 59.84,
+      "e": 60.02
+    },
+    {
+      "w": "sharp",
+      "s": 60.02,
+      "e": 60.3
+    },
+    {
+      "w": "tomorrow.",
+      "s": 60.3,
+      "e": 60.58
+    }
+  ]
+}

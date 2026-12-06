@@ -1,0 +1,120 @@
+{
+  "reel_title": "The Ponytail Stopped at the Gate",
+  "archetype": "paradox_perspective_flip",
+  "world_building_and_props": {
+    "locations": [
+      "school gate with folding metal barrier and hair tie tray",
+      "classroom with wooden desks and chairs",
+      "indoor hallway with windows and lockers",
+      "teachers' office with stacked books and blinds",
+      "gymnasium with wooden floors and basketball hoop"
+    ],
+    "depth_layers": "foreground security table and railings, midground stick-figure students and teachers, background brick school buildings, chain-link fences, and sky with moving clouds",
+    "props_and_interactions": [
+      "hair tie removal tray at school gate",
+      "teacher's metal ruler measuring skirt length against knees",
+      "shirt hanger displaying school sailor uniform top",
+      "stacked textbook blocks on office desk",
+      "yellow pencils in students' hair",
+      "school ID badges worn around necks"
+    ],
+    "diegetic_signs_and_boards": [
+      "school plaque next to gate reading 南中学校 at eye-level",
+      "green classroom chalkboard with schedule 9:00 - at top right",
+      "green exit sign above hallway door at top"
+    ],
+    "in_world_diagrams_or_overlays": "clipboard checklist used by teacher during uniform and hair inspections"
+  },
+  "lighting_and_feel": {
+    "lighting_style": "bright daylight with soft directional shadows, warm interior classroom lighting with window light filtering through blinds, clean contact shadows beneath characters",
+    "color_palette": "pastel pastel-toned green and cream school walls, navy blue sailor uniforms, red sports jackets worn by inspectors, blue athletic jackets on gate teachers",
+    "color_temp_and_lighting_shifts": "consistent warm daytime feel with subtle golden hour warmth in office and classroom interiors",
+    "overall_feel_and_atmosphere": "whimsical yet darkly absurd satirical comedy blending cute 3D stick-figure animation with shocking real-world social commentary"
+  },
+  "characters_acting_costumes": {
+    "cast": [
+      "female student protagonista with black bob hair, yellow hair clip, navy sailor uniform",
+      "gate inspection teacher in blue athletic tracksuit with whistle and clipboard",
+      "classroom inspection teacher in red athletic tracksuit with glasses and ruler",
+      "hallway underwear-inspection teacher in red tracksuit checking shirt buttons",
+      "class teacher in beige cardigan sitting at office desk"
+    ],
+    "costume_changes": "inspectors wear distinct colored tracksuits (blue for gate, red for indoor hall/classroom) to signal authority roles",
+    "body_poses_and_staging": [
+      "hunched trembling posture at school gate",
+      "kneeling posture of teacher with ruler",
+      "line-up posture of female students in hallway opening shirts",
+      "slumped defeated sitting posture at school desk"
+    ],
+    "facial_expressions": [
+      "wide shock eyes with teardrops",
+      "squiggled crying mouth",
+      "smug half-lidded teacher expression",
+      "sweat-drop nervous anxiety face"
+    ]
+  },
+  "story_and_narration": {
+    "hook_0_to_4s": "In Japan, girls are stopped at the school gate and made to undo their ponytails, pairing a bizarre visual of hair ties confiscated in a tray with a baffling rule about boys.",
+    "rehook_and_midpoint_turns": "At 0:35, the realization that boys have no underwear rules re-hooks curiosity; at 1:04, the 2022 policy shift provides narrative resolution.",
+    "perspective_flip_or_reveal": "At 0:40, asking the teacher why hair can't be tied reveals the absurd pretext that girls' napes might excite boys.",
+    "why_viewer_relates_and_cares": "Taps into universal outrage against petty institutional overreach, arbitrary dress codes, and unfair double standards without sounding like a dry textbook lecture.",
+    "pov_style": "2nd-person YOU immersion ('Imagine you're 13', 'You ask your class teacher'), creating direct personal stakes for the viewer.",
+    "seamless_loop_mechanic": "True infinite loop: ends with students at the gate waiting to be checked, matching the exact visual setup and narration of Frame 0."
+  },
+  "voice_over_timing": {
+    "vocal_persona_and_tone": "warm, conversational storyteller with dry deadpan delivery, measured pacing, and engaging pitch inflection on absurd revelations",
+    "pacing_rhythm": "steady narrative flow during setup, dropping speed and adding weight during inspection scenes, rising with disbelief on the underwear checks",
+    "strategic_pauses": "micro-pauses before punchlines like 'and it's because of the boys' and 'only low, below your ears'",
+    "vo_to_visual_sync": "words like 'ponytails', 'ruler', 'pink underwear', and '2022' hit precisely on corresponding visual cuts and prop appearances"
+  },
+  "captions_and_displays": {
+    "caption_style": "bold sans-serif font, all-lowercase text, thick black outline/shadow, white text with yellow highlight on key emphasis words",
+    "placement_and_chunking": "lower-middle screen position (~75% from top), 2 to 4 words per chunk, hard pop entrance matching speech rhythm",
+    "cut_boundary_sync": "captions break cleanly across cuts to match the rapid editing tempo",
+    "extra_on_screen_displays": "none"
+  },
+  "camera_direction": {
+    "dominant_style": "clean axis rhythmic cutting alternating between wide tracking shots and tight character close-ups",
+    "shot_sequence_grammar": "wide shot of school gate -> medium shot of hair tie confiscation -> close-up of teacher's face -> over-the-shoulder classroom view -> hallway tracking shot",
+    "special_camera_moves": [
+      "smooth lateral tracking pans down hallway lines",
+      "subtle dolly push-ins on shocked student reactions"
+    ],
+    "viewer_comfort_notes": "stable horizon lines, clear framing hierarchy, and smooth cuts prevent any visual disorientation despite fast pacing"
+  },
+  "bgm_and_sfx": {
+    "bgm_style_and_tempo": "quirky pizzicato string melody with playful plucks and light percussion, building comedic tension and matching the satirical animated tone",
+    "music_mix_and_ducking": "BGM sits clearly under voiceover at balanced volume, dropping slightly during dramatic dialogue beats",
+    "sfx_palette_and_triggers": [
+      "ruler tapping sound on desk",
+      "gate sliding metal squeak",
+      "paper rustling on clipboard"
+    ]
+  },
+  "top_3_borrowable_secrets": [
+    "Use 2nd-person YOU immersion ('Imagine you're 13') combined with absurd institutional premises to instantly anchor viewer empathy.",
+    "Pair clean 3D stylized character animation with deadpan, journalistic narration of bizarre real-world facts for viral contrast.",
+    "Design a true seamless loop where the final frame and opening sentence match grammatically and visually to multiply watch time."
+  ],
+  "slug": "the_ponytail_stopped_at_the_gate",
+  "file": "The Ponytail Stopped at the Gate.mp4",
+  "measured": {
+    "duration": 70.26,
+    "word_count": 254,
+    "wpm": 216.9,
+    "active_wpm": 257.0,
+    "avg_words_per_sentence": 16.9,
+    "pauses_gt_250ms": 23,
+    "you_count": 14,
+    "third_person_count": 4,
+    "cuts_020": 26,
+    "cuts_per_min": 22.2,
+    "avg_shot_sec_est": 2.6,
+    "lufs": -15.2,
+    "lra": 2.8,
+    "silence_pct": 0.5,
+    "audio_spikes_per_min": 41.0,
+    "hook_0_to_4s_words": "In Japan, girls are stopped at the school gate and made to undo their ponytails,",
+    "close_last_5s_words": "every school to look again at rules like these, and many schools have dropped the rules."
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "approved_by_rosh": false,
+  "title": "Why Ticket Fees Show Up at Checkout",
+  "hook_title": "$89 Seat, $142 Checkout",
+  "voice": "en-US-BrianNeural",
+  "pitch": "+0Hz",
+  "speed": 1.03,
+  "source": {
+    "name": "Blake, Moshary, Sweeney & Tadelis (2021), \"Price Salience and Product Choice\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Blake, Moshary, Sweeney & Tadelis (2021), \"Price Salience and Product Choice\"",
+  "arc": "experiment",
+  "setting": "phone_screen",
+  "setting_hint": "clean graph paper, giant phone outline showing a ticket checkout with a green $89 chip that grows a red fee stack",
+  "hook_formula": "accusation",
+  "persona_line": "Service fee. Facility fee. Order fee. Suddenly $53 vanishes from your wallet.",
+  "rule_line": "Same fees shown first, shoppers spent less. Shown last, they spent more.",
+  "variation": {
+    "format": "B",
+    "hook_type": "bold claim",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Many ticket sites hide the real price of your $89 seat.",
+      "tts_join": ",",
+      "pose": "point_up",
+      "vis": "phone",
+      "vis_label": "$89 SEAT",
+      "emotion": "smug",
+      "sfx_expected": "inhale + bubbles"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "The real total waits until your thumb is already moving.",
+      "tts_join": ",",
+      "pose": "shrug",
+      "vis": "receipt",
+      "vis_label": "REAL TOTAL",
+      "emotion": "neutral",
+      "sfx_expected": "whoosh + slide"
+    },
+    {
+      "id": "escalate_1",
+      "text": "Service fee. Facility fee. Order fee. Suddenly $53 vanishes from your wallet.",
+      "tts_join": ",",
+      "pose": "rub_hands_side",
+      "vis": "wallet",
+      "vis_label": "+$53 FEES",
+      "emotion": "neutral",
+      "sfx_expected": "zip + gulp",
+      "tell": true
+    },
+    {
+      "id": "escalate_2",
+      "text": "By then you've picked your seats and already imagined the night.",
+      "tts_join": ".",
+      "pose": "think",
+      "vis": "heart",
+      "vis_label": "SEATS PICKED",
+      "emotion": "sweat",
+      "sfx_expected": "slide + boing"
+    },
+    {
+      "id": "head_fake",
+      "text": "You think the fees are the trick. The timing is the trick.",
+      "tts_join": ",",
+      "pose": "hands_up",
+      "vis": "clock",
+      "vis_label": "TIMING",
+      "emotion": "shock",
+      "sfx_expected": "inhale + tock"
+    },
+    {
+      "id": "payoff",
+      "text": "Same fees shown first, shoppers spent less. Shown last, they spent more.",
+      "tts_join": ".",
+      "pose": "arms_cross",
+      "vis": "slash_tag",
+      "vis_label": "FIRST|LAST",
+      "emotion": "smug",
+      "sfx_expected": "whoosh + thud"
+    },
+    {
+      "id": "loop",
+      "text": "The price you see last is the one you pay. That's exactly why",
+      "tts_join": "",
+      "pose": "hip",
+      "vis": "cart",
+      "vis_label": "CHECKOUT",
+      "emotion": "neutral",
+      "sfx_expected": "zip + pop"
+    }
+  ],
+  "story": {
+    "big_question": "Why do fees feel smaller when they show up last?",
+    "stakes": "$89 on the page becomes $142 on the last tap.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "Why do ticket sites show fees only at checkout?",
+    "seo_summary": "Drip pricing explained: showing mandatory fees only at the final checkout step led shoppers to spend more in a large online ticket marketplace field experiment.",
+    "seo_tags": [
+      "ticket fees at checkout",
+      "drip pricing explained",
+      "hidden fees psychology",
+      "why are ticket fees so high",
+      "concert ticket fees",
+      "service fee trick",
+      "all-in pricing",
+      "junk fees explained",
+      "checkout fee psychology",
+      "consumer psychology",
+      "money psychology"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#hiddenfees",
+      "#moneyhabits",
+      "#consumerpsychology"
+    ],
+    "ig_caption_hook": "$89 on the ticket. A different number at checkout. Save this for your next concert.",
+    "fb_caption_hook": "Ever notice the price jump on the very last screen? Here's why that moment works.",
+    "ai_overview_prompt": "Generate YouTube SEO tags and 4 hashtags for this Short: Title: Why Ticket Fees Show Up at Checkout. Topic: Drip pricing explained: showing mandatory fees only at the final checkout step led shoppers to spend more in a large online ticket marketplace field experiment.",
+    "label": "Animated dramatized story for education, not financial advice. Based on Blake, Moshary, Sweeney & Tadelis (2021), \"Price Salience and Product Choice\"."
+  }
+}

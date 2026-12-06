@@ -1,0 +1,1520 @@
+{
+  "language": "en",
+  "word_count": 234,
+  "wpm": 236.3,
+  "active_wpm": 305.0,
+  "sentence_count": 29,
+  "avg_words_per_sentence": 8.1,
+  "pauses_gt_250ms": 34,
+  "pause_details": [
+    {
+      "t": 2.74,
+      "gap": 0.26,
+      "after": "in.",
+      "before": "His"
+    },
+    {
+      "t": 5.26,
+      "gap": 0.36,
+      "after": "faster?",
+      "before": "It's"
+    },
+    {
+      "t": 7.6,
+      "gap": 0.26,
+      "after": "boat,",
+      "before": "and"
+    },
+    {
+      "t": 9.6,
+      "gap": 0.42,
+      "after": "seams.",
+      "before": "His"
+    },
+    {
+      "t": 11.44,
+      "gap": 0.32,
+      "after": "mad.",
+      "before": "He"
+    },
+    {
+      "t": 12.26,
+      "gap": 0.26,
+      "after": "him.",
+      "before": "Sit"
+    },
+    {
+      "t": 13.56,
+      "gap": 0.4,
+      "after": "breath.",
+      "before": "Why"
+    },
+    {
+      "t": 14.98,
+      "gap": 0.46,
+      "after": "hatch?",
+      "before": "Try"
+    },
+    {
+      "t": 15.76,
+      "gap": 0.26,
+      "after": "it.",
+      "before": "The"
+    },
+    {
+      "t": 17.58,
+      "gap": 0.38,
+      "after": "purple.",
+      "before": "It"
+    },
+    {
+      "t": 20.06,
+      "gap": 0.4,
+      "after": "knees.",
+      "before": "Perfect."
+    },
+    {
+      "t": 20.78,
+      "gap": 0.38,
+      "after": "Perfect.",
+      "before": "Well,"
+    },
+    {
+      "t": 22.12,
+      "gap": 0.4,
+      "after": "rested.",
+      "before": "Hours"
+    },
+    {
+      "t": 23.5,
+      "gap": 0.36,
+      "after": "cold.",
+      "before": "The"
+    },
+    {
+      "t": 25.18,
+      "gap": 0.32,
+      "after": "dark.",
+      "before": "The"
+    },
+    {
+      "t": 26.6,
+      "gap": 0.26,
+      "after": "chests,",
+      "before": "and"
+    },
+    {
+      "t": 29.56,
+      "gap": 0.28,
+      "after": "die,",
+      "before": "I'm"
+    },
+    {
+      "t": 30.54,
+      "gap": 0.32,
+      "after": "you.",
+      "before": "Then"
+    },
+    {
+      "t": 32.04,
+      "gap": 0.38,
+      "after": "hole.",
+      "before": "The"
+    },
+    {
+      "t": 32.9,
+      "gap": 0.3,
+      "after": "boats,",
+      "before": "dragging"
+    },
+    {
+      "t": 33.78,
+      "gap": 0.26,
+      "after": "them.",
+      "before": "Great."
+    },
+    {
+      "t": 34.26,
+      "gap": 0.34,
+      "after": "Great.",
+      "before": "Now"
+    },
+    {
+      "t": 35.7,
+      "gap": 0.36,
+      "after": "too.",
+      "before": "For"
+    },
+    {
+      "t": 36.66,
+      "gap": 0.26,
+      "after": "time,",
+      "before": "he"
+    },
+    {
+      "t": 37.42,
+      "gap": 0.36,
+      "after": "worried.",
+      "before": "You"
+    }
+  ],
+  "you_count": 4,
+  "third_person_count": 18,
+  "hook_0_to_4s": "His submarine sank to the bottom, so he let the sea in. His crewman screamed, are you trying",
+  "close_last_5s": "out are fired out like champagne quarts, right in front of a harbor that has given them up for a day.",
+  "full_text": "His submarine sank to the bottom, so he let the sea in. His crewman screamed, are you trying to drown us faster? It's his own invention, a small iron boat, and the harbor is spraying in through its seams. His big crewman pumps like mad. He stops him. Sit down, save your breath. Why don't we just open the hatch? Try it. The big man heaves till he's purple. It won't budge. Water climbs past their knees. Perfect. Well, drown well rested. Hours pass in the cold. The windows fade to near dark. The water reaches their chests, and their air is squeezed into the boat's nose. If we die, I'm haunting you. Then chains scrape the hole. The search boats, dragging for them. Great. Now they're trying to sink us too. For the first time, he looks worried. You see, the sea is holding that hatch shut. Push an upside-down glass into a bath, and the trapped air shrinks until it pushes back as hard as the water. That's why he let the sea in. They jam the pumps iron bar under the hatch. I see water nice in. The big man puts his back into it, and it flies over. And the two men who fought to keep the sea out are fired out like champagne quarts, right in front of a harbor that has given them up for a day.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.74,
+      "text": "His submarine sank to the bottom, so he let the sea in."
+    },
+    {
+      "start": 3.0,
+      "end": 5.26,
+      "text": "His crewman screamed, are you trying to drown us faster?"
+    },
+    {
+      "start": 5.62,
+      "end": 7.6,
+      "text": "It's his own invention, a small iron boat,"
+    },
+    {
+      "start": 7.86,
+      "end": 9.6,
+      "text": "and the harbor is spraying in through its seams."
+    },
+    {
+      "start": 10.02,
+      "end": 11.44,
+      "text": "His big crewman pumps like mad."
+    },
+    {
+      "start": 11.76,
+      "end": 12.26,
+      "text": "He stops him."
+    },
+    {
+      "start": 12.52,
+      "end": 13.56,
+      "text": "Sit down, save your breath."
+    },
+    {
+      "start": 13.96,
+      "end": 14.98,
+      "text": "Why don't we just open the hatch?"
+    },
+    {
+      "start": 15.44,
+      "end": 15.76,
+      "text": "Try it."
+    },
+    {
+      "start": 16.02,
+      "end": 17.58,
+      "text": "The big man heaves till he's purple."
+    },
+    {
+      "start": 17.96,
+      "end": 18.6,
+      "text": "It won't budge."
+    },
+    {
+      "start": 18.84,
+      "end": 20.06,
+      "text": "Water climbs past their knees."
+    },
+    {
+      "start": 20.46,
+      "end": 20.78,
+      "text": "Perfect."
+    },
+    {
+      "start": 21.16,
+      "end": 22.12,
+      "text": "Well, drown well rested."
+    },
+    {
+      "start": 22.52,
+      "end": 23.5,
+      "text": "Hours pass in the cold."
+    },
+    {
+      "start": 23.86,
+      "end": 25.18,
+      "text": "The windows fade to near dark."
+    },
+    {
+      "start": 25.5,
+      "end": 27.26,
+      "text": "The water reaches their chests, and their air"
+    },
+    {
+      "start": 27.26,
+      "end": 28.64,
+      "text": "is squeezed into the boat's nose."
+    },
+    {
+      "start": 28.64,
+      "end": 30.54,
+      "text": "If we die, I'm haunting you."
+    },
+    {
+      "start": 30.86,
+      "end": 32.04,
+      "text": "Then chains scrape the hole."
+    },
+    {
+      "start": 32.42,
+      "end": 33.78,
+      "text": "The search boats, dragging for them."
+    },
+    {
+      "start": 34.04,
+      "end": 34.26,
+      "text": "Great."
+    },
+    {
+      "start": 34.6,
+      "end": 35.7,
+      "text": "Now they're trying to sink us too."
+    },
+    {
+      "start": 36.06,
+      "end": 37.42,
+      "text": "For the first time, he looks worried."
+    },
+    {
+      "start": 37.78,
+      "end": 39.88,
+      "text": "You see, the sea is holding that hatch shut."
+    },
+    {
+      "start": 40.2,
+      "end": 41.76,
+      "text": "Push an upside-down glass into a bath,"
+    },
+    {
+      "start": 42.02,
+      "end": 43.98,
+      "text": "and the trapped air shrinks until it pushes back"
+    },
+    {
+      "start": 43.98,
+      "end": 44.84,
+      "text": "as hard as the water."
+    },
+    {
+      "start": 45.2,
+      "end": 46.28,
+      "text": "That's why he let the sea in."
+    },
+    {
+      "start": 46.56,
+      "end": 48.4,
+      "text": "They jam the pumps iron bar under the hatch."
+    },
+    {
+      "start": 48.76,
+      "end": 49.9,
+      "text": "I see water nice in."
+    },
+    {
+      "start": 50.22,
+      "end": 52.34,
+      "text": "The big man puts his back into it, and it flies over."
+    },
+    {
+      "start": 52.68,
+      "end": 54.46,
+      "text": "And the two men who fought to keep the sea out"
+    },
+    {
+      "start": 54.46,
+      "end": 56.08,
+      "text": "are fired out like champagne quarts,"
+    },
+    {
+      "start": 56.36,
+      "end": 57.18,
+      "text": "right in front of a harbor"
+    },
+    {
+      "start": 57.18,
+      "end": 58.4,
+      "text": "that has given them up for a day."
+    }
+  ],
+  "words": [
+    {
+      "w": "His",
+      "s": 0.0,
+      "e": 0.14
+    },
+    {
+      "w": "submarine",
+      "s": 0.14,
+      "e": 0.5
+    },
+    {
+      "w": "sank",
+      "s": 0.5,
+      "e": 0.86
+    },
+    {
+      "w": "to",
+      "s": 0.86,
+      "e": 1.04
+    },
+    {
+      "w": "the",
+      "s": 1.04,
+      "e": 1.14
+    },
+    {
+      "w": "bottom,",
+      "s": 1.14,
+      "e": 1.42
+    },
+    {
+      "w": "so",
+      "s": 1.64,
+      "e": 1.82
+    },
+    {
+      "w": "he",
+      "s": 1.82,
+      "e": 2.1
+    },
+    {
+      "w": "let",
+      "s": 2.1,
+      "e": 2.22
+    },
+    {
+      "w": "the",
+      "s": 2.22,
+      "e": 2.42
+    },
+    {
+      "w": "sea",
+      "s": 2.42,
+      "e": 2.56
+    },
+    {
+      "w": "in.",
+      "s": 2.56,
+      "e": 2.74
+    },
+    {
+      "w": "His",
+      "s": 3.0,
+      "e": 3.08
+    },
+    {
+      "w": "crewman",
+      "s": 3.08,
+      "e": 3.36
+    },
+    {
+      "w": "screamed,",
+      "s": 3.36,
+      "e": 3.64
+    },
+    {
+      "w": "are",
+      "s": 3.84,
+      "e": 3.96
+    },
+    {
+      "w": "you",
+      "s": 3.96,
+      "e": 4.04
+    },
+    {
+      "w": "trying",
+      "s": 4.04,
+      "e": 4.28
+    },
+    {
+      "w": "to",
+      "s": 4.28,
+      "e": 4.4
+    },
+    {
+      "w": "drown",
+      "s": 4.4,
+      "e": 4.64
+    },
+    {
+      "w": "us",
+      "s": 4.64,
+      "e": 4.84
+    },
+    {
+      "w": "faster?",
+      "s": 4.84,
+      "e": 5.26
+    },
+    {
+      "w": "It's",
+      "s": 5.62,
+      "e": 5.72
+    },
+    {
+      "w": "his",
+      "s": 5.72,
+      "e": 5.82
+    },
+    {
+      "w": "own",
+      "s": 5.82,
+      "e": 6.04
+    },
+    {
+      "w": "invention,",
+      "s": 6.04,
+      "e": 6.44
+    },
+    {
+      "w": "a",
+      "s": 6.66,
+      "e": 6.74
+    },
+    {
+      "w": "small",
+      "s": 6.74,
+      "e": 7.08
+    },
+    {
+      "w": "iron",
+      "s": 7.08,
+      "e": 7.36
+    },
+    {
+      "w": "boat,",
+      "s": 7.36,
+      "e": 7.6
+    },
+    {
+      "w": "and",
+      "s": 7.86,
+      "e": 7.94
+    },
+    {
+      "w": "the",
+      "s": 7.94,
+      "e": 8.1
+    },
+    {
+      "w": "harbor",
+      "s": 8.1,
+      "e": 8.26
+    },
+    {
+      "w": "is",
+      "s": 8.26,
+      "e": 8.46
+    },
+    {
+      "w": "spraying",
+      "s": 8.46,
+      "e": 8.84
+    },
+    {
+      "w": "in",
+      "s": 8.84,
+      "e": 9.04
+    },
+    {
+      "w": "through",
+      "s": 9.04,
+      "e": 9.24
+    },
+    {
+      "w": "its",
+      "s": 9.24,
+      "e": 9.42
+    },
+    {
+      "w": "seams.",
+      "s": 9.42,
+      "e": 9.6
+    },
+    {
+      "w": "His",
+      "s": 10.02,
+      "e": 10.12
+    },
+    {
+      "w": "big",
+      "s": 10.12,
+      "e": 10.32
+    },
+    {
+      "w": "crewman",
+      "s": 10.32,
+      "e": 10.62
+    },
+    {
+      "w": "pumps",
+      "s": 10.62,
+      "e": 10.9
+    },
+    {
+      "w": "like",
+      "s": 10.9,
+      "e": 11.16
+    },
+    {
+      "w": "mad.",
+      "s": 11.16,
+      "e": 11.44
+    },
+    {
+      "w": "He",
+      "s": 11.76,
+      "e": 11.84
+    },
+    {
+      "w": "stops",
+      "s": 11.84,
+      "e": 12.02
+    },
+    {
+      "w": "him.",
+      "s": 12.02,
+      "e": 12.26
+    },
+    {
+      "w": "Sit",
+      "s": 12.52,
+      "e": 12.64
+    },
+    {
+      "w": "down,",
+      "s": 12.64,
+      "e": 12.84
+    },
+    {
+      "w": "save",
+      "s": 13.04,
+      "e": 13.24
+    },
+    {
+      "w": "your",
+      "s": 13.24,
+      "e": 13.36
+    },
+    {
+      "w": "breath.",
+      "s": 13.36,
+      "e": 13.56
+    },
+    {
+      "w": "Why",
+      "s": 13.96,
+      "e": 14.1
+    },
+    {
+      "w": "don't",
+      "s": 14.1,
+      "e": 14.18
+    },
+    {
+      "w": "we",
+      "s": 14.18,
+      "e": 14.28
+    },
+    {
+      "w": "just",
+      "s": 14.28,
+      "e": 14.42
+    },
+    {
+      "w": "open",
+      "s": 14.42,
+      "e": 14.64
+    },
+    {
+      "w": "the",
+      "s": 14.64,
+      "e": 14.84
+    },
+    {
+      "w": "hatch?",
+      "s": 14.84,
+      "e": 14.98
+    },
+    {
+      "w": "Try",
+      "s": 15.44,
+      "e": 15.6
+    },
+    {
+      "w": "it.",
+      "s": 15.6,
+      "e": 15.76
+    },
+    {
+      "w": "The",
+      "s": 16.02,
+      "e": 16.1
+    },
+    {
+      "w": "big",
+      "s": 16.1,
+      "e": 16.26
+    },
+    {
+      "w": "man",
+      "s": 16.26,
+      "e": 16.42
+    },
+    {
+      "w": "heaves",
+      "s": 16.42,
+      "e": 16.94
+    },
+    {
+      "w": "till",
+      "s": 16.94,
+      "e": 17.08
+    },
+    {
+      "w": "he's",
+      "s": 17.08,
+      "e": 17.28
+    },
+    {
+      "w": "purple.",
+      "s": 17.28,
+      "e": 17.58
+    },
+    {
+      "w": "It",
+      "s": 17.96,
+      "e": 18.02
+    },
+    {
+      "w": "won't",
+      "s": 18.02,
+      "e": 18.26
+    },
+    {
+      "w": "budge.",
+      "s": 18.26,
+      "e": 18.6
+    },
+    {
+      "w": "Water",
+      "s": 18.84,
+      "e": 19.0
+    },
+    {
+      "w": "climbs",
+      "s": 19.0,
+      "e": 19.42
+    },
+    {
+      "w": "past",
+      "s": 19.42,
+      "e": 19.66
+    },
+    {
+      "w": "their",
+      "s": 19.66,
+      "e": 19.88
+    },
+    {
+      "w": "knees.",
+      "s": 19.88,
+      "e": 20.06
+    },
+    {
+      "w": "Perfect.",
+      "s": 20.46,
+      "e": 20.78
+    },
+    {
+      "w": "Well,",
+      "s": 21.16,
+      "e": 21.24
+    },
+    {
+      "w": "drown",
+      "s": 21.36,
+      "e": 21.54
+    },
+    {
+      "w": "well",
+      "s": 21.54,
+      "e": 21.78
+    },
+    {
+      "w": "rested.",
+      "s": 21.78,
+      "e": 22.12
+    },
+    {
+      "w": "Hours",
+      "s": 22.52,
+      "e": 22.8
+    },
+    {
+      "w": "pass",
+      "s": 22.8,
+      "e": 23.06
+    },
+    {
+      "w": "in",
+      "s": 23.06,
+      "e": 23.26
+    },
+    {
+      "w": "the",
+      "s": 23.26,
+      "e": 23.32
+    },
+    {
+      "w": "cold.",
+      "s": 23.32,
+      "e": 23.5
+    },
+    {
+      "w": "The",
+      "s": 23.86,
+      "e": 23.94
+    },
+    {
+      "w": "windows",
+      "s": 23.94,
+      "e": 24.18
+    },
+    {
+      "w": "fade",
+      "s": 24.18,
+      "e": 24.5
+    },
+    {
+      "w": "to",
+      "s": 24.5,
+      "e": 24.68
+    },
+    {
+      "w": "near",
+      "s": 24.68,
+      "e": 24.84
+    },
+    {
+      "w": "dark.",
+      "s": 24.84,
+      "e": 25.18
+    },
+    {
+      "w": "The",
+      "s": 25.5,
+      "e": 25.56
+    },
+    {
+      "w": "water",
+      "s": 25.56,
+      "e": 25.8
+    },
+    {
+      "w": "reaches",
+      "s": 25.8,
+      "e": 26.12
+    },
+    {
+      "w": "their",
+      "s": 26.12,
+      "e": 26.3
+    },
+    {
+      "w": "chests,",
+      "s": 26.3,
+      "e": 26.6
+    },
+    {
+      "w": "and",
+      "s": 26.86,
+      "e": 26.9
+    },
+    {
+      "w": "their",
+      "s": 26.9,
+      "e": 27.02
+    },
+    {
+      "w": "air",
+      "s": 27.02,
+      "e": 27.26
+    },
+    {
+      "w": "is",
+      "s": 27.26,
+      "e": 27.44
+    },
+    {
+      "w": "squeezed",
+      "s": 27.44,
+      "e": 27.78
+    },
+    {
+      "w": "into",
+      "s": 27.78,
+      "e": 28.1
+    },
+    {
+      "w": "the",
+      "s": 28.1,
+      "e": 28.24
+    },
+    {
+      "w": "boat's",
+      "s": 28.24,
+      "e": 28.52
+    },
+    {
+      "w": "nose.",
+      "s": 28.52,
+      "e": 28.64
+    },
+    {
+      "w": "If",
+      "s": 28.64,
+      "e": 29.18
+    },
+    {
+      "w": "we",
+      "s": 29.18,
+      "e": 29.32
+    },
+    {
+      "w": "die,",
+      "s": 29.32,
+      "e": 29.56
+    },
+    {
+      "w": "I'm",
+      "s": 29.84,
+      "e": 30.0
+    },
+    {
+      "w": "haunting",
+      "s": 30.0,
+      "e": 30.32
+    },
+    {
+      "w": "you.",
+      "s": 30.32,
+      "e": 30.54
+    },
+    {
+      "w": "Then",
+      "s": 30.86,
+      "e": 30.96
+    },
+    {
+      "w": "chains",
+      "s": 30.96,
+      "e": 31.36
+    },
+    {
+      "w": "scrape",
+      "s": 31.36,
+      "e": 31.7
+    },
+    {
+      "w": "the",
+      "s": 31.7,
+      "e": 31.9
+    },
+    {
+      "w": "hole.",
+      "s": 31.9,
+      "e": 32.04
+    },
+    {
+      "w": "The",
+      "s": 32.42,
+      "e": 32.48
+    },
+    {
+      "w": "search",
+      "s": 32.48,
+      "e": 32.72
+    },
+    {
+      "w": "boats,",
+      "s": 32.72,
+      "e": 32.9
+    },
+    {
+      "w": "dragging",
+      "s": 33.2,
+      "e": 33.42
+    },
+    {
+      "w": "for",
+      "s": 33.42,
+      "e": 33.62
+    },
+    {
+      "w": "them.",
+      "s": 33.62,
+      "e": 33.78
+    },
+    {
+      "w": "Great.",
+      "s": 34.04,
+      "e": 34.26
+    },
+    {
+      "w": "Now",
+      "s": 34.6,
+      "e": 34.7
+    },
+    {
+      "w": "they're",
+      "s": 34.7,
+      "e": 34.8
+    },
+    {
+      "w": "trying",
+      "s": 34.8,
+      "e": 34.94
+    },
+    {
+      "w": "to",
+      "s": 34.94,
+      "e": 35.06
+    },
+    {
+      "w": "sink",
+      "s": 35.06,
+      "e": 35.3
+    },
+    {
+      "w": "us",
+      "s": 35.3,
+      "e": 35.5
+    },
+    {
+      "w": "too.",
+      "s": 35.5,
+      "e": 35.7
+    },
+    {
+      "w": "For",
+      "s": 36.06,
+      "e": 36.12
+    },
+    {
+      "w": "the",
+      "s": 36.12,
+      "e": 36.2
+    },
+    {
+      "w": "first",
+      "s": 36.2,
+      "e": 36.4
+    },
+    {
+      "w": "time,",
+      "s": 36.4,
+      "e": 36.66
+    },
+    {
+      "w": "he",
+      "s": 36.92,
+      "e": 37.0
+    },
+    {
+      "w": "looks",
+      "s": 37.0,
+      "e": 37.14
+    },
+    {
+      "w": "worried.",
+      "s": 37.14,
+      "e": 37.42
+    },
+    {
+      "w": "You",
+      "s": 37.78,
+      "e": 37.84
+    },
+    {
+      "w": "see,",
+      "s": 37.84,
+      "e": 38.0
+    },
+    {
+      "w": "the",
+      "s": 38.28,
+      "e": 38.34
+    },
+    {
+      "w": "sea",
+      "s": 38.34,
+      "e": 38.64
+    },
+    {
+      "w": "is",
+      "s": 38.64,
+      "e": 38.86
+    },
+    {
+      "w": "holding",
+      "s": 38.86,
+      "e": 39.12
+    },
+    {
+      "w": "that",
+      "s": 39.12,
+      "e": 39.34
+    },
+    {
+      "w": "hatch",
+      "s": 39.34,
+      "e": 39.54
+    },
+    {
+      "w": "shut.",
+      "s": 39.54,
+      "e": 39.88
+    },
+    {
+      "w": "Push",
+      "s": 40.2,
+      "e": 40.3
+    },
+    {
+      "w": "an",
+      "s": 40.3,
+      "e": 40.46
+    },
+    {
+      "w": "upside",
+      "s": 40.46,
+      "e": 40.66
+    },
+    {
+      "w": "-down",
+      "s": 40.66,
+      "e": 40.9
+    },
+    {
+      "w": "glass",
+      "s": 40.9,
+      "e": 41.16
+    },
+    {
+      "w": "into",
+      "s": 41.16,
+      "e": 41.44
+    },
+    {
+      "w": "a",
+      "s": 41.44,
+      "e": 41.58
+    },
+    {
+      "w": "bath,",
+      "s": 41.58,
+      "e": 41.76
+    },
+    {
+      "w": "and",
+      "s": 42.02,
+      "e": 42.06
+    },
+    {
+      "w": "the",
+      "s": 42.06,
+      "e": 42.16
+    },
+    {
+      "w": "trapped",
+      "s": 42.16,
+      "e": 42.42
+    },
+    {
+      "w": "air",
+      "s": 42.42,
+      "e": 42.62
+    },
+    {
+      "w": "shrinks",
+      "s": 42.62,
+      "e": 43.08
+    },
+    {
+      "w": "until",
+      "s": 43.08,
+      "e": 43.36
+    },
+    {
+      "w": "it",
+      "s": 43.36,
+      "e": 43.48
+    },
+    {
+      "w": "pushes",
+      "s": 43.48,
+      "e": 43.7
+    },
+    {
+      "w": "back",
+      "s": 43.7,
+      "e": 43.98
+    },
+    {
+      "w": "as",
+      "s": 43.98,
+      "e": 44.18
+    },
+    {
+      "w": "hard",
+      "s": 44.18,
+      "e": 44.4
+    },
+    {
+      "w": "as",
+      "s": 44.4,
+      "e": 44.54
+    },
+    {
+      "w": "the",
+      "s": 44.54,
+      "e": 44.62
+    },
+    {
+      "w": "water.",
+      "s": 44.62,
+      "e": 44.84
+    },
+    {
+      "w": "That's",
+      "s": 45.2,
+      "e": 45.48
+    },
+    {
+      "w": "why",
+      "s": 45.48,
+      "e": 45.58
+    },
+    {
+      "w": "he",
+      "s": 45.58,
+      "e": 45.7
+    },
+    {
+      "w": "let",
+      "s": 45.7,
+      "e": 45.8
+    },
+    {
+      "w": "the",
+      "s": 45.8,
+      "e": 45.92
+    },
+    {
+      "w": "sea",
+      "s": 45.92,
+      "e": 46.1
+    },
+    {
+      "w": "in.",
+      "s": 46.1,
+      "e": 46.28
+    },
+    {
+      "w": "They",
+      "s": 46.56,
+      "e": 46.64
+    },
+    {
+      "w": "jam",
+      "s": 46.64,
+      "e": 46.9
+    },
+    {
+      "w": "the",
+      "s": 46.9,
+      "e": 47.04
+    },
+    {
+      "w": "pumps",
+      "s": 47.04,
+      "e": 47.28
+    },
+    {
+      "w": "iron",
+      "s": 47.28,
+      "e": 47.58
+    },
+    {
+      "w": "bar",
+      "s": 47.58,
+      "e": 47.78
+    },
+    {
+      "w": "under",
+      "s": 47.78,
+      "e": 48.12
+    },
+    {
+      "w": "the",
+      "s": 48.12,
+      "e": 48.28
+    },
+    {
+      "w": "hatch.",
+      "s": 48.28,
+      "e": 48.4
+    },
+    {
+      "w": "I",
+      "s": 48.76,
+      "e": 48.86
+    },
+    {
+      "w": "see",
+      "s": 48.86,
+      "e": 49.02
+    },
+    {
+      "w": "water",
+      "s": 49.02,
+      "e": 49.32
+    },
+    {
+      "w": "nice",
+      "s": 49.32,
+      "e": 49.6
+    },
+    {
+      "w": "in.",
+      "s": 49.6,
+      "e": 49.9
+    },
+    {
+      "w": "The",
+      "s": 50.22,
+      "e": 50.28
+    },
+    {
+      "w": "big",
+      "s": 50.28,
+      "e": 50.44
+    },
+    {
+      "w": "man",
+      "s": 50.44,
+      "e": 50.58
+    },
+    {
+      "w": "puts",
+      "s": 50.58,
+      "e": 50.78
+    },
+    {
+      "w": "his",
+      "s": 50.78,
+      "e": 50.9
+    },
+    {
+      "w": "back",
+      "s": 50.9,
+      "e": 51.12
+    },
+    {
+      "w": "into",
+      "s": 51.12,
+      "e": 51.4
+    },
+    {
+      "w": "it,",
+      "s": 51.4,
+      "e": 51.56
+    },
+    {
+      "w": "and",
+      "s": 51.56,
+      "e": 51.66
+    },
+    {
+      "w": "it",
+      "s": 51.66,
+      "e": 51.74
+    },
+    {
+      "w": "flies",
+      "s": 51.74,
+      "e": 52.08
+    },
+    {
+      "w": "over.",
+      "s": 52.08,
+      "e": 52.34
+    },
+    {
+      "w": "And",
+      "s": 52.68,
+      "e": 52.8
+    },
+    {
+      "w": "the",
+      "s": 52.8,
+      "e": 52.88
+    },
+    {
+      "w": "two",
+      "s": 52.88,
+      "e": 53.04
+    },
+    {
+      "w": "men",
+      "s": 53.04,
+      "e": 53.22
+    },
+    {
+      "w": "who",
+      "s": 53.22,
+      "e": 53.38
+    },
+    {
+      "w": "fought",
+      "s": 53.38,
+      "e": 53.62
+    },
+    {
+      "w": "to",
+      "s": 53.62,
+      "e": 53.78
+    },
+    {
+      "w": "keep",
+      "s": 53.78,
+      "e": 53.92
+    },
+    {
+      "w": "the",
+      "s": 53.92,
+      "e": 54.04
+    },
+    {
+      "w": "sea",
+      "s": 54.04,
+      "e": 54.22
+    },
+    {
+      "w": "out",
+      "s": 54.22,
+      "e": 54.46
+    },
+    {
+      "w": "are",
+      "s": 54.46,
+      "e": 54.64
+    },
+    {
+      "w": "fired",
+      "s": 54.64,
+      "e": 55.0
+    },
+    {
+      "w": "out",
+      "s": 55.0,
+      "e": 55.16
+    },
+    {
+      "w": "like",
+      "s": 55.16,
+      "e": 55.34
+    },
+    {
+      "w": "champagne",
+      "s": 55.34,
+      "e": 55.76
+    },
+    {
+      "w": "quarts,",
+      "s": 55.76,
+      "e": 56.08
+    },
+    {
+      "w": "right",
+      "s": 56.36,
+      "e": 56.52
+    },
+    {
+      "w": "in",
+      "s": 56.52,
+      "e": 56.64
+    },
+    {
+      "w": "front",
+      "s": 56.64,
+      "e": 56.78
+    },
+    {
+      "w": "of",
+      "s": 56.78,
+      "e": 56.88
+    },
+    {
+      "w": "a",
+      "s": 56.88,
+      "e": 57.0
+    },
+    {
+      "w": "harbor",
+      "s": 57.0,
+      "e": 57.18
+    },
+    {
+      "w": "that",
+      "s": 57.18,
+      "e": 57.44
+    },
+    {
+      "w": "has",
+      "s": 57.44,
+      "e": 57.54
+    },
+    {
+      "w": "given",
+      "s": 57.54,
+      "e": 57.74
+    },
+    {
+      "w": "them",
+      "s": 57.74,
+      "e": 57.86
+    },
+    {
+      "w": "up",
+      "s": 57.86,
+      "e": 57.98
+    },
+    {
+      "w": "for",
+      "s": 57.98,
+      "e": 58.16
+    },
+    {
+      "w": "a",
+      "s": 58.16,
+      "e": 58.26
+    },
+    {
+      "w": "day.",
+      "s": 58.26,
+      "e": 58.4
+    }
+  ]
+}

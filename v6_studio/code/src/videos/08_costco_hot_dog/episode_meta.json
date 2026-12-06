@@ -1,0 +1,13 @@
+{
+  "archetype": "spatial_walkthrough",
+  "outcome": "system_decoded",
+  "setting": "warehouse_mezzanine_foodcourt_aisles_checkout",
+  "pov": "3rd_person",
+  "narration_style": "you_insider",
+  "camera_style": "continuous_glide",
+  "voice": "en-US-BrianNeural",
+  "music_track": "Kevin MacLeod - George Street Shuffle.mp3",
+  "protagonist_look": "goldman",
+  "palette_mood": "walnut_office_daylight_foodcourt_cool_aisles_blueprint",
+  "note": "Episode 08 (Why Costco Still Sells a $1.50 Hot Dog - Attraction Offer / Loss Leader)"
+}

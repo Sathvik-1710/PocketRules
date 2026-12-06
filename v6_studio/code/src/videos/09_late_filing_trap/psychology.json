@@ -1,0 +1,72 @@
+{
+  "premise": {
+    "scores": {
+      "P1": 2,
+      "P2": 2,
+      "P3": 2,
+      "P4": 2,
+      "P5": 2,
+      "P6": 2,
+      "P7": 2,
+      "P8": 1
+    },
+    "sources": [
+      "https://www.irs.gov/payments/failure-to-file-penalty",
+      "https://www.irs.gov/payments/failure-to-pay-penalty"
+    ]
+  },
+  "half_known": "Missing tax payment deadline triggers steep penalties if you don't have cash ready.",
+  "contradiction": "Not filing the paper form costs 5% monthly vs 0.5% for late payment—10 times worse.",
+  "novelty_arc": {
+    "new_reveal": "The tax penalty that hurts most is failing to file the form, not paying late.",
+    "belief_contrast": "You think holding off without cash protects you; silence triggers the 10x penalty.",
+    "urgency_clock": "5% every 30 days compounding up to 25% vs 0.5% slow crawl.",
+    "bullseye_proof": "IRS Penalty Code: 5%/mo failure-to-file vs 0.5%/mo failure-to-pay = 10x spread."
+  },
+  "hook": {
+    "type": "number_vs_number",
+    "frame0_description": "Maya staring at glowing midnight mailbox under bold 5% VS 0.5% penalty arch sign beside sleek coupe."
+  },
+  "beats": [
+    {"id": "hook", "link": "none", "visible_change_every_s": 1.4},
+    {"id": "setup", "link": "so", "visible_change_every_s": 2.0},
+    {"id": "mockery", "link": "but", "visible_change_every_s": 2.1},
+    {"id": "escalate", "link": "therefore", "visible_change_every_s": 2.0},
+    {"id": "fakeout", "link": "but", "visible_change_every_s": 2.1},
+    {"id": "flip", "link": "so", "visible_change_every_s": 1.8},
+    {"id": "reveal", "link": "therefore", "visible_change_every_s": 2.0},
+    {"id": "payoff", "link": "so", "visible_change_every_s": 2.0}
+  ],
+  "loop": {
+    "opened_at_s": 0.0,
+    "closed_at_s": 27.23
+  },
+  "peak": {
+    "time_s": 33.93,
+    "emotion": "indignation_at_system",
+    "carrier_event": "bgm_drop + scale_10x_slam + vault_clock_dive"
+  },
+  "trigger_object": "April tax envelope and post office drop box",
+  "share_line": {
+    "text": "Mail the form even with zero dollars inside",
+    "time_s": 44.0
+  },
+  "distinctness": {
+    "world": "midnight_post_curb_marble_scale_irs_clockvault",
+    "cast": "maya_postal_clerk_taxpayers",
+    "archetype": "paradox_flip",
+    "hook_type": "number_vs_number",
+    "ending_type": "question_loop_bridge",
+    "signature_props": [
+      "midnight_post_dropbox",
+      "bronze_penalty_balance_scale",
+      "irs_dual_clock_xray_vault",
+      "april_15_countdown_clock"
+    ]
+  },
+  "forbidden_check": {
+    "no_distress_engine": true,
+    "no_invented_number": true,
+    "no_unconfirmed_claim": true
+  }
+}

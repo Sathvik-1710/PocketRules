@@ -1,0 +1,61 @@
+{
+  "premise": {
+    "scores": {
+      "P1": 2,
+      "P2": 1,
+      "P3": 2,
+      "P4": 1,
+      "P5": 1,
+      "P6": 0,
+      "P7": 2,
+      "P8": 1
+    },
+    "sources": [
+      "https://fortune.com/2024/06/01/costco-hot-dog-combo-price-jim-sinegal-craig-jelinek/",
+      "https://www.npr.org/2024/06/03/nx-s1-4990449/costco-hot-dog-price-150-history",
+      "https://www.cfodive.com/news/costco-cfo-hot-dog-sales-membership-growth/762511/"
+    ]
+  },
+  "half_known": "Costco's $1.50 hot dog combo has never changed price since 1985.",
+  "contradiction": "Costco built its own hot-dog plant to lose margin on purpose because the combo fills $250+ shopping carts.",
+  "hook": {
+    "type": "visual_contradiction",
+    "frame0_description": "Founder and CEO sitting across an office desk arguing over COMBO UNIT MARGIN."
+  },
+  "beats": [
+    {"id": "hook", "link": "none", "visible_change_every_s": 1.2},
+    {"id": "setup", "link": "so", "visible_change_every_s": 1.8},
+    {"id": "mockery", "link": "but", "visible_change_every_s": 2.0},
+    {"id": "escalate", "link": "therefore", "visible_change_every_s": 2.1},
+    {"id": "fakeout", "link": "but", "visible_change_every_s": 2.2},
+    {"id": "flip", "link": "so", "visible_change_every_s": 2.0},
+    {"id": "reveal", "link": "therefore", "visible_change_every_s": 2.1},
+    {"id": "payoff", "link": "so", "visible_change_every_s": 2.2}
+  ],
+  "loop": {
+    "opened_at_s": 0.0,
+    "closed_at_s": 25.71
+  },
+  "peak": {
+    "time_s": 25.71,
+    "emotion": "indignation_at_system",
+    "carrier_event": "bgm_drop_22dB + warehouse_aisle_reveal"
+  },
+  "trigger_object": "warehouse shopping cart and $1.50 food court menu",
+  "share_line": {
+    "text": "A dollar fifty buys the line, the trust",
+    "time_s": 49.3
+  },
+  "distinctness": {
+    "world": "warehouse_mezzanine_foodcourt_aisles_checkout",
+    "cast": "founder_ceo_maya_crowd",
+    "archetype": "spatial_walkthrough",
+    "hook_type": "visual_contradiction",
+    "ending_type": "syntactic_match_cut"
+  },
+  "forbidden_check": {
+    "no_distress_engine": true,
+    "no_invented_number": true,
+    "no_unconfirmed_claim": true
+  }
+}

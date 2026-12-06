@@ -16,7 +16,7 @@
   "q09_free-shipping": {
     "episode_id": "q09_free-shipping",
     "youtube_id": "PAFiUgtGl_w",
-    "instagram_media_id": "",
+    "instagram_media_id": "18081333065773604",
     "facebook_video_id": "2581978608965070",
     "posted_at_utc": "2026-11-30T14:00:00+00:00",
     "posted_at_ist": "2026-11-30T19:30:00+05:30",
@@ -36,7 +36,7 @@
   "q10_decoy-pricing": {
     "episode_id": "q10_decoy-pricing",
     "youtube_id": "LHNpV1v_ZK4",
-    "instagram_media_id": "",
+    "instagram_media_id": "17991215906881660",
     "facebook_video_id": "1676809510753559",
     "posted_at_utc": "2026-12-01T14:00:00+00:00",
     "posted_at_ist": "2026-12-01T19:30:00+05:30",
@@ -115,9 +115,9 @@
   },
   "q14_default-tip-screen": {
     "episode_id": "q14_default-tip-screen",
-    "youtube_id": "XWyCty2jbII",
+    "youtube_id": "",
     "instagram_media_id": "",
-    "facebook_video_id": "2523968371700933",
+    "facebook_video_id": "",
     "posted_at_utc": "2026-12-05T14:00:00+00:00",
     "posted_at_ist": "2026-12-05T19:30:00+05:30",
     "title": "The 25% Tip Screen Trick",
@@ -131,13 +131,17 @@
     "duration_sec": 26,
     "experiment_id": "exp_w1_baseline",
     "variant": "A",
-    "is_paid": false
+    "is_paid": false,
+    "youtube_deleted": true,
+    "youtube_deleted_id": "XWyCty2jbII",
+    "facebook_deleted": true,
+    "facebook_deleted_id": "2523968371700933"
   },
   "q15_anchoring-sale": {
     "episode_id": "q15_anchoring-sale",
-    "youtube_id": "wOA3OCuFYEk",
+    "youtube_id": "",
     "instagram_media_id": "",
-    "facebook_video_id": "29201485676179421",
+    "facebook_video_id": "",
     "posted_at_utc": "2026-12-06T14:00:00+00:00",
     "posted_at_ist": "2026-12-06T19:30:00+05:30",
     "title": "The 50% Off Fake Sale",
@@ -151,7 +155,11 @@
     "duration_sec": 24,
     "experiment_id": "exp_w1_baseline",
     "variant": "A",
-    "is_paid": false
+    "is_paid": false,
+    "youtube_deleted": true,
+    "youtube_deleted_id": "wOA3OCuFYEk",
+    "facebook_deleted": true,
+    "facebook_deleted_id": "29201485676179421"
   },
   "pre01_countdown_47": {
     "episode_id": "pre01_countdown_47",
@@ -242,5 +250,59 @@
     "setting": "office",
     "pacing": "medium",
     "outro": ""
+  },
+  "06_grand_slam_offer": {
+    "episode_id": "06_grand_slam_offer",
+    "youtube_id": "3CcWllmvvxM",
+    "instagram_media_id": "18057692174596579",
+    "facebook_video_id": "2379228135948367",
+    "posted_at_utc": "2026-12-04T23:18:06.199569+00:00",
+    "posted_at_ist": "2026-12-05T04:48:06.199569+05:30",
+    "title": "He Sold a $2,000 Shortcut. Only One Person Finished.",
+    "format": "v6_lite_3d",
+    "hook_type": "visual_action_plus_story",
+    "setting": "office_studio_gym",
+    "pacing": "mixed",
+    "outro": "",
+    "tts_engine": "edge-tts",
+    "tts_voice": "en-US-AndrewNeural",
+    "duration_sec": 66.9,
+    "experiment_id": "exp_v6_dna_baseline",
+    "variant": "A",
+    "is_paid": false
+  },
+  "07_looking_rich_broke": {
+    "episode_id": "07_looking_rich_broke",
+    "youtube_id": "NV5MYMP3YSY",
+    "instagram_media_id": "",
+    "facebook_video_id": "2426828438124097",
+    "posted_at_utc": "2026-12-07T06:30:00+00:00",
+    "posted_at_ist": "2026-12-07T12:00:00+05:30",
+    "title": "Why The Richest-Looking Guy Couldn't Pay $14",
+    "format": "",
+    "hook_type": "",
+    "setting": "night diner and downtown hotel curb",
+    "pacing": "",
+    "outro": "",
+    "tts_engine": "not found",
+    "tts_voice": "not found",
+    "duration_sec": 60
+  },
+  "08_costco_hot_dog": {
+    "episode_id": "08_costco_hot_dog",
+    "youtube_id": "-MeQLHpjjq4",
+    "instagram_media_id": "",
+    "facebook_video_id": "1852887582577931",
+    "posted_at_utc": "2026-12-09T06:30:00+00:00",
+    "posted_at_ist": "2026-12-09T12:00:00+05:30",
+    "title": "Why Costco Still Sells a $1.50 Hot Dog",
+    "format": "",
+    "hook_type": "",
+    "setting": "warehouse office mezzanine, food court, supply chain diorama, aisles, and checkout",
+    "pacing": "",
+    "outro": "",
+    "tts_engine": "not found",
+    "tts_voice": "not found",
+    "duration_sec": 54
   }
 }

@@ -1,0 +1,1078 @@
+{
+  "by": "kilo-code-agent",
+  "cast": {
+    "style": "Ricks Clips signature 2D vector motion graphics: clean flat-color illustrations, consistent line weight, smooth procedural animation (After Effects / Remotion style), zero photographic texture. Recurring visual language across all shots: stylized historical figures, architectural elements, props (jar, dragons, frogs, maps) rendered in unified flat vector art style.",
+    "characters": [
+      "emperor: stylized historical ruler, elaborate robes, crown, consistent design across shots",
+      "court_officials: background figures, simplified vector silhouettes",
+      "dragons: 8 stylized dragon illustrations, consistent design language",
+      "frog: stylized frog character with open mouth, appears in jar context",
+      "guards: simplified vector soldier figures",
+      "jar: giant bronze vessel, central prop, consistent across shots"
+    ],
+    "props": [
+      "giant bronze jar (central prop)",
+      "dragon illustrations (8 count)",
+      "frog with open mouth",
+      "maps / scrolls",
+      "court architecture elements",
+      "weapon illustrations"
+    ],
+    "environments": [
+      "imperial court interior (stylized)",
+      "city walls / gates (exterior)",
+      "map/strategy table view"
+    ]
+  },
+  "story": {
+    "summary": "Historical anecdote: Emperor laughs at 'dragon jar' prophecy, weeks later the jar's frog mouth releases 8 dragons simultaneously, causing panic and evacuation. Classic Ricks Clips structure: hook → absurd premise → escalating chaos → ironic payoff.",
+    "hook": "0-3s: Rapid-fire word-synced captions introduce 'dragon jar' absurdity with emperor's court bursting into laughter — immediate visual+verbal contrast hooks retention.",
+    "highlights": [
+      "Word-perfect caption sync (every 0.3-0.7s) drives 200+ WPM pacing — zero dead air",
+      "Consistent vector art style allows rapid scene changes without visual whiplash",
+      "Escalating absurdity: 1 jar → 8 dragons → city-wide panic in 60s",
+      "Payoff at 58s: 'The toy guy' callback reframes entire story as merchant's tale"
+    ]
+  },
+  "shots": [
+    {
+      "id": "shot_001",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Clean vector art: flat color regions, zero sensor noise in source, sharp geometric edges, consistent line weight. YouTube transcode added compression noise (σ=0.23) but underlying art is procedural vector graphics. Camera push-in is procedural scale/position keyframes.",
+      "description": "Opening hook: Emperor on throne, court background. Procedural camera push-in on vector illustration.",
+      "narrative": {
+        "role": "抓注意",
+        "point": "Establish emperor + court + absurd premise in under 1s via word-synced captions"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "eye_level",
+          "composition": "center_subject"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": [
+        "puta",
+        "a dragon's",
+        "and",
+        "the emperor,"
+      ]
+    },
+    {
+      "id": "shot_002",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: flat color blocks, clean edges, zero photographic texture. Character articulation via rigged vector layers (articulated_action motion regime). YouTube compression noise (σ=0.21) not source noise.",
+      "description": "Court scene: Emperor and officials. Vector character rig animation with procedural camera.",
+      "narrative": {
+        "role": "交代背景",
+        "point": "Show court reaction to prophecy — establishes social context"
+      },
+      "performance": {
+        "primary_emotion": "amused",
+        "intensity": 0.6,
+        "visible_expressions": ["smile", "open_mouth_laugh"],
+        "visible_actions": ["gesturing", "head_throw_back"],
+        "changes": ["court_burst_laugh"],
+        "tone": "mocking"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "group"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "static"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": [
+        "this ever",
+        "out,",
+        "run."
+      ]
+    },
+    {
+      "id": "shot_003",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural camera push-in on static vector composition. Clean geometric shapes, flat fills.",
+      "description": "Quick push-in on jar illustration — procedural scale animation.",
+      "narrative": {
+        "role": "补信息",
+        "point": "Reveal the 'dragon jar' prop visually"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "CU",
+          "camera_angle": "eye_level",
+          "composition": "center_subject"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": [
+        "The whole court",
+        "burst",
+        "laughing."
+      ]
+    },
+    {
+      "id": "shot_004",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural push-in with parallax (parallax_score=0.31) on layered vector elements.",
+      "description": "Continued push-in on jar with subtle parallax on background layers.",
+      "narrative": {
+        "role": "补信息",
+        "point": "Emphasize jar as central object of prophecy"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "CU",
+          "camera_angle": "eye_level",
+          "composition": "center_subject"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": [
+        "You",
+        "there",
+        "eight",
+        "dragons",
+        "around",
+        "a giant",
+        "bronze",
+        "jar,",
+        "holding",
+        "a ball",
+        "a frog's",
+        "open",
+        "mouth."
+      ]
+    },
+    {
+      "id": "shot_005",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural pan_left camera move on wide vector scene. Character articulation (articulated_action, pose_change=0.31). Clean vector layers.",
+      "description": "Wide court scene with pan revealing emperor addressing court. Vector character rigs.",
+      "narrative": {
+        "role": "交代背景",
+        "point": "Emperor's dismissive reaction — 'biggest army in the world!'"
+      },
+      "performance": {
+        "primary_emotion": "arrogant",
+        "intensity": 0.8,
+        "visible_expressions": ["smug", "chest_out"],
+        "visible_actions": ["gesturing_grandly", "pointing"],
+        "changes": ["court_cheers"],
+        "tone": "boastful"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "rule_of_thirds"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "medium"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": [
+        "the emperor",
+        "biggest-",
+        "army",
+        "Inthe world!",
+        "and",
+        "about",
+        "torun",
+        "a jar."
+      ]
+    },
+    {
+      "id": "shot_006",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural pull_out (net_zoom_pct=-10%) with high parallax (0.5) on layered vector background. Extended duration (6.1s) for narrative exposition.",
+      "description": "Pull-out from emperor to show court + jar in context. Layered vector parallax.",
+      "narrative": {
+        "role": "补信息",
+        "point": "Time jump: 'Weeks later...' — establish passage of time"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "wide_establishing"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "slow"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": [
+        "Weeks",
+        "Iater,",
+        "a ball",
+        "but",
+        "nothing",
+        "happened.",
+        "ripple",
+        "in the",
+        "emperor's",
+        "Now",
+        "they laughed",
+        "even",
+        "harder."
+      ]
+    },
+    {
+      "id": "shot_007",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural push_in (net_zoom_pct=9.2%) on static vector composition. Court laughing again — vector character rigs.",
+      "description": "Court laughing at emperor again — push-in on vector group.",
+      "narrative": {
+        "role": "渲染情绪",
+        "point": "Escalate mockery — emperor becomes laughingstock"
+      },
+      "performance": {
+        "primary_emotion": "mocking",
+        "intensity": 0.9,
+        "visible_expressions": ["laughing", "tearing_up", "pointing"],
+        "visible_actions": ["slapping_knee", "leaning_forward"],
+        "changes": ["intensity_increases"],
+        "tone": "cruel"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "eye_level",
+          "composition": "group"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "medium"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": [
+        "The Emperor",
+        "called",
+        "the world's",
+        "expensive",
+        "and",
+        "00",
+        "the",
+        "out of",
+        "the city",
+        "jar",
+        "all."
+      ]
+    },
+    {
+      "id": "shot_008",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural push_in with high parallax (0.81) on layered vector elements. Detailed jar close-up.",
+      "description": "Close push-in on jar with frog mouth detail. High parallax on vector layers.",
+      "narrative": {
+        "role": "补信息",
+        "point": "Show jar being dragged out — physical comedy setup"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "CU",
+          "camera_angle": "low_angle",
+          "composition": "center_subject"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": [
+        "So he",
+        "dragged it",
+        "outside",
+        "the walls",
+        "and",
+        "there",
+        "one",
+        "-night,"
+      ]
+    },
+    {
+      "id": "shot_009",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural push_in (net_zoom_pct=11.8%) on night exterior vector scene. Character articulation (articulated_action).",
+      "description": "Night scene: jar outside city walls. Vector environment with character.",
+      "narrative": {
+        "role": "转折",
+        "point": "The trigger moment: 'a ball then all eight once' — payoff begins"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "wide_establishing"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "cool_night",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "dark_blue_night_palette"
+        }
+      },
+      "overlay_text": [
+        "a ball",
+        "then",
+        "all eight.",
+        "once.",
+        "He ran",
+        "city",
+        "screaming"
+      ]
+    },
+    {
+      "id": "shot_010",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural pull_out (net_zoom_pct=-8.9%) with parallax (0.6). Emperor running vector animation.",
+      "description": "Emperor fleeing city — pull-out reveals scale. Vector character run cycle.",
+      "narrative": {
+        "role": "高潮",
+        "point": "Emperor's panic — visual comedy peak"
+      },
+      "performance": {
+        "primary_emotion": "terror",
+        "intensity": 1.0,
+        "visible_expressions": ["wide_eyes", "open_mouth_scream", "teeth"],
+        "visible_actions": ["running", "arms_flailing", "crown_flying"],
+        "changes": ["speed_increases"],
+        "tone": "frantic"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "low_angle",
+          "composition": "dynamic_diagonal"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "cool_night",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "dark_blue_night_palette"
+        }
+      },
+      "overlay_text": [
+        "get out.",
+        "the toy",
+        "guy.",
+        "your frogs",
+        "hungry",
+        "again?"
+      ]
+    },
+    {
+      "id": "shot_011",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural push_in (net_zoom_pct=16.4%) with parallax (0.49). City gates vector background.",
+      "description": "Push-in on city gates as emperor escapes. Vector architecture.",
+      "narrative": {
+        "role": "高潮",
+        "point": "City evacuation — scale of chaos"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "architectural"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "cool_night",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "dark_blue_night_palette"
+        }
+      },
+      "overlay_text": [
+        "The guards",
+        "him all",
+        "the way",
+        "backup"
+      ]
+    },
+    {
+      "id": "shot_012",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: extreme procedural push_in (net_zoom_pct=22.9%) with max parallax (1.0). Detailed vector architecture.",
+      "description": "Extreme push-in on city gate details — vector architectural illustration.",
+      "narrative": {
+        "role": "高潮",
+        "point": "Guards fleeing too — total collapse of authority"
+      },
+      "performance": {
+        "primary_emotion": "panic",
+        "intensity": 0.9,
+        "visible_expressions": ["fear", "grimace"],
+        "visible_actions": ["running", "dropping_spears"],
+        "changes": ["formation_breaks"],
+        "tone": "chaotic"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "CU",
+          "camera_angle": "eye_level",
+          "composition": "detail"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "very_fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "cool_night",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "dark_blue_night_palette"
+        }
+      },
+      "overlay_text": []
+    },
+    {
+      "id": "shot_013",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural pull_out (net_zoom_pct=-17%) on wide city vector scene. Mass evacuation vector crowd.",
+      "description": "Pull-out showing mass evacuation — vector crowd simulation.",
+      "narrative": {
+        "role": "高潮",
+        "point": "Entire city fleeing — maximum chaos scale"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "high_angle",
+          "composition": "crowd"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "cool_night",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "dark_blue_night_palette"
+        }
+      },
+      "overlay_text": []
+    },
+    {
+      "id": "shot_014",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural push_in (net_zoom_pct=7.8%) on jar close-up. Ken Burns style (kenburns_score=0.17) on static vector prop.",
+      "description": "Return to jar — frog mouth detail. Static vector with procedural camera.",
+      "narrative": {
+        "role": "给结论",
+        "point": "Reveal source: 'the toy guy' — ironic reframe"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "ECU",
+          "camera_angle": "eye_level",
+          "composition": "center_subject"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "macro",
+          "speed": "slow"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": []
+    },
+    {
+      "id": "shot_015",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: extreme procedural pull_out (net_zoom_pct=-52.5%) with max parallax (1.0). Reveal merchant/toy seller context.",
+      "description": "Massive pull-out from jar to reveal toy merchant stall — vector environment.",
+      "narrative": {
+        "role": "给结论",
+        "point": "Final twist: entire prophecy was a toy merchant's sales pitch"
+      },
+      "performance": {
+        "primary_emotion": "smug",
+        "intensity": 0.7,
+        "visible_expressions": ["smirk", "raised_eyebrow"],
+        "visible_actions": ["holding_jar", "gesturing_to_customer"],
+        "changes": ["reveal_context"],
+        "tone": "sly"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "reveal"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "very_fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "warm_market",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "warm_market_palette"
+        }
+      },
+      "overlay_text": []
+    },
+    {
+      "id": "shot_016",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural pull_out (net_zoom_pct=-24.2%) on market scene. Vector background details.",
+      "description": "Continued pull-out showing market context. Vector environment.",
+      "narrative": {
+        "role": "给结论",
+        "point": "Establish merchant setting — story was a sales tactic"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "environment"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "warm_market",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "warm_market_palette"
+        }
+      },
+      "overlay_text": []
+    },
+    {
+      "id": "shot_017",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural push_in (net_zoom_pct=12.8%) with max parallax (1.0). Merchant close-up with jar.",
+      "description": "Push-in on merchant holding jar — vector character + prop.",
+      "narrative": {
+        "role": "给结论",
+        "point": "Merchant's smug satisfaction — he sold the 'prophecy'"
+      },
+      "performance": {
+        "primary_emotion": "smug",
+        "intensity": 0.8,
+        "visible_expressions": ["smirk", "wink"],
+        "visible_actions": ["tapping_jar", "counting_coins"],
+        "changes": ["transaction_complete"],
+        "tone": "triumphant"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "eye_level",
+          "composition": "portrait_with_prop"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "normal",
+          "speed": "medium"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "warm_market",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "warm_market_palette"
+        }
+      },
+      "overlay_text": []
+    },
+    {
+      "id": "shot_018",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural pull_out (net_zoom_pct=-5.6%) on market wide. Vector crowd.",
+      "description": "Pull-out to show market activity continuing — life goes on.",
+      "narrative": {
+        "role": "给结论",
+        "point": "World moves on — merchant wins, emperor fooled"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "high_angle",
+          "composition": "environment"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "medium"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "warm_market",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "warm_market_palette"
+        }
+      },
+      "overlay_text": []
+    },
+    {
+      "id": "shot_019",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural push_in (net_zoom_pct=28.1%) on jar detail. High character articulation (pose_change=0.51).",
+      "description": "Final jar close-up — frog mouth mechanism revealed. Vector mechanical detail.",
+      "narrative": {
+        "role": "给结论",
+        "point": "Mechanical reveal: it's a toy — frog mouth releases balls"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "ECU",
+          "camera_angle": "eye_level",
+          "composition": "mechanical_detail"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "macro",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": []
+    },
+    {
+      "id": "shot_020",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural pull_out (net_zoom_pct=-26.8%) with high graphic_score (0.28). Flat vector blocks (flat_ratio=23%).",
+      "description": "Pull-out from mechanism to show toy construction. Vector exploded view.",
+      "narrative": {
+        "role": "给结论",
+        "point": "Explicit toy construction — removes all ambiguity"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "CU",
+          "camera_angle": "eye_level",
+          "composition": "exploded_view"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "neutral",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "saturated_flat_vector_palette"
+        }
+      },
+      "overlay_text": []
+    },
+    {
+      "id": "shot_021",
+      "label_probs": {
+        "code_render": 0.98,
+        "live_action": 0.01,
+        "ai_video": 0.01
+      },
+      "evidence": "Vector art: procedural pull_out (net_zoom_pct=-26.6%) on merchant stall wide. Clean vector market scene.",
+      "description": "Final wide: merchant at stall, jar as product. Vector environment + character.",
+      "narrative": {
+        "role": "给结论",
+        "point": "Closing frame: merchant selling 'dragon jars' — recursive joke"
+      },
+      "performance": {
+        "primary_emotion": "smug",
+        "intensity": 0.6,
+        "visible_expressions": ["smug_smile"],
+        "visible_actions": ["displaying_product", "waiting_customer"],
+        "changes": ["loop_ready"],
+        "tone": "knowing"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "commercial"
+        },
+        "camera": {
+          "camera_support": "procedural",
+          "lens": "wide",
+          "speed": "slow"
+        },
+        "lighting": {
+          "location": "studio",
+          "key_light": "flat_even",
+          "light_quality": "hard_shadows_none",
+          "fill_light": "none",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "none",
+          "color_temp": "warm_market",
+          "lighting_setup": "flat_vector_art"
+        },
+        "grade": {
+          "color_grade": "warm_market_palette"
+        }
+      },
+      "overlay_text": []
+    }
+  ],
+  "packaging": {
+    "stickers": [
+      {
+        "id": "sticker_01",
+        "is_overlay": true,
+        "what": "Animated GIF/sticker composited in post — likely a laughing emoji or reaction sticker at 31.9-37.1s during court laughter scene"
+      }
+    ],
+    "text": {}
+  }
+}

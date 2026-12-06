@@ -1,0 +1,879 @@
+{
+  "language": "en",
+  "word_count": 131,
+  "wpm": 168.6,
+  "active_wpm": 206.0,
+  "sentence_count": 17,
+  "avg_words_per_sentence": 7.7,
+  "pauses_gt_250ms": 19,
+  "pause_details": [
+    {
+      "t": 3.22,
+      "gap": 0.48,
+      "after": "cold.",
+      "before": "His"
+    },
+    {
+      "t": 5.72,
+      "gap": 0.62,
+      "after": "years.",
+      "before": "Every"
+    },
+    {
+      "t": 8.28,
+      "gap": 0.34,
+      "after": "cream,",
+      "before": "then"
+    },
+    {
+      "t": 9.26,
+      "gap": 0.3,
+      "after": "cool.",
+      "before": "But"
+    },
+    {
+      "t": 11.3,
+      "gap": 0.28,
+      "after": "left,",
+      "before": "so"
+    },
+    {
+      "t": 13.62,
+      "gap": 0.38,
+      "after": "hot.",
+      "before": "Later,"
+    },
+    {
+      "t": 14.36,
+      "gap": 0.28,
+      "after": "Later,",
+      "before": "his"
+    },
+    {
+      "t": 15.78,
+      "gap": 0.34,
+      "after": "cream.",
+      "before": "The"
+    },
+    {
+      "t": 17.96,
+      "gap": 0.4,
+      "after": "soup.",
+      "before": "His"
+    },
+    {
+      "t": 19.14,
+      "gap": 0.36,
+      "after": "said,",
+      "before": "That"
+    },
+    {
+      "t": 20.86,
+      "gap": 0.38,
+      "after": "physics,",
+      "before": "not"
+    },
+    {
+      "t": 22.72,
+      "gap": 0.32,
+      "after": "physics.",
+      "before": "Every"
+    },
+    {
+      "t": 25.88,
+      "gap": 0.44,
+      "after": "mathematics.",
+      "before": "Then"
+    },
+    {
+      "t": 30.76,
+      "gap": 0.42,
+      "after": "laughed.",
+      "before": "The"
+    },
+    {
+      "t": 36.58,
+      "gap": 0.52,
+      "after": "first.",
+      "before": "But"
+    },
+    {
+      "t": 39.44,
+      "gap": 0.42,
+      "after": "result.",
+      "before": "Today,"
+    },
+    {
+      "t": 40.08,
+      "gap": 0.4,
+      "after": "Today,",
+      "before": "physics"
+    },
+    {
+      "t": 42.58,
+      "gap": 0.4,
+      "after": "effect.",
+      "before": "So"
+    },
+    {
+      "t": 44.24,
+      "gap": 0.4,
+      "after": "right.",
+      "before": "It"
+    }
+  ],
+  "you_count": 0,
+  "third_person_count": 11,
+  "hook_0_to_4s": "A schoolboy said hot milk freezes faster than cold. His whole school",
+  "close_last_5s": "the Pemba effect. So his teacher was right. It IS Pemba's physics.",
+  "full_text": "A schoolboy said hot milk freezes faster than cold. His whole school laughed at him for years. Every boy boiled his milk for ice cream, then let it cool. But one freezer tray was left, so he shoved his in boiling hot. Later, his was ice cream. The cold one beside it was still soup. His teacher said, That is Pemba's physics, not the universal physics. Every wrong sum became Pemba's mathematics. Then a professor visited. The boy asked his question and the whole hall laughed. The professor didn't. He went home and tried it. His assistant reported the hot one froze first. But we'll keep repeating it until we get the right result. Today, physics books call it the Pemba effect. So his teacher was right. It IS Pemba's physics.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.22,
+      "text": "A schoolboy said hot milk freezes faster than cold."
+    },
+    {
+      "start": 3.7,
+      "end": 5.72,
+      "text": "His whole school laughed at him for years."
+    },
+    {
+      "start": 6.34,
+      "end": 9.26,
+      "text": "Every boy boiled his milk for ice cream, then let it cool."
+    },
+    {
+      "start": 9.56,
+      "end": 13.62,
+      "text": "But one freezer tray was left, so he shoved his in boiling hot."
+    },
+    {
+      "start": 14.0,
+      "end": 15.78,
+      "text": "Later, his was ice cream."
+    },
+    {
+      "start": 16.12,
+      "end": 17.96,
+      "text": "The cold one beside it was still soup."
+    },
+    {
+      "start": 18.36,
+      "end": 19.14,
+      "text": "His teacher said,"
+    },
+    {
+      "start": 19.5,
+      "end": 22.72,
+      "text": "That is Pemba's physics, not the universal physics."
+    },
+    {
+      "start": 23.04,
+      "end": 25.88,
+      "text": "Every wrong sum became Pemba's mathematics."
+    },
+    {
+      "start": 26.32,
+      "end": 27.84,
+      "text": "Then a professor visited."
+    },
+    {
+      "start": 27.84,
+      "end": 30.76,
+      "text": "The boy asked his question and the whole hall laughed."
+    },
+    {
+      "start": 31.18,
+      "end": 32.18,
+      "text": "The professor didn't."
+    },
+    {
+      "start": 32.4,
+      "end": 33.74,
+      "text": "He went home and tried it."
+    },
+    {
+      "start": 33.94,
+      "end": 36.58,
+      "text": "His assistant reported the hot one froze first."
+    },
+    {
+      "start": 37.1,
+      "end": 39.44,
+      "text": "But we'll keep repeating it until we get the right result."
+    },
+    {
+      "start": 39.86,
+      "end": 42.58,
+      "text": "Today, physics books call it the Pemba effect."
+    },
+    {
+      "start": 42.98,
+      "end": 44.24,
+      "text": "So his teacher was right."
+    },
+    {
+      "start": 44.64,
+      "end": 46.06,
+      "text": "It IS Pemba's physics."
+    }
+  ],
+  "words": [
+    {
+      "w": "A",
+      "s": 0.0,
+      "e": 0.16
+    },
+    {
+      "w": "schoolboy",
+      "s": 0.16,
+      "e": 0.78
+    },
+    {
+      "w": "said",
+      "s": 0.78,
+      "e": 1.1
+    },
+    {
+      "w": "hot",
+      "s": 1.1,
+      "e": 1.48
+    },
+    {
+      "w": "milk",
+      "s": 1.48,
+      "e": 1.74
+    },
+    {
+      "w": "freezes",
+      "s": 1.74,
+      "e": 2.2
+    },
+    {
+      "w": "faster",
+      "s": 2.2,
+      "e": 2.64
+    },
+    {
+      "w": "than",
+      "s": 2.64,
+      "e": 2.92
+    },
+    {
+      "w": "cold.",
+      "s": 2.92,
+      "e": 3.22
+    },
+    {
+      "w": "His",
+      "s": 3.7,
+      "e": 3.82
+    },
+    {
+      "w": "whole",
+      "s": 3.82,
+      "e": 4.06
+    },
+    {
+      "w": "school",
+      "s": 4.06,
+      "e": 4.38
+    },
+    {
+      "w": "laughed",
+      "s": 4.38,
+      "e": 4.76
+    },
+    {
+      "w": "at",
+      "s": 4.76,
+      "e": 5.0
+    },
+    {
+      "w": "him",
+      "s": 5.0,
+      "e": 5.14
+    },
+    {
+      "w": "for",
+      "s": 5.14,
+      "e": 5.3
+    },
+    {
+      "w": "years.",
+      "s": 5.3,
+      "e": 5.72
+    },
+    {
+      "w": "Every",
+      "s": 6.34,
+      "e": 6.6
+    },
+    {
+      "w": "boy",
+      "s": 6.6,
+      "e": 6.9
+    },
+    {
+      "w": "boiled",
+      "s": 6.9,
+      "e": 7.28
+    },
+    {
+      "w": "his",
+      "s": 7.28,
+      "e": 7.44
+    },
+    {
+      "w": "milk",
+      "s": 7.44,
+      "e": 7.62
+    },
+    {
+      "w": "for",
+      "s": 7.62,
+      "e": 7.84
+    },
+    {
+      "w": "ice",
+      "s": 7.84,
+      "e": 8.0
+    },
+    {
+      "w": "cream,",
+      "s": 8.0,
+      "e": 8.28
+    },
+    {
+      "w": "then",
+      "s": 8.62,
+      "e": 8.76
+    },
+    {
+      "w": "let",
+      "s": 8.76,
+      "e": 8.92
+    },
+    {
+      "w": "it",
+      "s": 8.92,
+      "e": 9.02
+    },
+    {
+      "w": "cool.",
+      "s": 9.02,
+      "e": 9.26
+    },
+    {
+      "w": "But",
+      "s": 9.56,
+      "e": 9.64
+    },
+    {
+      "w": "one",
+      "s": 9.64,
+      "e": 9.98
+    },
+    {
+      "w": "freezer",
+      "s": 9.98,
+      "e": 10.38
+    },
+    {
+      "w": "tray",
+      "s": 10.38,
+      "e": 10.72
+    },
+    {
+      "w": "was",
+      "s": 10.72,
+      "e": 10.9
+    },
+    {
+      "w": "left,",
+      "s": 10.9,
+      "e": 11.3
+    },
+    {
+      "w": "so",
+      "s": 11.58,
+      "e": 11.74
+    },
+    {
+      "w": "he",
+      "s": 11.74,
+      "e": 11.88
+    },
+    {
+      "w": "shoved",
+      "s": 11.88,
+      "e": 12.2
+    },
+    {
+      "w": "his",
+      "s": 12.2,
+      "e": 12.44
+    },
+    {
+      "w": "in",
+      "s": 12.44,
+      "e": 12.7
+    },
+    {
+      "w": "boiling",
+      "s": 12.7,
+      "e": 13.18
+    },
+    {
+      "w": "hot.",
+      "s": 13.18,
+      "e": 13.62
+    },
+    {
+      "w": "Later,",
+      "s": 14.0,
+      "e": 14.36
+    },
+    {
+      "w": "his",
+      "s": 14.64,
+      "e": 14.88
+    },
+    {
+      "w": "was",
+      "s": 14.88,
+      "e": 15.1
+    },
+    {
+      "w": "ice",
+      "s": 15.1,
+      "e": 15.4
+    },
+    {
+      "w": "cream.",
+      "s": 15.4,
+      "e": 15.78
+    },
+    {
+      "w": "The",
+      "s": 16.12,
+      "e": 16.22
+    },
+    {
+      "w": "cold",
+      "s": 16.22,
+      "e": 16.48
+    },
+    {
+      "w": "one",
+      "s": 16.48,
+      "e": 16.66
+    },
+    {
+      "w": "beside",
+      "s": 16.66,
+      "e": 17.0
+    },
+    {
+      "w": "it",
+      "s": 17.0,
+      "e": 17.24
+    },
+    {
+      "w": "was",
+      "s": 17.24,
+      "e": 17.36
+    },
+    {
+      "w": "still",
+      "s": 17.36,
+      "e": 17.64
+    },
+    {
+      "w": "soup.",
+      "s": 17.64,
+      "e": 17.96
+    },
+    {
+      "w": "His",
+      "s": 18.36,
+      "e": 18.48
+    },
+    {
+      "w": "teacher",
+      "s": 18.48,
+      "e": 18.78
+    },
+    {
+      "w": "said,",
+      "s": 18.78,
+      "e": 19.14
+    },
+    {
+      "w": "That",
+      "s": 19.5,
+      "e": 19.66
+    },
+    {
+      "w": "is",
+      "s": 19.66,
+      "e": 19.9
+    },
+    {
+      "w": "Pemba's",
+      "s": 19.9,
+      "e": 20.56
+    },
+    {
+      "w": "physics,",
+      "s": 20.56,
+      "e": 20.86
+    },
+    {
+      "w": "not",
+      "s": 21.24,
+      "e": 21.38
+    },
+    {
+      "w": "the",
+      "s": 21.38,
+      "e": 21.56
+    },
+    {
+      "w": "universal",
+      "s": 21.56,
+      "e": 22.06
+    },
+    {
+      "w": "physics.",
+      "s": 22.06,
+      "e": 22.72
+    },
+    {
+      "w": "Every",
+      "s": 23.04,
+      "e": 23.34
+    },
+    {
+      "w": "wrong",
+      "s": 23.34,
+      "e": 23.62
+    },
+    {
+      "w": "sum",
+      "s": 23.62,
+      "e": 23.94
+    },
+    {
+      "w": "became",
+      "s": 23.94,
+      "e": 24.38
+    },
+    {
+      "w": "Pemba's",
+      "s": 24.38,
+      "e": 25.38
+    },
+    {
+      "w": "mathematics.",
+      "s": 25.38,
+      "e": 25.88
+    },
+    {
+      "w": "Then",
+      "s": 26.32,
+      "e": 26.74
+    },
+    {
+      "w": "a",
+      "s": 26.74,
+      "e": 26.96
+    },
+    {
+      "w": "professor",
+      "s": 26.96,
+      "e": 27.4
+    },
+    {
+      "w": "visited.",
+      "s": 27.4,
+      "e": 27.84
+    },
+    {
+      "w": "The",
+      "s": 27.84,
+      "e": 28.12
+    },
+    {
+      "w": "boy",
+      "s": 28.12,
+      "e": 28.34
+    },
+    {
+      "w": "asked",
+      "s": 28.34,
+      "e": 28.64
+    },
+    {
+      "w": "his",
+      "s": 28.64,
+      "e": 28.78
+    },
+    {
+      "w": "question",
+      "s": 28.78,
+      "e": 29.18
+    },
+    {
+      "w": "and",
+      "s": 29.18,
+      "e": 29.52
+    },
+    {
+      "w": "the",
+      "s": 29.52,
+      "e": 29.64
+    },
+    {
+      "w": "whole",
+      "s": 29.64,
+      "e": 29.94
+    },
+    {
+      "w": "hall",
+      "s": 29.94,
+      "e": 30.34
+    },
+    {
+      "w": "laughed.",
+      "s": 30.34,
+      "e": 30.76
+    },
+    {
+      "w": "The",
+      "s": 31.18,
+      "e": 31.18
+    },
+    {
+      "w": "professor",
+      "s": 31.18,
+      "e": 31.58
+    },
+    {
+      "w": "didn't.",
+      "s": 31.58,
+      "e": 32.18
+    },
+    {
+      "w": "He",
+      "s": 32.4,
+      "e": 32.6
+    },
+    {
+      "w": "went",
+      "s": 32.6,
+      "e": 32.74
+    },
+    {
+      "w": "home",
+      "s": 32.74,
+      "e": 33.0
+    },
+    {
+      "w": "and",
+      "s": 33.0,
+      "e": 33.26
+    },
+    {
+      "w": "tried",
+      "s": 33.26,
+      "e": 33.52
+    },
+    {
+      "w": "it.",
+      "s": 33.52,
+      "e": 33.74
+    },
+    {
+      "w": "His",
+      "s": 33.94,
+      "e": 34.02
+    },
+    {
+      "w": "assistant",
+      "s": 34.02,
+      "e": 34.42
+    },
+    {
+      "w": "reported",
+      "s": 34.42,
+      "e": 34.88
+    },
+    {
+      "w": "the",
+      "s": 34.88,
+      "e": 35.46
+    },
+    {
+      "w": "hot",
+      "s": 35.46,
+      "e": 35.7
+    },
+    {
+      "w": "one",
+      "s": 35.7,
+      "e": 35.9
+    },
+    {
+      "w": "froze",
+      "s": 35.9,
+      "e": 36.18
+    },
+    {
+      "w": "first.",
+      "s": 36.18,
+      "e": 36.58
+    },
+    {
+      "w": "But",
+      "s": 37.1,
+      "e": 37.26
+    },
+    {
+      "w": "we'll",
+      "s": 37.26,
+      "e": 37.62
+    },
+    {
+      "w": "keep",
+      "s": 37.62,
+      "e": 37.76
+    },
+    {
+      "w": "repeating",
+      "s": 37.76,
+      "e": 38.14
+    },
+    {
+      "w": "it",
+      "s": 38.14,
+      "e": 38.36
+    },
+    {
+      "w": "until",
+      "s": 38.36,
+      "e": 38.58
+    },
+    {
+      "w": "we",
+      "s": 38.58,
+      "e": 38.7
+    },
+    {
+      "w": "get",
+      "s": 38.7,
+      "e": 38.82
+    },
+    {
+      "w": "the",
+      "s": 38.82,
+      "e": 38.96
+    },
+    {
+      "w": "right",
+      "s": 38.96,
+      "e": 39.1
+    },
+    {
+      "w": "result.",
+      "s": 39.1,
+      "e": 39.44
+    },
+    {
+      "w": "Today,",
+      "s": 39.86,
+      "e": 40.08
+    },
+    {
+      "w": "physics",
+      "s": 40.48,
+      "e": 40.7
+    },
+    {
+      "w": "books",
+      "s": 40.7,
+      "e": 41.02
+    },
+    {
+      "w": "call",
+      "s": 41.02,
+      "e": 41.32
+    },
+    {
+      "w": "it",
+      "s": 41.32,
+      "e": 41.48
+    },
+    {
+      "w": "the",
+      "s": 41.48,
+      "e": 41.74
+    },
+    {
+      "w": "Pemba",
+      "s": 41.74,
+      "e": 42.24
+    },
+    {
+      "w": "effect.",
+      "s": 42.24,
+      "e": 42.58
+    },
+    {
+      "w": "So",
+      "s": 42.98,
+      "e": 43.22
+    },
+    {
+      "w": "his",
+      "s": 43.22,
+      "e": 43.44
+    },
+    {
+      "w": "teacher",
+      "s": 43.44,
+      "e": 43.76
+    },
+    {
+      "w": "was",
+      "s": 43.76,
+      "e": 43.96
+    },
+    {
+      "w": "right.",
+      "s": 43.96,
+      "e": 44.24
+    },
+    {
+      "w": "It",
+      "s": 44.64,
+      "e": 44.78
+    },
+    {
+      "w": "IS",
+      "s": 44.78,
+      "e": 45.08
+    },
+    {
+      "w": "Pemba's",
+      "s": 45.08,
+      "e": 45.76
+    },
+    {
+      "w": "physics.",
+      "s": 45.76,
+      "e": 46.06
+    }
+  ]
+}

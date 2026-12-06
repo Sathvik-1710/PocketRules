@@ -30,3 +30,10 @@ v6_studio/code/out/
 .remotion/
 style3d/
 tall_tale_episodes/
+
+v6_studio/code/public/
+.faceless-cache/
+manual_run/audio/
+*.zip
+.claude/worktrees/
+.claude/settings.local.json

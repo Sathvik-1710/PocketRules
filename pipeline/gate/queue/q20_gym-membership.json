@@ -1,0 +1,130 @@
+{
+  "approved_by_rosh": false,
+  "title": "Why You Pay $70 a Month to Skip the Gym",
+  "hook_title": "The $10 Pass Nobody Picked",
+  "voice": "en-US-BrianNeural",
+  "pitch": "+0Hz",
+  "speed": 1.03,
+  "source": {
+    "name": "DellaVigna & Malmendier (2006), \"Paying Not to Go to the Gym\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "DellaVigna & Malmendier (2006), \"Paying Not to Go to the Gym\"",
+  "arc": "myth_buster",
+  "setting": "bank",
+  "setting_hint": "clean graph paper, bank statement page with a repeating red -$70 line, Bill beside a tiny gym door icon",
+  "hook_formula": "question",
+  "persona_line": "That's over $17 a visit. A pay-per-visit pass cost $10.",
+  "rule_line": "Joining feels instant. Canceling gets delayed for months.",
+  "variation": {
+    "format": "E",
+    "hook_type": "question",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Why do you pay $70 a month to skip the gym?",
+      "tts_join": ",",
+      "pose": "hip",
+      "vis": "wallet",
+      "vis_label": "-$70/MO",
+      "emotion": "cold_stare",
+      "sfx_expected": "inhale + gulp"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "Members like this averaged just about four visits a month.",
+      "tts_join": ",",
+      "pose": "shrug",
+      "vis": "calendar",
+      "vis_label": "4 VISITS",
+      "emotion": "neutral",
+      "sfx_expected": "whoosh + tock"
+    },
+    {
+      "id": "escalate_1",
+      "text": "That's over $17 a visit. A pay-per-visit pass cost $10.",
+      "tts_join": ",",
+      "pose": "rub_hands_side",
+      "vis": "balance",
+      "vis_label": "$17 VS $10",
+      "emotion": "amused",
+      "sfx_expected": "zip + sparkle",
+      "tell": true
+    },
+    {
+      "id": "escalate_2",
+      "text": "Still, you keep paying, because next month's you will definitely go.",
+      "tts_join": ".",
+      "pose": "facepalm",
+      "vis": "bed",
+      "vis_label": "STAYS HOME",
+      "emotion": "eyes_flat",
+      "sfx_expected": "slide + gulp"
+    },
+    {
+      "id": "head_fake",
+      "text": "You'd blame laziness. The price is built on your optimism.",
+      "tts_join": ",",
+      "pose": "hands_up",
+      "vis": "bulb",
+      "vis_label": "OPTIMISM",
+      "emotion": "shock",
+      "sfx_expected": "inhale + sparkle"
+    },
+    {
+      "id": "payoff",
+      "text": "Joining feels instant. Canceling gets delayed for months.",
+      "tts_join": ".",
+      "pose": "point_up",
+      "vis": "slash_tag",
+      "vis_label": "JOIN|CANCEL",
+      "emotion": "smug",
+      "sfx_expected": "whoosh + thud"
+    },
+    {
+      "id": "loop",
+      "text": "A $10 gym pass sat right there. So really, the question is",
+      "tts_join": "",
+      "pose": "think",
+      "vis": "coin",
+      "vis_label": "$10 PASS",
+      "emotion": "neutral",
+      "sfx_expected": "zip + plop"
+    }
+  ],
+  "story": {
+    "big_question": "Why do people keep paying a flat fee they rarely use?",
+    "stakes": "$70 a month for about four visits works out to over $17 each.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "Why do people keep paying for gym memberships they rarely use?",
+    "seo_summary": "A study of gym members found flat monthly fees often cost more per visit than a pay-per-visit pass, with cancellations delayed for months.",
+    "seo_tags": [
+      "gym membership psychology",
+      "paying for gym you don't use",
+      "why do I keep paying for the gym",
+      "gym membership cost per visit",
+      "auto renew membership trap",
+      "flat fee vs pay per use",
+      "overconfidence psychology",
+      "cancel gym membership delay",
+      "consumer psychology",
+      "money psychology"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#gymmembership",
+      "#moneyhabits",
+      "#consumerpsychology"
+    ],
+    "ig_caption_hook": "$70 a month. About four visits. Save this for the next time your card renews.",
+    "fb_caption_hook": "What does one gym visit actually cost? The math is stranger than you think.",
+    "ai_overview_prompt": "Generate YouTube SEO tags and 4 hashtags for this Short: Title: Why You Pay $70 a Month to Skip the Gym. Topic: A study of gym members found flat monthly fees often cost more per visit than a pay-per-visit pass, with cancellations delayed for months.",
+    "label": "Animated dramatized story for education, not financial advice. Based on DellaVigna & Malmendier (2006), \"Paying Not to Go to the Gym\"."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "look": "code_render .95",
+  "shots": {
+    "shot_011": {
+      "frames": {
+        "721": "first",
+        "736": "move_start",
+        "751": "extreme",
+        "766": "enter",
+        "767": "extreme",
+        "781": "move_end",
+        "785": "enter",
+        "802": "extreme",
+        "804": "last"
+      }
+    },
+    "shot_012": {
+      "frames": {
+        "805": "first",
+        "820": "move_start",
+        "835": "extreme",
+        "850": "enter",
+        "865": "extreme",
+        "880": "move_end",
+        "889": "enter",
+        "891": "last"
+      }
+    },
+    "shot_013": {
+      "frames": {
+        "892": "first",
+        "907": "move_start",
+        "922": "extreme",
+        "937": "enter",
+        "952": "extreme",
+        "954": "last"
+      }
+    },
+    "shot_015": {
+      "frames": {
+        "993": "first",
+        "1008": "move_start",
+        "1023": "extreme",
+        "1038": "enter",
+        "1053": "extreme",
+        "1068": "move_end",
+        "1083": "enter",
+        "1098": "extreme",
+        "1114": "move_end",
+        "1116": "last"
+      }
+    },
+    "shot_016": {
+      "frames": {
+        "1117": "first",
+        "1133": "move_start",
+        "1148": "extreme",
+        "1163": "enter",
+        "1178": "extreme",
+        "1193": "move_end",
+        "1211": "enter",
+        "1213": "last"
+      }
+    },
+    "shot_017": {
+      "frames": {
+        "1214": "first",
+        "1221": "move_start",
+        "1227": "extreme",
+        "1245": "enter",
+        "1260": "extreme",
+        "1269": "move_end",
+        "1275": "enter",
+        "1290": "extreme",
+        "1306": "move_end",
+        "1308": "last"
+      }
+    },
+    "shot_018": {
+      "frames": {
+        "1309": "first",
+        "1339": "move_start",
+        "1357": "extreme",
+        "1369": "enter",
+        "1384": "extreme",
+        "1399": "move_end",
+        "1414": "enter",
+        "1429": "extreme",
+        "1444": "move_end",
+        "1459": "last"
+      }
+    }
+  }
+}

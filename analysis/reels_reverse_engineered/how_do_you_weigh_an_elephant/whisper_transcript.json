@@ -1,0 +1,1355 @@
+{
+  "language": "en",
+  "word_count": 209,
+  "wpm": 187.0,
+  "active_wpm": 242.0,
+  "sentence_count": 28,
+  "avg_words_per_sentence": 7.5,
+  "pauses_gt_250ms": 31,
+  "pause_details": [
+    {
+      "t": 3.9,
+      "gap": 0.42,
+      "after": "world.",
+      "before": "The"
+    },
+    {
+      "t": 5.94,
+      "gap": 0.38,
+      "after": "once,",
+      "before": "and"
+    },
+    {
+      "t": 7.72,
+      "gap": 0.62,
+      "after": "impressed.",
+      "before": "This"
+    },
+    {
+      "t": 10.14,
+      "gap": 0.44,
+      "after": "world.",
+      "before": "It"
+    },
+    {
+      "t": 11.7,
+      "gap": 0.48,
+      "after": "ours.",
+      "before": "Wait"
+    },
+    {
+      "t": 12.56,
+      "gap": 0.42,
+      "after": "it.",
+      "before": "His"
+    },
+    {
+      "t": 14.2,
+      "gap": 0.5,
+      "after": "pale.",
+      "before": "Majesty,"
+    },
+    {
+      "t": 15.14,
+      "gap": 0.34,
+      "after": "Majesty,",
+      "before": "no"
+    },
+    {
+      "t": 16.76,
+      "gap": 0.3,
+      "after": "elephant.",
+      "before": "Our"
+    },
+    {
+      "t": 18.0,
+      "gap": 0.46,
+      "after": "break.",
+      "before": "So"
+    },
+    {
+      "t": 20.4,
+      "gap": 0.34,
+      "after": "kingdom.",
+      "before": "Whoever"
+    },
+    {
+      "t": 23.3,
+      "gap": 0.54,
+      "after": "gold.",
+      "before": "The"
+    },
+    {
+      "t": 25.5,
+      "gap": 0.44,
+      "after": "done.",
+      "before": "Then"
+    },
+    {
+      "t": 27.4,
+      "gap": 0.38,
+      "after": "forward.",
+      "before": "I"
+    },
+    {
+      "t": 28.98,
+      "gap": 0.3,
+      "after": "Oh,",
+      "before": "and"
+    },
+    {
+      "t": 29.96,
+      "gap": 0.56,
+      "after": "how?",
+      "before": "We"
+    },
+    {
+      "t": 31.42,
+      "gap": 0.5,
+      "after": "boat.",
+      "before": "The"
+    },
+    {
+      "t": 33.8,
+      "gap": 0.48,
+      "after": "laughing.",
+      "before": "All"
+    },
+    {
+      "t": 34.9,
+      "gap": 0.32,
+      "after": "boy,",
+      "before": "we'll"
+    },
+    {
+      "t": 36.12,
+      "gap": 0.5,
+      "after": "way.",
+      "before": "They"
+    },
+    {
+      "t": 39.36,
+      "gap": 0.44,
+      "after": "low.",
+      "before": "A"
+    },
+    {
+      "t": 42.46,
+      "gap": 0.42,
+      "after": "water.",
+      "before": "Then"
+    },
+    {
+      "t": 45.48,
+      "gap": 0.4,
+      "after": "up.",
+      "before": "They"
+    },
+    {
+      "t": 47.7,
+      "gap": 0.26,
+      "after": "boat.",
+      "before": "One"
+    },
+    {
+      "t": 51.04,
+      "gap": 0.44,
+      "after": "line.",
+      "before": "When"
+    }
+  ],
+  "you_count": 1,
+  "third_person_count": 9,
+  "hook_0_to_4s": "To show off, a king sent his rival the biggest elephant in the world.",
+  "close_last_5s": "laughing anymore. And the boy went home with his weight in gold.",
+  "full_text": "To show off, a king sent his rival the biggest elephant in the world. The rival king walked around it once, and he was not impressed. This is the biggest elephant in the world. It looks no bigger than ours. Wait it. His courteers went pale. Majesty, no one can weigh an elephant. Our scales would break. So the king sent word across the kingdom. Whoever weighs the elephant gets his own weight in gold. The court said it could not be done. Then a boy stepped forward. I can weigh it. Oh, and how? We put it in a boat. The whole court burst out laughing. All right, boy, we'll do it your way. They led the elephant onto a boat and the boat sank low. A servant scratched a line on the hull right at the water. Then the elephant walked off and the boat floated up. They piled stones into the empty boat. One after another and the water crept up toward the line. When the water touched the line, they stopped. Then they weighed the stones one by one. Same line, same weight. The stone's weight exactly what the elephant did. Nobody was laughing anymore. And the boy went home with his weight in gold.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.9,
+      "text": "To show off, a king sent his rival the biggest elephant in the world."
+    },
+    {
+      "start": 4.32,
+      "end": 7.72,
+      "text": "The rival king walked around it once, and he was not impressed."
+    },
+    {
+      "start": 8.34,
+      "end": 10.14,
+      "text": "This is the biggest elephant in the world."
+    },
+    {
+      "start": 10.58,
+      "end": 11.7,
+      "text": "It looks no bigger than ours."
+    },
+    {
+      "start": 12.18,
+      "end": 12.56,
+      "text": "Wait it."
+    },
+    {
+      "start": 12.98,
+      "end": 14.2,
+      "text": "His courteers went pale."
+    },
+    {
+      "start": 14.7,
+      "end": 16.76,
+      "text": "Majesty, no one can weigh an elephant."
+    },
+    {
+      "start": 17.06,
+      "end": 18.0,
+      "text": "Our scales would break."
+    },
+    {
+      "start": 18.46,
+      "end": 20.4,
+      "text": "So the king sent word across the kingdom."
+    },
+    {
+      "start": 20.74,
+      "end": 23.3,
+      "text": "Whoever weighs the elephant gets his own weight in gold."
+    },
+    {
+      "start": 23.84,
+      "end": 25.5,
+      "text": "The court said it could not be done."
+    },
+    {
+      "start": 25.94,
+      "end": 27.4,
+      "text": "Then a boy stepped forward."
+    },
+    {
+      "start": 27.78,
+      "end": 28.46,
+      "text": "I can weigh it."
+    },
+    {
+      "start": 28.46,
+      "end": 29.96,
+      "text": "Oh, and how?"
+    },
+    {
+      "start": 30.52,
+      "end": 31.42,
+      "text": "We put it in a boat."
+    },
+    {
+      "start": 31.92,
+      "end": 33.8,
+      "text": "The whole court burst out laughing."
+    },
+    {
+      "start": 34.28,
+      "end": 36.12,
+      "text": "All right, boy, we'll do it your way."
+    },
+    {
+      "start": 36.62,
+      "end": 39.36,
+      "text": "They led the elephant onto a boat and the boat sank low."
+    },
+    {
+      "start": 39.8,
+      "end": 42.46,
+      "text": "A servant scratched a line on the hull right at the water."
+    },
+    {
+      "start": 42.88,
+      "end": 45.48,
+      "text": "Then the elephant walked off and the boat floated up."
+    },
+    {
+      "start": 45.88,
+      "end": 47.7,
+      "text": "They piled stones into the empty boat."
+    },
+    {
+      "start": 47.96,
+      "end": 51.04,
+      "text": "One after another and the water crept up toward the line."
+    },
+    {
+      "start": 51.48,
+      "end": 53.48,
+      "text": "When the water touched the line, they stopped."
+    },
+    {
+      "start": 53.98,
+      "end": 56.5,
+      "text": "Then they weighed the stones one by one."
+    },
+    {
+      "start": 56.5,
+      "end": 58.4,
+      "text": "Same line, same weight."
+    },
+    {
+      "start": 58.76,
+      "end": 61.0,
+      "text": "The stone's weight exactly what the elephant did."
+    },
+    {
+      "start": 61.44,
+      "end": 62.82,
+      "text": "Nobody was laughing anymore."
+    },
+    {
+      "start": 63.3,
+      "end": 65.22,
+      "text": "And the boy went home with his weight in gold."
+    }
+  ],
+  "words": [
+    {
+      "w": "To",
+      "s": 0.0,
+      "e": 0.16
+    },
+    {
+      "w": "show",
+      "s": 0.16,
+      "e": 0.36
+    },
+    {
+      "w": "off,",
+      "s": 0.36,
+      "e": 0.8
+    },
+    {
+      "w": "a",
+      "s": 0.9,
+      "e": 0.96
+    },
+    {
+      "w": "king",
+      "s": 0.96,
+      "e": 1.14
+    },
+    {
+      "w": "sent",
+      "s": 1.14,
+      "e": 1.42
+    },
+    {
+      "w": "his",
+      "s": 1.42,
+      "e": 1.64
+    },
+    {
+      "w": "rival",
+      "s": 1.64,
+      "e": 1.9
+    },
+    {
+      "w": "the",
+      "s": 1.9,
+      "e": 2.18
+    },
+    {
+      "w": "biggest",
+      "s": 2.18,
+      "e": 2.64
+    },
+    {
+      "w": "elephant",
+      "s": 2.64,
+      "e": 3.1
+    },
+    {
+      "w": "in",
+      "s": 3.1,
+      "e": 3.3
+    },
+    {
+      "w": "the",
+      "s": 3.3,
+      "e": 3.46
+    },
+    {
+      "w": "world.",
+      "s": 3.46,
+      "e": 3.9
+    },
+    {
+      "w": "The",
+      "s": 4.32,
+      "e": 4.48
+    },
+    {
+      "w": "rival",
+      "s": 4.48,
+      "e": 4.7
+    },
+    {
+      "w": "king",
+      "s": 4.7,
+      "e": 4.96
+    },
+    {
+      "w": "walked",
+      "s": 4.96,
+      "e": 5.3
+    },
+    {
+      "w": "around",
+      "s": 5.3,
+      "e": 5.54
+    },
+    {
+      "w": "it",
+      "s": 5.54,
+      "e": 5.68
+    },
+    {
+      "w": "once,",
+      "s": 5.68,
+      "e": 5.94
+    },
+    {
+      "w": "and",
+      "s": 6.32,
+      "e": 6.52
+    },
+    {
+      "w": "he",
+      "s": 6.52,
+      "e": 6.72
+    },
+    {
+      "w": "was",
+      "s": 6.72,
+      "e": 6.9
+    },
+    {
+      "w": "not",
+      "s": 6.9,
+      "e": 7.26
+    },
+    {
+      "w": "impressed.",
+      "s": 7.26,
+      "e": 7.72
+    },
+    {
+      "w": "This",
+      "s": 8.34,
+      "e": 8.6
+    },
+    {
+      "w": "is",
+      "s": 8.6,
+      "e": 8.86
+    },
+    {
+      "w": "the",
+      "s": 8.86,
+      "e": 9.0
+    },
+    {
+      "w": "biggest",
+      "s": 9.0,
+      "e": 9.24
+    },
+    {
+      "w": "elephant",
+      "s": 9.24,
+      "e": 9.62
+    },
+    {
+      "w": "in",
+      "s": 9.62,
+      "e": 9.8
+    },
+    {
+      "w": "the",
+      "s": 9.8,
+      "e": 9.9
+    },
+    {
+      "w": "world.",
+      "s": 9.9,
+      "e": 10.14
+    },
+    {
+      "w": "It",
+      "s": 10.58,
+      "e": 10.66
+    },
+    {
+      "w": "looks",
+      "s": 10.66,
+      "e": 10.84
+    },
+    {
+      "w": "no",
+      "s": 10.84,
+      "e": 11.0
+    },
+    {
+      "w": "bigger",
+      "s": 11.0,
+      "e": 11.22
+    },
+    {
+      "w": "than",
+      "s": 11.22,
+      "e": 11.42
+    },
+    {
+      "w": "ours.",
+      "s": 11.42,
+      "e": 11.7
+    },
+    {
+      "w": "Wait",
+      "s": 12.18,
+      "e": 12.3
+    },
+    {
+      "w": "it.",
+      "s": 12.3,
+      "e": 12.56
+    },
+    {
+      "w": "His",
+      "s": 12.98,
+      "e": 13.1
+    },
+    {
+      "w": "courteers",
+      "s": 13.1,
+      "e": 13.6
+    },
+    {
+      "w": "went",
+      "s": 13.6,
+      "e": 13.8
+    },
+    {
+      "w": "pale.",
+      "s": 13.8,
+      "e": 14.2
+    },
+    {
+      "w": "Majesty,",
+      "s": 14.7,
+      "e": 15.14
+    },
+    {
+      "w": "no",
+      "s": 15.48,
+      "e": 15.64
+    },
+    {
+      "w": "one",
+      "s": 15.64,
+      "e": 15.82
+    },
+    {
+      "w": "can",
+      "s": 15.82,
+      "e": 16.0
+    },
+    {
+      "w": "weigh",
+      "s": 16.0,
+      "e": 16.18
+    },
+    {
+      "w": "an",
+      "s": 16.18,
+      "e": 16.3
+    },
+    {
+      "w": "elephant.",
+      "s": 16.3,
+      "e": 16.76
+    },
+    {
+      "w": "Our",
+      "s": 17.06,
+      "e": 17.2
+    },
+    {
+      "w": "scales",
+      "s": 17.2,
+      "e": 17.58
+    },
+    {
+      "w": "would",
+      "s": 17.58,
+      "e": 17.78
+    },
+    {
+      "w": "break.",
+      "s": 17.78,
+      "e": 18.0
+    },
+    {
+      "w": "So",
+      "s": 18.46,
+      "e": 18.64
+    },
+    {
+      "w": "the",
+      "s": 18.64,
+      "e": 18.76
+    },
+    {
+      "w": "king",
+      "s": 18.76,
+      "e": 18.94
+    },
+    {
+      "w": "sent",
+      "s": 18.94,
+      "e": 19.26
+    },
+    {
+      "w": "word",
+      "s": 19.26,
+      "e": 19.46
+    },
+    {
+      "w": "across",
+      "s": 19.46,
+      "e": 19.82
+    },
+    {
+      "w": "the",
+      "s": 19.82,
+      "e": 20.06
+    },
+    {
+      "w": "kingdom.",
+      "s": 20.06,
+      "e": 20.4
+    },
+    {
+      "w": "Whoever",
+      "s": 20.74,
+      "e": 20.96
+    },
+    {
+      "w": "weighs",
+      "s": 20.96,
+      "e": 21.26
+    },
+    {
+      "w": "the",
+      "s": 21.26,
+      "e": 21.44
+    },
+    {
+      "w": "elephant",
+      "s": 21.44,
+      "e": 21.78
+    },
+    {
+      "w": "gets",
+      "s": 21.78,
+      "e": 22.02
+    },
+    {
+      "w": "his",
+      "s": 22.02,
+      "e": 22.24
+    },
+    {
+      "w": "own",
+      "s": 22.24,
+      "e": 22.5
+    },
+    {
+      "w": "weight",
+      "s": 22.5,
+      "e": 22.72
+    },
+    {
+      "w": "in",
+      "s": 22.72,
+      "e": 22.98
+    },
+    {
+      "w": "gold.",
+      "s": 22.98,
+      "e": 23.3
+    },
+    {
+      "w": "The",
+      "s": 23.84,
+      "e": 24.0
+    },
+    {
+      "w": "court",
+      "s": 24.0,
+      "e": 24.2
+    },
+    {
+      "w": "said",
+      "s": 24.2,
+      "e": 24.48
+    },
+    {
+      "w": "it",
+      "s": 24.48,
+      "e": 24.64
+    },
+    {
+      "w": "could",
+      "s": 24.64,
+      "e": 24.76
+    },
+    {
+      "w": "not",
+      "s": 24.76,
+      "e": 25.04
+    },
+    {
+      "w": "be",
+      "s": 25.04,
+      "e": 25.24
+    },
+    {
+      "w": "done.",
+      "s": 25.24,
+      "e": 25.5
+    },
+    {
+      "w": "Then",
+      "s": 25.94,
+      "e": 26.22
+    },
+    {
+      "w": "a",
+      "s": 26.22,
+      "e": 26.46
+    },
+    {
+      "w": "boy",
+      "s": 26.46,
+      "e": 26.7
+    },
+    {
+      "w": "stepped",
+      "s": 26.7,
+      "e": 26.94
+    },
+    {
+      "w": "forward.",
+      "s": 26.94,
+      "e": 27.4
+    },
+    {
+      "w": "I",
+      "s": 27.78,
+      "e": 27.94
+    },
+    {
+      "w": "can",
+      "s": 27.94,
+      "e": 28.1
+    },
+    {
+      "w": "weigh",
+      "s": 28.1,
+      "e": 28.26
+    },
+    {
+      "w": "it.",
+      "s": 28.26,
+      "e": 28.46
+    },
+    {
+      "w": "Oh,",
+      "s": 28.46,
+      "e": 28.98
+    },
+    {
+      "w": "and",
+      "s": 29.28,
+      "e": 29.64
+    },
+    {
+      "w": "how?",
+      "s": 29.64,
+      "e": 29.96
+    },
+    {
+      "w": "We",
+      "s": 30.52,
+      "e": 30.68
+    },
+    {
+      "w": "put",
+      "s": 30.68,
+      "e": 30.86
+    },
+    {
+      "w": "it",
+      "s": 30.86,
+      "e": 31.0
+    },
+    {
+      "w": "in",
+      "s": 31.0,
+      "e": 31.12
+    },
+    {
+      "w": "a",
+      "s": 31.12,
+      "e": 31.2
+    },
+    {
+      "w": "boat.",
+      "s": 31.2,
+      "e": 31.42
+    },
+    {
+      "w": "The",
+      "s": 31.92,
+      "e": 32.02
+    },
+    {
+      "w": "whole",
+      "s": 32.02,
+      "e": 32.28
+    },
+    {
+      "w": "court",
+      "s": 32.28,
+      "e": 32.68
+    },
+    {
+      "w": "burst",
+      "s": 32.68,
+      "e": 33.16
+    },
+    {
+      "w": "out",
+      "s": 33.16,
+      "e": 33.44
+    },
+    {
+      "w": "laughing.",
+      "s": 33.44,
+      "e": 33.8
+    },
+    {
+      "w": "All",
+      "s": 34.28,
+      "e": 34.44
+    },
+    {
+      "w": "right,",
+      "s": 34.44,
+      "e": 34.62
+    },
+    {
+      "w": "boy,",
+      "s": 34.8,
+      "e": 34.9
+    },
+    {
+      "w": "we'll",
+      "s": 35.22,
+      "e": 35.46
+    },
+    {
+      "w": "do",
+      "s": 35.46,
+      "e": 35.6
+    },
+    {
+      "w": "it",
+      "s": 35.6,
+      "e": 35.72
+    },
+    {
+      "w": "your",
+      "s": 35.72,
+      "e": 35.9
+    },
+    {
+      "w": "way.",
+      "s": 35.9,
+      "e": 36.12
+    },
+    {
+      "w": "They",
+      "s": 36.62,
+      "e": 36.7
+    },
+    {
+      "w": "led",
+      "s": 36.7,
+      "e": 36.88
+    },
+    {
+      "w": "the",
+      "s": 36.88,
+      "e": 37.06
+    },
+    {
+      "w": "elephant",
+      "s": 37.06,
+      "e": 37.32
+    },
+    {
+      "w": "onto",
+      "s": 37.32,
+      "e": 37.68
+    },
+    {
+      "w": "a",
+      "s": 37.68,
+      "e": 37.82
+    },
+    {
+      "w": "boat",
+      "s": 37.82,
+      "e": 38.08
+    },
+    {
+      "w": "and",
+      "s": 38.08,
+      "e": 38.34
+    },
+    {
+      "w": "the",
+      "s": 38.34,
+      "e": 38.46
+    },
+    {
+      "w": "boat",
+      "s": 38.46,
+      "e": 38.72
+    },
+    {
+      "w": "sank",
+      "s": 38.72,
+      "e": 39.04
+    },
+    {
+      "w": "low.",
+      "s": 39.04,
+      "e": 39.36
+    },
+    {
+      "w": "A",
+      "s": 39.8,
+      "e": 39.94
+    },
+    {
+      "w": "servant",
+      "s": 39.94,
+      "e": 40.26
+    },
+    {
+      "w": "scratched",
+      "s": 40.26,
+      "e": 40.6
+    },
+    {
+      "w": "a",
+      "s": 40.6,
+      "e": 40.84
+    },
+    {
+      "w": "line",
+      "s": 40.84,
+      "e": 41.04
+    },
+    {
+      "w": "on",
+      "s": 41.04,
+      "e": 41.18
+    },
+    {
+      "w": "the",
+      "s": 41.18,
+      "e": 41.32
+    },
+    {
+      "w": "hull",
+      "s": 41.32,
+      "e": 41.54
+    },
+    {
+      "w": "right",
+      "s": 41.54,
+      "e": 41.92
+    },
+    {
+      "w": "at",
+      "s": 41.92,
+      "e": 42.06
+    },
+    {
+      "w": "the",
+      "s": 42.06,
+      "e": 42.18
+    },
+    {
+      "w": "water.",
+      "s": 42.18,
+      "e": 42.46
+    },
+    {
+      "w": "Then",
+      "s": 42.88,
+      "e": 43.06
+    },
+    {
+      "w": "the",
+      "s": 43.06,
+      "e": 43.28
+    },
+    {
+      "w": "elephant",
+      "s": 43.28,
+      "e": 43.56
+    },
+    {
+      "w": "walked",
+      "s": 43.56,
+      "e": 43.82
+    },
+    {
+      "w": "off",
+      "s": 43.82,
+      "e": 44.1
+    },
+    {
+      "w": "and",
+      "s": 44.1,
+      "e": 44.44
+    },
+    {
+      "w": "the",
+      "s": 44.44,
+      "e": 44.56
+    },
+    {
+      "w": "boat",
+      "s": 44.56,
+      "e": 44.84
+    },
+    {
+      "w": "floated",
+      "s": 44.84,
+      "e": 45.22
+    },
+    {
+      "w": "up.",
+      "s": 45.22,
+      "e": 45.48
+    },
+    {
+      "w": "They",
+      "s": 45.88,
+      "e": 46.0
+    },
+    {
+      "w": "piled",
+      "s": 46.0,
+      "e": 46.44
+    },
+    {
+      "w": "stones",
+      "s": 46.44,
+      "e": 46.74
+    },
+    {
+      "w": "into",
+      "s": 46.74,
+      "e": 46.94
+    },
+    {
+      "w": "the",
+      "s": 46.94,
+      "e": 47.16
+    },
+    {
+      "w": "empty",
+      "s": 47.16,
+      "e": 47.36
+    },
+    {
+      "w": "boat.",
+      "s": 47.36,
+      "e": 47.7
+    },
+    {
+      "w": "One",
+      "s": 47.96,
+      "e": 48.12
+    },
+    {
+      "w": "after",
+      "s": 48.12,
+      "e": 48.52
+    },
+    {
+      "w": "another",
+      "s": 48.52,
+      "e": 48.9
+    },
+    {
+      "w": "and",
+      "s": 48.9,
+      "e": 49.28
+    },
+    {
+      "w": "the",
+      "s": 49.28,
+      "e": 49.36
+    },
+    {
+      "w": "water",
+      "s": 49.36,
+      "e": 49.68
+    },
+    {
+      "w": "crept",
+      "s": 49.68,
+      "e": 50.06
+    },
+    {
+      "w": "up",
+      "s": 50.06,
+      "e": 50.28
+    },
+    {
+      "w": "toward",
+      "s": 50.28,
+      "e": 50.54
+    },
+    {
+      "w": "the",
+      "s": 50.54,
+      "e": 50.72
+    },
+    {
+      "w": "line.",
+      "s": 50.72,
+      "e": 51.04
+    },
+    {
+      "w": "When",
+      "s": 51.48,
+      "e": 51.56
+    },
+    {
+      "w": "the",
+      "s": 51.56,
+      "e": 51.7
+    },
+    {
+      "w": "water",
+      "s": 51.7,
+      "e": 51.94
+    },
+    {
+      "w": "touched",
+      "s": 51.94,
+      "e": 52.26
+    },
+    {
+      "w": "the",
+      "s": 52.26,
+      "e": 52.4
+    },
+    {
+      "w": "line,",
+      "s": 52.4,
+      "e": 52.66
+    },
+    {
+      "w": "they",
+      "s": 53.0,
+      "e": 53.12
+    },
+    {
+      "w": "stopped.",
+      "s": 53.12,
+      "e": 53.48
+    },
+    {
+      "w": "Then",
+      "s": 53.98,
+      "e": 54.3
+    },
+    {
+      "w": "they",
+      "s": 54.3,
+      "e": 54.54
+    },
+    {
+      "w": "weighed",
+      "s": 54.54,
+      "e": 54.72
+    },
+    {
+      "w": "the",
+      "s": 54.72,
+      "e": 54.92
+    },
+    {
+      "w": "stones",
+      "s": 54.92,
+      "e": 55.28
+    },
+    {
+      "w": "one",
+      "s": 55.28,
+      "e": 55.9
+    },
+    {
+      "w": "by",
+      "s": 55.9,
+      "e": 56.14
+    },
+    {
+      "w": "one.",
+      "s": 56.14,
+      "e": 56.5
+    },
+    {
+      "w": "Same",
+      "s": 56.5,
+      "e": 57.22
+    },
+    {
+      "w": "line,",
+      "s": 57.22,
+      "e": 57.5
+    },
+    {
+      "w": "same",
+      "s": 57.82,
+      "e": 58.1
+    },
+    {
+      "w": "weight.",
+      "s": 58.1,
+      "e": 58.4
+    },
+    {
+      "w": "The",
+      "s": 58.76,
+      "e": 58.84
+    },
+    {
+      "w": "stone's",
+      "s": 58.84,
+      "e": 59.26
+    },
+    {
+      "w": "weight",
+      "s": 59.26,
+      "e": 59.38
+    },
+    {
+      "w": "exactly",
+      "s": 59.38,
+      "e": 59.88
+    },
+    {
+      "w": "what",
+      "s": 59.88,
+      "e": 60.24
+    },
+    {
+      "w": "the",
+      "s": 60.24,
+      "e": 60.38
+    },
+    {
+      "w": "elephant",
+      "s": 60.38,
+      "e": 60.68
+    },
+    {
+      "w": "did.",
+      "s": 60.68,
+      "e": 61.0
+    },
+    {
+      "w": "Nobody",
+      "s": 61.44,
+      "e": 61.74
+    },
+    {
+      "w": "was",
+      "s": 61.74,
+      "e": 62.04
+    },
+    {
+      "w": "laughing",
+      "s": 62.04,
+      "e": 62.32
+    },
+    {
+      "w": "anymore.",
+      "s": 62.32,
+      "e": 62.82
+    },
+    {
+      "w": "And",
+      "s": 63.3,
+      "e": 63.42
+    },
+    {
+      "w": "the",
+      "s": 63.42,
+      "e": 63.52
+    },
+    {
+      "w": "boy",
+      "s": 63.52,
+      "e": 63.74
+    },
+    {
+      "w": "went",
+      "s": 63.74,
+      "e": 63.94
+    },
+    {
+      "w": "home",
+      "s": 63.94,
+      "e": 64.2
+    },
+    {
+      "w": "with",
+      "s": 64.2,
+      "e": 64.42
+    },
+    {
+      "w": "his",
+      "s": 64.42,
+      "e": 64.58
+    },
+    {
+      "w": "weight",
+      "s": 64.58,
+      "e": 64.8
+    },
+    {
+      "w": "in",
+      "s": 64.8,
+      "e": 64.98
+    },
+    {
+      "w": "gold.",
+      "s": 64.98,
+      "e": 65.22
+    }
+  ]
+}

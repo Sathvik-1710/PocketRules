@@ -1,0 +1,1503 @@
+{
+  "language": "en",
+  "word_count": 254,
+  "wpm": 216.9,
+  "active_wpm": 257.0,
+  "sentence_count": 15,
+  "avg_words_per_sentence": 16.9,
+  "pauses_gt_250ms": 23,
+  "pause_details": [
+    {
+      "t": 0.62,
+      "gap": 0.44,
+      "after": "Japan,",
+      "before": "girls"
+    },
+    {
+      "t": 4.28,
+      "gap": 0.3,
+      "after": "ponytails,",
+      "before": "and"
+    },
+    {
+      "t": 5.78,
+      "gap": 0.46,
+      "after": "boys!",
+      "before": "Imagine"
+    },
+    {
+      "t": 8.46,
+      "gap": 0.28,
+      "after": "morning,",
+      "before": "and"
+    },
+    {
+      "t": 11.74,
+      "gap": 0.38,
+      "after": "everyone.",
+      "before": "The"
+    },
+    {
+      "t": 13.76,
+      "gap": 0.36,
+      "after": "in.",
+      "before": "The"
+    },
+    {
+      "t": 17.6,
+      "gap": 0.48,
+      "after": "ears.",
+      "before": "Later,"
+    },
+    {
+      "t": 18.9,
+      "gap": 0.4,
+      "after": "class,",
+      "before": "a"
+    },
+    {
+      "t": 22.36,
+      "gap": 0.46,
+      "after": "knees.",
+      "before": "Then"
+    },
+    {
+      "t": 30.82,
+      "gap": 0.36,
+      "after": "white.",
+      "before": "The"
+    },
+    {
+      "t": 32.52,
+      "gap": 0.28,
+      "after": "pink,",
+      "before": "so"
+    },
+    {
+      "t": 35.24,
+      "gap": 0.26,
+      "after": "off.",
+      "before": "You"
+    },
+    {
+      "t": 37.3,
+      "gap": 0.36,
+      "after": "uniforms,",
+      "before": "but"
+    },
+    {
+      "t": 39.7,
+      "gap": 0.34,
+      "after": "underwear.",
+      "before": "So"
+    },
+    {
+      "t": 46.46,
+      "gap": 0.44,
+      "after": "boys.",
+      "before": "The"
+    },
+    {
+      "t": 51.04,
+      "gap": 0.4,
+      "after": "shirt.",
+      "before": "Some"
+    },
+    {
+      "t": 54.32,
+      "gap": 0.28,
+      "after": "at.",
+      "before": "Yet,"
+    },
+    {
+      "t": 57.0,
+      "gap": 0.28,
+      "after": "neck,",
+      "before": "and"
+    },
+    {
+      "t": 58.3,
+      "gap": 0.34,
+      "after": "them.",
+      "before": "Some"
+    },
+    {
+      "t": 61.1,
+      "gap": 0.26,
+      "after": "gym,",
+      "before": "with"
+    },
+    {
+      "t": 62.92,
+      "gap": 0.36,
+      "after": "there.",
+      "before": "But"
+    },
+    {
+      "t": 64.32,
+      "gap": 0.36,
+      "after": "2022,",
+      "before": "Japan"
+    },
+    {
+      "t": 67.44,
+      "gap": 0.36,
+      "after": "these,",
+      "before": "and"
+    }
+  ],
+  "you_count": 14,
+  "third_person_count": 4,
+  "hook_0_to_4s": "In Japan, girls are stopped at the school gate and made to undo their ponytails,",
+  "close_last_5s": "every school to look again at rules like these, and many schools have dropped the rules.",
+  "full_text": "In Japan, girls are stopped at the school gate and made to undo their ponytails, and it's because of the boys! Imagine your 13 on a hot June morning, and at the gate, a teacher takes your hair tie in front of everyone. The boy behind you walks straight in. The teacher says you can tie your hair again, but only low below your ears. Later, in class, a teacher kneels with a ruler and measures your skirt against your knees. Then one morning, the girls in your class are lined up in the hallway and told to open their shirts. A teacher walks down the line, checking that every girl's underwear is white. The girl next to you is wearing pink, so the teacher makes the girl take the pink underwear off. You think the rules are about neat uniforms, but the boys rules never mention underwear. So you ask your class teacher why girls can't tie their hair up, and your teacher says the back of a girl's neck could excite the boys. The underwear rule comes from the same worry, about what boys might see through a white shirt. Some teachers say these rules protect girls from being stared at. Yet, girls with short hair show just as much neck, and nobody stops them. Some schools even check the girls' underwear in the gym, with the boys standing right there. But in 2022, Japan told every school to look again at rules like these, and many schools have dropped the rules.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.28,
+      "text": "In Japan, girls are stopped at the school gate and made to undo their ponytails,"
+    },
+    {
+      "start": 4.58,
+      "end": 9.28,
+      "text": "and it's because of the boys! Imagine your 13 on a hot June morning, and at the gate,"
+    },
+    {
+      "start": 9.44,
+      "end": 13.76,
+      "text": "a teacher takes your hair tie in front of everyone. The boy behind you walks straight in."
+    },
+    {
+      "start": 14.12,
+      "end": 18.9,
+      "text": "The teacher says you can tie your hair again, but only low below your ears. Later, in class,"
+    },
+    {
+      "start": 19.3,
+      "end": 23.54,
+      "text": "a teacher kneels with a ruler and measures your skirt against your knees. Then one morning,"
+    },
+    {
+      "start": 23.72,
+      "end": 26.96,
+      "text": "the girls in your class are lined up in the hallway and told to open their shirts."
+    },
+    {
+      "start": 26.96,
+      "end": 30.82,
+      "text": "A teacher walks down the line, checking that every girl's underwear is white."
+    },
+    {
+      "start": 31.18,
+      "end": 35.24,
+      "text": "The girl next to you is wearing pink, so the teacher makes the girl take the pink underwear off."
+    },
+    {
+      "start": 35.5,
+      "end": 39.7,
+      "text": "You think the rules are about neat uniforms, but the boys rules never mention underwear."
+    },
+    {
+      "start": 40.04,
+      "end": 44.52,
+      "text": "So you ask your class teacher why girls can't tie their hair up, and your teacher says the back"
+    },
+    {
+      "start": 44.52,
+      "end": 48.78,
+      "text": "of a girl's neck could excite the boys. The underwear rule comes from the same worry,"
+    },
+    {
+      "start": 49.0,
+      "end": 53.38,
+      "text": "about what boys might see through a white shirt. Some teachers say these rules protect girls"
+    },
+    {
+      "start": 53.38,
+      "end": 58.3,
+      "text": "from being stared at. Yet, girls with short hair show just as much neck, and nobody stops them."
+    },
+    {
+      "start": 58.64,
+      "end": 62.92,
+      "text": "Some schools even check the girls' underwear in the gym, with the boys standing right there."
+    },
+    {
+      "start": 63.28,
+      "end": 69.22,
+      "text": "But in 2022, Japan told every school to look again at rules like these, and many schools have dropped the rules."
+    }
+  ],
+  "words": [
+    {
+      "w": "In",
+      "s": 0.0,
+      "e": 0.24
+    },
+    {
+      "w": "Japan,",
+      "s": 0.24,
+      "e": 0.62
+    },
+    {
+      "w": "girls",
+      "s": 1.06,
+      "e": 1.24
+    },
+    {
+      "w": "are",
+      "s": 1.24,
+      "e": 1.38
+    },
+    {
+      "w": "stopped",
+      "s": 1.38,
+      "e": 1.74
+    },
+    {
+      "w": "at",
+      "s": 1.74,
+      "e": 1.84
+    },
+    {
+      "w": "the",
+      "s": 1.84,
+      "e": 1.94
+    },
+    {
+      "w": "school",
+      "s": 1.94,
+      "e": 2.2
+    },
+    {
+      "w": "gate",
+      "s": 2.2,
+      "e": 2.46
+    },
+    {
+      "w": "and",
+      "s": 2.46,
+      "e": 2.68
+    },
+    {
+      "w": "made",
+      "s": 2.68,
+      "e": 2.84
+    },
+    {
+      "w": "to",
+      "s": 2.84,
+      "e": 3.04
+    },
+    {
+      "w": "undo",
+      "s": 3.04,
+      "e": 3.42
+    },
+    {
+      "w": "their",
+      "s": 3.42,
+      "e": 3.66
+    },
+    {
+      "w": "ponytails,",
+      "s": 3.66,
+      "e": 4.28
+    },
+    {
+      "w": "and",
+      "s": 4.58,
+      "e": 4.74
+    },
+    {
+      "w": "it's",
+      "s": 4.74,
+      "e": 4.88
+    },
+    {
+      "w": "because",
+      "s": 4.88,
+      "e": 5.14
+    },
+    {
+      "w": "of",
+      "s": 5.14,
+      "e": 5.34
+    },
+    {
+      "w": "the",
+      "s": 5.34,
+      "e": 5.42
+    },
+    {
+      "w": "boys!",
+      "s": 5.42,
+      "e": 5.78
+    },
+    {
+      "w": "Imagine",
+      "s": 6.24,
+      "e": 6.54
+    },
+    {
+      "w": "your",
+      "s": 6.54,
+      "e": 6.8
+    },
+    {
+      "w": "13",
+      "s": 6.8,
+      "e": 7.22
+    },
+    {
+      "w": "on",
+      "s": 7.22,
+      "e": 7.5
+    },
+    {
+      "w": "a",
+      "s": 7.5,
+      "e": 7.62
+    },
+    {
+      "w": "hot",
+      "s": 7.62,
+      "e": 7.84
+    },
+    {
+      "w": "June",
+      "s": 7.84,
+      "e": 8.12
+    },
+    {
+      "w": "morning,",
+      "s": 8.12,
+      "e": 8.46
+    },
+    {
+      "w": "and",
+      "s": 8.74,
+      "e": 8.84
+    },
+    {
+      "w": "at",
+      "s": 8.84,
+      "e": 8.94
+    },
+    {
+      "w": "the",
+      "s": 8.94,
+      "e": 9.06
+    },
+    {
+      "w": "gate,",
+      "s": 9.06,
+      "e": 9.28
+    },
+    {
+      "w": "a",
+      "s": 9.44,
+      "e": 9.48
+    },
+    {
+      "w": "teacher",
+      "s": 9.48,
+      "e": 9.76
+    },
+    {
+      "w": "takes",
+      "s": 9.76,
+      "e": 10.0
+    },
+    {
+      "w": "your",
+      "s": 10.0,
+      "e": 10.22
+    },
+    {
+      "w": "hair",
+      "s": 10.22,
+      "e": 10.4
+    },
+    {
+      "w": "tie",
+      "s": 10.4,
+      "e": 10.62
+    },
+    {
+      "w": "in",
+      "s": 10.62,
+      "e": 10.82
+    },
+    {
+      "w": "front",
+      "s": 10.82,
+      "e": 11.06
+    },
+    {
+      "w": "of",
+      "s": 11.06,
+      "e": 11.2
+    },
+    {
+      "w": "everyone.",
+      "s": 11.2,
+      "e": 11.74
+    },
+    {
+      "w": "The",
+      "s": 12.12,
+      "e": 12.26
+    },
+    {
+      "w": "boy",
+      "s": 12.26,
+      "e": 12.44
+    },
+    {
+      "w": "behind",
+      "s": 12.44,
+      "e": 12.76
+    },
+    {
+      "w": "you",
+      "s": 12.76,
+      "e": 12.92
+    },
+    {
+      "w": "walks",
+      "s": 12.92,
+      "e": 13.16
+    },
+    {
+      "w": "straight",
+      "s": 13.16,
+      "e": 13.52
+    },
+    {
+      "w": "in.",
+      "s": 13.52,
+      "e": 13.76
+    },
+    {
+      "w": "The",
+      "s": 14.12,
+      "e": 14.22
+    },
+    {
+      "w": "teacher",
+      "s": 14.22,
+      "e": 14.44
+    },
+    {
+      "w": "says",
+      "s": 14.44,
+      "e": 14.66
+    },
+    {
+      "w": "you",
+      "s": 14.66,
+      "e": 14.84
+    },
+    {
+      "w": "can",
+      "s": 14.84,
+      "e": 14.96
+    },
+    {
+      "w": "tie",
+      "s": 14.96,
+      "e": 15.14
+    },
+    {
+      "w": "your",
+      "s": 15.14,
+      "e": 15.32
+    },
+    {
+      "w": "hair",
+      "s": 15.32,
+      "e": 15.46
+    },
+    {
+      "w": "again,",
+      "s": 15.46,
+      "e": 15.74
+    },
+    {
+      "w": "but",
+      "s": 15.9,
+      "e": 16.0
+    },
+    {
+      "w": "only",
+      "s": 16.0,
+      "e": 16.38
+    },
+    {
+      "w": "low",
+      "s": 16.38,
+      "e": 16.76
+    },
+    {
+      "w": "below",
+      "s": 16.76,
+      "e": 17.1
+    },
+    {
+      "w": "your",
+      "s": 17.1,
+      "e": 17.38
+    },
+    {
+      "w": "ears.",
+      "s": 17.38,
+      "e": 17.6
+    },
+    {
+      "w": "Later,",
+      "s": 18.08,
+      "e": 18.32
+    },
+    {
+      "w": "in",
+      "s": 18.5,
+      "e": 18.62
+    },
+    {
+      "w": "class,",
+      "s": 18.62,
+      "e": 18.9
+    },
+    {
+      "w": "a",
+      "s": 19.3,
+      "e": 19.36
+    },
+    {
+      "w": "teacher",
+      "s": 19.36,
+      "e": 19.62
+    },
+    {
+      "w": "kneels",
+      "s": 19.62,
+      "e": 20.0
+    },
+    {
+      "w": "with",
+      "s": 20.0,
+      "e": 20.14
+    },
+    {
+      "w": "a",
+      "s": 20.14,
+      "e": 20.26
+    },
+    {
+      "w": "ruler",
+      "s": 20.26,
+      "e": 20.48
+    },
+    {
+      "w": "and",
+      "s": 20.48,
+      "e": 20.78
+    },
+    {
+      "w": "measures",
+      "s": 20.78,
+      "e": 21.08
+    },
+    {
+      "w": "your",
+      "s": 21.08,
+      "e": 21.3
+    },
+    {
+      "w": "skirt",
+      "s": 21.3,
+      "e": 21.58
+    },
+    {
+      "w": "against",
+      "s": 21.58,
+      "e": 21.92
+    },
+    {
+      "w": "your",
+      "s": 21.92,
+      "e": 22.12
+    },
+    {
+      "w": "knees.",
+      "s": 22.12,
+      "e": 22.36
+    },
+    {
+      "w": "Then",
+      "s": 22.82,
+      "e": 23.02
+    },
+    {
+      "w": "one",
+      "s": 23.02,
+      "e": 23.2
+    },
+    {
+      "w": "morning,",
+      "s": 23.2,
+      "e": 23.54
+    },
+    {
+      "w": "the",
+      "s": 23.72,
+      "e": 23.78
+    },
+    {
+      "w": "girls",
+      "s": 23.78,
+      "e": 23.98
+    },
+    {
+      "w": "in",
+      "s": 23.98,
+      "e": 24.12
+    },
+    {
+      "w": "your",
+      "s": 24.12,
+      "e": 24.22
+    },
+    {
+      "w": "class",
+      "s": 24.22,
+      "e": 24.5
+    },
+    {
+      "w": "are",
+      "s": 24.5,
+      "e": 24.66
+    },
+    {
+      "w": "lined",
+      "s": 24.66,
+      "e": 24.9
+    },
+    {
+      "w": "up",
+      "s": 24.9,
+      "e": 25.1
+    },
+    {
+      "w": "in",
+      "s": 25.1,
+      "e": 25.18
+    },
+    {
+      "w": "the",
+      "s": 25.18,
+      "e": 25.3
+    },
+    {
+      "w": "hallway",
+      "s": 25.3,
+      "e": 25.58
+    },
+    {
+      "w": "and",
+      "s": 25.58,
+      "e": 25.82
+    },
+    {
+      "w": "told",
+      "s": 25.82,
+      "e": 26.02
+    },
+    {
+      "w": "to",
+      "s": 26.02,
+      "e": 26.2
+    },
+    {
+      "w": "open",
+      "s": 26.2,
+      "e": 26.48
+    },
+    {
+      "w": "their",
+      "s": 26.48,
+      "e": 26.66
+    },
+    {
+      "w": "shirts.",
+      "s": 26.66,
+      "e": 26.96
+    },
+    {
+      "w": "A",
+      "s": 26.96,
+      "e": 27.56
+    },
+    {
+      "w": "teacher",
+      "s": 27.56,
+      "e": 27.8
+    },
+    {
+      "w": "walks",
+      "s": 27.8,
+      "e": 28.12
+    },
+    {
+      "w": "down",
+      "s": 28.12,
+      "e": 28.3
+    },
+    {
+      "w": "the",
+      "s": 28.3,
+      "e": 28.46
+    },
+    {
+      "w": "line,",
+      "s": 28.46,
+      "e": 28.7
+    },
+    {
+      "w": "checking",
+      "s": 28.88,
+      "e": 29.12
+    },
+    {
+      "w": "that",
+      "s": 29.12,
+      "e": 29.3
+    },
+    {
+      "w": "every",
+      "s": 29.3,
+      "e": 29.64
+    },
+    {
+      "w": "girl's",
+      "s": 29.64,
+      "e": 30.0
+    },
+    {
+      "w": "underwear",
+      "s": 30.0,
+      "e": 30.32
+    },
+    {
+      "w": "is",
+      "s": 30.32,
+      "e": 30.56
+    },
+    {
+      "w": "white.",
+      "s": 30.56,
+      "e": 30.82
+    },
+    {
+      "w": "The",
+      "s": 31.18,
+      "e": 31.3
+    },
+    {
+      "w": "girl",
+      "s": 31.3,
+      "e": 31.46
+    },
+    {
+      "w": "next",
+      "s": 31.46,
+      "e": 31.66
+    },
+    {
+      "w": "to",
+      "s": 31.66,
+      "e": 31.86
+    },
+    {
+      "w": "you",
+      "s": 31.86,
+      "e": 31.94
+    },
+    {
+      "w": "is",
+      "s": 31.94,
+      "e": 32.06
+    },
+    {
+      "w": "wearing",
+      "s": 32.06,
+      "e": 32.24
+    },
+    {
+      "w": "pink,",
+      "s": 32.24,
+      "e": 32.52
+    },
+    {
+      "w": "so",
+      "s": 32.8,
+      "e": 32.96
+    },
+    {
+      "w": "the",
+      "s": 32.96,
+      "e": 33.14
+    },
+    {
+      "w": "teacher",
+      "s": 33.14,
+      "e": 33.4
+    },
+    {
+      "w": "makes",
+      "s": 33.4,
+      "e": 33.54
+    },
+    {
+      "w": "the",
+      "s": 33.54,
+      "e": 33.72
+    },
+    {
+      "w": "girl",
+      "s": 33.72,
+      "e": 33.9
+    },
+    {
+      "w": "take",
+      "s": 33.9,
+      "e": 34.1
+    },
+    {
+      "w": "the",
+      "s": 34.1,
+      "e": 34.26
+    },
+    {
+      "w": "pink",
+      "s": 34.26,
+      "e": 34.46
+    },
+    {
+      "w": "underwear",
+      "s": 34.46,
+      "e": 34.86
+    },
+    {
+      "w": "off.",
+      "s": 34.86,
+      "e": 35.24
+    },
+    {
+      "w": "You",
+      "s": 35.5,
+      "e": 35.66
+    },
+    {
+      "w": "think",
+      "s": 35.66,
+      "e": 35.86
+    },
+    {
+      "w": "the",
+      "s": 35.86,
+      "e": 36.0
+    },
+    {
+      "w": "rules",
+      "s": 36.0,
+      "e": 36.18
+    },
+    {
+      "w": "are",
+      "s": 36.18,
+      "e": 36.36
+    },
+    {
+      "w": "about",
+      "s": 36.36,
+      "e": 36.58
+    },
+    {
+      "w": "neat",
+      "s": 36.58,
+      "e": 36.82
+    },
+    {
+      "w": "uniforms,",
+      "s": 36.82,
+      "e": 37.3
+    },
+    {
+      "w": "but",
+      "s": 37.66,
+      "e": 37.76
+    },
+    {
+      "w": "the",
+      "s": 37.76,
+      "e": 37.88
+    },
+    {
+      "w": "boys",
+      "s": 37.88,
+      "e": 38.16
+    },
+    {
+      "w": "rules",
+      "s": 38.16,
+      "e": 38.46
+    },
+    {
+      "w": "never",
+      "s": 38.46,
+      "e": 38.82
+    },
+    {
+      "w": "mention",
+      "s": 38.82,
+      "e": 39.24
+    },
+    {
+      "w": "underwear.",
+      "s": 39.24,
+      "e": 39.7
+    },
+    {
+      "w": "So",
+      "s": 40.04,
+      "e": 40.24
+    },
+    {
+      "w": "you",
+      "s": 40.24,
+      "e": 40.46
+    },
+    {
+      "w": "ask",
+      "s": 40.46,
+      "e": 40.66
+    },
+    {
+      "w": "your",
+      "s": 40.66,
+      "e": 40.82
+    },
+    {
+      "w": "class",
+      "s": 40.82,
+      "e": 41.02
+    },
+    {
+      "w": "teacher",
+      "s": 41.02,
+      "e": 41.36
+    },
+    {
+      "w": "why",
+      "s": 41.36,
+      "e": 41.64
+    },
+    {
+      "w": "girls",
+      "s": 41.64,
+      "e": 41.96
+    },
+    {
+      "w": "can't",
+      "s": 41.96,
+      "e": 42.3
+    },
+    {
+      "w": "tie",
+      "s": 42.3,
+      "e": 42.42
+    },
+    {
+      "w": "their",
+      "s": 42.42,
+      "e": 42.6
+    },
+    {
+      "w": "hair",
+      "s": 42.6,
+      "e": 42.76
+    },
+    {
+      "w": "up,",
+      "s": 42.76,
+      "e": 43.02
+    },
+    {
+      "w": "and",
+      "s": 43.26,
+      "e": 43.4
+    },
+    {
+      "w": "your",
+      "s": 43.4,
+      "e": 43.5
+    },
+    {
+      "w": "teacher",
+      "s": 43.5,
+      "e": 43.76
+    },
+    {
+      "w": "says",
+      "s": 43.76,
+      "e": 44.1
+    },
+    {
+      "w": "the",
+      "s": 44.1,
+      "e": 44.28
+    },
+    {
+      "w": "back",
+      "s": 44.28,
+      "e": 44.52
+    },
+    {
+      "w": "of",
+      "s": 44.52,
+      "e": 44.66
+    },
+    {
+      "w": "a",
+      "s": 44.66,
+      "e": 44.74
+    },
+    {
+      "w": "girl's",
+      "s": 44.74,
+      "e": 45.06
+    },
+    {
+      "w": "neck",
+      "s": 45.06,
+      "e": 45.26
+    },
+    {
+      "w": "could",
+      "s": 45.26,
+      "e": 45.54
+    },
+    {
+      "w": "excite",
+      "s": 45.54,
+      "e": 45.98
+    },
+    {
+      "w": "the",
+      "s": 45.98,
+      "e": 46.14
+    },
+    {
+      "w": "boys.",
+      "s": 46.14,
+      "e": 46.46
+    },
+    {
+      "w": "The",
+      "s": 46.9,
+      "e": 47.04
+    },
+    {
+      "w": "underwear",
+      "s": 47.04,
+      "e": 47.36
+    },
+    {
+      "w": "rule",
+      "s": 47.36,
+      "e": 47.68
+    },
+    {
+      "w": "comes",
+      "s": 47.68,
+      "e": 47.92
+    },
+    {
+      "w": "from",
+      "s": 47.92,
+      "e": 48.1
+    },
+    {
+      "w": "the",
+      "s": 48.1,
+      "e": 48.22
+    },
+    {
+      "w": "same",
+      "s": 48.22,
+      "e": 48.48
+    },
+    {
+      "w": "worry,",
+      "s": 48.48,
+      "e": 48.78
+    },
+    {
+      "w": "about",
+      "s": 49.0,
+      "e": 49.18
+    },
+    {
+      "w": "what",
+      "s": 49.18,
+      "e": 49.38
+    },
+    {
+      "w": "boys",
+      "s": 49.38,
+      "e": 49.7
+    },
+    {
+      "w": "might",
+      "s": 49.7,
+      "e": 49.9
+    },
+    {
+      "w": "see",
+      "s": 49.9,
+      "e": 50.2
+    },
+    {
+      "w": "through",
+      "s": 50.2,
+      "e": 50.46
+    },
+    {
+      "w": "a",
+      "s": 50.46,
+      "e": 50.56
+    },
+    {
+      "w": "white",
+      "s": 50.56,
+      "e": 50.72
+    },
+    {
+      "w": "shirt.",
+      "s": 50.72,
+      "e": 51.04
+    },
+    {
+      "w": "Some",
+      "s": 51.44,
+      "e": 51.62
+    },
+    {
+      "w": "teachers",
+      "s": 51.62,
+      "e": 51.92
+    },
+    {
+      "w": "say",
+      "s": 51.92,
+      "e": 52.18
+    },
+    {
+      "w": "these",
+      "s": 52.18,
+      "e": 52.38
+    },
+    {
+      "w": "rules",
+      "s": 52.38,
+      "e": 52.62
+    },
+    {
+      "w": "protect",
+      "s": 52.62,
+      "e": 52.98
+    },
+    {
+      "w": "girls",
+      "s": 52.98,
+      "e": 53.38
+    },
+    {
+      "w": "from",
+      "s": 53.38,
+      "e": 53.58
+    },
+    {
+      "w": "being",
+      "s": 53.58,
+      "e": 53.76
+    },
+    {
+      "w": "stared",
+      "s": 53.76,
+      "e": 54.06
+    },
+    {
+      "w": "at.",
+      "s": 54.06,
+      "e": 54.32
+    },
+    {
+      "w": "Yet,",
+      "s": 54.6,
+      "e": 54.78
+    },
+    {
+      "w": "girls",
+      "s": 54.96,
+      "e": 55.14
+    },
+    {
+      "w": "with",
+      "s": 55.14,
+      "e": 55.32
+    },
+    {
+      "w": "short",
+      "s": 55.32,
+      "e": 55.58
+    },
+    {
+      "w": "hair",
+      "s": 55.58,
+      "e": 55.86
+    },
+    {
+      "w": "show",
+      "s": 55.86,
+      "e": 56.1
+    },
+    {
+      "w": "just",
+      "s": 56.1,
+      "e": 56.42
+    },
+    {
+      "w": "as",
+      "s": 56.42,
+      "e": 56.58
+    },
+    {
+      "w": "much",
+      "s": 56.58,
+      "e": 56.8
+    },
+    {
+      "w": "neck,",
+      "s": 56.8,
+      "e": 57.0
+    },
+    {
+      "w": "and",
+      "s": 57.28,
+      "e": 57.38
+    },
+    {
+      "w": "nobody",
+      "s": 57.38,
+      "e": 57.64
+    },
+    {
+      "w": "stops",
+      "s": 57.64,
+      "e": 57.96
+    },
+    {
+      "w": "them.",
+      "s": 57.96,
+      "e": 58.3
+    },
+    {
+      "w": "Some",
+      "s": 58.64,
+      "e": 58.88
+    },
+    {
+      "w": "schools",
+      "s": 58.88,
+      "e": 59.18
+    },
+    {
+      "w": "even",
+      "s": 59.18,
+      "e": 59.5
+    },
+    {
+      "w": "check",
+      "s": 59.5,
+      "e": 59.72
+    },
+    {
+      "w": "the",
+      "s": 59.72,
+      "e": 59.88
+    },
+    {
+      "w": "girls'",
+      "s": 59.88,
+      "e": 60.08
+    },
+    {
+      "w": "underwear",
+      "s": 60.26,
+      "e": 60.56
+    },
+    {
+      "w": "in",
+      "s": 60.56,
+      "e": 60.74
+    },
+    {
+      "w": "the",
+      "s": 60.74,
+      "e": 60.82
+    },
+    {
+      "w": "gym,",
+      "s": 60.82,
+      "e": 61.1
+    },
+    {
+      "w": "with",
+      "s": 61.36,
+      "e": 61.46
+    },
+    {
+      "w": "the",
+      "s": 61.46,
+      "e": 61.58
+    },
+    {
+      "w": "boys",
+      "s": 61.58,
+      "e": 61.9
+    },
+    {
+      "w": "standing",
+      "s": 61.9,
+      "e": 62.24
+    },
+    {
+      "w": "right",
+      "s": 62.24,
+      "e": 62.58
+    },
+    {
+      "w": "there.",
+      "s": 62.58,
+      "e": 62.92
+    },
+    {
+      "w": "But",
+      "s": 63.28,
+      "e": 63.46
+    },
+    {
+      "w": "in",
+      "s": 63.46,
+      "e": 63.68
+    },
+    {
+      "w": "2022,",
+      "s": 63.68,
+      "e": 64.32
+    },
+    {
+      "w": "Japan",
+      "s": 64.68,
+      "e": 64.88
+    },
+    {
+      "w": "told",
+      "s": 64.88,
+      "e": 65.2
+    },
+    {
+      "w": "every",
+      "s": 65.2,
+      "e": 65.6
+    },
+    {
+      "w": "school",
+      "s": 65.6,
+      "e": 65.92
+    },
+    {
+      "w": "to",
+      "s": 65.92,
+      "e": 66.1
+    },
+    {
+      "w": "look",
+      "s": 66.1,
+      "e": 66.32
+    },
+    {
+      "w": "again",
+      "s": 66.32,
+      "e": 66.64
+    },
+    {
+      "w": "at",
+      "s": 66.64,
+      "e": 66.78
+    },
+    {
+      "w": "rules",
+      "s": 66.78,
+      "e": 66.94
+    },
+    {
+      "w": "like",
+      "s": 66.94,
+      "e": 67.2
+    },
+    {
+      "w": "these,",
+      "s": 67.2,
+      "e": 67.44
+    },
+    {
+      "w": "and",
+      "s": 67.8,
+      "e": 67.92
+    },
+    {
+      "w": "many",
+      "s": 67.92,
+      "e": 68.1
+    },
+    {
+      "w": "schools",
+      "s": 68.1,
+      "e": 68.48
+    },
+    {
+      "w": "have",
+      "s": 68.48,
+      "e": 68.62
+    },
+    {
+      "w": "dropped",
+      "s": 68.62,
+      "e": 68.84
+    },
+    {
+      "w": "the",
+      "s": 68.84,
+      "e": 69.02
+    },
+    {
+      "w": "rules.",
+      "s": 69.02,
+      "e": 69.22
+    }
+  ]
+}

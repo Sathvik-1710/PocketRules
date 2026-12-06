@@ -1,0 +1,17 @@
+[
+  {"beat": "hook",    "offset": 0.12, "sfx": "cash_slam.wav",    "vol": 0.44},
+  {"beat": "setup",   "offset": 0.25, "sfx": "bell_shop.wav",    "vol": 0.36},
+  {"beat": "act1",    "offset": 0.15, "sfx": "whoosh_soft.wav",  "vol": 0.30},
+  {"beat": "but1",    "offset": 0.15, "sfx": "chime_reveal.wav", "vol": 0.38},
+  {"beat": "but1",    "offset": 1.40, "sfx": "coins.wav",        "vol": 0.38},
+  {"beat": "act2",    "offset": 0.20, "sfx": "pop_cork.wav",     "vol": 0.32},
+  {"beat": "but2",    "offset": 0.15, "sfx": "whip_swish.wav",   "vol": 0.36},
+  {"beat": "but2",    "offset": 1.60, "sfx": "coins.wav",        "vol": 0.40},
+  {"beat": "fakeout", "offset": 0.10, "sfx": "whoosh_soft.wav",  "vol": 0.28},
+  {"beat": "crash",   "offset": 0.12, "sfx": "buzz_wrong.wav",   "vol": 0.44},
+  {"beat": "crash",   "offset": 1.80, "sfx": "slap_impact.wav",  "vol": 0.44},
+  {"beat": "mirror",  "offset": 0.15, "sfx": "whoosh.wav",       "vol": 0.32},
+  {"beat": "climax",  "offset": 1.20, "sfx": "stamp_thud.wav",   "vol": 0.44},
+  {"beat": "climax",  "offset": 1.75, "sfx": "coins.wav",        "vol": 0.42},
+  {"beat": "payoff",  "offset": 0.30, "sfx": "bell_ding.wav",    "vol": 0.36}
+]

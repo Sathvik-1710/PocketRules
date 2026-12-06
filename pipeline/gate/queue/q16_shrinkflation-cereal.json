@@ -1,0 +1,132 @@
+{
+  "approved_by_rosh": false,
+  "title": "Why Your $5 Cereal Box Got Smaller",
+  "hook_title": "The Box Didn't Change. The Cereal Did.",
+  "voice": "en-US-BrianNeural",
+  "pitch": "+0Hz",
+  "speed": 1.03,
+  "source": {
+    "name": "Gourville & Koehler (2004), \"Downsizing Price Increases: A Greater Sensitivity to Price than Quantity in Consumer Markets\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Gourville & Koehler (2004), \"Downsizing Price Increases: A Greater Sensitivity to Price than Quantity in Consumer Markets\"",
+  "arc": "trap_exposed",
+  "setting": "supermarket",
+  "setting_hint": "clean graph paper, supermarket cereal aisle with kraft shelf tags, a red $5 chip and Bill beside one oversized box",
+  "hook_formula": "result_first",
+  "persona_line": "You scan the $5 tag, nod, and toss the box in your cart.",
+  "rule_line": "Shoppers flinch at a higher price. A smaller box barely registers.",
+  "variation": {
+    "format": "A",
+    "hook_type": "shock fact",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Your $5 cereal box got lighter, and the price never moved.",
+      "tts_join": ",",
+      "pose": "hip",
+      "vis": "box",
+      "vis_label": "SAME $5 BOX",
+      "emotion": "smirk_crooked",
+      "sfx_expected": "inhale + boing"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "There's a reason your eyes never catch it.",
+      "tts_join": ",",
+      "pose": "think",
+      "vis": "eye",
+      "vis_label": "EYE ON PRICE",
+      "emotion": "brow_raise",
+      "sfx_expected": "whoosh + sparkle"
+    },
+    {
+      "id": "escalate_1",
+      "text": "You scan the $5 tag, nod, and toss the box in your cart.",
+      "tts_join": ",",
+      "pose": "rub_hands_side",
+      "vis": "tag",
+      "vis_label": "$5.00",
+      "emotion": "neutral",
+      "sfx_expected": "zip + thud",
+      "tell": true
+    },
+    {
+      "id": "escalate_2",
+      "text": "You rarely flip the box to read the ounces on the back.",
+      "tts_join": ".",
+      "pose": "facepalm",
+      "vis": "balance",
+      "vis_label": "OUNCES?",
+      "emotion": "eyes_flat",
+      "sfx_expected": "slide + sparkle"
+    },
+    {
+      "id": "head_fake",
+      "text": "You'd blame a price hike. But the price never moved at all.",
+      "tts_join": ",",
+      "pose": "hands_up",
+      "vis": "alert",
+      "vis_label": "NO PRICE HIKE",
+      "emotion": "shock",
+      "sfx_expected": "inhale + alarm"
+    },
+    {
+      "id": "payoff",
+      "text": "Shoppers flinch at a higher price. A smaller box barely registers.",
+      "tts_join": ".",
+      "pose": "point_up",
+      "vis": "slash_tag",
+      "vis_label": "PRICE|SIZE",
+      "emotion": "smug",
+      "sfx_expected": "whoosh + thud"
+    },
+    {
+      "id": "loop",
+      "text": "Watch the price, miss the box. That's exactly why",
+      "tts_join": "",
+      "pose": "shrug",
+      "vis": "cart",
+      "vis_label": "STILL $5",
+      "emotion": "neutral",
+      "sfx_expected": "zip + pop"
+    }
+  ],
+  "story": {
+    "big_question": "Why does a smaller box slip past shoppers when a higher price never would?",
+    "stakes": "Same $5, less cereal, and nobody feels it happen.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "Why do shoppers catch a price hike but miss a smaller box?",
+    "seo_summary": "Why shrinkflation works: shoppers notice a higher price tag more than a smaller package, so the same price for less product slips by.",
+    "seo_tags": [
+      "shrinkflation explained",
+      "why is my cereal box smaller",
+      "shrinkflation psychology",
+      "same price smaller package",
+      "hidden price increase",
+      "grocery price tricks",
+      "consumer psychology",
+      "package downsizing",
+      "unit price vs sticker price",
+      "money psychology",
+      "how companies hide price increases",
+      "why do packages keep shrinking"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#shrinkflation",
+      "#moneyhabits",
+      "#consumerpsychology"
+    ],
+    "ig_caption_hook": "Same $5. Smaller box. Save this before your next grocery run.",
+    "fb_caption_hook": "The price tag never changed. So what did? Take a closer look at your pantry.",
+    "ai_overview_prompt": "Generate YouTube SEO tags and 4 hashtags for this Short: Title: Why Your $5 Cereal Box Got Smaller. Topic: Why shrinkflation works: shoppers notice a higher price tag more than a smaller package, so the same price for less product slips by.",
+    "label": "Animated dramatized story for education, not financial advice. Based on Gourville & Koehler (2004), \"Downsizing Price Increases: A Greater Sensitivity to Price than Quantity in Consumer Markets\"."
+  }
+}

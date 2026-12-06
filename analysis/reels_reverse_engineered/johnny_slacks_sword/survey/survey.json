@@ -1,0 +1,53 @@
+{
+  "version": 4,
+  "source": {
+    "path": "How Sharp Can a Sword Get.mp4",
+    "duration": 60.9,
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 30.0
+  },
+  "rounds": [
+    [
+      "overview"
+    ],
+    [
+      "r2_s01"
+    ]
+  ],
+  "shots_estimate": {
+    "answer": 14,
+    "range": [
+      12,
+      16
+    ]
+  },
+  "scene_names": {
+    "r2_s01": [
+      {
+        "t": 55.433,
+        "name": "end_scene"
+      }
+    ]
+  },
+  "detail": [
+    "kf_01",
+    "kf_02"
+  ],
+  "detail_for": [
+    127,
+    281,
+    461,
+    533,
+    568,
+    802,
+    1018,
+    1224,
+    1356,
+    1478,
+    1609,
+    1691
+  ]
+}

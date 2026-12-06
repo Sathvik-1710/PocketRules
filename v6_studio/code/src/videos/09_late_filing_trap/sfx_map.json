@@ -1,0 +1,10 @@
+[
+  {"beat": "hook", "offset": 0.02, "sfx": "cash_slam.wav", "vol": 0.36},
+  {"beat": "setup", "offset": 0.15, "sfx": "paper_flip.wav", "vol": 0.30},
+  {"beat": "mockery", "offset": 0.10, "sfx": "car_door.wav", "vol": 0.28},
+  {"beat": "escalate", "offset": 0.10, "sfx": "clock_tick.wav", "vol": 0.34},
+  {"beat": "fakeout", "offset": 0.10, "sfx": "wood_scrape.wav", "vol": 0.28},
+  {"beat": "flip", "offset": 0.02, "sfx": "whip_swish.wav", "vol": 0.38},
+  {"beat": "reveal", "offset": 0.15, "sfx": "coins.wav", "vol": 0.34},
+  {"beat": "payoff", "offset": 0.20, "sfx": "bell_shop.wav", "vol": 0.32}
+]

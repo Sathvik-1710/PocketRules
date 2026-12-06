@@ -337,3 +337,13 @@ The file replaces the need to read director.js, kit.js, mix.py, style.lock.json 
 - **When budget / API is ready:**
   1. Cloud-based script automation via `write_script.py` + `yt_research.py` (`data/research_brief.json` pre-sourcing) + YouTube/Meta auto-uploaders.
   2. **Bi-Weekly Long-Form 16:9 Videos (2/month, YT-only):** gated until 3 Shorts hold `65%+` Viewed; driven by competitor outlier insights, MrBeast-style high-retention pacing/stakes + genuinely educational depth, deterministic animated story setups/props/backgrounds/captions, auto-chapters, crisp high-CTR thumbnails, and clickable affiliate links (YT Shorts remain affiliate-free; affiliates run on YT Long-Form + FB + IG only).
+
+---
+
+## 3D Style Track (`style3d/` — Blender 5.3 EEVEE, Phase 0 Proof)
+- **Status:** Phase 0 complete (`style3d/test_p0.mp4`, awaiting Rosh approval before Phase 1).
+- **Engine:** Blender 5.3.0 headless (`BLENDER_EEVEE`), `1080x1920`, `30 fps`, H.264 + AAC 44.1 kHz, `~2.31 s/frame` on Intel Arc Graphics.
+- **Files:**
+  - `style3d/gen_assets.py` — extracts `style3d/assets/bill_head_tex.png` from `assets/brand/stickman.png`, generates 12 transparent PNG face decals (`style3d/faces/*.png`), downloads `Poppins-ExtraBold.ttf`, writes `style3d/ASSET_LICENSES.md`.
+  - `style3d/p0_scene.py` — builds `style3d/bill_rig.blend` (Bill 3D rig with green shirt, black tie, curved `$100` head, 12 swappable face decals), `shop_interior` set, 3 animated props (`atm`, `cash_register`, `hat`), and 7 camera presets (`wide_establish`, `push_in`, `orbit`, `whip_pan`, `macro_dof`, `top_down`, `reaction_closeup`).
+  - `style3d/build_p0.py` — runs `edge-tts` (`en-US-AndrewNeural`), `faster-whisper` word alignment, procedural SFX + music bed (`-15.0 LUFS` / `>= 1.15 SFX/s`, `0` silences `>250 ms`), Blender render, `Poppins-ExtraBold` caption burn (`y=1357`), validation (`style3d/validation.json`), and contact sheets (`style3d/p0_sheet.jpg`, `style3d/p0_hook_strip.jpg`).

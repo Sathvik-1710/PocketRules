@@ -1,0 +1,130 @@
+{
+  "approved_by_rosh": false,
+  "title": "Why Coffee Cards Start With 2 Free Stamps",
+  "hook_title": "The Card Was Already Started",
+  "voice": "en-US-BrianNeural",
+  "pitch": "+0Hz",
+  "speed": 1.03,
+  "source": {
+    "name": "Nunes & Drèze (2006), \"The Endowed Progress Effect: How Artificial Advancement Increases Effort\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Nunes & Drèze (2006), \"The Endowed Progress Effect: How Artificial Advancement Increases Effort\"",
+  "arc": "experiment",
+  "setting": "street_market",
+  "setting_hint": "clean graph paper, coffee counter with two loyalty cards side by side, one with two kraft stamps already inked",
+  "hook_formula": "result_first",
+  "persona_line": "The shop next door hands out a blank card with eight circles.",
+  "rule_line": "Blank cards feel like work. Started cards feel like momentum.",
+  "variation": {
+    "format": "F",
+    "hook_type": "mini story",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "My coffee card had 2 stamps before I paid for anything.",
+      "tts_join": ",",
+      "pose": "hip",
+      "vis": "card",
+      "vis_label": "COFFEE CARD",
+      "emotion": "amused",
+      "sfx_expected": "inhale + zip"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "It still needed eight paid coffees. Yet it felt already started.",
+      "tts_join": ",",
+      "pose": "shrug",
+      "vis": "coin",
+      "vis_label": "8 STILL NEEDED",
+      "emotion": "neutral",
+      "sfx_expected": "whoosh + plop"
+    },
+    {
+      "id": "escalate_1",
+      "text": "The shop next door hands out a blank card with eight circles.",
+      "tts_join": ",",
+      "pose": "arms_cross",
+      "vis": "target",
+      "vis_label": "8 BLANK",
+      "emotion": "neutral",
+      "sfx_expected": "zip + thud",
+      "tell": true
+    },
+    {
+      "id": "escalate_2",
+      "text": "You'll wander back to the card that already shows progress.",
+      "tts_join": ".",
+      "pose": "think",
+      "vis": "heart",
+      "vis_label": "FEELS STARTED",
+      "emotion": "amused",
+      "sfx_expected": "slide + boing"
+    },
+    {
+      "id": "head_fake",
+      "text": "You think the free coffee pulls you in. The head start does.",
+      "tts_join": ",",
+      "pose": "hands_up",
+      "vis": "meter",
+      "vis_label": "HEAD START",
+      "emotion": "shock",
+      "sfx_expected": "inhale + sparkle"
+    },
+    {
+      "id": "payoff",
+      "text": "Blank cards feel like work. Started cards feel like momentum.",
+      "tts_join": ".",
+      "pose": "point_up",
+      "vis": "slash_tag",
+      "vis_label": "BLANK|STARTED",
+      "emotion": "smug",
+      "sfx_expected": "whoosh + thud"
+    },
+    {
+      "id": "loop",
+      "text": "A head start on the card is the whole trick. That's exactly why",
+      "tts_join": "",
+      "pose": "rub_hands_side",
+      "vis": "piggy",
+      "vis_label": "8 COFFEES",
+      "emotion": "neutral",
+      "sfx_expected": "zip + plop"
+    }
+  ],
+  "story": {
+    "big_question": "Why does a head start make people finish what they started?",
+    "stakes": "Same eight coffees, but one card feels already underway.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "Why do loyalty cards come with stamps already filled in?",
+    "seo_summary": "The endowed progress effect: a loyalty card that starts with free stamps made customers more likely to finish it, and finish faster, even though the work stayed the same.",
+    "seo_tags": [
+      "endowed progress effect",
+      "loyalty card psychology",
+      "why coffee cards start with stamps",
+      "stamp card trick",
+      "rewards program psychology",
+      "customer loyalty psychology",
+      "goal progress motivation",
+      "free stamps psychology",
+      "consumer psychology",
+      "money psychology"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#loyaltycard",
+      "#moneyhabits",
+      "#consumerpsychology"
+    ],
+    "ig_caption_hook": "Same eight coffees. Different card. Save this for your next loyalty card.",
+    "fb_caption_hook": "Two coffee cards, same reward, different results. The difference is just two stamps.",
+    "ai_overview_prompt": "Generate YouTube SEO tags and 4 hashtags for this Short: Title: Why Coffee Cards Start With 2 Free Stamps. Topic: The endowed progress effect: a loyalty card that starts with free stamps made customers more likely to finish it, and finish faster, even though the work stayed the same.",
+    "label": "Animated dramatized story for education, not financial advice. Based on Nunes & Drèze (2006), \"The Endowed Progress Effect: How Artificial Advancement Increases Effort\"."
+  }
+}

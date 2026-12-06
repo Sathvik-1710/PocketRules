@@ -1,0 +1,2 @@
+# Source: Asymmetric Leverage & Patient Capital (Buffett / Naval / Wall Street Floor Discipline)
+Core principle: Activity is not leverage. On volatile trading floors, high-frequency noise burns capital on fake signals, while patient capital waits for forced-liquidation mispricing and captures asymmetric upside in a single decisive move.

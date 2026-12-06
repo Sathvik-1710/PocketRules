@@ -1,0 +1,116 @@
+{
+  "reel_title": "How Do Buffets Work?",
+  "archetype": "escalation_experiment",
+  "world_building_and_props": {
+    "locations": [
+      "Exterior brick storefront of a buffet restaurant with red awning and 'OPEN' sign",
+      "Interior buffet line with red counter, red-and-white checkered floor, and warm pink walls",
+      "Dining area with small round tables, chairs, and checkerboard floor",
+      "Checkout counter with green cash register and sign"
+    ],
+    "depth_layers": "Rich 3D environments staged with foreground counter edges, midground character interactions, and background walls decorated with neon signs, clocks, and posters.",
+    "props_and_interactions": [
+      "Plates held by stick-figure customers piling up shrimp",
+      "Food trays along the buffet counter holding shrimp, bread, rice, fries",
+      "Green cash register at the checkout desk",
+      "Soda fountain machine with cups and lids",
+      "Chocolate fountain and sneeze guard shields"
+    ],
+    "diegetic_signs_and_boards": [
+      "BUFFET sign in yellow marquee letters over the restaurant entrance (top eye-level)",
+      "TRY OUR WINGS! and CRAB LEGS FRIDAY! posters on pink walls (mid-level)",
+      "ALL YOU CAN EAT $15 DRINKS NOT INCLUDED sign (eye-level behind checkout)",
+      "PLEASE TAKE A CLEAN PLATE blue sign (top eye-level)",
+      "NO TAKE-OUT! ALL FOOD STAYS HERE sign (eye-level)"
+    ],
+    "in_world_diagrams_or_overlays": "Thought bubbles over characters' heads showing miniature food icons (shrimp, eggs, soda cups) and floating price tags ($40, $15, 10¢, $3) popping up to quantify financial metrics."
+  },
+  "lighting_and_feel": {
+    "lighting_style": "Bright, even studio lighting with soft diffused shadows and subtle rim highlights on 3D toon-shaded characters, creating clean separation from the pink and white environment.",
+    "color_palette": "Saturated pastel pink walls, vibrant red countertops, red-and-white checkered floors, contrasted by character outfits in primary reds, blues, and greens.",
+    "color_temp_and_lighting_shifts": "Consistently warm, inviting daytime interior lighting that maintains a cheerful, game-like simulation atmosphere.",
+    "overall_feel_and_atmosphere": "Upbeat, humorous, economic strategy simulation vibe combining cozy cartoon aesthetics with ruthless business mechanics."
+  },
+  "characters_acting_costumes": {
+    "cast": [
+      "Restaurant Owner (Green jacket, bun hair, neutral-to-stern expression)",
+      "Big Eater Customer (Round red shirt, mustache, chef hat/employee tag, insatiable appetite)",
+      "Kid / Child Customer (Striped hat, blue shirt)",
+      "Granny Customer (Purple top, glasses, small eater)"
+    ],
+    "costume_changes": "Characters maintain consistent signature outfits throughout to instantly signal their archetype (big eater in red, kids in striped hats, owner in green).",
+    "body_poses_and_staging": [
+      "Walking cycles carrying empty and full plates along the buffet line",
+      "Standing stiffly behind the cash register",
+      "Leaning over tables eating bowls of salad"
+    ],
+    "facial_expressions": [
+      "Smug half-lid smiles when grabbing food",
+      "Wide-eyed shock or frowns when customers cost too much money",
+      "Red angry head steam states when defeated by big eaters"
+    ]
+  },
+  "story_and_narration": {
+    "hook_0_to_4s": "Visual contradiction of a wholesome buffet sign instantly juxtaposed with the shocking financial reality of a customer eating $40 worth of shrimp on a $15 flat fee.",
+    "rehook_and_midpoint_turns": "Timestamp ~0:17 (moving cheap food to the front), ~0:31 (making food salty to sell $3 sodas), ~0:41 (targeting grandmas and kids as small eaters).",
+    "perspective_flip_or_reveal": "The entire business model flips from 'providing food for everyone' to 'engineering psychological obstacles and strategic menu placement to outsmart big eaters.'",
+    "why_viewer_relates_and_cares": "Exploits universal curiosity about how buffets actually stay profitable despite endless gluttony, delivered through fast-paced, gamified problem-solving.",
+    "pov_style": "2nd-person YOU immersion ('If you open a restaurant...', 'You charge $15...'), directly placing the viewer in the shoes of the stressed business owner.",
+    "seamless_loop_mechanic": "The video concludes by returning to the outside storefront with the buffet sign, wrapping up the systemic experiment cleanly."
+  },
+  "voice_over_timing": {
+    "vocal_persona_and_tone": "Fast-paced, deadpan comedic narrator with clean articulation and energetic pitch variation that drives the economic simulation forward.",
+    "pacing_rhythm": "Rapid, breathless delivery during setup and escalating fixes, slowing slightly for comedic punchlines on specific price points.",
+    "strategic_pauses": "Short, deliberate pauses before reveals of financial losses ($40 shrimp, 10¢ soda costs) to maximize comedic impact.",
+    "vo_to_visual_sync": "Tight synchronization where spoken nouns ('shrimp', 'cash register', 'chocolate fountain') and price numbers ($40, $15, 10¢) pop onto screen within milliseconds of articulation."
+  },
+  "captions_and_displays": {
+    "caption_style": "Bold, thick-stroked sans-serif font in ALL CAPS with high-contrast text and occasional color-coded word highlights (yellow/red for prices).",
+    "placement_and_chunking": "Centered vertically in the lower-middle screen area (% from top varies slightly), chunked into 2-4 word phrases that pop on screen synchronously with speech.",
+    "cut_boundary_sync": "Captions pop in exact synchronization with word delivery, cleanly cutting across camera angle changes.",
+    "extra_on_screen_displays": "Floating price tags (-$40, $15, 10¢, $3), thought bubbles with food icons, and employee-of-the-month posters."
+  },
+  "camera_direction": {
+    "dominant_style": "Continuous directional tour using smooth 3D camera sweeps and tracking shots that glide between the exterior, buffet line, tables, and cash register.",
+    "shot_sequence_grammar": "Fluid alternating sequence between wide establishing shots of the restaurant, medium shots of the buffet counters, and close-ups on plates and characters.",
+    "special_camera_moves": [
+      "Smooth lateral tracking shots following characters along the buffet line",
+      "Dynamic push-ins on price tags and food plates to emphasize economic stakes"
+    ],
+    "viewer_comfort_notes": "Camera movements follow natural character paths and spatial layouts, keeping the restaurant interior easy to parse spatially without motion sickness."
+  },
+  "bgm_and_sfx": {
+    "bgm_style_and_tempo": "Upbeat, jaunty acoustic and pizzicato string simulation game track with a playful, lighthearted tempo that builds comedic momentum.",
+    "music_mix_and_ducking": "BGM sits clearly under the voiceover without overpowering dialogue, dropping slightly during dramatic pricing reveals.",
+    "sfx_palette_and_triggers": [
+      "Cash register ding on monetary mentions",
+      "Subtle food-grab and plate-clatter foley matching character actions"
+    ]
+  },
+  "top_3_borrowable_secrets": [
+    "Use floating 3D price tags and financial counters directly above characters to visualize abstract economic rules in real time.",
+    "Employ strict 2nd-person YOU immersion ('If you open... You charge...') to instantly lock viewer attention in the opening 3 seconds.",
+    "Iterate rapid-fire escalation steps (problem -> fix -> new problem -> bigger fix) to maintain relentless narrative velocity."
+  ],
+  "slug": "how_do_buffets_work",
+  "file": "How Do Buffets Work.mp4",
+  "measured": {
+    "duration": 54.66,
+    "word_count": 193,
+    "wpm": 211.9,
+    "active_wpm": 244.2,
+    "avg_words_per_sentence": 10.7,
+    "pauses_gt_250ms": 15,
+    "you_count": 11,
+    "third_person_count": 7,
+    "cuts_020": 0,
+    "cuts_per_min": 0.0,
+    "avg_shot_sec_est": 54.66,
+    "lufs": -14.4,
+    "lra": 3.2,
+    "silence_pct": 0.0,
+    "audio_spikes_per_min": 9.9,
+    "hook_0_to_4s_words": "If you open a restaurant and let people eat as much as they want, you have a buffet.",
+    "close_last_5s_words": "guard, and that one guy who's still at the shrimp. Congratulations, you've built a buffet."
+  }
+}

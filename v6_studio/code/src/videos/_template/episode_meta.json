@@ -1,0 +1,12 @@
+{
+  "archetype": "spatial_walkthrough | paradox_flip | historical_fable | irony_backfire",
+  "outcome": "system_decoded | smart_win | contrarian_payoff | unexpected_backfire",
+  "setting": "unique_setting_slug",
+  "pov": "2nd_person | 3rd_person | 1st_person",
+  "narration_style": "story_dry | you_insider | fable_cinematic | conspiratorial_tense",
+  "camera_style": "continuous_tour | axis_cuts | macro_pov",
+  "voice": "en-US-BrianNeural",
+  "music_track": "",
+  "protagonist_look": "woman",
+  "palette_mood": "unique_lighting_palette_slug"
+}

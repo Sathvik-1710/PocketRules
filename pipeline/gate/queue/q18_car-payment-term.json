@@ -1,0 +1,131 @@
+{
+  "approved_by_rosh": false,
+  "title": "Why a $400 Car Payment Costs More",
+  "hook_title": "He Said Yes Instantly",
+  "voice": "en-US-BrianNeural",
+  "pitch": "+0Hz",
+  "speed": 1.03,
+  "source": {
+    "name": "Argyle, Nadauld & Palmer (2020), \"Monthly Payment Targeting and the Demand for Maturity\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Argyle, Nadauld & Palmer (2020), \"Monthly Payment Targeting and the Demand for Maturity\"",
+  "arc": "trap_exposed",
+  "setting": "office",
+  "setting_hint": "clean graph paper, dealership finance desk with a kraft calendar strip and a big $400 chip, Bill seated across the desk",
+  "hook_formula": "conflict",
+  "persona_line": "The loan quietly stretched from 60 months to 84 months.",
+  "rule_line": "Monthly numbers feel cheap. Total costs hide inside the extra months.",
+  "variation": {
+    "format": "C",
+    "hook_type": "mini story",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "You tell the dealer $400 a month. He says yes instantly.",
+      "tts_join": ",",
+      "pose": "hip",
+      "vis": "key",
+      "vis_label": "$400/MO",
+      "emotion": "brow_raise",
+      "sfx_expected": "inhale + tock"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "He didn't change your payment. He changed something quieter.",
+      "tts_join": ",",
+      "pose": "think",
+      "vis": "question",
+      "vis_label": "WHAT CHANGED?",
+      "emotion": "neutral",
+      "sfx_expected": "whoosh + boing"
+    },
+    {
+      "id": "escalate_1",
+      "text": "The loan quietly stretched from 60 months to 84 months.",
+      "tts_join": ",",
+      "pose": "arms_cross",
+      "vis": "calendar",
+      "vis_label": "60 TO 84 MO",
+      "emotion": "amused",
+      "sfx_expected": "zip + tock",
+      "tell": true
+    },
+    {
+      "id": "escalate_2",
+      "text": "Your eyes stayed on $400 and never checked the months.",
+      "tts_join": ".",
+      "pose": "facepalm",
+      "vis": "eye",
+      "vis_label": "EYES ON $400",
+      "emotion": "sweat",
+      "sfx_expected": "slide + sparkle"
+    },
+    {
+      "id": "head_fake",
+      "text": "You'd blame the interest rate. Borrowers react far more to loan length.",
+      "tts_join": ",",
+      "pose": "hands_up",
+      "vis": "hourglass",
+      "vis_label": "LONGER LOAN",
+      "emotion": "shock",
+      "sfx_expected": "inhale + tock"
+    },
+    {
+      "id": "payoff",
+      "text": "Monthly numbers feel cheap. Total costs hide inside the extra months.",
+      "tts_join": ".",
+      "pose": "point_up",
+      "vis": "slash_tag",
+      "vis_label": "MONTHLY|TOTAL",
+      "emotion": "smug",
+      "sfx_expected": "whoosh + thud"
+    },
+    {
+      "id": "loop",
+      "text": "Dealers sell the month, not the months. That's exactly when",
+      "tts_join": "",
+      "pose": "rub_hands_side",
+      "vis": "coin",
+      "vis_label": "$400",
+      "emotion": "neutral",
+      "sfx_expected": "zip + plop"
+    }
+  ],
+  "story": {
+    "big_question": "Why does the monthly payment hide the real cost of the loan?",
+    "stakes": "A $400 payment stretches from 60 to 84 months and the total quietly grows.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "Why do car shoppers focus on the monthly payment instead of the loan length?",
+    "seo_summary": "Monthly payment targeting explained: borrowers react more to loan length than to interest rate, so a stretched loan can hit a target payment while the total cost grows.",
+    "seo_tags": [
+      "car loan monthly payment trap",
+      "monthly payment psychology",
+      "why dealers ask monthly payment",
+      "longer car loan term",
+      "84 month car loan",
+      "car financing psychology",
+      "how car dealers think",
+      "loan term vs interest rate",
+      "auto loan mental accounting",
+      "consumer psychology",
+      "money psychology"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#carloan",
+      "#moneyhabits",
+      "#consumerpsychology"
+    ],
+    "ig_caption_hook": "He said yes instantly. Here's the part of the loan nobody checks. Save this before your next dealership visit.",
+    "fb_caption_hook": "What happens when you name a monthly number at a dealership? The loan quietly changes shape.",
+    "ai_overview_prompt": "Generate YouTube SEO tags and 4 hashtags for this Short: Title: Why a $400 Car Payment Costs More. Topic: Monthly payment targeting explained: borrowers react more to loan length than to interest rate, so a stretched loan can hit a target payment while the total cost grows.",
+    "label": "Animated dramatized story for education, not financial advice. Based on Argyle, Nadauld & Palmer (2020), \"Monthly Payment Targeting and the Demand for Maturity\"."
+  }
+}

@@ -1,126 +1,1606 @@
 {
-  "generated_at": "2026-11-28T14:46:57.421400+00:00",
-  "my_channel": {
-    "channel_title": "Pocket Rules",
-    "subscribers": 5,
-    "total_views": 722,
-    "videos": [
+  "generated_at": "2026-12-02T07:50:58.737852+00:00",
+  "competitor_research": {
+    "channels_scanned": [
       {
-        "video_id": "Je3nCDWzc08",
-        "title": "Pocket Rules API Private Upload Smoke Test (Safe to Delete)",
-        "published_at": "2026-11-28T13:09:16Z",
-        "duration_sec": 2,
-        "duration_tier": "micro_dose_6_15s",
-        "views": 0,
-        "avg_view_duration_sec": null,
-        "avg_view_pct": null,
-        "hook_3s_hold_pct": null,
-        "subs_gained": 0,
-        "steepest_retention_drops": []
-      },
-      {
-        "video_id": "WnY6B4akqNk",
-        "title": "Why \"I Want More Money\" Keeps You Broke #fomo #moneyrules #personalfinance",
-        "published_at": "2026-11-27T17:41:38Z",
-        "duration_sec": 35,
-        "duration_tier": "single_concept_25_45s",
-        "views": 195,
-        "avg_view_duration_sec": 41,
-        "avg_view_pct": 117.16,
-        "hook_3s_hold_pct": null,
-        "subs_gained": 0,
-        "steepest_retention_drops": []
-      },
-      {
-        "video_id": "gZ4c_lAlEoo",
-        "title": "She \"Saved\" $300 and Went Broke on a single day #fomo #moneyrules #personalfinance",
-        "published_at": "2026-11-26T17:41:28Z",
-        "duration_sec": 37,
-        "duration_tier": "single_concept_25_45s",
-        "views": 39,
-        "avg_view_duration_sec": null,
-        "avg_view_pct": null,
-        "hook_3s_hold_pct": null,
-        "subs_gained": 0,
-        "steepest_retention_drops": []
-      },
-      {
-        "video_id": "3bWg7C3PXKY",
-        "title": "Why Throwing Away Refunds Made Him Rich ($5,000/Hr Rule)",
-        "published_at": "2026-11-25T06:30:18Z",
-        "duration_sec": 37,
-        "duration_tier": "single_concept_25_45s",
-        "views": 0,
-        "avg_view_duration_sec": 51,
-        "avg_view_pct": 139.54,
-        "hook_3s_hold_pct": null,
-        "subs_gained": 0,
-        "steepest_retention_drops": []
-      },
-      {
-        "video_id": "CUnqKmywnlQ",
-        "title": "Patience Feels Like Losing (Why Most Quit Too Early) #fomo #moneyrules #personalfinance",
-        "published_at": "2026-11-25T02:26:19Z",
-        "duration_sec": 22,
-        "duration_tier": "single_concept_25_45s",
-        "views": 291,
-        "avg_view_duration_sec": 20,
-        "avg_view_pct": 93.41,
-        "hook_3s_hold_pct": 115.0,
-        "subs_gained": 0,
-        "steepest_retention_drops": [
+        "handle": "@DanielShortClips",
+        "channel_id": "UCF7RW_Fnr6rvccwhyzKDv6w",
+        "title": "Daniel",
+        "country": "SE",
+        "joined": "2026-11-11",
+        "subscribers": 1460,
+        "total_views": 2909432,
+        "total_videos": 22,
+        "shorts_checked": 22,
+        "median_short_views": 23242,
+        "avg_short_views": 136852,
+        "avg_views_to_subs": 93.73,
+        "top_3_shorts": [
           {
-            "from_sec": 4.6,
-            "to_sec": 4.8,
-            "drop_pct": -7.5,
-            "remaining_pct": 100
+            "title": "Why Fast Locksmiths Get Paid Less",
+            "url": "https://www.youtube.com/shorts/5rYCB6AlVQY",
+            "views": 2214510,
+            "likes": 66767,
+            "dur": 59,
+            "v2s": 1516.79
           },
           {
-            "from_sec": 5.3,
-            "to_sec": 5.5,
-            "drop_pct": -5.0,
-            "remaining_pct": 90.0
+            "title": "Why Samurai Swords Are Curved",
+            "url": "https://www.youtube.com/shorts/ICLGo9SpMZg",
+            "views": 381559,
+            "likes": 7716,
+            "dur": 67,
+            "v2s": 261.34
           },
           {
-            "from_sec": 1.8,
-            "to_sec": 2.0,
-            "drop_pct": -3.8,
-            "remaining_pct": 115.0
+            "title": "Why Trains Left Their Cheapest Seats Roofless",
+            "url": "https://www.youtube.com/shorts/k52U6YjqKgg",
+            "views": 65334,
+            "likes": 1408,
+            "dur": 66,
+            "v2s": 44.75
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "One Old Man Beat the Roman Navy With a Crane",
+            "views": 1594,
+            "dur": 57
+          },
+          {
+            "title": "Australia Lost a War to Birds",
+            "views": 1568,
+            "dur": 64
+          },
+          {
+            "title": "The Doctor Who Said Wash Your Hands",
+            "views": 1563,
+            "dur": 70
           }
         ]
       },
       {
-        "video_id": "1oEU5Z884K0",
-        "title": "The $47 Countdown Timer Trick",
-        "published_at": "2026-11-23T04:40:23Z",
-        "duration_sec": 36,
-        "duration_tier": "single_concept_25_45s",
-        "views": 319,
-        "avg_view_duration_sec": 15,
-        "avg_view_pct": 42.65,
-        "hook_3s_hold_pct": 105.9,
-        "subs_gained": 4,
-        "steepest_retention_drops": [
+        "handle": "@JohnnySlacks",
+        "channel_id": "UC6RrcRLoJmW1_d65uyanwhw",
+        "title": "Johnny Slacks",
+        "country": "NL",
+        "joined": "2025-05-14",
+        "subscribers": 10400,
+        "total_views": 30266712,
+        "total_videos": 15,
+        "shorts_checked": 15,
+        "median_short_views": 613632,
+        "avg_short_views": 2028678,
+        "avg_views_to_subs": 195.07,
+        "top_3_shorts": [
           {
-            "from_sec": 5.4,
-            "to_sec": 5.8,
-            "drop_pct": -8.4,
-            "remaining_pct": 85.7
+            "title": "How Sharp Can a Sword Get?",
+            "url": "https://www.youtube.com/shorts/pIe9VzSO_zE",
+            "views": 18604782,
+            "likes": 282266,
+            "dur": 61,
+            "v2s": 1788.92
           },
           {
-            "from_sec": 5.0,
-            "to_sec": 5.4,
-            "drop_pct": -5.9,
-            "remaining_pct": 94.1
+            "title": "Why Katanas Are Curved",
+            "url": "https://www.youtube.com/shorts/N8g4vKrPbqg",
+            "views": 5175314,
+            "likes": 91484,
+            "dur": 64,
+            "v2s": 497.63
           },
           {
-            "from_sec": 5.8,
-            "to_sec": 6.1,
-            "drop_pct": -5.9,
-            "remaining_pct": 79.8
+            "title": "Why the Executioner's Sword Has No Point",
+            "url": "https://www.youtube.com/shorts/wR7HqOCAkoo",
+            "views": 1205461,
+            "likes": 25622,
+            "dur": 64,
+            "v2s": 115.91
           }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "The Glass Sword That Bit the Head Off a Horse",
+            "views": 30933,
+            "dur": 66
+          },
+          {
+            "title": "How Much G-Force Can a Human Survive?",
+            "views": 25908,
+            "dur": 64
+          },
+          {
+            "title": "How Dangerous Can a Laser Get?",
+            "views": 15811,
+            "dur": 69
+          }
+        ]
+      },
+      {
+        "handle": "@Celyxi",
+        "channel_id": "UCEEj9ClIGDi20ejICdVHxuA",
+        "title": "Celyxi",
+        "country": "US",
+        "joined": "2025-04-19",
+        "subscribers": 15700,
+        "total_views": 23240221,
+        "total_videos": 30,
+        "shorts_checked": 29,
+        "median_short_views": 119959,
+        "avg_short_views": 781053,
+        "avg_views_to_subs": 49.75,
+        "top_3_shorts": [
+          {
+            "title": "The Pickpocket Who Gave Everything Back",
+            "url": "https://www.youtube.com/shorts/7bkP_oiFCQ4",
+            "views": 7732962,
+            "likes": 239332,
+            "dur": 59,
+            "v2s": 492.55
+          },
+          {
+            "title": "He Begged to Stay in Prison for 5 More Years!",
+            "url": "https://www.youtube.com/shorts/w_ucy_7HNas",
+            "views": 6104868,
+            "likes": 155133,
+            "dur": 71,
+            "v2s": 388.85
+          },
+          {
+            "title": "Why Sailors Stitched Noses Back On?",
+            "url": "https://www.youtube.com/shorts/H8ncBQ42m3A",
+            "views": 3930031,
+            "likes": 70870,
+            "dur": 65,
+            "v2s": 250.32
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "The Toilet That Sank a Submarine",
+            "views": 26515,
+            "dur": 72
+          },
+          {
+            "title": "The Crowbar That Stopped an Express Train",
+            "views": 25331,
+            "dur": 72
+          },
+          {
+            "title": "The Soldier Who Fought for 29 Years",
+            "views": 17137,
+            "dur": 75
+          }
+        ]
+      },
+      {
+        "handle": "@RicksClips3000",
+        "channel_id": "UC_VeFWlNnRIg558hAeIpJ4w",
+        "title": "Ricks Clips",
+        "country": "US",
+        "joined": "2025-08-26",
+        "subscribers": 224000,
+        "total_views": 481278719,
+        "total_videos": 150,
+        "shorts_checked": 60,
+        "median_short_views": 1357439,
+        "avg_short_views": 5620592,
+        "avg_views_to_subs": 25.09,
+        "top_3_shorts": [
+          {
+            "title": "The Ancient Jar That Warned an Empire",
+            "url": "https://www.youtube.com/shorts/VS1Z_Q-Klt8",
+            "views": 35955935,
+            "likes": 947421,
+            "dur": 65,
+            "v2s": 160.52
+          },
+          {
+            "title": "Why Perfect Railroads Don't Work",
+            "url": "https://www.youtube.com/shorts/7xS87iActkU",
+            "views": 32542493,
+            "likes": 598393,
+            "dur": 66,
+            "v2s": 145.28
+          },
+          {
+            "title": "The Job Nobody Wants in Japan",
+            "url": "https://www.youtube.com/shorts/0m6G8pDtzNs",
+            "views": 19297575,
+            "likes": 661311,
+            "dur": 61,
+            "v2s": 86.15
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "It's Infuriating!",
+            "views": 59493,
+            "dur": 15
+          },
+          {
+            "title": "He Figured It Out...",
+            "views": 57246,
+            "dur": 17
+          },
+          {
+            "title": "Ultimate Friendzone \ud83d\ude2d",
+            "views": 53717,
+            "dur": 7
+          }
+        ]
+      },
+      {
+        "handle": "@segmentzero",
+        "channel_id": "UCu4MldRSkH4FRwAsMKlksIw",
+        "title": "Segment Zero",
+        "country": "SK",
+        "joined": "2022-12-25",
+        "subscribers": 25100,
+        "total_views": 54514947,
+        "total_videos": 43,
+        "shorts_checked": 40,
+        "median_short_views": 492768,
+        "avg_short_views": 1373111,
+        "avg_views_to_subs": 54.71,
+        "top_3_shorts": [
+          {
+            "title": "The Jar That Hid Two Nobel Prizes",
+            "url": "https://www.youtube.com/shorts/pesHEx2iVts",
+            "views": 6387002,
+            "likes": 174617,
+            "dur": 61,
+            "v2s": 254.46
+          },
+          {
+            "title": "Why Every Train Carries Sand",
+            "url": "https://www.youtube.com/shorts/t62JpTmUGNs",
+            "views": 4375526,
+            "likes": 71328,
+            "dur": 62,
+            "v2s": 174.32
+          },
+          {
+            "title": "80 Victories in a Plane Nobody Could See",
+            "url": "https://www.youtube.com/shorts/UmNxiv1XK-k",
+            "views": 3949100,
+            "likes": 76886,
+            "dur": 60,
+            "v2s": 157.33
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "The Eye Movement Your Brain Deletes",
+            "views": 19133,
+            "dur": 43
+          },
+          {
+            "title": "His Students Paid $10,000 to Get Shot At - Survivorship Bias",
+            "views": 17694,
+            "dur": 48
+          },
+          {
+            "title": "The Man Who Ignored Five Nuclear Missiles",
+            "views": 6645,
+            "dur": 55
+          }
+        ]
+      },
+      {
+        "handle": "@StudywithFigaro",
+        "channel_id": "UC2_wZWeqEOzbu1IEkql1_Pg",
+        "title": "Study with Figaro",
+        "country": "RO",
+        "joined": "2026-06-04",
+        "subscribers": 3030,
+        "total_views": 4372016,
+        "total_videos": 22,
+        "shorts_checked": 18,
+        "median_short_views": 18184,
+        "avg_short_views": 249326,
+        "avg_views_to_subs": 82.29,
+        "top_3_shorts": [
+          {
+            "title": "How Do You Weigh an Elephant",
+            "url": "https://www.youtube.com/shorts/XcJhN8CZ4EE",
+            "views": 2591931,
+            "likes": 83935,
+            "dur": 68,
+            "v2s": 855.42
+          },
+          {
+            "title": "He Lowered a Thousand Men Down His Wall",
+            "url": "https://www.youtube.com/shorts/K-17EP_nOUk",
+            "views": 1609636,
+            "likes": 23630,
+            "dur": 61,
+            "v2s": 531.23
+          },
+          {
+            "title": "How did they move it?",
+            "url": "https://www.youtube.com/shorts/t-UEn5YcHOU",
+            "views": 47017,
+            "likes": 747,
+            "dur": 72,
+            "v2s": 15.52
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "He Measured Egypt's Tallest Wonder with a Stick",
+            "views": 2575,
+            "dur": 64
+          },
+          {
+            "title": "Hercules Accidentally Started a Centaur War",
+            "views": 2327,
+            "dur": 71
+          },
+          {
+            "title": "Why a General Dressed His Oxen in Silk",
+            "views": 2118,
+            "dur": 69
+          }
+        ]
+      },
+      {
+        "handle": "@WobbleWorks55",
+        "channel_id": "UCa-V3T9L69eqphz8AIQ8mFw",
+        "title": "Wobble Works",
+        "country": "US",
+        "joined": "2026-11-12",
+        "subscribers": 412,
+        "total_views": 2142020,
+        "total_videos": 10,
+        "shorts_checked": 10,
+        "median_short_views": 26086,
+        "avg_short_views": 223166,
+        "avg_views_to_subs": 541.67,
+        "top_3_shorts": [
+          {
+            "title": "He Walked 1,600 Miles for a Haircut \ud83d\ude2e\ud83d\udc87 #animation #history",
+            "url": "https://www.youtube.com/shorts/BH923G_PuMw",
+            "views": 1801854,
+            "likes": 34789,
+            "dur": 60,
+            "v2s": 4373.43
+          },
+          {
+            "title": "Crossing a Desert on a Rowboat???  \ud83d\udea3\ud83c\udfdc\ufe0f #animation #funny #cartoon",
+            "url": "https://www.youtube.com/shorts/C1Qr_PXZm5o",
+            "views": 172421,
+            "likes": 2427,
+            "dur": 64,
+            "v2s": 418.5
+          },
+          {
+            "title": "Romans Self-Healing Concrete! \ud83d\ude2e\ud83d\ude2e\ud83d\ude2e",
+            "url": "https://www.youtube.com/shorts/OoB02JsunwY",
+            "views": 96053,
+            "likes": 1974,
+            "dur": 65,
+            "v2s": 233.14
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "They Robbed a Vault for 20 Days?  \ud83d\ude2e\ud83d\udcb0#animation #funny #cartoon #criminal #gta6",
+            "views": 2926,
+            "dur": 63
+          },
+          {
+            "title": "Why He Hung a Pig Off the City Wall? \ud83d\udc18\ud83d\udc16\ud83e\udd14 #animation #history #funny",
+            "views": 2700,
+            "dur": 62
+          },
+          {
+            "title": "The City Drowning In Mud \ud83d\ude2e",
+            "views": 1475,
+            "dur": 69
+          }
+        ]
+      },
+      {
+        "handle": "@theimpossiblemeter",
+        "channel_id": "UCh9cM9JBhTdIEtTpUszBhYw",
+        "title": "The Impossible Meter",
+        "country": "CA",
+        "joined": "2026-11-01",
+        "subscribers": 1620,
+        "total_views": 4931930,
+        "total_videos": 27,
+        "shorts_checked": 27,
+        "median_short_views": 36885,
+        "avg_short_views": 184605,
+        "avg_views_to_subs": 113.95,
+        "top_3_shorts": [
+          {
+            "title": "The Pots That Were Meant to Leak",
+            "url": "https://www.youtube.com/shorts/tVJmPfYgitk",
+            "views": 1259290,
+            "likes": 28748,
+            "dur": 60,
+            "v2s": 777.34
+          },
+          {
+            "title": "The Chair Made From a Wet Tree",
+            "url": "https://www.youtube.com/shorts/GHI6cOAIyDc",
+            "views": 921598,
+            "likes": 10858,
+            "dur": 59,
+            "v2s": 568.89
+          },
+          {
+            "title": "The Factory Belt With One Twist",
+            "url": "https://www.youtube.com/shorts/8VnY90JNRz0",
+            "views": 772615,
+            "likes": 10424,
+            "dur": 56,
+            "v2s": 476.92
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "The Leaning Tower That Dodged a Quake",
+            "views": 2341,
+            "dur": 56
+          },
+          {
+            "title": "The Rat Hunt That Made More Rats",
+            "views": 1886,
+            "dur": 51
+          },
+          {
+            "title": "The Lid That Fell Down Its Own Hole",
+            "views": 1808,
+            "dur": 55
+          }
+        ]
+      },
+      {
+        "handle": "@UraStories",
+        "channel_id": "UCG4JuPC5KnObM_6UCwQRREQ",
+        "title": "Fanal",
+        "country": "FR",
+        "joined": "2026-10-23",
+        "subscribers": 7170,
+        "total_views": 16073653,
+        "total_videos": 52,
+        "shorts_checked": 52,
+        "median_short_views": 121305,
+        "avg_short_views": 337500,
+        "avg_views_to_subs": 47.07,
+        "top_3_shorts": [
+          {
+            "title": "The Ponytail Stopped at the Gate",
+            "url": "https://www.youtube.com/shorts/aI4ukjPXh2Q",
+            "views": 5018695,
+            "likes": 115663,
+            "dur": 71,
+            "v2s": 699.96
+          },
+          {
+            "title": "The School That Tied Your Hands",
+            "url": "https://www.youtube.com/shorts/OmQ0ajh1QUM",
+            "views": 1275916,
+            "likes": 24940,
+            "dur": 68,
+            "v2s": 177.95
+          },
+          {
+            "title": "Why Japan\u2019s School Backpacks Can Cost as Much as a Phone",
+            "url": "https://www.youtube.com/shorts/qgdq3dFkaSg",
+            "views": 1174937,
+            "likes": 28163,
+            "dur": 65,
+            "v2s": 163.87
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "One Syringe for the Whole Line",
+            "views": 26734,
+            "dur": 74
+          },
+          {
+            "title": "The Girl Who Vanished on the Walk Home",
+            "views": 25178,
+            "dur": 74
+          },
+          {
+            "title": "The Carrots That Fooled Hitler's Bombers",
+            "views": 16404,
+            "dur": 68
+          }
+        ]
+      },
+      {
+        "handle": "@OddLoopClips1",
+        "channel_id": "UCUMhz2ZeVM9t5EPirqf8G2g",
+        "title": "OddLoopClips",
+        "country": "NL",
+        "joined": "2022-12-07",
+        "subscribers": 1410,
+        "total_views": 4281822,
+        "total_videos": 22,
+        "shorts_checked": 22,
+        "median_short_views": 10198,
+        "avg_short_views": 195427,
+        "avg_views_to_subs": 138.6,
+        "top_3_shorts": [
+          {
+            "title": "Why Physics Books Use This Kid's Name",
+            "url": "https://www.youtube.com/shorts/b6v9ylM80oA",
+            "views": 3991211,
+            "likes": 100286,
+            "dur": 47,
+            "v2s": 2830.65
+          },
+          {
+            "title": "Why Pinching This Glass Makes It Explode",
+            "url": "https://www.youtube.com/shorts/NAjlPDd0x3c",
+            "views": 32756,
+            "likes": 644,
+            "dur": 45,
+            "v2s": 23.23
+          },
+          {
+            "title": "Why Scientists Swore the Curveball Was Fake",
+            "url": "https://www.youtube.com/shorts/GVioB3_6le8",
+            "views": 32640,
+            "likes": 417,
+            "dur": 49,
+            "v2s": 23.15
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "Why This Game Show Hid His Episode",
+            "views": 2495,
+            "dur": 46
+          },
+          {
+            "title": "Why He Bought 12,000 Cups of Pudding",
+            "views": 2134,
+            "dur": 45
+          },
+          {
+            "title": "He Got Rich on the Worst Advice Ever",
+            "views": 1759,
+            "dur": 60
+          }
+        ]
+      },
+      {
+        "handle": "@PigeonsClip",
+        "channel_id": "UCmwQnjFqswrNj5F9xfUhBUA",
+        "title": "Pigeon's Clip",
+        "country": "MA",
+        "joined": "2025-05-12",
+        "subscribers": 2210,
+        "total_views": 3605026,
+        "total_videos": 12,
+        "shorts_checked": 12,
+        "median_short_views": 21329,
+        "avg_short_views": 303100,
+        "avg_views_to_subs": 137.15,
+        "top_3_shorts": [
+          {
+            "title": "He Spilled Tea on Japan's Deadliest Samurai",
+            "url": "https://www.youtube.com/shorts/xhrjOriAboo",
+            "views": 2602232,
+            "likes": 65051,
+            "dur": 73,
+            "v2s": 1177.48
+          },
+          {
+            "title": "Why Cowboys Only Loaded Five Bullets #animation #story",
+            "url": "https://www.youtube.com/shorts/kOobbcSG1xU",
+            "views": 712041,
+            "likes": 7991,
+            "dur": 69,
+            "v2s": 322.19
+          },
+          {
+            "title": "The General Who Refused to Fight",
+            "url": "https://www.youtube.com/shorts/LE2P8iPXaOM",
+            "views": 144955,
+            "likes": 2728,
+            "dur": 60,
+            "v2s": 65.59
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "Why Planes Turn Off the Lights to Land",
+            "views": 14824,
+            "dur": 65
+          },
+          {
+            "title": "Why This Old Man Set His Rice on Fire",
+            "views": 8854,
+            "dur": 75
+          },
+          {
+            "title": "Why Nobody Could Rob This Silver Wagon #story",
+            "views": 4264,
+            "dur": 67
+          }
+        ]
+      },
+      {
+        "handle": "@oneshot.history",
+        "channel_id": "UCkEogt5o9ybV2FS0mtru_wQ",
+        "title": "One Shot History",
+        "country": "RO",
+        "joined": "2025-12-07",
+        "subscribers": 795,
+        "total_views": 2328657,
+        "total_videos": 10,
+        "shorts_checked": 10,
+        "median_short_views": 34699,
+        "avg_short_views": 233577,
+        "avg_views_to_subs": 293.81,
+        "top_3_shorts": [
+          {
+            "title": "What If YOU Bring a Machine Gun to the Middle Ages?",
+            "url": "https://www.youtube.com/shorts/C857qa9Z4YI",
+            "views": 1776780,
+            "likes": 32292,
+            "dur": 58,
+            "v2s": 2234.94
+          },
+          {
+            "title": "How YOU Defend Your Castle from a Whole Army!",
+            "url": "https://www.youtube.com/shorts/HpIxodMQyqI",
+            "views": 235362,
+            "likes": 6494,
+            "dur": 87,
+            "v2s": 296.05
+          },
+          {
+            "title": "How a Peasant Becomes a Medieval Soldier",
+            "url": "https://www.youtube.com/shorts/Y0rPFDfjnMA",
+            "views": 100239,
+            "likes": 2290,
+            "dur": 67,
+            "v2s": 126.09
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "This Castle Kills You 7 Times Before You Get Inside!",
+            "views": 30940,
+            "dur": 71
+          },
+          {
+            "title": "Why Every Parachute Has a Hole in It",
+            "views": 24280,
+            "dur": 65
+          },
+          {
+            "title": "How a Rock Turns Into a Sword",
+            "views": 18313,
+            "dur": 77
+          }
+        ]
+      },
+      {
+        "handle": "@Story.Bandit",
+        "channel_id": "UCITEvqQGWBPzfXOcmISWlHg",
+        "title": "Story Bandit",
+        "country": "US",
+        "joined": "2026-10-28",
+        "subscribers": 666,
+        "total_views": 1722238,
+        "total_videos": 14,
+        "shorts_checked": 14,
+        "median_short_views": 36985,
+        "avg_short_views": 124641,
+        "avg_views_to_subs": 187.15,
+        "top_3_shorts": [
+          {
+            "title": "The Only Way To Outrun A Fire \ud83d\udd25",
+            "url": "https://www.youtube.com/shorts/spxv201Gxgk",
+            "views": 940438,
+            "likes": 17612,
+            "dur": 57,
+            "v2s": 1412.07
+          },
+          {
+            "title": "They Said No, So He Crossed the Ocean Alone \ud83d\ude28 #aviation #story #shorts",
+            "url": "https://www.youtube.com/shorts/W6aLp9VFsng",
+            "views": 369814,
+            "likes": 6893,
+            "dur": 66,
+            "v2s": 555.28
+          },
+          {
+            "title": "He Took a Nap on Top of a Rocket",
+            "url": "https://www.youtube.com/shorts/_liHe3ehxjE",
+            "views": 129164,
+            "likes": 1687,
+            "dur": 72,
+            "v2s": 193.94
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "The Man Who Sold The Eiffel Tower Twice! \ud83e\udd2f #crazy #history #scam #shorts",
+            "views": 1755,
+            "dur": 61
+          },
+          {
+            "title": "How the Mona Lisa became famous (by being stolen) \ud83d\ude31\ud83c\udfa8 #art #crime #louvre",
+            "views": 1701,
+            "dur": 44
+          },
+          {
+            "title": "He Put a Pigeon Inside a Missile and Called It a Pilot \ud83d\udc26\ud83d\udee0\ufe0f #engineering #history",
+            "views": 1358,
+            "dur": 63
+          }
+        ]
+      },
+      {
+        "handle": "@JohnnyBranco3",
+        "channel_id": "UC91iWtlSTt89Q_hr8v7SH6w",
+        "title": "Random Johnny Branco",
+        "country": "AT",
+        "joined": "2021-05-29",
+        "subscribers": 77100,
+        "total_views": 42682790,
+        "total_videos": 13,
+        "shorts_checked": 13,
+        "median_short_views": 33747,
+        "avg_short_views": 3284071,
+        "avg_views_to_subs": 42.59,
+        "top_3_shorts": [
+          {
+            "title": "How Tough are Maltesers",
+            "url": "https://www.youtube.com/shorts/0_KzlsJhPuQ",
+            "views": 40855067,
+            "likes": 1952326,
+            "dur": 59,
+            "v2s": 529.9
+          },
+          {
+            "title": "He Made a Cup That Turned Blood Red",
+            "url": "https://www.youtube.com/shorts/YEgDrFLy6Jk",
+            "views": 1211700,
+            "likes": 15728,
+            "dur": 63,
+            "v2s": 15.72
+          },
+          {
+            "title": "He Painted a Cheap Tulip to Look Like a Fortune",
+            "url": "https://www.youtube.com/shorts/Ab4lz3lIvck",
+            "views": 342995,
+            "likes": 3648,
+            "dur": 65,
+            "v2s": 4.45
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "He Paid 10 Years for a Watch He Lost",
+            "views": 19134,
+            "dur": 50
+          },
+          {
+            "title": "He Brought an Empty Pot and Got the Throne",
+            "views": 5319,
+            "dur": 65
+          },
+          {
+            "title": "A Whole Country Skipped Friday",
+            "views": 2985,
+            "dur": 24
+          }
+        ]
+      },
+      {
+        "handle": "@PlotTwistHistoryHQ4",
+        "channel_id": "UCDeaqFjztJn0DhbtMNPGsIw",
+        "title": "Plot Twist History",
+        "country": "IN",
+        "joined": "2026-11-09",
+        "subscribers": 881,
+        "total_views": 1542044,
+        "total_videos": 59,
+        "shorts_checked": 56,
+        "median_short_views": 1299,
+        "avg_short_views": 8996,
+        "avg_views_to_subs": 10.21,
+        "top_3_shorts": [
+          {
+            "title": "Why Castle Stairs Spiral Clockwise (The Crooked Mason)",
+            "url": "https://www.youtube.com/shorts/4ppDdkc_530",
+            "views": 339778,
+            "likes": 3341,
+            "dur": 74,
+            "v2s": 385.67
+          },
+          {
+            "title": "The Deadly Reason Castle Roads Twist And Turn #HistoryFacts #Shorts",
+            "url": "https://www.youtube.com/shorts/OU2lZ8D8Kyk",
+            "views": 27106,
+            "likes": 458,
+            "dur": 54,
+            "v2s": 30.77
+          },
+          {
+            "title": "The Unbreakable Lock With No Keyhole \ud83d\udd12 Story With a Twist #shorts",
+            "url": "https://www.youtube.com/shorts/BlTTjfpzt60",
+            "views": 20257,
+            "likes": 420,
+            "dur": 59,
+            "v2s": 22.99
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "Pope vs Dead Pope: History ka sabse bura drama #History #Shorts",
+            "views": 477,
+            "dur": 49
+          },
+          {
+            "title": "America vs Britain: Pig War Ka Sach \ud83d\udc37\ud83d\udd25",
+            "views": 312,
+            "dur": 49
+          },
+          {
+            "title": "How Diamonds Are REALLY Made Inside Earth (In Under 90 Seconds)",
+            "views": 25,
+            "dur": 85
+          }
+        ]
+      },
+      {
+        "handle": "@leapys",
+        "channel_id": "UCi1t_liRFHUcT-acSITx02w",
+        "title": "leapy",
+        "country": null,
+        "joined": "2024-07-19",
+        "subscribers": 4020,
+        "total_views": 11184935,
+        "total_videos": 44,
+        "shorts_checked": 44,
+        "median_short_views": 38571,
+        "avg_short_views": 259552,
+        "avg_views_to_subs": 64.57,
+        "top_3_shorts": [
+          {
+            "title": "Why He Flooded His Own Submarine To Avoid Drowning",
+            "url": "https://www.youtube.com/shorts/kZsJ3Ozk4zU",
+            "views": 4996388,
+            "likes": 74462,
+            "dur": 60,
+            "v2s": 1242.88
+          },
+          {
+            "title": "Why Doctors Poured 15 Beers Into a Dying Man",
+            "url": "https://www.youtube.com/shorts/iVFYGwS8dKQ",
+            "views": 2157989,
+            "likes": 59208,
+            "dur": 53,
+            "v2s": 536.81
+          },
+          {
+            "title": "How One Match Dropped a 200-Foot Chimney",
+            "url": "https://www.youtube.com/shorts/LKZWKgDxta0",
+            "views": 727387,
+            "likes": 5223,
+            "dur": 62,
+            "v2s": 180.94
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "He Sold Ice to the Tropics",
+            "views": 3247,
+            "dur": 56
+          },
+          {
+            "title": "Why He Read The Obituaries Every Morning",
+            "views": 2673,
+            "dur": 60
+          },
+          {
+            "title": "He pumped his dying father's chest with a toilet plunger",
+            "views": 899,
+            "dur": 59
+          }
+        ]
+      },
+      {
+        "handle": "@notsodumbtoons",
+        "channel_id": "UCxE7Z5rdQswbNQh7ktr2R8w",
+        "title": "Not So Dumb",
+        "country": "CH",
+        "joined": "2026-11-23",
+        "subscribers": 1220,
+        "total_views": 2114345,
+        "total_videos": 9,
+        "shorts_checked": 9,
+        "median_short_views": 33179,
+        "avg_short_views": 240250,
+        "avg_views_to_subs": 196.93,
+        "top_3_shorts": [
+          {
+            "title": "The Driver Who Wiped Chalk Off His Own Tire",
+            "url": "https://www.youtube.com/shorts/ISa-BQDzubg",
+            "views": 1655375,
+            "likes": 31041,
+            "dur": 65,
+            "v2s": 1356.86
+          },
+          {
+            "title": "The Moonshiner Who Walked Like a Cow",
+            "url": "https://www.youtube.com/shorts/a3LTgLklURU",
+            "views": 251221,
+            "likes": 3119,
+            "dur": 81,
+            "v2s": 205.92
+          },
+          {
+            "title": "The Guest Who Swapped the Minibar Chocolate",
+            "url": "https://www.youtube.com/shorts/Gm8eSaST2Fg",
+            "views": 103901,
+            "likes": 1419,
+            "dur": 70,
+            "v2s": 85.16
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "The Thief Who Hung His Own Warning Sign",
+            "views": 18518,
+            "dur": 67
+          },
+          {
+            "title": "The Driver Who Searched Poles for Cameras",
+            "views": 11972,
+            "dur": 60
+          },
+          {
+            "title": "Why His Dead Wife's Number Called Back",
+            "views": 8555,
+            "dur": 87
+          }
+        ]
+      },
+      {
+        "handle": "@StoriesOfKanth",
+        "channel_id": "UCAt_ZzvRwWQhD7N574IN9fA",
+        "title": "Stories Of Kanth",
+        "country": "IN",
+        "joined": "2020-08-31",
+        "subscribers": 4330,
+        "total_views": 11638202,
+        "total_videos": 13,
+        "shorts_checked": 7,
+        "median_short_views": 25027,
+        "avg_short_views": 674102,
+        "avg_views_to_subs": 155.68,
+        "top_3_shorts": [
+          {
+            "title": "\u0c38\u0c30\u0c3f\u0c15\u0c4a\u0c24\u0c4d\u0c24 \u0c30\u0c48\u0c2b\u0c3f\u0c32\u0c4d \u0c2c\u0c4d\u0c2f\u0c3e\u0c30\u0c46\u0c32\u0c4d\u200c\u0c28\u0c41 \u0c0e\u0c02\u0c26\u0c41\u0c15\u0c41 \u0c35\u0c02\u0c1a\u0c47\u0c36\u0c3e\u0c21\u0c41? #shorts #shortsfeed",
+            "url": "https://www.youtube.com/shorts/DUE4KqwGFXg",
+            "views": 1981504,
+            "likes": 19967,
+            "dur": 86,
+            "v2s": 457.62
+          },
+          {
+            "title": "\u0c12\u0c15\u0c4d\u0c15 \u0c2c\u0c15\u0c46\u0c1f\u0c4d \u0c2a\u0c46\u0c2f\u0c3f\u0c02\u0c1f\u0c4d\u200c\u0c24\u0c4b 11 \u0c2a\u0c4d\u0c30\u0c2e\u0c3e\u0c26\u0c3e\u0c32\u0c28\u0c41 \u0c0e\u0c32\u0c3e \u0c06\u0c2a\u0c3e\u0c21\u0c41? #shorts #shortsfeed",
+            "url": "https://www.youtube.com/shorts/-pDImVarjPo",
+            "views": 1587579,
+            "likes": 20482,
+            "dur": 82,
+            "v2s": 366.65
+          },
+          {
+            "title": "\u0c15\u0c24\u0c4d\u0c24\u0c41\u0c32\u0c41 \u0c35\u0c26\u0c3f\u0c32\u0c47\u0c38\u0c3f \u0c1a\u0c46\u0c15\u0c4d\u0c15 \u0c2c\u0c4a\u0c2e\u0c4d\u0c2e \u0c2c\u0c02\u0c21\u0c3f\u0c24\u0c4b \u0c2f\u0c41\u0c26\u0c4d\u0c27\u0c02 \u0c0e\u0c32\u0c3e \u0c17\u0c46\u0c32\u0c3f\u0c1a\u0c3e\u0c21\u0c41? #shorts #shortsfeed",
+            "url": "https://www.youtube.com/shorts/MhDKlpnCs80",
+            "views": 1101715,
+            "likes": 12118,
+            "dur": 81,
+            "v2s": 254.44
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "\u0c38\u0c40\u0c38\u0c02 \u0c15\u0c21\u0c4d\u0c21\u0c40\u0c28\u0c3f $10,000 \u0c2c\u0c02\u0c17\u0c3e\u0c30\u0c02\u0c17\u0c3e \u0c05\u0c2e\u0c4d\u0c2e\u0c3e\u0c30\u0c41! #shorts #shortsfeed",
+            "views": 18856,
+            "dur": 66
+          },
+          {
+            "title": "\u0c15\u0c47\u0c35\u0c32\u0c02 1% \u0c2b\u0c40\u0c1c\u0c41 \u0c1c\u0c47\u0c15\u0c4d\u200c\u0c15\u0c41 $418,000 \u0c28\u0c37\u0c4d\u0c1f\u0c02 \u0c0e\u0c32\u0c3e \u0c24\u0c46\u0c1a\u0c4d\u0c1a\u0c3f\u0c02\u0c26\u0c3f? #shorts #shortsfeed",
+            "views": 2726,
+            "dur": 75
+          },
+          {
+            "title": "\u0c1f\u0c40 \u0c2e\u0c3e\u0c38\u0c4d\u0c1f\u0c30\u0c4d vs 30 \u0c2f\u0c41\u0c26\u0c4d\u0c27\u0c3e\u0c32 \u0c38\u0c2e\u0c41\u0c30\u0c3e\u0c2f\u0c4d! #shorts #shortsfeed",
+            "views": 1308,
+            "dur": 90
+          }
+        ]
+      },
+      {
+        "handle": "@MontraExplains",
+        "channel_id": "UCML_YDoWnpUD3n89KDlnJTg",
+        "title": "Montra Explains",
+        "country": "US",
+        "joined": "2025-07-15",
+        "subscribers": 1080,
+        "total_views": 3037923,
+        "total_videos": 26,
+        "shorts_checked": 26,
+        "median_short_views": 34786,
+        "avg_short_views": 118494,
+        "avg_views_to_subs": 109.72,
+        "top_3_shorts": [
+          {
+            "title": "How Do Buffets Work?",
+            "url": "https://www.youtube.com/shorts/pKzoGkTGgK4",
+            "views": 2090012,
+            "likes": 41459,
+            "dur": 55,
+            "v2s": 1935.2
+          },
+          {
+            "title": "How Dollar Stores Make Money Selling Everything for $1",
+            "url": "https://www.youtube.com/shorts/QXqNvb-g_R0",
+            "views": 150105,
+            "likes": 1791,
+            "dur": 50,
+            "v2s": 138.99
+          },
+          {
+            "title": "How Does Black Friday Work?",
+            "url": "https://www.youtube.com/shorts/bwwmalsQUZM",
+            "views": 85553,
+            "likes": 1126,
+            "dur": 51,
+            "v2s": 79.22
+          }
+        ],
+        "bottom_3_shorts": [
+          {
+            "title": "The Money That Burned Parliament?!",
+            "views": 1842,
+            "dur": 59
+          },
+          {
+            "title": "Why Do Airlines OVERBOOK?",
+            "views": 602,
+            "dur": 60
+          },
+          {
+            "title": "How Do Credit Cards Work?!",
+            "views": 497,
+            "dur": 35
+          }
+        ]
+      },
+      {
+        "handle": "@UncleAllandecodes",
+        "error": "Handle not found"
+      }
+    ],
+    "outlier_count": 311,
+    "top_outliers": [
+      {
+        "channel": "@WobbleWorks55",
+        "channel_subs": 412,
+        "video_id": "BH923G_PuMw",
+        "url": "https://www.youtube.com/shorts/BH923G_PuMw",
+        "title": "He Walked 1,600 Miles for a Haircut \ud83d\ude2e\ud83d\udc87 #animation #history",
+        "published_at": "2026-11-27T15:21:56Z",
+        "duration_sec": 60,
+        "duration_tier": "extended_60s_plus",
+        "views": 1801854,
+        "likes": 34789,
+        "comments": 29,
+        "like_rate_pct": 1.93,
+        "views_to_subs": 4373.43,
+        "channel_median_views": 26086,
+        "outlier_score": 69.07,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@OddLoopClips1",
+        "channel_subs": 1410,
+        "video_id": "b6v9ylM80oA",
+        "url": "https://www.youtube.com/shorts/b6v9ylM80oA",
+        "title": "Why Physics Books Use This Kid's Name",
+        "published_at": "2026-11-07T22:50:22Z",
+        "duration_sec": 47,
+        "duration_tier": "single_concept_25_45s",
+        "views": 3991211,
+        "likes": 100286,
+        "comments": 390,
+        "like_rate_pct": 2.51,
+        "views_to_subs": 2830.65,
+        "channel_median_views": 10198,
+        "outlier_score": 391.35,
+        "title_patterns": [
+          "counterintuitive_or_rule"
+        ]
+      },
+      {
+        "channel": "@oneshot.history",
+        "channel_subs": 795,
+        "video_id": "C857qa9Z4YI",
+        "url": "https://www.youtube.com/shorts/C857qa9Z4YI",
+        "title": "What If YOU Bring a Machine Gun to the Middle Ages?",
+        "published_at": "2026-11-17T20:20:46Z",
+        "duration_sec": 58,
+        "duration_tier": "extended_60s_plus",
+        "views": 1776780,
+        "likes": 32292,
+        "comments": 102,
+        "like_rate_pct": 1.82,
+        "views_to_subs": 2234.94,
+        "channel_median_views": 34699,
+        "outlier_score": 51.21,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@MontraExplains",
+        "channel_subs": 1080,
+        "video_id": "pKzoGkTGgK4",
+        "url": "https://www.youtube.com/shorts/pKzoGkTGgK4",
+        "title": "How Do Buffets Work?",
+        "published_at": "2026-11-22T16:25:12Z",
+        "duration_sec": 55,
+        "duration_tier": "extended_60s_plus",
+        "views": 2090012,
+        "likes": 41459,
+        "comments": 88,
+        "like_rate_pct": 1.98,
+        "views_to_subs": 1935.2,
+        "channel_median_views": 34786,
+        "outlier_score": 60.08,
+        "title_patterns": [
+          "counterintuitive_or_rule"
+        ]
+      },
+      {
+        "channel": "@JohnnySlacks",
+        "channel_subs": 10400,
+        "video_id": "pIe9VzSO_zE",
+        "url": "https://www.youtube.com/shorts/pIe9VzSO_zE",
+        "title": "How Sharp Can a Sword Get?",
+        "published_at": "2026-11-03T17:17:23Z",
+        "duration_sec": 61,
+        "duration_tier": "extended_60s_plus",
+        "views": 18604782,
+        "likes": 282266,
+        "comments": 601,
+        "like_rate_pct": 1.52,
+        "views_to_subs": 1788.92,
+        "channel_median_views": 613632,
+        "outlier_score": 30.32,
+        "title_patterns": [
+          "counterintuitive_or_rule"
+        ]
+      },
+      {
+        "channel": "@DanielShortClips",
+        "channel_subs": 1460,
+        "video_id": "5rYCB6AlVQY",
+        "url": "https://www.youtube.com/shorts/5rYCB6AlVQY",
+        "title": "Why Fast Locksmiths Get Paid Less",
+        "published_at": "2026-11-24T17:00:23Z",
+        "duration_sec": 59,
+        "duration_tier": "extended_60s_plus",
+        "views": 2214510,
+        "likes": 66767,
+        "comments": 300,
+        "like_rate_pct": 3.01,
+        "views_to_subs": 1516.79,
+        "channel_median_views": 23242,
+        "outlier_score": 95.28,
+        "title_patterns": [
+          "counterintuitive_or_rule"
+        ]
+      },
+      {
+        "channel": "@Story.Bandit",
+        "channel_subs": 666,
+        "video_id": "spxv201Gxgk",
+        "url": "https://www.youtube.com/shorts/spxv201Gxgk",
+        "title": "The Only Way To Outrun A Fire \ud83d\udd25",
+        "published_at": "2026-11-12T20:35:14Z",
+        "duration_sec": 57,
+        "duration_tier": "extended_60s_plus",
+        "views": 940438,
+        "likes": 17612,
+        "comments": 64,
+        "like_rate_pct": 1.87,
+        "views_to_subs": 1412.07,
+        "channel_median_views": 36985,
+        "outlier_score": 25.43,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@notsodumbtoons",
+        "channel_subs": 1220,
+        "video_id": "ISa-BQDzubg",
+        "url": "https://www.youtube.com/shorts/ISa-BQDzubg",
+        "title": "The Driver Who Wiped Chalk Off His Own Tire",
+        "published_at": "2026-11-23T21:05:10Z",
+        "duration_sec": 65,
+        "duration_tier": "extended_60s_plus",
+        "views": 1655375,
+        "likes": 31041,
+        "comments": 149,
+        "like_rate_pct": 1.88,
+        "views_to_subs": 1356.86,
+        "channel_median_views": 33179,
+        "outlier_score": 49.89,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@leapys",
+        "channel_subs": 4020,
+        "video_id": "kZsJ3Ozk4zU",
+        "url": "https://www.youtube.com/shorts/kZsJ3Ozk4zU",
+        "title": "Why He Flooded His Own Submarine To Avoid Drowning",
+        "published_at": "2026-11-15T18:00:21Z",
+        "duration_sec": 60,
+        "duration_tier": "extended_60s_plus",
+        "views": 4996388,
+        "likes": 74462,
+        "comments": 147,
+        "like_rate_pct": 1.49,
+        "views_to_subs": 1242.88,
+        "channel_median_views": 38571,
+        "outlier_score": 129.54,
+        "title_patterns": [
+          "counterintuitive_or_rule"
+        ]
+      },
+      {
+        "channel": "@PigeonsClip",
+        "channel_subs": 2210,
+        "video_id": "xhrjOriAboo",
+        "url": "https://www.youtube.com/shorts/xhrjOriAboo",
+        "title": "He Spilled Tea on Japan's Deadliest Samurai",
+        "published_at": "2026-11-24T13:32:40Z",
+        "duration_sec": 73,
+        "duration_tier": "extended_60s_plus",
+        "views": 2602232,
+        "likes": 65051,
+        "comments": 137,
+        "like_rate_pct": 2.5,
+        "views_to_subs": 1177.48,
+        "channel_median_views": 21329,
+        "outlier_score": 122.0,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@StudywithFigaro",
+        "channel_subs": 3030,
+        "video_id": "XcJhN8CZ4EE",
+        "url": "https://www.youtube.com/shorts/XcJhN8CZ4EE",
+        "title": "How Do You Weigh an Elephant",
+        "published_at": "2026-11-19T19:35:43Z",
+        "duration_sec": 68,
+        "duration_tier": "extended_60s_plus",
+        "views": 2591931,
+        "likes": 83935,
+        "comments": 350,
+        "like_rate_pct": 3.24,
+        "views_to_subs": 855.42,
+        "channel_median_views": 18184,
+        "outlier_score": 142.54,
+        "title_patterns": [
+          "counterintuitive_or_rule"
+        ]
+      },
+      {
+        "channel": "@theimpossiblemeter",
+        "channel_subs": 1620,
+        "video_id": "tVJmPfYgitk",
+        "url": "https://www.youtube.com/shorts/tVJmPfYgitk",
+        "title": "The Pots That Were Meant to Leak",
+        "published_at": "2026-11-21T12:00:01Z",
+        "duration_sec": 60,
+        "duration_tier": "extended_60s_plus",
+        "views": 1259290,
+        "likes": 28748,
+        "comments": 41,
+        "like_rate_pct": 2.28,
+        "views_to_subs": 777.34,
+        "channel_median_views": 36885,
+        "outlier_score": 34.14,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@UraStories",
+        "channel_subs": 7170,
+        "video_id": "aI4ukjPXh2Q",
+        "url": "https://www.youtube.com/shorts/aI4ukjPXh2Q",
+        "title": "The Ponytail Stopped at the Gate",
+        "published_at": "2026-11-30T19:02:22Z",
+        "duration_sec": 71,
+        "duration_tier": "extended_60s_plus",
+        "views": 5018695,
+        "likes": 115663,
+        "comments": 1459,
+        "like_rate_pct": 2.3,
+        "views_to_subs": 699.96,
+        "channel_median_views": 121305,
+        "outlier_score": 41.37,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@theimpossiblemeter",
+        "channel_subs": 1620,
+        "video_id": "GHI6cOAIyDc",
+        "url": "https://www.youtube.com/shorts/GHI6cOAIyDc",
+        "title": "The Chair Made From a Wet Tree",
+        "published_at": "2026-11-21T21:00:16Z",
+        "duration_sec": 59,
+        "duration_tier": "extended_60s_plus",
+        "views": 921598,
+        "likes": 10858,
+        "comments": 36,
+        "like_rate_pct": 1.18,
+        "views_to_subs": 568.89,
+        "channel_median_views": 36885,
+        "outlier_score": 24.99,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@Story.Bandit",
+        "channel_subs": 666,
+        "video_id": "W6aLp9VFsng",
+        "url": "https://www.youtube.com/shorts/W6aLp9VFsng",
+        "title": "They Said No, So He Crossed the Ocean Alone \ud83d\ude28 #aviation #story #shorts",
+        "published_at": "2026-11-04T21:19:16Z",
+        "duration_sec": 66,
+        "duration_tier": "extended_60s_plus",
+        "views": 369814,
+        "likes": 6893,
+        "comments": 31,
+        "like_rate_pct": 1.86,
+        "views_to_subs": 555.28,
+        "channel_median_views": 36985,
+        "outlier_score": 10.0,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@leapys",
+        "channel_subs": 4020,
+        "video_id": "iVFYGwS8dKQ",
+        "url": "https://www.youtube.com/shorts/iVFYGwS8dKQ",
+        "title": "Why Doctors Poured 15 Beers Into a Dying Man",
+        "published_at": "2026-11-20T02:00:09Z",
+        "duration_sec": 53,
+        "duration_tier": "extended_60s_plus",
+        "views": 2157989,
+        "likes": 59208,
+        "comments": 184,
+        "like_rate_pct": 2.74,
+        "views_to_subs": 536.81,
+        "channel_median_views": 38571,
+        "outlier_score": 55.95,
+        "title_patterns": [
+          "counterintuitive_or_rule"
+        ]
+      },
+      {
+        "channel": "@StudywithFigaro",
+        "channel_subs": 3030,
+        "video_id": "K-17EP_nOUk",
+        "url": "https://www.youtube.com/shorts/K-17EP_nOUk",
+        "title": "He Lowered a Thousand Men Down His Wall",
+        "published_at": "2026-11-22T18:21:30Z",
+        "duration_sec": 61,
+        "duration_tier": "extended_60s_plus",
+        "views": 1609636,
+        "likes": 23630,
+        "comments": 99,
+        "like_rate_pct": 1.47,
+        "views_to_subs": 531.23,
+        "channel_median_views": 18184,
+        "outlier_score": 88.52,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@JohnnyBranco3",
+        "channel_subs": 77100,
+        "video_id": "0_KzlsJhPuQ",
+        "url": "https://www.youtube.com/shorts/0_KzlsJhPuQ",
+        "title": "How Tough are Maltesers",
+        "published_at": "2023-07-29T16:04:18Z",
+        "duration_sec": 59,
+        "duration_tier": "extended_60s_plus",
+        "views": 40855067,
+        "likes": 1952326,
+        "comments": 4813,
+        "like_rate_pct": 4.78,
+        "views_to_subs": 529.9,
+        "channel_median_views": 33747,
+        "outlier_score": 1210.63,
+        "title_patterns": [
+          "counterintuitive_or_rule"
+        ]
+      },
+      {
+        "channel": "@JohnnySlacks",
+        "channel_subs": 10400,
+        "video_id": "N8g4vKrPbqg",
+        "url": "https://www.youtube.com/shorts/N8g4vKrPbqg",
+        "title": "Why Katanas Are Curved",
+        "published_at": "2026-11-04T14:58:57Z",
+        "duration_sec": 64,
+        "duration_tier": "extended_60s_plus",
+        "views": 5175314,
+        "likes": 91484,
+        "comments": 397,
+        "like_rate_pct": 1.77,
+        "views_to_subs": 497.63,
+        "channel_median_views": 613632,
+        "outlier_score": 8.43,
+        "title_patterns": [
+          "counterintuitive_or_rule"
+        ]
+      },
+      {
+        "channel": "@Celyxi",
+        "channel_subs": 15700,
+        "video_id": "7bkP_oiFCQ4",
+        "url": "https://www.youtube.com/shorts/7bkP_oiFCQ4",
+        "title": "The Pickpocket Who Gave Everything Back",
+        "published_at": "2026-11-03T14:35:42Z",
+        "duration_sec": 59,
+        "duration_tier": "extended_60s_plus",
+        "views": 7732962,
+        "likes": 239332,
+        "comments": 680,
+        "like_rate_pct": 3.09,
+        "views_to_subs": 492.55,
+        "channel_median_views": 119959,
+        "outlier_score": 64.46,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@theimpossiblemeter",
+        "channel_subs": 1620,
+        "video_id": "8VnY90JNRz0",
+        "url": "https://www.youtube.com/shorts/8VnY90JNRz0",
+        "title": "The Factory Belt With One Twist",
+        "published_at": "2026-11-12T14:01:03Z",
+        "duration_sec": 56,
+        "duration_tier": "extended_60s_plus",
+        "views": 772615,
+        "likes": 10424,
+        "comments": 32,
+        "like_rate_pct": 1.35,
+        "views_to_subs": 476.92,
+        "channel_median_views": 36885,
+        "outlier_score": 20.95,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@theimpossiblemeter",
+        "channel_subs": 1620,
+        "video_id": "cmiCWLeZsmQ",
+        "url": "https://www.youtube.com/shorts/cmiCWLeZsmQ",
+        "title": "The Guard Who Unhooked His Own Carriage",
+        "published_at": "2026-11-15T22:40:11Z",
+        "duration_sec": 66,
+        "duration_tier": "extended_60s_plus",
+        "views": 760993,
+        "likes": 14703,
+        "comments": 82,
+        "like_rate_pct": 1.93,
+        "views_to_subs": 469.75,
+        "channel_median_views": 36885,
+        "outlier_score": 20.63,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@StoriesOfKanth",
+        "channel_subs": 4330,
+        "video_id": "DUE4KqwGFXg",
+        "url": "https://www.youtube.com/shorts/DUE4KqwGFXg",
+        "title": "\u0c38\u0c30\u0c3f\u0c15\u0c4a\u0c24\u0c4d\u0c24 \u0c30\u0c48\u0c2b\u0c3f\u0c32\u0c4d \u0c2c\u0c4d\u0c2f\u0c3e\u0c30\u0c46\u0c32\u0c4d\u200c\u0c28\u0c41 \u0c0e\u0c02\u0c26\u0c41\u0c15\u0c41 \u0c35\u0c02\u0c1a\u0c47\u0c36\u0c3e\u0c21\u0c41? #shorts #shortsfeed",
+        "published_at": "2026-11-28T01:00:17Z",
+        "duration_sec": 86,
+        "duration_tier": "extended_60s_plus",
+        "views": 1981504,
+        "likes": 19967,
+        "comments": 37,
+        "like_rate_pct": 1.01,
+        "views_to_subs": 457.62,
+        "channel_median_views": 25027,
+        "outlier_score": 79.17,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@WobbleWorks55",
+        "channel_subs": 412,
+        "video_id": "C1Qr_PXZm5o",
+        "url": "https://www.youtube.com/shorts/C1Qr_PXZm5o",
+        "title": "Crossing a Desert on a Rowboat???  \ud83d\udea3\ud83c\udfdc\ufe0f #animation #funny #cartoon",
+        "published_at": "2026-11-18T15:16:55Z",
+        "duration_sec": 64,
+        "duration_tier": "extended_60s_plus",
+        "views": 172421,
+        "likes": 2427,
+        "comments": 5,
+        "like_rate_pct": 1.41,
+        "views_to_subs": 418.5,
+        "channel_median_views": 26086,
+        "outlier_score": 6.61,
+        "title_patterns": [
+          "story_general"
+        ]
+      },
+      {
+        "channel": "@Celyxi",
+        "channel_subs": 15700,
+        "video_id": "w_ucy_7HNas",
+        "url": "https://www.youtube.com/shorts/w_ucy_7HNas",
+        "title": "He Begged to Stay in Prison for 5 More Years!",
+        "published_at": "2026-10-28T11:41:51Z",
+        "duration_sec": 71,
+        "duration_tier": "extended_60s_plus",
+        "views": 6104868,
+        "likes": 155133,
+        "comments": 422,
+        "like_rate_pct": 2.54,
+        "views_to_subs": 388.85,
+        "channel_median_views": 119959,
+        "outlier_score": 50.89,
+        "title_patterns": [
+          "story_general"
         ]
       }
-    ]
+    ],
+    "search_top_shorts": [],
+    "winning_duration_tiers": {
+      "extended_60s_plus": 29,
+      "single_concept_25_45s": 1
+    },
+    "winning_title_patterns": {
+      "story_general": 17,
+      "counterintuitive_or_rule": 13
+    }
   }
 }

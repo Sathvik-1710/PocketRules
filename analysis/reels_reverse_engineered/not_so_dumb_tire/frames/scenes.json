@@ -1,0 +1,84 @@
+{
+  "video": "D:\\Downloads\\reels\\The Driver Who Wiped Chalk Off His Own Tire.mp4",
+  "every": 0.25,
+  "track_format": "t cx cy spread cover",
+  "scenes": [
+    {
+      "id": "scene_01",
+      "shot": 8,
+      "start": 10.37,
+      "end": 10.97,
+      "frames": {
+        "start": "frames/scene_01_start.jpg",
+        "mid": "frames/scene_01_mid.jpg",
+        "end": "frames/scene_01_end.jpg",
+        "layer": "frames/scene_01_layer.png"
+      },
+      "measure": {
+        "ground": "#703b32",
+        "glow": {
+          "colour": "#b2b09f",
+          "centre": [
+            0.427,
+            0.51
+          ],
+          "radius": 0.361
+        },
+        "cover": 0.4232,
+        "colours": [
+          {
+            "hex": "#c4c0ad",
+            "share": 0.59
+          },
+          {
+            "hex": "#a9947f",
+            "share": 0.31
+          },
+          {
+            "hex": "#20191e",
+            "share": 0.1
+          }
+        ],
+        "box": [
+          0.025,
+          0.015,
+          0.979,
+          0.989
+        ],
+        "centre": [
+          0.492,
+          0.499
+        ],
+        "pieces": 109,
+        "piece_area": 4.4e-05
+      },
+      "points": "frames/points/scene_01.json",
+      "track": [
+        [
+          10.37,
+          0.493,
+          0.501,
+          0.276,
+          0.4271
+        ],
+        [
+          10.62,
+          0.493,
+          0.498,
+          0.28,
+          0.4187
+        ]
+      ],
+      "motion": {
+        "zoom": 0.0731,
+        "rotate": -0.0,
+        "pan": [
+          -0.0012,
+          -0.0016
+        ],
+        "drift": 0.0005
+      },
+      "enter": "cut"
+    }
+  ]
+}

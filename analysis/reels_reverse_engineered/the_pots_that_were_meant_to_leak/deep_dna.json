@@ -1,0 +1,113 @@
+{
+  "reel_title": "The Pots That Were Meant to Leak",
+  "archetype": "paradox_perspective_flip",
+  "world_building_and_props": {
+    "locations": [
+      "arid desert field with brick walls",
+      "village water well station",
+      "neighboring farmer's dry farm rows",
+      "potter's workshop yard filled with discarded pots"
+    ],
+    "depth_layers": "Staged with layered brick courtyard walls, distant desert sand dunes, foreground sprouting green bean plants around buried terracotta pots, and midground villagers lining up at the well.",
+    "props_and_interactions": [
+      "leaking terracotta pots buried neck-deep in dry dirt",
+      "wooden pulley water well with rope and bucket",
+      "wooden push cart loaded with imperfect clay jars",
+      "soil cross-section diagram showing water absorption through clay"
+    ],
+    "diegetic_signs_and_boards": [],
+    "in_world_diagrams_or_overlays": "An educational cutaway cross-section animation showing water seeping through porous clay and capillary action pulling moisture through dry dirt to roots."
+  },
+  "lighting_and_feel": {
+    "lighting_style": "Bright overhead desert sunlight casting crisp contact shadows, warm golden hour warmth with soft diffuse shadows and subtle rim lighting on characters.",
+    "color_palette": "Earthy terracotta orange, dusty sand beige, pale sky blue, and vibrant emerald green shoots contrasting against dead brown crops.",
+    "color_temp_and_lighting_shifts": "Shifts from harsh, desaturated dry daylight during the drought to lush green vitality around the protagonist's pots.",
+    "overall_feel_and_atmosphere": "Charming, storybook satirical fable blending dry deadpan humor with clever agricultural science."
+  },
+  "characters_acting_costumes": {
+    "cast": [
+      "Protagonist woman (blue dress, yellow polka-dot head scarf, clever smug expression)",
+      "Neighboring cowboy farmer (red shirt, cowboy hat, struggling with dry crops)",
+      "Landlord / Inspector (purple Victorian coat, black top hat, holding ledger and quill)",
+      "Village potter (green apron, workshop owner)"
+    ],
+    "costume_changes": "Outfits remain consistent throughout, establishing distinct character archetypes instantly.",
+    "body_poses_and_staging": [
+      "kneeling down carefully burying pots up to their necks",
+      "lugging heavy jars on a wooden cart",
+      "walking dejectedly carrying watering jars down barren rows",
+      "holding ledger and inspecting shriveled crops"
+    ],
+    "facial_expressions": [
+      "smug half-lidded confidence on the protagonist",
+      "frustrated, wide-eyed shock on neighbors and landlord",
+      "squinting confusion when inspecting dead crops"
+    ]
+  },
+  "story_and_narration": {
+    "hook_0_to_4s": "Visual shows a woman deliberately burying leaky, cracked clay pots all over a dry desert field, creating immediate contradiction: why bury broken pots in a drought?",
+    "rehook_and_midpoint_turns": "At 0:13, neighbors mock her for buying defective pots 'that sweat,' turning the narrative stakes from foolishness to apparent failure until the scientific reveal at 0:41.",
+    "perspective_flip_or_reveal": "At 0:41, an animated cross-section reveals how dry dirt pulls water through porous clay like a towel, meaning leaking pots self-regulate water delivery exclusively to thirsty roots.",
+    "why_viewer_relates_and_cares": "Pulls the viewer in through the universal satisfaction of an underdog outsmarting critics who mocked an unconventional strategy.",
+    "pov_style": "3rd-person fable narrator speaking directly in a conversational, witty tone.",
+    "seamless_loop_mechanic": "True thematic loop: ends with the whole valley visiting the potter for 'worst pots,' echoing the opening scene where she bought the rejected leaky vessels."
+  },
+  "voice_over_timing": {
+    "vocal_persona_and_tone": "Warm, confident, deadpan storyteller with precise comedic timing and crisp articulation.",
+    "pacing_rhythm": "Fast-paced (212 WPM) with snappy punchlines, slowing down slightly during explanatory scientific beats.",
+    "strategic_pauses": "Strategic pauses placed before key reveals (e.g., before explaining why pots sweat at 0:14 and 0:41) to build anticipation.",
+    "vo_to_visual_sync": "Synchronized perfectly so nouns and verbs ('buried leaking pots', 'sweat', 'ring of green') land precisely on screen actions."
+  },
+  "captions_and_displays": {
+    "caption_style": "Bold, thick rounded sans-serif font in ALL CAPS with heavy black outline and drop shadow. Active words highlighted in vibrant yellow.",
+    "placement_and_chunking": "Positioned centrally in the lower third (approx 75% from top), chunked into 2-4 punchy words per pop with hard snap entrance animations.",
+    "cut_boundary_sync": "Captions snap cleanly on syllable beats without overlapping awkward scene boundaries.",
+    "extra_on_screen_displays": []
+  },
+  "camera_direction": {
+    "dominant_style": "Clean axis rhythmic cutting across medium shots, wide landscape establishing shots, close-up object insertions, and 3D cross-section cutaways.",
+    "shot_sequence_grammar": "Fluid transitions between wide desert views, medium character interactions, and tight macro shots of sprouting plants and porous clay.",
+    "special_camera_moves": [
+      "smooth tracking shots following character actions",
+      "pan across barren vs green fields",
+      "zoom into underground cross-section diagram"
+    ],
+    "viewer_comfort_notes": "Camera movements are steady, purposeful, and never jittery, ensuring complete visual clarity of the physical mechanism."
+  },
+  "bgm_and_sfx": {
+    "bgm_style_and_tempo": "Lighthearted pizzicato string melody with an inquisitive, playful rhythm that swells during comedic moments and explanatory reveals.",
+    "music_mix_and_ducking": "BGM sits cleanly under narration and ducks slightly during key explanatory dialogue lines.",
+    "sfx_palette_and_triggers": [
+      "soil digging squelch foley",
+      "clay pot clinking",
+      "water splashing and seeping sounds",
+      "comic pop/thud accent hits on character reactions"
+    ]
+  },
+  "top_3_borrowable_secrets": [
+    "Use 3D animated cross-section cutaways (like the porous pot soil suction diagram) to instantly explain complex physics or life hacks visually.",
+    "Establish immediate cognitive dissonance in the first 3 seconds by showing a character doing something seemingly counterintuitive (burying cracked pots).",
+    "Employ a satisfying underdog narrative arc where mocked unconventional tools turn out to be elite genius solutions."
+  ],
+  "slug": "the_pots_that_were_meant_to_leak",
+  "file": "The Pots That Were Meant to Leak.mp4",
+  "measured": {
+    "duration": 59.42,
+    "word_count": 210,
+    "wpm": 212.0,
+    "active_wpm": 265.2,
+    "avg_words_per_sentence": 15.0,
+    "pauses_gt_250ms": 22,
+    "you_count": 2,
+    "third_person_count": 11,
+    "cuts_020": 0,
+    "cuts_per_min": 0.0,
+    "avg_shot_sec_est": 59.42,
+    "lufs": -14.0,
+    "lra": 1.7,
+    "silence_pct": 0.4,
+    "audio_spikes_per_min": 16.2,
+    "hook_0_to_4s_words": "She buried leaking pots all over her field. In the middle of a drought, the",
+    "close_last_5s_words": "of roots! Now, the whole valley's at the potter, asking for his worst pots."
+  }
+}

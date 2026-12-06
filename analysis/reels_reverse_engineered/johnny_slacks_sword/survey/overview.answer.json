@@ -1,0 +1,41 @@
+{
+  "shots_estimate": {
+    "answer": 14,
+    "range": [12, 16]
+  },
+  "gaps": {
+    "g00": "same",
+    "g01": "cut",
+    "g02": "same",
+    "g03": "same",
+    "g04": "cut",
+    "g05": "same",
+    "g06": "same",
+    "g07": "same",
+    "g08": "cut",
+    "g09": "cut",
+    "g10": "cut",
+    "g11": "same",
+    "g12": "same",
+    "g13": "same",
+    "g14": "cut",
+    "g15": "same",
+    "g16": "same",
+    "g17": "same",
+    "g18": "cut",
+    "g19": "same",
+    "g20": "same",
+    "g21": "same",
+    "g22": "same",
+    "g23": "cut",
+    "g24": "same",
+    "g25": "cut",
+    "g26": "same",
+    "g27": "same",
+    "g28": "cut",
+    "g29": "same",
+    "g30": "cut",
+    "g31": "cut",
+    "g32": "same"
+  }
+}

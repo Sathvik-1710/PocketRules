@@ -1,0 +1,13 @@
+{
+  "archetype": "paradox_flip",
+  "outcome": "smart_win",
+  "setting": "office_studio_gym",
+  "pov": "2nd_person",
+  "narration_style": "story_dry",
+  "camera_style": "axis_cuts",
+  "voice": "en-US-AndrewNeural",
+  "music_track": "Kevin MacLeod - Hall of the Mountain King.mp3",
+  "protagonist_look": "man",
+  "palette_mood": "warm_office_to_golden_gym",
+  "note": "Baseline v6 episode #1 (published Dec 5, 2026 -> YT 3CcWllmvvxM). Future episodes must rotate archetype, setting, outcome, and music."
+}

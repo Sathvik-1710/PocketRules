@@ -1,0 +1,118 @@
+{
+  "reel_title": "He Walked 1,600 Miles for a Haircut",
+  "archetype": "historical_clever_hack",
+  "world_building_and_props": {
+    "locations": [
+      "Persian palace throne room",
+      "Desert road with mountain gates and watchtowers",
+      "Checkpoint stations with guards and tables",
+      "Governor's hall"
+    ],
+    "depth_layers": "Foreground characters, midground tables/guards/gates, and background columns, mountains, and skies to create multi-plane separation",
+    "props_and_interactions": [
+      "tattoo stylus carving letters into servant's head",
+      "ruler measuring hair growth",
+      "bag lugged across desert",
+      "bread torn in half",
+      "razor shaving stubble"
+    ],
+    "diegetic_signs_and_boards": [
+      "WEEK 3, WEEK 5, WEEK 7 counters at top left",
+      "DAY 3, DAY 30, DAY 60, DAY 93 day counters",
+      "1,600 MILES, 111 STATIONS, 90 DAYS map overlay"
+    ],
+    "in_world_diagrams_or_overlays": "Animated red travel paths on parchment maps connecting home to the king's distant capital across mountains and water"
+  },
+  "lighting_and_feel": {
+    "lighting_style": "Bright, even cel-shaded lighting with clean directional shadows and warm ambient palace tones",
+    "color_palette": "Warm golds, purples, reds, and sandy earth tones contrasted against crisp white character bases and bold blue water",
+    "color_temp_and_lighting_shifts": "Shifts from warm regal palace lighting to sun-bleached desert daylight and tense evening interiors",
+    "overall_feel_and_atmosphere": "Comedic historical fable with dry deadpan wit and high-stakes tension"
+  },
+  "characters_acting_costumes": {
+    "cast": [
+      "The King: bearded ruler in purple and white robes with gold belt and crown",
+      "The Servant: round-headed bald servant in a brown tunic with a patch",
+      "Guards: various bearded sentries in red, green, and blue uniforms with spears and axes"
+    ],
+    "costume_changes": "Servant wears the same brown patched tunic throughout his 1,600-mile journey; guards wear color-coded station uniforms",
+    "body_poses_and_staging": [
+      "kneeling before the king during tattooing",
+      "walking cycle with heavy bag across desert",
+      "upside-down shaking at river gate",
+      "kneeling in governor's hall to say the punchline"
+    ],
+    "facial_expressions": [
+      "smug calculating king",
+      "wide shock eyes on servant",
+      "red angry head stamps",
+      "squinting suspicion on guards"
+    ]
+  },
+  "story_and_narration": {
+    "hook_0_to_4s": "He tattoos a secret on his servant's head, then waits for the hair to grow back—hooking the viewer immediately with a bizarre paradox",
+    "rehook_and_midpoint_turns": "Timestamp 0:21 with 1,600 miles of guarded checkpoints; midpoint turn at 0:30 where bread is torn and sandals are slit with nothing found",
+    "perspective_flip_or_reveal": "At 0:50, servant reaches destination and says 'Shave me', revealing the hidden tattoo spelling REVOLT",
+    "why_viewer_relates_and_cares": "Explores the universal tension of covert rebellion, bureaucratic paranoia, and an absurdly long journey for a simple haircut",
+    "pov_style": "3rd-person historical fable narrator guiding the viewer through an unbelievable historical anecdote",
+    "seamless_loop_mechanic": "Hard cut between the final burning capital and the opening tattoo scene of the servant's head"
+  },
+  "voice_over_timing": {
+    "vocal_persona_and_tone": "Dry, deadpan historical storyteller voice with crisp articulation and deadpan comedic timing",
+    "pacing_rhythm": "Brisk narrative pacing that slows down dramatically for comedic pauses before punchlines",
+    "strategic_pauses": "Strategic micro-pauses before reveals like 'haircut' and 'Nothing' to amplify comedic effect",
+    "vo_to_visual_sync": "Words like 'razor', 'shave', and 'revolt' sync precisely with visual cuts and prop animations"
+  },
+  "captions_and_displays": {
+    "caption_style": "Bold sans-serif font with black outline/shadow, lowercase white text with yellow highlight on key action words",
+    "placement_and_chunking": "Centered lower-middle screen position, chunked into 1 to 3 words per flash",
+    "cut_boundary_sync": "Captions cut cleanly with audio phrasing and scene transitions",
+    "extra_on_screen_displays": "Week/day counters, distance/station metric banners, and map overlays"
+  },
+  "camera_direction": {
+    "dominant_style": "Rhythmic cutting between medium character shots, overhead map zooms, and tight close-ups on props",
+    "shot_sequence_grammar": "Alternates smoothly from wide establishing shots of desert roads to tight close-ups of heads, razors, and maps",
+    "special_camera_moves": [
+      "rapid whip pans and zooms on checkpoints",
+      "upside-down camera shake at river gate",
+      "fast push-in on governor's hall"
+    ],
+    "viewer_comfort_notes": "Clean framing and predictable visual focal points prevent any disorientation during fast cuts"
+  },
+  "bgm_and_sfx": {
+    "bgm_style_and_tempo": "Pizzicato string-driven historical mystery track with playful, suspenseful tempo shifts",
+    "music_mix_and_ducking": "BGM ducks cleanly under narration and spikes during comedic punchlines and dramatic reveals",
+    "sfx_palette_and_triggers": [
+      "pen scratching on skin",
+      "bell dings on week counters",
+      "whoosh and punch SFX on checkpoint checks",
+      "fire crackling during capital burning"
+    ]
+  },
+  "top_3_borrowable_secrets": [
+    "Use progressive time counters (WEEK 3, DAY 30) anchored to the top corner to make long journeys feel fast and digestible",
+    "Incorporate literal text overlays directly on character body parts (tattooed head letters) to visualize abstract plot points",
+    "Utilize sudden tight close-ups and dramatic audio drops on single-word punchlines ('Shave me.') for maximum comedic impact"
+  ],
+  "slug": "wobble_works_haircut",
+  "file": "He Walked 1,600 Miles for a Haircut 😮💇 #animation #history.mp4",
+  "measured": {
+    "duration": 59.95,
+    "word_count": 227,
+    "wpm": 227.2,
+    "active_wpm": 300.0,
+    "avg_words_per_sentence": 14.2,
+    "pauses_gt_250ms": 36,
+    "you_count": 1,
+    "third_person_count": 22,
+    "cuts_020": 13,
+    "cuts_per_min": 13.0,
+    "avg_shot_sec_est": 4.28,
+    "lufs": -14.1,
+    "lra": 2.3,
+    "silence_pct": 0.5,
+    "audio_spikes_per_min": 19.0,
+    "hook_0_to_4s_words": "He tattoos a secret on his servant's head, then waits for the hair to grow back. You see, he's",
+    "close_last_5s_words": "Within a year, the king's western capital is burning. One haircut, 50 years of war."
+  }
+}

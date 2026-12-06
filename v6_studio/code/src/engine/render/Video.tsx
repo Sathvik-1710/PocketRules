@@ -16,9 +16,8 @@ import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
 import {Character, setCharTint} from '../chars/rig';
 import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face light (no-op in the lite tier)
 import {WORDS, CAPS} from '@story/timeline';
-import {INTERIOR} from '@story/look';
+import {INTERIOR, MOOD} from '@story/look';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
-import {moodAt} from '../kits/grocery/store';
 export {TOTAL};
 const plane = new THREE.PlaneGeometry(1, 1);
 
@@ -44,7 +43,7 @@ const shaftTex = (() => { if (typeof document === 'undefined') return null as an
 const LAMPS: V3[] = [[0, 2.95, -10], [0, 2.95, -6], [0, 2.95, -2], [0, 2.95, 1.5]];
 
 const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, extra, at}) => {
-  const k = moodAt(f), spotT = useMemo(() => new THREE.Object3D(), []), keyT = useMemo(() => new THREE.Object3D(), []), poolT = useMemo(() => new THREE.Object3D(), []);
+  const k = MOOD(f), spotT = useMemo(() => new THREE.Object3D(), []), keyT = useMemo(() => new THREE.Object3D(), []), poolT = useMemo(() => new THREE.Object3D(), []);
   const sh = shotAt(f), wk = !!INTERIOR && INTERIOR.shots.includes(sh.name), ox = wk ? INTERIOR.centre[0] : Math.max(-40, Math.min(40, at.x)), oz = wk ? INTERIOR.centre[1] : Math.max(2, Math.min(16, at.z));
   const sw = extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0;   // time-lapse: the sun swings across the street
   const P = LOOK_PREM, IN = wk ? P.interior : null;   // PREMIUM: the workshop is an interior lit by its practical lamp
@@ -89,7 +88,7 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
 // ---------- fx: contact shadows, character halos, lamp glows, light shafts ----------
 const addMat = (c: string, o: number, map: THREE.Texture) => new THREE.MeshBasicMaterial({color: c, map, transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending, fog: false});
 const FX: React.FC<{f: number; people: {p: V3}[]; carts: {p: V3}[]; cam: THREE.Vector3}> = ({f, people, carts, cam}) => {
-  const k = moodAt(f);
+  const k = MOOD(f);
   const mats = useMemo(() => ({
     contact: new THREE.MeshBasicMaterial({color: '#0a0818', map: glowTex, transparent: true, opacity: 0.6, depthWrite: false, fog: false}),
     halo: addMat('#ffffff', 0.2, glowTex), lamp: addMat('#ffffff', 0.8, glowTex), shaft: addMat('#ffffff', 0.1, shaftTex),
@@ -154,16 +153,28 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
   const t = f / 30; let ci = -1;
   for (let i = 0; i < CAPS.length; i++) if (WORDS[CAPS[i][0]][1] <= t) ci = i;
   if (ci < 0) return null;
-  const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.6, next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
+  const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.22, next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
   if (t > Math.min(end, next)) return null;
-  const parts = WORDS.slice(a, b + 1).map((w) => w[0].replace(/["\u201d\u201c]/g, '').toLowerCase());
-  const hi = /(\d|\$|thirty|seven|tripled|twice|zero|never|broke|actors|proof|heavy|empty|wrong|sneaky|instant|pain|weak|stroller|full|monster|receipt)/i;
+  const items = WORDS.slice(a, b + 1).map((w) => ({
+    text: w[0].replace(/["\u201d\u201c]/g, '').toLowerCase(),
+    s: w[1],
+    e: w[2],
+  }));
+  const hi = /(\d|\$|thirty|seven|tripled|twice|zero|never|broke|actors|proof|heavy|empty|wrong|sneaky|instant|pain|weak|stroller|full|monster|receipt|twenty|ten|ninety|fifty|eight|scam|bot|dead|math|work|walk|leaks|vip|grand|refunds|nothing|slow|deleted|dream|outcome|effort|template|taught|macro|macros|trick|trap|free|rich|fake|cost)/i;
   const k = width / 1080;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.703, transform: 'translateY(-50%)', textAlign: 'center',
       fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 74 * k, lineHeight: 1.1, color: '#fff', letterSpacing: 0.5 * k,
       WebkitTextStroke: `${13 * k}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${6 * k}px ${14 * k}px rgba(0,0,0,.85)`, padding: `0 ${50 * k}px`}}>
-      {parts.map((w, i) => <span key={i} style={{color: hi.test(w) ? '#FFD84D' : '#fff'}}>{i > 0 ? ' ' : ''}{w}</span>)}
+      {items.map((w, i) => {
+        const active = t >= w.s - 0.02 && t <= w.e + 0.05;
+        const glow = active || hi.test(w.text);
+        return (
+          <span key={i} style={{color: glow ? '#FFD84D' : '#fff', display: 'inline-block', transform: active ? 'scale(1.06)' : 'none', marginLeft: i > 0 ? 28 * k : 0}}>
+            {w.text}
+          </span>
+        );
+      })}
     </div>
   );
 };
@@ -180,7 +191,7 @@ export const Video: React.FC = () => {
   return <Inner f={warp(f / 30) * 30} rt={f / 30} width={width} height={height} />;
 };
 const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = ({f, rt, width, height}) => {
-  const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
+  const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = MOOD(f), fl = flashAt(rt), vel = velocities(f, st);
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2

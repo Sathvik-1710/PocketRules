@@ -10,6 +10,7 @@ export const CAP = { y: 1400, size: 132, maxW: 800 };
 export const PAL = { ink: '#111111', paper: '#F2F2F0', kraft: '#D9A441', red: '#C62828' };
 const DANGER = /^(SCARCITY|EXPIRING|MISSING|FEAR|ACCIDENT|RUSH|TRICK|LOSE|LOSS|WASTE|BROKE|TRAP|DEBT|PANIC|MYTH|SCAM|RISK|DANGER)$/;
 let caps = [];
+let cleanMode = false;
 
 function autoChunks(text) {
   const ws = text.toUpperCase().split(/\s+/).filter(Boolean), out = [];
@@ -19,6 +20,7 @@ function autoChunks(text) {
 
 export function buildCaptions(script) {
   caps = [];
+  cleanMode = script?.caption_style === 'clean';
   script.lines.forEach((ln, i) => {
     const chunks = (ln.caps ? ln.caps.split('|') : autoChunks(ln.text)).map((s) => s.trim()).filter(Boolean);
     const ws = lineWords(i); if (!ws.length) return;
@@ -52,7 +54,7 @@ export const captionList = () => caps;
 
 export function drawCaption(t) {
   const c = caps.find((c) => t >= c.s && t < c.e); if (!c) return;
-  const lt = t - c.s, size = CAP.size;
+  const lt = t - c.s, size = cleanMode ? 88 : CAP.size;
   ctx.font = `400 ${size}px "Archivo Black", Inter, sans-serif`; ctx.letterSpacing = '-1px';
   const sp = size * 0.3;
   c.words.forEach((w) => (w.w = ctx.measureText(w.txt).width));
@@ -64,14 +66,20 @@ export function drawCaption(t) {
     lines = best.l;
   }
   const fit = Math.min(1, CAP.maxW / (Math.max(...lines.map(width)) + 48));
-  const sc = (lt < 0.18 ? lerp(0.7, 1, eob(seg(lt, 0, 0.18))) : 1) * fit;
-  ctx.save(); ctx.translate(540, CAP.y); ctx.scale(sc, sc);
+  const sc = (lt < 0.18 ? lerp(cleanMode ? 0.88 : 0.7, 1, eob(seg(lt, 0, 0.18))) : 1) * fit;
+  ctx.save(); ctx.translate(540, cleanMode ? 1470 : CAP.y); ctx.scale(sc, sc);
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
   const lh = size * 1.12, y0 = -(lines.length - 1) * lh / 2;
   lines.forEach((ln, li) => {
     let x = -width(ln) / 2; const y = y0 + li * lh;
     for (const w of ln) {
-      if (w.hi) {
+      if (cleanMode) {
+        ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
+        ctx.lineWidth = 14; ctx.strokeStyle = '#111111'; ctx.strokeText(w.txt, x, y);
+        ctx.fillStyle = w.danger ? '#FF6B6B' : (w.hi ? '#FFE066' : '#FFFFFF');
+        ctx.fillText(w.txt, x, y);
+        ctx.shadowColor = 'transparent';
+      } else if (w.hi) {
         const cw = w.w + 44, ch = size * 1.0;
         ctx.save(); ctx.translate(x + w.w / 2, y + 4); ctx.rotate(li % 2 ? 0.035 : -0.035);
         ctx.fillStyle = w.danger ? PAL.red : PAL.kraft; ctx.beginPath(); ctx.roundRect(-cw / 2, -ch / 2, cw, ch, 12); ctx.fill(); ctx.restore();

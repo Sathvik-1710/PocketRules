@@ -22,7 +22,7 @@ BEAT_ORDER = [
 ]
 LEGACY_BEAT_ORDER = ["hook", "stakes", "escalation", "payoff", "loop"]
 DYNAMIC_BEAT_ORDER = ["hook", "micro_rehook", "escalate_1", "escalate_2", "head_fake", "payoff", "loop"]
-WORD = re.compile(r"[A-Za-z0-9$%'\u2019]+")
+WORD = re.compile(r"\$?\d+(?:,\d{3})+(?:\.\d+)?%?|[A-Za-z0-9$%'\u2019]+")
 STOP = set("a an the and or but so to of in on at for with is are was were it its this that you your i me my we our they them he she his her as be by from not no".split())
 
 

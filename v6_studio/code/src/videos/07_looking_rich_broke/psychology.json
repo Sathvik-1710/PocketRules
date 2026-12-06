@@ -1,0 +1,60 @@
+{
+  "premise": {
+    "scores": {
+      "P1": 2,
+      "P2": 2,
+      "P3": 2,
+      "P4": 1,
+      "P5": 2,
+      "P6": 2,
+      "P7": 2,
+      "P8": 0
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Diderot_effect",
+      "https://www.jstor.org/stable/10.1086/209154"
+    ]
+  },
+  "half_known": "People who buy luxury cars, watches, and VIP bottles look rich.",
+  "contradiction": "A guy tipping $50 at a hotel curb gets declined on a $14 diner check because status buys force compounding upgrades.",
+  "hook": {
+    "type": "visual_contradiction",
+    "frame0_description": "Flashy guy slapping his declined metal card on a $14 diner counter."
+  },
+  "beats": [
+    {"id": "hook", "link": "none", "visible_change_every_s": 1.6},
+    {"id": "setup", "link": "but", "visible_change_every_s": 2.0},
+    {"id": "mockery", "link": "so", "visible_change_every_s": 2.2},
+    {"id": "escalate", "link": "therefore", "visible_change_every_s": 2.1},
+    {"id": "fakeout", "link": "but", "visible_change_every_s": 2.0},
+    {"id": "flip", "link": "so", "visible_change_every_s": 2.1},
+    {"id": "reveal", "link": "but", "visible_change_every_s": 2.0},
+    {"id": "payoff", "link": "so", "visible_change_every_s": 2.0}
+  ],
+  "loop": {
+    "opened_at_s": 0.0,
+    "closed_at_s": 39.21
+  },
+  "peak": {
+    "time_s": 39.21,
+    "emotion": "surprise",
+    "carrier_event": "bgm_drop + face_purple + diderot_diagram"
+  },
+  "trigger_object": "metal payment card and payday impulse upgrade",
+  "share_line": {
+    "text": "Save that rule before payday",
+    "time_s": 55.8
+  },
+  "distinctness": {
+    "world": "sunny_curb_night_diner_brick_hall",
+    "cast": "victor_leo_waiters",
+    "archetype": "irony_backfire",
+    "hook_type": "visual_contradiction",
+    "ending_type": "syntactic_loop_bridge"
+  },
+  "forbidden_check": {
+    "no_distress_engine": true,
+    "no_invented_number": true,
+    "no_unconfirmed_claim": true
+  }
+}

@@ -189,20 +189,99 @@ def upload_ig_reel(
     cid = str(d1["id"])
     up_url = str(d1.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{cid}")
 
-    raw_bytes = mp4_path.read_bytes()
-    r2 = requests.post(
-        up_url,
-        headers={
-            "Authorization": f"OAuth {user_token}",
-            "offset": "0",
-            "file_size": str(len(raw_bytes)),
-            "Content-Type": "application/octet-stream",
-        },
-        data=raw_bytes,
-        timeout=180,
+    import subprocess
+    import tempfile
+
+    def _encode_ig_1080(src: Path, target_mb: float, tmp_out: Path) -> None:
+        dur_r = subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
+            text=True,
+        ).strip()
+        dur_s = max(float(dur_r or 60.0), 5.0)
+        aud_kbps = 128
+        vid_kbps = max(1200, min(4200, int((target_mb * 1_000_000 * 8) / dur_s / 1000) - aud_kbps))
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error", "-i", str(src),
+                "-vf", "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p",
+                "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-preset", "slow",
+                "-crf", "20", "-maxrate", f"{vid_kbps}k", "-bufsize", f"{vid_kbps * 2}k",
+                "-g", "60", "-keyint_min", "60", "-sc_threshold", "0",
+                "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", f"{aud_kbps}k",
+                "-shortest", "-movflags", "+faststart", str(tmp_out),
+            ],
+            check=True,
+        )
+
+    pr = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,pix_fmt,width,height,sample_rate", "-of", "json", str(mp4_path)],
+        capture_output=True, text=True,
     )
-    if r2.status_code >= 400 or (isinstance(r2.json(), dict) and "error" in r2.json()):
-        raise RuntimeError(f"IG rupload failed ({r2.status_code}): {r2.text[:300]}")
+    already_clean_1080 = False
+    if pr.returncode == 0:
+        pj = json.loads(pr.stdout or "{}")
+        vs = next((s for s in pj.get("streams", []) if s.get("codec_type") == "video"), {})
+        as_ = next((s for s in pj.get("streams", []) if s.get("codec_type") == "audio"), {})
+        if (
+            vs.get("pix_fmt") == "yuv420p"
+            and int(vs.get("width") or 0) == 1080
+            and str(as_.get("sample_rate")) in ("44100", "48000")
+            and mp4_path.stat().st_size <= 100_000_000
+        ):
+            already_clean_1080 = True
+
+    def _rupload_once(container_uri: str, file_to_send: Path) -> None:
+        sz = file_to_send.stat().st_size
+        with file_to_send.open("rb") as fh:
+            resp = requests.post(
+                container_uri,
+                headers={
+                    "Authorization": f"OAuth {user_token}",
+                    "offset": "0",
+                    "file_size": str(sz),
+                    "Content-Type": "application/octet-stream",
+                },
+                data=fh,
+                timeout=180,
+            )
+        if resp.status_code >= 400 or (isinstance(resp.json(), dict) and "error" in resp.json()):
+            raise RuntimeError(f"IG rupload failed ({resp.status_code}): {resp.text[:300]}")
+
+    # Encode full 1080x1920 crisp master (~16 MB max) -> fallback to ~10 MB 1080p ONLY if uplink drops
+    upload_path = mp4_path
+    tmp_fast = None
+    try:
+        fd, tmp_name = tempfile.mkstemp(suffix=".mp4")
+        os.close(fd)
+        tmp_fast = Path(tmp_name)
+        if already_clean_1080:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4_path), "-c", "copy", "-movflags", "+faststart", str(tmp_fast)], check=True)
+        else:
+            _encode_ig_1080(mp4_path, target_mb=16.0, tmp_out=tmp_fast)
+        upload_path = tmp_fast
+        try:
+            _rupload_once(up_url, upload_path)
+        except Exception as exc:
+            # Retry with fresh IG container at 9.5 MB still keeping 1080x1920 High@L4.1
+            if "timeout" in str(exc).lower() or "timed out" in str(exc).lower() or "connection" in str(exc).lower():
+                r_retry = requests.post(
+                    init_url,
+                    json={"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": True, "access_token": user_token},
+                    timeout=30,
+                )
+                d_retry = r_retry.json()
+                if r_retry.status_code < 400 and "id" in d_retry:
+                    cid = str(d_retry["id"])
+                    up_url = str(d_retry.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{cid}")
+                    _encode_ig_1080(mp4_path, target_mb=9.5, tmp_out=tmp_fast)
+                    _rupload_once(up_url, tmp_fast)
+                else:
+                    raise
+            else:
+                raise
+    finally:
+        if tmp_fast is not None:
+            tmp_fast.unlink(missing_ok=True)
 
     deadline = time.time() + poll_timeout_sec
     status_code = "IN_PROGRESS"

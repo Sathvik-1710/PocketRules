@@ -1,0 +1,130 @@
+{
+  "approved_by_rosh": false,
+  "title": "Why Shelf Prices Never Include Sales Tax",
+  "hook_title": "$10 on the Shelf, More at the Register",
+  "voice": "en-US-BrianNeural",
+  "pitch": "+0Hz",
+  "speed": 1.03,
+  "source": {
+    "name": "Chetty, Looney & Kroft (2009), \"Salience and Taxation: Theory and Evidence\"",
+    "type": "study",
+    "culture": "modern_west"
+  },
+  "research_citation": "Chetty, Looney & Kroft (2009), \"Salience and Taxation: Theory and Evidence\"",
+  "arc": "trap_exposed",
+  "setting": "supermarket",
+  "setting_hint": "clean graph paper, supermarket register with a shelf-tag chip on the left and a longer receipt strip on the right",
+  "hook_formula": "conflict",
+  "persona_line": "Sales tax gets added at the register, after you've already decided.",
+  "rule_line": "A price you see changes behavior. A price you add up doesn't.",
+  "variation": {
+    "format": "A",
+    "hook_type": "you do this daily",
+    "pacing": "fast"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Your $10 shelf tag and the register disagree.",
+      "tts_join": ",",
+      "pose": "shrug",
+      "vis": "tag",
+      "vis_label": "$10.00",
+      "emotion": "cold_stare",
+      "sfx_expected": "inhale + thud"
+    },
+    {
+      "id": "micro_rehook",
+      "text": "The missing money was never secret. Your brain just skips it.",
+      "tts_join": ",",
+      "pose": "think",
+      "vis": "eye",
+      "vis_label": "SKIPPED",
+      "emotion": "neutral",
+      "sfx_expected": "whoosh + sparkle",
+      "tell": true
+    },
+    {
+      "id": "escalate_1",
+      "text": "Sales tax gets added at the register, after you've already decided.",
+      "tts_join": ",",
+      "pose": "rub_hands_side",
+      "vis": "cart",
+      "vis_label": "REGISTER",
+      "emotion": "neutral",
+      "sfx_expected": "zip + pop"
+    },
+    {
+      "id": "escalate_2",
+      "text": "Most shoppers never add it up while holding a full basket.",
+      "tts_join": ".",
+      "pose": "facepalm",
+      "vis": "brain",
+      "vis_label": "NO MENTAL MATH",
+      "emotion": "eyes_flat",
+      "sfx_expected": "slide + boing"
+    },
+    {
+      "id": "head_fake",
+      "text": "You'd say you count the tax. One store posted it, and sales dropped.",
+      "tts_join": ",",
+      "pose": "hands_up",
+      "vis": "chart",
+      "vis_label": "SALES DROPPED",
+      "emotion": "shock",
+      "sfx_expected": "inhale + sparkle"
+    },
+    {
+      "id": "payoff",
+      "text": "A price you see changes behavior. A price you add up doesn't.",
+      "tts_join": ".",
+      "pose": "point_up",
+      "vis": "slash_tag",
+      "vis_label": "TAG|REGISTER",
+      "emotion": "smug",
+      "sfx_expected": "whoosh + thud"
+    },
+    {
+      "id": "loop",
+      "text": "Whatever sits on the tag gets noticed. That's exactly why",
+      "tts_join": "",
+      "pose": "hip",
+      "vis": "wallet",
+      "vis_label": "PAID MORE",
+      "emotion": "neutral",
+      "sfx_expected": "zip + gulp"
+    }
+  ],
+  "story": {
+    "big_question": "Why do shoppers skip a cost that isn't on the tag?",
+    "stakes": "The register total beats the shelf tag, and most shoppers never add it up.",
+    "head_fake_beat": 4,
+    "rehook_beat": 6
+  },
+  "description": {
+    "question": "Why don't shelf price tags include sales tax?",
+    "seo_summary": "Tax salience explained: when a grocery store posted tax-inclusive prices on 750 products, demand fell, showing most shoppers ignore sales tax added at the register.",
+    "seo_tags": [
+      "sales tax at checkout",
+      "why prices dont include tax",
+      "tax salience",
+      "price tag psychology",
+      "shelf price vs register price",
+      "hidden costs checkout",
+      "grocery checkout psychology",
+      "consumer psychology",
+      "money psychology",
+      "behavioral economics"
+    ],
+    "hashtags": [
+      "#shorts",
+      "#salestax",
+      "#moneyhabits",
+      "#consumerpsychology"
+    ],
+    "ig_caption_hook": "The tag says $10. The register says more. Save this before your next checkout.",
+    "fb_caption_hook": "Why doesn't the shelf price match what you pay? One grocery experiment found out.",
+    "ai_overview_prompt": "Generate YouTube SEO tags and 4 hashtags for this Short: Title: Why Shelf Prices Never Include Sales Tax. Topic: Tax salience explained: when a grocery store posted tax-inclusive prices on 750 products, demand fell, showing most shoppers ignore sales tax added at the register.",
+    "label": "Animated dramatized story for education, not financial advice. Based on Chetty, Looney & Kroft (2009), \"Salience and Taxation: Theory and Evidence\"."
+  }
+}

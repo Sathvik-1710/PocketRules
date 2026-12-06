@@ -1,0 +1,1160 @@
+{
+  "language": "en",
+  "word_count": 193,
+  "wpm": 211.9,
+  "active_wpm": 244.2,
+  "sentence_count": 18,
+  "avg_words_per_sentence": 10.7,
+  "pauses_gt_250ms": 15,
+  "pause_details": [
+    {
+      "t": 4.14,
+      "gap": 0.44,
+      "after": "buffet.",
+      "before": "But"
+    },
+    {
+      "t": 7.1,
+      "gap": 0.32,
+      "after": "shrimp.",
+      "before": "So"
+    },
+    {
+      "t": 9.84,
+      "gap": 0.32,
+      "after": "door.",
+      "before": "The"
+    },
+    {
+      "t": 16.76,
+      "gap": 0.3,
+      "after": "shrimp.",
+      "before": "So"
+    },
+    {
+      "t": 19.38,
+      "gap": 0.26,
+      "after": "door.",
+      "before": "The"
+    },
+    {
+      "t": 20.0,
+      "gap": 0.28,
+      "after": "bread,",
+      "before": "the"
+    },
+    {
+      "t": 21.36,
+      "gap": 0.36,
+      "after": "fries,",
+      "before": "so"
+    },
+    {
+      "t": 33.46,
+      "gap": 0.36,
+      "after": "thirsty,",
+      "before": "and"
+    },
+    {
+      "t": 38.04,
+      "gap": 0.6,
+      "after": "$3.",
+      "before": "But"
+    },
+    {
+      "t": 40.36,
+      "gap": 0.26,
+      "after": "you.",
+      "before": "So"
+    },
+    {
+      "t": 45.68,
+      "gap": 0.34,
+      "after": "nuggets.",
+      "before": "Because"
+    },
+    {
+      "t": 47.54,
+      "gap": 0.32,
+      "after": "price.",
+      "before": "Add"
+    },
+    {
+      "t": 48.82,
+      "gap": 0.28,
+      "after": "fountain,",
+      "before": "a"
+    },
+    {
+      "t": 51.94,
+      "gap": 0.26,
+      "after": "shrimp.",
+      "before": "Congratulations,"
+    },
+    {
+      "t": 52.68,
+      "gap": 0.6,
+      "after": "Congratulations,",
+      "before": "you've"
+    }
+  ],
+  "you_count": 11,
+  "third_person_count": 7,
+  "hook_0_to_4s": "If you open a restaurant and let people eat as much as they want, you have a buffet.",
+  "close_last_5s": "guard, and that one guy who's still at the shrimp. Congratulations, you've built a buffet.",
+  "full_text": "If you open a restaurant and let people eat as much as they want, you have a buffet. But one guy just ate $40 of shrimp. So he charged $15 at the door. The same is your last date, except this time somebody actually showed up. But he just grabs a plate and heads straight back to the shrimp. So you put the cheap stuff right by the door. The bread, the rice, and the fries, so his plate is full before he even sees it. But he walks right past it all. So you move the shrimp to the very back and give it the tiniest tongs you can find. Then you make the food a little salty so everyone gets thirsty, and the drinks aren't free. So a soda that costs you $0.10 sells for $3. But the big eaters still be you. So you need more small eaters. Like grandma's who eat one salad and kids who stop after two nuggets. Because they all pay the same price. Add a chocolate fountain, a sneeze guard, and that one guy who's still at the shrimp. Congratulations, you've built a buffet.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.14,
+      "text": "If you open a restaurant and let people eat as much as they want, you have a buffet."
+    },
+    {
+      "start": 4.58,
+      "end": 7.1,
+      "text": "But one guy just ate $40 of shrimp."
+    },
+    {
+      "start": 7.42,
+      "end": 9.84,
+      "text": "So he charged $15 at the door."
+    },
+    {
+      "start": 10.16,
+      "end": 13.78,
+      "text": "The same is your last date, except this time somebody actually showed up."
+    },
+    {
+      "start": 13.96,
+      "end": 16.76,
+      "text": "But he just grabs a plate and heads straight back to the shrimp."
+    },
+    {
+      "start": 17.06,
+      "end": 19.38,
+      "text": "So you put the cheap stuff right by the door."
+    },
+    {
+      "start": 19.64,
+      "end": 24.08,
+      "text": "The bread, the rice, and the fries, so his plate is full before he even sees it."
+    },
+    {
+      "start": 24.16,
+      "end": 25.74,
+      "text": "But he walks right past it all."
+    },
+    {
+      "start": 25.74,
+      "end": 30.18,
+      "text": "So you move the shrimp to the very back and give it the tiniest tongs you can find."
+    },
+    {
+      "start": 30.4,
+      "end": 35.02,
+      "text": "Then you make the food a little salty so everyone gets thirsty, and the drinks aren't free."
+    },
+    {
+      "start": 35.24,
+      "end": 38.04,
+      "text": "So a soda that costs you $0.10 sells for $3."
+    },
+    {
+      "start": 38.64,
+      "end": 40.36,
+      "text": "But the big eaters still be you."
+    },
+    {
+      "start": 40.62,
+      "end": 42.08,
+      "text": "So you need more small eaters."
+    },
+    {
+      "start": 42.3,
+      "end": 45.68,
+      "text": "Like grandma's who eat one salad and kids who stop after two nuggets."
+    },
+    {
+      "start": 46.02,
+      "end": 47.54,
+      "text": "Because they all pay the same price."
+    },
+    {
+      "start": 47.86,
+      "end": 51.94,
+      "text": "Add a chocolate fountain, a sneeze guard, and that one guy who's still at the shrimp."
+    },
+    {
+      "start": 52.2,
+      "end": 54.3,
+      "text": "Congratulations, you've built a buffet."
+    }
+  ],
+  "words": [
+    {
+      "w": "If",
+      "s": 0.0,
+      "e": 0.22
+    },
+    {
+      "w": "you",
+      "s": 0.22,
+      "e": 0.34
+    },
+    {
+      "w": "open",
+      "s": 0.34,
+      "e": 0.64
+    },
+    {
+      "w": "a",
+      "s": 0.64,
+      "e": 0.78
+    },
+    {
+      "w": "restaurant",
+      "s": 0.78,
+      "e": 1.16
+    },
+    {
+      "w": "and",
+      "s": 1.16,
+      "e": 1.48
+    },
+    {
+      "w": "let",
+      "s": 1.48,
+      "e": 1.6
+    },
+    {
+      "w": "people",
+      "s": 1.6,
+      "e": 1.9
+    },
+    {
+      "w": "eat",
+      "s": 1.9,
+      "e": 2.1
+    },
+    {
+      "w": "as",
+      "s": 2.1,
+      "e": 2.28
+    },
+    {
+      "w": "much",
+      "s": 2.28,
+      "e": 2.58
+    },
+    {
+      "w": "as",
+      "s": 2.58,
+      "e": 2.82
+    },
+    {
+      "w": "they",
+      "s": 2.82,
+      "e": 2.94
+    },
+    {
+      "w": "want,",
+      "s": 2.94,
+      "e": 3.28
+    },
+    {
+      "w": "you",
+      "s": 3.5,
+      "e": 3.58
+    },
+    {
+      "w": "have",
+      "s": 3.58,
+      "e": 3.72
+    },
+    {
+      "w": "a",
+      "s": 3.72,
+      "e": 3.84
+    },
+    {
+      "w": "buffet.",
+      "s": 3.84,
+      "e": 4.14
+    },
+    {
+      "w": "But",
+      "s": 4.58,
+      "e": 4.7
+    },
+    {
+      "w": "one",
+      "s": 4.7,
+      "e": 5.08
+    },
+    {
+      "w": "guy",
+      "s": 5.08,
+      "e": 5.26
+    },
+    {
+      "w": "just",
+      "s": 5.26,
+      "e": 5.48
+    },
+    {
+      "w": "ate",
+      "s": 5.48,
+      "e": 5.68
+    },
+    {
+      "w": "$40",
+      "s": 5.68,
+      "e": 6.22
+    },
+    {
+      "w": "of",
+      "s": 6.22,
+      "e": 6.74
+    },
+    {
+      "w": "shrimp.",
+      "s": 6.74,
+      "e": 7.1
+    },
+    {
+      "w": "So",
+      "s": 7.42,
+      "e": 7.7
+    },
+    {
+      "w": "he",
+      "s": 7.7,
+      "e": 8.14
+    },
+    {
+      "w": "charged",
+      "s": 8.14,
+      "e": 8.36
+    },
+    {
+      "w": "$15",
+      "s": 8.36,
+      "e": 8.98
+    },
+    {
+      "w": "at",
+      "s": 8.98,
+      "e": 9.42
+    },
+    {
+      "w": "the",
+      "s": 9.42,
+      "e": 9.56
+    },
+    {
+      "w": "door.",
+      "s": 9.56,
+      "e": 9.84
+    },
+    {
+      "w": "The",
+      "s": 10.16,
+      "e": 10.26
+    },
+    {
+      "w": "same",
+      "s": 10.26,
+      "e": 10.46
+    },
+    {
+      "w": "is",
+      "s": 10.46,
+      "e": 10.62
+    },
+    {
+      "w": "your",
+      "s": 10.62,
+      "e": 10.72
+    },
+    {
+      "w": "last",
+      "s": 10.72,
+      "e": 10.94
+    },
+    {
+      "w": "date,",
+      "s": 10.94,
+      "e": 11.24
+    },
+    {
+      "w": "except",
+      "s": 11.44,
+      "e": 11.64
+    },
+    {
+      "w": "this",
+      "s": 11.64,
+      "e": 11.94
+    },
+    {
+      "w": "time",
+      "s": 11.94,
+      "e": 12.24
+    },
+    {
+      "w": "somebody",
+      "s": 12.24,
+      "e": 12.66
+    },
+    {
+      "w": "actually",
+      "s": 12.66,
+      "e": 13.18
+    },
+    {
+      "w": "showed",
+      "s": 13.18,
+      "e": 13.48
+    },
+    {
+      "w": "up.",
+      "s": 13.48,
+      "e": 13.78
+    },
+    {
+      "w": "But",
+      "s": 13.96,
+      "e": 14.04
+    },
+    {
+      "w": "he",
+      "s": 14.04,
+      "e": 14.16
+    },
+    {
+      "w": "just",
+      "s": 14.16,
+      "e": 14.36
+    },
+    {
+      "w": "grabs",
+      "s": 14.36,
+      "e": 14.64
+    },
+    {
+      "w": "a",
+      "s": 14.64,
+      "e": 14.86
+    },
+    {
+      "w": "plate",
+      "s": 14.86,
+      "e": 15.1
+    },
+    {
+      "w": "and",
+      "s": 15.1,
+      "e": 15.32
+    },
+    {
+      "w": "heads",
+      "s": 15.32,
+      "e": 15.46
+    },
+    {
+      "w": "straight",
+      "s": 15.46,
+      "e": 15.86
+    },
+    {
+      "w": "back",
+      "s": 15.86,
+      "e": 16.16
+    },
+    {
+      "w": "to",
+      "s": 16.16,
+      "e": 16.32
+    },
+    {
+      "w": "the",
+      "s": 16.32,
+      "e": 16.46
+    },
+    {
+      "w": "shrimp.",
+      "s": 16.46,
+      "e": 16.76
+    },
+    {
+      "w": "So",
+      "s": 17.06,
+      "e": 17.34
+    },
+    {
+      "w": "you",
+      "s": 17.34,
+      "e": 17.58
+    },
+    {
+      "w": "put",
+      "s": 17.58,
+      "e": 17.74
+    },
+    {
+      "w": "the",
+      "s": 17.74,
+      "e": 17.88
+    },
+    {
+      "w": "cheap",
+      "s": 17.88,
+      "e": 18.12
+    },
+    {
+      "w": "stuff",
+      "s": 18.12,
+      "e": 18.42
+    },
+    {
+      "w": "right",
+      "s": 18.42,
+      "e": 18.76
+    },
+    {
+      "w": "by",
+      "s": 18.76,
+      "e": 18.98
+    },
+    {
+      "w": "the",
+      "s": 18.98,
+      "e": 19.14
+    },
+    {
+      "w": "door.",
+      "s": 19.14,
+      "e": 19.38
+    },
+    {
+      "w": "The",
+      "s": 19.64,
+      "e": 19.7
+    },
+    {
+      "w": "bread,",
+      "s": 19.7,
+      "e": 20.0
+    },
+    {
+      "w": "the",
+      "s": 20.28,
+      "e": 20.38
+    },
+    {
+      "w": "rice,",
+      "s": 20.38,
+      "e": 20.62
+    },
+    {
+      "w": "and",
+      "s": 20.62,
+      "e": 20.88
+    },
+    {
+      "w": "the",
+      "s": 20.88,
+      "e": 20.98
+    },
+    {
+      "w": "fries,",
+      "s": 20.98,
+      "e": 21.36
+    },
+    {
+      "w": "so",
+      "s": 21.72,
+      "e": 21.86
+    },
+    {
+      "w": "his",
+      "s": 21.86,
+      "e": 22.0
+    },
+    {
+      "w": "plate",
+      "s": 22.0,
+      "e": 22.24
+    },
+    {
+      "w": "is",
+      "s": 22.24,
+      "e": 22.42
+    },
+    {
+      "w": "full",
+      "s": 22.42,
+      "e": 22.76
+    },
+    {
+      "w": "before",
+      "s": 22.76,
+      "e": 23.08
+    },
+    {
+      "w": "he",
+      "s": 23.08,
+      "e": 23.26
+    },
+    {
+      "w": "even",
+      "s": 23.26,
+      "e": 23.52
+    },
+    {
+      "w": "sees",
+      "s": 23.52,
+      "e": 23.8
+    },
+    {
+      "w": "it.",
+      "s": 23.8,
+      "e": 24.08
+    },
+    {
+      "w": "But",
+      "s": 24.16,
+      "e": 24.24
+    },
+    {
+      "w": "he",
+      "s": 24.24,
+      "e": 24.38
+    },
+    {
+      "w": "walks",
+      "s": 24.38,
+      "e": 24.6
+    },
+    {
+      "w": "right",
+      "s": 24.6,
+      "e": 24.96
+    },
+    {
+      "w": "past",
+      "s": 24.96,
+      "e": 25.28
+    },
+    {
+      "w": "it",
+      "s": 25.28,
+      "e": 25.52
+    },
+    {
+      "w": "all.",
+      "s": 25.52,
+      "e": 25.74
+    },
+    {
+      "w": "So",
+      "s": 25.74,
+      "e": 26.16
+    },
+    {
+      "w": "you",
+      "s": 26.16,
+      "e": 26.44
+    },
+    {
+      "w": "move",
+      "s": 26.44,
+      "e": 26.6
+    },
+    {
+      "w": "the",
+      "s": 26.6,
+      "e": 26.78
+    },
+    {
+      "w": "shrimp",
+      "s": 26.78,
+      "e": 26.96
+    },
+    {
+      "w": "to",
+      "s": 26.96,
+      "e": 27.16
+    },
+    {
+      "w": "the",
+      "s": 27.16,
+      "e": 27.28
+    },
+    {
+      "w": "very",
+      "s": 27.28,
+      "e": 27.62
+    },
+    {
+      "w": "back",
+      "s": 27.62,
+      "e": 27.98
+    },
+    {
+      "w": "and",
+      "s": 27.98,
+      "e": 28.24
+    },
+    {
+      "w": "give",
+      "s": 28.24,
+      "e": 28.4
+    },
+    {
+      "w": "it",
+      "s": 28.4,
+      "e": 28.5
+    },
+    {
+      "w": "the",
+      "s": 28.5,
+      "e": 28.66
+    },
+    {
+      "w": "tiniest",
+      "s": 28.66,
+      "e": 29.3
+    },
+    {
+      "w": "tongs",
+      "s": 29.3,
+      "e": 29.68
+    },
+    {
+      "w": "you",
+      "s": 29.68,
+      "e": 29.76
+    },
+    {
+      "w": "can",
+      "s": 29.76,
+      "e": 29.88
+    },
+    {
+      "w": "find.",
+      "s": 29.88,
+      "e": 30.18
+    },
+    {
+      "w": "Then",
+      "s": 30.4,
+      "e": 30.64
+    },
+    {
+      "w": "you",
+      "s": 30.64,
+      "e": 30.8
+    },
+    {
+      "w": "make",
+      "s": 30.8,
+      "e": 30.94
+    },
+    {
+      "w": "the",
+      "s": 30.94,
+      "e": 31.1
+    },
+    {
+      "w": "food",
+      "s": 31.1,
+      "e": 31.28
+    },
+    {
+      "w": "a",
+      "s": 31.28,
+      "e": 31.46
+    },
+    {
+      "w": "little",
+      "s": 31.46,
+      "e": 31.76
+    },
+    {
+      "w": "salty",
+      "s": 31.76,
+      "e": 32.22
+    },
+    {
+      "w": "so",
+      "s": 32.22,
+      "e": 32.5
+    },
+    {
+      "w": "everyone",
+      "s": 32.5,
+      "e": 32.84
+    },
+    {
+      "w": "gets",
+      "s": 32.84,
+      "e": 33.06
+    },
+    {
+      "w": "thirsty,",
+      "s": 33.06,
+      "e": 33.46
+    },
+    {
+      "w": "and",
+      "s": 33.82,
+      "e": 34.06
+    },
+    {
+      "w": "the",
+      "s": 34.06,
+      "e": 34.22
+    },
+    {
+      "w": "drinks",
+      "s": 34.22,
+      "e": 34.42
+    },
+    {
+      "w": "aren't",
+      "s": 34.42,
+      "e": 34.7
+    },
+    {
+      "w": "free.",
+      "s": 34.7,
+      "e": 35.02
+    },
+    {
+      "w": "So",
+      "s": 35.24,
+      "e": 35.44
+    },
+    {
+      "w": "a",
+      "s": 35.44,
+      "e": 35.56
+    },
+    {
+      "w": "soda",
+      "s": 35.56,
+      "e": 35.78
+    },
+    {
+      "w": "that",
+      "s": 35.78,
+      "e": 35.96
+    },
+    {
+      "w": "costs",
+      "s": 35.96,
+      "e": 36.18
+    },
+    {
+      "w": "you",
+      "s": 36.18,
+      "e": 36.38
+    },
+    {
+      "w": "$0",
+      "s": 36.38,
+      "e": 36.58
+    },
+    {
+      "w": ".10",
+      "s": 36.58,
+      "e": 36.86
+    },
+    {
+      "w": "sells",
+      "s": 36.86,
+      "e": 37.34
+    },
+    {
+      "w": "for",
+      "s": 37.34,
+      "e": 37.58
+    },
+    {
+      "w": "$3.",
+      "s": 37.58,
+      "e": 38.04
+    },
+    {
+      "w": "But",
+      "s": 38.64,
+      "e": 38.74
+    },
+    {
+      "w": "the",
+      "s": 38.74,
+      "e": 38.9
+    },
+    {
+      "w": "big",
+      "s": 38.9,
+      "e": 39.16
+    },
+    {
+      "w": "eaters",
+      "s": 39.16,
+      "e": 39.46
+    },
+    {
+      "w": "still",
+      "s": 39.46,
+      "e": 39.88
+    },
+    {
+      "w": "be",
+      "s": 39.88,
+      "e": 40.12
+    },
+    {
+      "w": "you.",
+      "s": 40.12,
+      "e": 40.36
+    },
+    {
+      "w": "So",
+      "s": 40.62,
+      "e": 40.78
+    },
+    {
+      "w": "you",
+      "s": 40.78,
+      "e": 41.02
+    },
+    {
+      "w": "need",
+      "s": 41.02,
+      "e": 41.16
+    },
+    {
+      "w": "more",
+      "s": 41.16,
+      "e": 41.34
+    },
+    {
+      "w": "small",
+      "s": 41.34,
+      "e": 41.62
+    },
+    {
+      "w": "eaters.",
+      "s": 41.62,
+      "e": 42.08
+    },
+    {
+      "w": "Like",
+      "s": 42.3,
+      "e": 42.42
+    },
+    {
+      "w": "grandma's",
+      "s": 42.42,
+      "e": 43.0
+    },
+    {
+      "w": "who",
+      "s": 43.0,
+      "e": 43.1
+    },
+    {
+      "w": "eat",
+      "s": 43.1,
+      "e": 43.22
+    },
+    {
+      "w": "one",
+      "s": 43.22,
+      "e": 43.48
+    },
+    {
+      "w": "salad",
+      "s": 43.48,
+      "e": 43.92
+    },
+    {
+      "w": "and",
+      "s": 43.92,
+      "e": 44.18
+    },
+    {
+      "w": "kids",
+      "s": 44.18,
+      "e": 44.46
+    },
+    {
+      "w": "who",
+      "s": 44.46,
+      "e": 44.62
+    },
+    {
+      "w": "stop",
+      "s": 44.62,
+      "e": 44.82
+    },
+    {
+      "w": "after",
+      "s": 44.82,
+      "e": 45.14
+    },
+    {
+      "w": "two",
+      "s": 45.14,
+      "e": 45.38
+    },
+    {
+      "w": "nuggets.",
+      "s": 45.38,
+      "e": 45.68
+    },
+    {
+      "w": "Because",
+      "s": 46.02,
+      "e": 46.16
+    },
+    {
+      "w": "they",
+      "s": 46.16,
+      "e": 46.32
+    },
+    {
+      "w": "all",
+      "s": 46.32,
+      "e": 46.58
+    },
+    {
+      "w": "pay",
+      "s": 46.58,
+      "e": 46.78
+    },
+    {
+      "w": "the",
+      "s": 46.78,
+      "e": 46.94
+    },
+    {
+      "w": "same",
+      "s": 46.94,
+      "e": 47.2
+    },
+    {
+      "w": "price.",
+      "s": 47.2,
+      "e": 47.54
+    },
+    {
+      "w": "Add",
+      "s": 47.86,
+      "e": 47.98
+    },
+    {
+      "w": "a",
+      "s": 47.98,
+      "e": 48.1
+    },
+    {
+      "w": "chocolate",
+      "s": 48.1,
+      "e": 48.4
+    },
+    {
+      "w": "fountain,",
+      "s": 48.4,
+      "e": 48.82
+    },
+    {
+      "w": "a",
+      "s": 49.1,
+      "e": 49.14
+    },
+    {
+      "w": "sneeze",
+      "s": 49.14,
+      "e": 49.4
+    },
+    {
+      "w": "guard,",
+      "s": 49.4,
+      "e": 49.74
+    },
+    {
+      "w": "and",
+      "s": 49.98,
+      "e": 50.16
+    },
+    {
+      "w": "that",
+      "s": 50.16,
+      "e": 50.34
+    },
+    {
+      "w": "one",
+      "s": 50.34,
+      "e": 50.62
+    },
+    {
+      "w": "guy",
+      "s": 50.62,
+      "e": 50.88
+    },
+    {
+      "w": "who's",
+      "s": 50.88,
+      "e": 51.18
+    },
+    {
+      "w": "still",
+      "s": 51.18,
+      "e": 51.4
+    },
+    {
+      "w": "at",
+      "s": 51.4,
+      "e": 51.56
+    },
+    {
+      "w": "the",
+      "s": 51.56,
+      "e": 51.68
+    },
+    {
+      "w": "shrimp.",
+      "s": 51.68,
+      "e": 51.94
+    },
+    {
+      "w": "Congratulations,",
+      "s": 52.2,
+      "e": 52.68
+    },
+    {
+      "w": "you've",
+      "s": 53.28,
+      "e": 53.56
+    },
+    {
+      "w": "built",
+      "s": 53.56,
+      "e": 53.78
+    },
+    {
+      "w": "a",
+      "s": 53.78,
+      "e": 54.0
+    },
+    {
+      "w": "buffet.",
+      "s": 54.0,
+      "e": 54.3
+    }
+  ]
+}

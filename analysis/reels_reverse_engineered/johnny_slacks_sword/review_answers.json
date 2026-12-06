@@ -1,0 +1,748 @@
+{
+  "by": "kilo-code-agent",
+  "cast": {
+    "style": "Johnny Slacks signature style: host (Johnny) on camera in workshop/studio setting, direct address to viewer. Clean live action with heavy motion graphics overlays (text labels, level indicators, data callouts). Consistent lighting, fixed camera position mostly.",
+    "characters": [
+      "johnny_slacks: host, bearded, glasses, casual workshop attire (t-shirt, apron), direct-to-camera delivery, expressive gestures"
+    ],
+    "props": [
+      "various swords/blades (katana, kitchen knife, razor, obsidian)",
+      "sharpening stones",
+      "bamboo, tomato, thread for cutting tests",
+      "workshop tools",
+      "level indicator graphics (LEVEL 1-6)"
+    ],
+    "environments": [
+      "workshop/studio (consistent background)",
+      "close-up product shots on workbench"
+    ]
+  },
+  "story": {
+    "summary": "Educational progression: 'How sharp can a sword get?' → 6 levels of sharpness from kitchen knife to 3-nanometer tungsten edge. Each level: demo + metric + historical context. Classic Johnny Slacks structure: hook → escalating demos → mind-blowing finale.",
+    "hook": "0-4s: 'Keep sharpening a sword, you eventually reach a point it can't cut anything' — counterintuitive hook with immediate visual (bending blade)",
+    "highlights": [
+      "6-level progression structure (LEVEL 1-6) with persistent yellow labels — gamifies education",
+      "Quantified metrics at each level (300g to cut thread, 50g, 3 nanometers) — satisfying specificity",
+      "Historical callbacks (Aztecs, tungsten) — adds authority",
+      "Host personality: direct address, workshop authenticity, 'one step left' suspense"
+    ]
+  },
+  "shots": [
+    {
+      "id": "shot_001",
+      "label_probs": {
+        "live_action": 0.95,
+        "code_render": 0.05
+      },
+      "evidence": "Johnny on camera in workshop, direct address. Natural lighting, sensor noise visible. Camera pull_out (net_zoom_pct=-6.86) with parallax=0.5 — real camera move. Overlays: word-synced captions (code_render). Graphic_score=0.376 from text overlays, not base layer.",
+      "description": "Hook: Johnny in workshop, 'keep sharpening a sword...' with word-perfect caption sync. Live action base + code_render captions.",
+      "narrative": {
+        "role": "抓注意",
+        "point": "Counterintuitive hook + host credibility establishment"
+      },
+      "performance": {
+        "primary_emotion": "intriguing",
+        "intensity": 0.7,
+        "visible_expressions": ["eyebrow_raise", "slight_smile"],
+        "visible_actions": ["gesturing_to_camera", "holding_blade"],
+        "changes": ["leans_forward"],
+        "tone": "conversational_authority"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "eye_level",
+          "composition": "rule_of_thirds"
+        },
+        "camera": {
+          "camera_support": "tripod",
+          "lens": "normal",
+          "speed": "medium"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "yes",
+          "practicals": "workshop_lights",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "three_point_workshop"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "keep",
+        "sharpening",
+        "asword,",
+        "youeventually",
+        "apoint",
+        "it can't",
+        "anything."
+      ]
+    },
+    {
+      "id": "shot_002",
+      "label_probs": {
+        "live_action": 0.9,
+        "code_render": 0.1
+      },
+      "evidence": "Johnny on camera, push_in (net_zoom_pct=2.38). Natural workshop lighting, sensor noise. 'NOT SHARP YET' caption + LEVEL 1 label (code_render overlays). High graphic_score=0.431 from persistent level label.",
+      "description": "Johnny introduces Level 1 - kitchen knife. Push-in on host. Live action + code_render overlays.",
+      "narrative": {
+        "role": "交代背景",
+        "point": "Establish baseline (Level 1) + progression framework"
+      },
+      "performance": {
+        "primary_emotion": "explaining",
+        "intensity": 0.6,
+        "visible_expressions": ["neutral", "gesturing"],
+        "visible_actions": ["holding_knife", "pointing_to_label"],
+        "changes": ["camera_pushes_in"],
+        "tone": "educational"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "eye_level",
+          "composition": "center_subject"
+        },
+        "camera": {
+          "camera_support": "tripod",
+          "lens": "normal",
+          "speed": "slow"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "yes",
+          "practicals": "workshop_lights",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "three_point_workshop"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "A smith",
+        "out",
+        "a katana.",
+        "quenches",
+        "hands it",
+        "over.",
+        "LEVEL1",
+        "sharp.",
+        "bends,",
+        "Thesharpness",
+        "from",
+        "else,",
+        "apolisher."
+      ]
+    },
+    {
+      "id": "shot_003",
+      "label_probs": {
+        "live_action": 0.85,
+        "code_render": 0.15
+      },
+      "evidence": "Johnny on camera demonstrating polisher. Push_in (net_zoom_pct=16.9) with max parallax=1.0 — real camera dolly. WEEK 1 label + stone graphics (code_render). High graphic_score=0.739 from persistent overlays. Flat_ratio=23% from text blocks.",
+      "description": "Week 1 polisher demo. Johnny at workbench. Live action + heavy code_render overlays (WEEK 1, stone progression).",
+      "narrative": {
+        "role": "补信息",
+        "point": "Process detail: 1 week on one blade with progressively finer stones"
+      },
+      "performance": {
+        "primary_emotion": "focused",
+        "intensity": 0.5,
+        "visible_expressions": ["concentration"],
+        "visible_actions": ["working_on_blade", "changing_stones"],
+        "changes": ["stone_progression"],
+        "tone": "demonstrative"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "CU",
+          "camera_angle": "eye_level",
+          "composition": "detail"
+        },
+        "camera": {
+          "camera_support": "slider_dolly",
+          "lens": "normal",
+          "speed": "slow"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "yes",
+          "practicals": "workbench_light",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "three_point_workshop"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "WEEK 1",
+        "spends",
+        "onone",
+        "blade,",
+        "with stones",
+        "that",
+        "getting",
+        "finer.",
+        "stones",
+        "tobite"
+      ]
+    },
+    {
+      "id": "shot_004",
+      "label_probs": {
+        "live_action": 0.9,
+        "code_render": 0.1
+      },
+      "evidence": "Johnny on camera, static camera. LEVEL 2 label + metric (300g to cut thread). Live action base. Graphic_score=0.298 from overlay.",
+      "description": "Level 2 reveal: ~300g to cut thread + tomato in half. Johnny presenting metric.",
+      "narrative": {
+        "role": "给证据",
+        "point": "Quantified result for Level 2"
+      },
+      "performance": {
+        "primary_emotion": "revealing",
+        "intensity": 0.6,
+        "visible_expressions": ["slight_smile", "eyes_wide"],
+        "visible_actions": ["presenting_knife", "gesturing_to_metric"],
+        "changes": ["metric_reveal"],
+        "tone": "impressive"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "eye_level",
+          "composition": "center_subject"
+        },
+        "camera": {
+          "camera_support": "tripod",
+          "lens": "normal",
+          "speed": "static"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "yes",
+          "practicals": "workshop_lights",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "three_point_workshop"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "LEVEL2",
+        "about 300 grams to cut a thread",
+        "andatomato",
+        "inhalif.",
+        "thepolish,",
+        "and",
+        "gotareal"
+      ]
+    },
+    {
+      "id": "shot_005",
+      "label_probs": {
+        "live_action": 0.9,
+        "code_render": 0.1
+      },
+      "evidence": "Close-up of katana on workbench. Push_in (net_zoom_pct=11.6). Real object, natural lighting. KATANA label (code_render).",
+      "description": "Product shot: real katana on workbench. Live action insert shot.",
+      "narrative": {
+        "role": "补信息",
+        "point": "Show the Level 2 blade (katana) before demo"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "CU",
+          "camera_angle": "eye_level",
+          "composition": "product"
+        },
+        "camera": {
+          "camera_support": "slider",
+          "lens": "macro",
+          "speed": "slow"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "none",
+          "practicals": "workbench_light",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "product_lighting"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "katana.",
+        "arol",
+        "ofsoaked",
+        "mat,",
+        "cleanly",
+        "forasecond,",
+        "thetop",
+        "just",
+        "there."
+      ]
+    },
+    {
+      "id": "shot_006",
+      "label_probs": {
+        "live_action": 0.9,
+        "code_render": 0.1
+      },
+      "evidence": "Johnny on camera, pull_out (net_zoom_pct=-6.67). REAL KATANA caption. High pose_change=0.547 — natural movement. Live action base.",
+      "description": "Johnny pulls back to show full katana demo. Live action + caption.",
+      "narrative": {
+        "role": "补信息",
+        "point": "Transition to katana cutting demo"
+      },
+      "performance": {
+        "primary_emotion": "anticipation",
+        "intensity": 0.6,
+        "visible_expressions": ["focused", "ready"],
+        "visible_actions": ["drawing_katana", "assuming_stance"],
+        "changes": ["camera_pulls_out"],
+        "tone": "ceremonial"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "full_body"
+        },
+        "camera": {
+          "camera_support": "tripod",
+          "lens": "wide",
+          "speed": "medium"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "yes",
+          "practicals": "workshop_lights",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "three_point_workshop"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "keep",
+        "going.",
+        "LEVEL4",
+        "50 grams to cut a thread"
+      ]
+    },
+    {
+      "id": "shot_007",
+      "label_probs": {
+        "live_action": 0.85,
+        "code_render": 0.15
+      },
+      "evidence": "Johnny cutting bamboo. Push_in (net_zoom_pct=4.51). RAZOR caption + LEVEL 4 persistent label. High graphic_score=0.578 from overlays. Live action base with real cutting action.",
+      "description": "Level 4: Razor sharpness demo cutting bamboo. Live action cutting + code_render overlays (LEVEL 4, metrics).",
+      "narrative": {
+        "role": "给证据",
+        "point": "Visual proof: razor cuts bamboo effortlessly"
+      },
+      "performance": {
+        "primary_emotion": "satisfied",
+        "intensity": 0.7,
+        "visible_expressions": ["impressed", "nod"],
+        "visible_actions": ["swinging_razor", "bamboo_falls"],
+        "changes": ["clean_cut"],
+        "tone": "visceral"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "eye_level",
+          "composition": "action"
+        },
+        "camera": {
+          "camera_support": "tripod",
+          "lens": "normal",
+          "speed": "slow"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "yes",
+          "practicals": "workshop_lights",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "three_point_workshop"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "Atrazor",
+        "just",
+        "touching",
+        "swing",
+        "atbamboo.",
+        "andtheedge",
+        "crumples",
+        "foil,"
+      ]
+    },
+    {
+      "id": "shot_008",
+      "label_probs": {
+        "live_action": 0.8,
+        "code_render": 0.2
+      },
+      "evidence": "Obsidian demo. Static camera. OBSIDIAN caption + LEVEL 5 persistent label. High graphic_score=0.611, flat_ratio=31% from text overlays. Live action base (Johnny handling obsidian).",
+      "description": "Level 5: Obsidian edge (~3 nanometers). Johnny handling volcanic glass. Live action + heavy code_render overlays.",
+      "narrative": {
+        "role": "转折",
+        "point": "Material shift: steel → volcanic glass → nano-scale"
+      },
+      "performance": {
+        "primary_emotion": "awe",
+        "intensity": 0.8,
+        "visible_expressions": ["wide_eyes", "careful_handling"],
+        "visible_actions": ["holding_obsidian", "showing_edge"],
+        "changes": ["material_reveal"],
+        "tone": "reverent"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "CU",
+          "camera_angle": "eye_level",
+          "composition": "detail"
+        },
+        "camera": {
+          "camera_support": "tripod",
+          "lens": "macro",
+          "speed": "static"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "yes",
+          "practicals": "workbench_light",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "product_lighting"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "toglass.",
+        "LEVEL5",
+        "Obsidian",
+        "to an edge",
+        "about",
+        "ABOUT 3 NANOMETERS",
+        "nanometers",
+        "TheAztecs",
+        "itonreal",
+        "Swordsb",
+        "steel",
+        "shatters",
+        "it."
+      ]
+    },
+    {
+      "id": "shot_009",
+      "label_probs": {
+        "live_action": 0.75,
+        "code_render": 0.25
+      },
+      "evidence": "Close-up obsidian edge. Push_in (net_zoom_pct=18.9). Extreme graphic_score=0.882, flat_ratio=55%, palette=59 — dominated by code_render overlays (nanometer metric, Aztec text). Live action base (obsidian macro).",
+      "description": "Extreme close-up: 3 nanometer edge. Macro live action + maximum code_render overlay density.",
+      "narrative": {
+        "role": "高潮",
+        "point": "Mind-blowing metric: 3 nanometers — atomic scale"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "ECU",
+          "camera_angle": "eye_level",
+          "composition": "macro"
+        },
+        "camera": {
+          "camera_support": "macro_rail",
+          "lens": "macro",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "macro_ring",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "none",
+          "catchlight": "none",
+          "practicals": "macro_light",
+          "color_temp": "cool_white",
+          "lighting_setup": "macro_lighting"
+        },
+        "grade": {
+          "color_grade": "clinical_macro"
+        }
+      },
+      "overlay_text": [
+        "one",
+        "step",
+        "Ieft.",
+        "LEVEL6",
+        "Thesharpest",
+        "have",
+        "made",
+        "isatungsten"
+      ]
+    },
+    {
+      "id": "shot_010",
+      "label_probs": {
+        "live_action": 0.8,
+        "code_render": 0.2
+      },
+      "evidence": "Johnny on camera, static. LEVEL 6 label + tungsten reveal. SHARPEST EVER caption. High graphic_score=0.589 from persistent LEVEL 6 label. Live action base.",
+      "description": "Level 6 reveal: Tungsten — sharpest ever made. Johnny presenting final level.",
+      "narrative": {
+        "role": "高潮",
+        "point": "Ultimate level: Tungsten edge"
+      },
+      "performance": {
+        "primary_emotion": "triumphant",
+        "intensity": 0.9,
+        "visible_expressions": ["proud", "eyebrow_raise"],
+        "visible_actions": ["holding_tungsten", "gesturing_to_label"],
+        "changes": ["final_reveal"],
+        "tone": "climactic"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "eye_level",
+          "composition": "center_subject"
+        },
+        "camera": {
+          "camera_support": "tripod",
+          "lens": "normal",
+          "speed": "static"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "yes",
+          "practicals": "workshop_lights",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "three_point_workshop"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "one",
+        "step",
+        "Ieft.",
+        "LEVEL6",
+        "Thesharpest",
+        "have",
+        "made",
+        "isatungsten"
+      ]
+    },
+    {
+      "id": "shot_011",
+      "label_probs": {
+        "live_action": 0.85,
+        "code_render": 0.15
+      },
+      "evidence": "Johnny on camera, tilt_up (net_zoom_pct=-4.15, parallax=1.0). Real camera move. LEVEL 6 label persistent. Live action base.",
+      "description": "Camera tilt up on Johnny with tungsten blade. Live action + code_render overlay.",
+      "narrative": {
+        "role": "高潮",
+        "point": "Dramatic camera move for final level"
+      },
+      "performance": {
+        "primary_emotion": "intense",
+        "intensity": 0.8,
+        "visible_expressions": ["focused", "determined"],
+        "visible_actions": ["holding_tungsten_steady"],
+        "changes": ["camera_tilts_up"],
+        "tone": "epic"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "MS",
+          "camera_angle": "low_angle",
+          "composition": "hero"
+        },
+        "camera": {
+          "camera_support": "tripod_tilt",
+          "lens": "normal",
+          "speed": "slow"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "strong",
+          "catchlight": "yes",
+          "practicals": "workshop_lights",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "three_point_hero"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "LEVEL6",
+        "Thesharpest",
+        "have",
+        "made",
+        "isatungsten"
+      ]
+    },
+    {
+      "id": "shot_012",
+      "label_probs": {
+        "live_action": 0.9,
+        "code_render": 0.1
+      },
+      "evidence": "Static shot of tungsten blade. LEVEL 6 label. Live action product shot.",
+      "description": "Static product shot: tungsten blade. Live action + label.",
+      "narrative": {
+        "role": "给结论",
+        "point": "Final product beauty shot"
+      },
+      "performance": {},
+      "aspects": {
+        "framing": {
+          "shot_size": "CU",
+          "camera_angle": "eye_level",
+          "composition": "product"
+        },
+        "camera": {
+          "camera_support": "tripod",
+          "lens": "macro",
+          "speed": "static"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "none",
+          "practicals": "workbench_light",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "product_lighting"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": [
+        "LEVEL6",
+        "Thesharpest",
+        "have",
+        "made",
+        "isatungsten"
+      ]
+    },
+    {
+      "id": "shot_013",
+      "label_probs": {
+        "live_action": 0.9,
+        "code_render": 0.1
+      },
+      "evidence": "Johnny on camera, extreme pull_out (net_zoom_pct=-48.94, parallax=1.0). Wide workshop reveal. LEVEL 6 label exits. Live action base with real camera dolly back.",
+      "description": "Final wide: Johnny in workshop, journey complete. Extreme pull-out reveals full workshop. Live action.",
+      "narrative": {
+        "role": "给结论",
+        "point": "Epic wide — host in his element, journey complete"
+      },
+      "performance": {
+        "primary_emotion": "satisfied",
+        "intensity": 0.7,
+        "visible_expressions": ["content", "slight_smile"],
+        "visible_actions": ["standing_back", "arms_open"],
+        "changes": ["camera_pulls_way_back"],
+        "tone": "concluding"
+      },
+      "aspects": {
+        "framing": {
+          "shot_size": "WS",
+          "camera_angle": "eye_level",
+          "composition": "environment_portrait"
+        },
+        "camera": {
+          "camera_support": "dolly",
+          "lens": "wide",
+          "speed": "fast"
+        },
+        "lighting": {
+          "location": "indoor",
+          "key_light": "soft_key_45deg",
+          "light_quality": "soft",
+          "fill_light": "fill_opp_side",
+          "rim_light": "subtle",
+          "catchlight": "yes",
+          "practicals": "workshop_lights",
+          "color_temp": "warm_neutral",
+          "lighting_setup": "three_point_workshop"
+        },
+        "grade": {
+          "color_grade": "natural_warm_workshop"
+        }
+      },
+      "overlay_text": []
+    }
+  ],
+  "packaging": {
+    "stickers": [],
+    "text": {}
+  }
+}

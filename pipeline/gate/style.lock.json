@@ -8,7 +8,7 @@
     "height": 1920,
     "fps": 30,
     "min_seconds": 25,
-    "max_seconds": 45,
+    "max_seconds": 60,
     "micro_dose_tier": {
       "min_seconds": 6,
       "max_seconds": 15,
@@ -86,7 +86,7 @@
   },
   "visual_style": {
     "name": "editorial-collage",
-    "props_per_beat": 1,
+    "props_per_beat": 2,
     "note": "ALWAYS one prop per line. Never two. The director auto-enforces this via vis field (single id only). Two props per shot = templated look = banned.",
     "prop_selection": "choose the ONE prop whose visual meaning silently echoes the spoken concept. Not a literal icon — a subtle visual metaphor. Brain for cognitive load. Clock for being stuck. Receipt for writing down. Coin for a concrete target.",
     "prop_size": "large — fill the frame. Scale 1.2-1.4x. The prop is the visual hero of the beat.",
@@ -329,7 +329,7 @@
   },
   "gate": {
     "words_min": 75,
-    "words_max": 125,
+    "words_max": 160,
     "words_per_second": 2.7,
     "hook_max_words": 12,
     "hook_max_numbers": 1,

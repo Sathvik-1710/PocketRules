@@ -2,23 +2,208 @@
   "_note": "YouTube channel IDs chosen by Rosh for official YouTube Data API v3 outlier scanning (no scraping, no yt-dlp). Require >= 4 videos per channel and >= 2.0x channel median views.",
   "channels": [
     {
-      "name": "Zach D. Films (example placeholder — confirm/replace ID)",
+      "name": "DanielShortClips",
       "channel_id": "",
-      "handle": "@zachdfilms"
+      "handle": "@DanielShortClips",
+      "niche": "Behavioral economics / Pricing & Effort psychology (DIRECT NICHE MATCH — Benchmark)",
+      "style": "Tall-Tale 3D with rich practical lighting, rain FX & tactile props",
+      "joined": "2026-11-11",
+      "channel_stats": "1.46K subs · 22 videos · 2,909,432 total views (Sweden) · Fourthwall merch link",
+      "sample_short": "https://www.youtube.com/shorts/5rYCB6AIVQY",
+      "sample_title": "Why Fast Locksmiths Get Paid Less (also Why Cinemas Sell a Popcorn Nobody..., Doubled the Price)",
+      "observed_metrics": "66K likes, 299 comments on Locksmiths (~2.91M channel views in 21 days)"
     },
     {
-      "name": "Nischa (example placeholder — confirm/replace ID)",
+      "name": "JohnnySlacks",
       "channel_id": "",
-      "handle": "@nischa"
+      "handle": "@JohnnySlacks",
+      "niche": "Craft / Materials & Weapon Physics",
+      "style": "Tall-Tale 3D (workshop forge, glowing embers & spark FX, gritted-teeth expression)",
+      "sample_short": "https://www.youtube.com/shorts/pIe9VzSO_zE",
+      "sample_title": "How Sharp Can a Sword Get?",
+      "observed_metrics": "2.8L (280K) likes, 601 comments"
     },
     {
-      "name": "Humphrey Yang (example placeholder — confirm/replace ID)",
+      "name": "heymiloq",
       "channel_id": "",
-      "handle": "@humphreytalks"
+      "handle": "@heymiloq",
+      "niche": "Medieval engineering / architecture secrets",
+      "style": "Tall-Tale 3D (over-the-shoulder foreground back-views, rage flame aura, spiral stone stairs)",
+      "sample_short": "https://www.youtube.com/shorts/NCGt1HVsqNs",
+      "sample_title": "Why Medieval Castles Built One Step T...",
+      "observed_metrics": "1L (100K) likes, 248 comments"
+    },
+    {
+      "name": "Celyxi",
+      "channel_id": "",
+      "handle": "@Celyxi",
+      "niche": "Historical heist / Courtroom / Gentleman thief stories",
+      "style": "Tall-Tale 3D (indigo night moonlit streets, courtroom depth, crisp 1-word captions)",
+      "sample_short": "https://www.youtube.com/shorts/7bkP_oiFCQ4",
+      "sample_title": "The Pickpocket Who Gave Everything ...",
+      "observed_metrics": "2.3L (230K) likes, 680 comments; also 1.5L (150K) likes on prison Short"
+    },
+    {
+      "name": "RicksClips3000",
+      "channel_id": "",
+      "handle": "@RicksClips3000",
+      "niche": "Historical scams, military twists & true oddities",
+      "style": "Tall-Tale 3D (atmospheric caves, misty battle valleys, lantern/spark FX)",
+      "sample_short": "https://www.youtube.com/shorts/i4hYq1oSXTg",
+      "sample_title": "How One Cart Stopped an Entire Army (also How Mine Salting Worked)",
+      "observed_metrics": "1.7L (170K) likes, 821 comments (also 1.7L likes, 650 comments on Mine Salting)"
+    },
+    {
+      "name": "segmentzero",
+      "channel_id": "",
+      "handle": "@segmentzero",
+      "niche": "Engineering mechanisms & clever historical survival twists",
+      "style": "Tall-Tale 3D (railroad/meadow sets, window framing, sparks FX)",
+      "sample_short": "https://www.youtube.com/shorts/pesHFx2iVts",
+      "sample_title": "The Jar That Hid Two Nobel Prizes (also Why Do Trains Climb a Hill Just to Stop?)",
+      "observed_metrics": "1.7L likes, 584 comments (55K likes, 199 comments on Trains)"
+    },
+    {
+      "name": "StudywithFigaro",
+      "channel_id": "",
+      "handle": "@StudywithFigaro",
+      "niche": "Ancient problem-solving & math/science stories",
+      "style": "Tall-Tale 3D (massive 2D-inked props/creatures behind tiny Toon characters)",
+      "sample_short": "https://www.youtube.com/shorts/XcJhN8C74EE",
+      "sample_title": "How Do You Weigh an Elephant",
+      "observed_metrics": "83K likes, 350 comments"
+    },
+    {
+      "name": "WobbleWorks55",
+      "channel_id": "",
+      "handle": "@WobbleWorks55",
+      "niche": "Ancient spycraft & historical secrets",
+      "style": "Tall-Tale 3D (foreground spear framing, palace tapestry interior)",
+      "sample_short": "https://www.youtube.com/shorts/BH923G_PuMw",
+      "sample_title": "He Walked 1,600 Miles for a Haircut",
+      "observed_metrics": "34K likes, 29 comments"
+    },
+    {
+      "name": "theimpossiblemeter",
+      "channel_id": "",
+      "handle": "@theimpossiblemeter",
+      "niche": "Physics / materials quirks in history",
+      "style": "Tall-Tale 3D (round bulbous trees, royal cloak Toon)",
+      "sample_short": "https://www.youtube.com/shorts/GHl6cOAlyDc",
+      "sample_title": "The Chair Made From a Wet Tree",
+      "observed_metrics": "10K likes, 36 comments"
+    },
+    {
+      "name": "UraStories",
+      "channel_id": "",
+      "handle": "@UraStories",
+      "niche": "Absurd real-world / cultural rules & strange stories",
+      "style": "Tall-Tale 3D (2D ink cartoon actors in 3D sets, 1-word captions)",
+      "sample_short": "https://www.youtube.com/shorts/aI4ukjPXh2Q",
+      "sample_title": "The Ponytail Stopped at the Gate",
+      "observed_metrics": "1.1L (110K) likes, 1,453 comments"
+    },
+    {
+      "name": "OddLoopClips1",
+      "channel_id": "",
+      "handle": "@OddLoopClips1",
+      "niche": "Everyday science mysteries & school stories",
+      "style": "Tall-Tale 3D (diverse character skins, steam/prop close-ups)",
+      "sample_short": "https://www.youtube.com/shorts/b6v9yIM80oA",
+      "sample_title": "Why Physics Books Use This Kid's Name",
+      "observed_metrics": "1L (100K) likes, 390 comments"
+    },
+    {
+      "name": "PigeonsClip",
+      "channel_id": "",
+      "handle": "@PigeonsClip",
+      "niche": "Historical lore & East Asian stories",
+      "style": "Tall-Tale 3D (symmetrical street corridors, stylized cultural costumes)",
+      "sample_short": "https://www.youtube.com/shorts/xhrjOriAboo",
+      "sample_title": "He Spilled Tea on Japan's Deadliest ...",
+      "observed_metrics": "65K likes, 137 comments"
+    },
+    {
+      "name": "oneshot.history",
+      "channel_id": "",
+      "handle": "@oneshot.history",
+      "niche": "Historical What-If thought experiments",
+      "style": "Tall-Tale 3D (medieval villages + modern military/tech contrast)",
+      "sample_short": "https://www.youtube.com/shorts/C857qa9Z4YI",
+      "sample_title": "What If YOU Bring a Machine Gun to th...",
+      "observed_metrics": "32K likes, 102 comments"
+    },
+    {
+      "name": "Story.Bandit",
+      "channel_id": "",
+      "handle": "@Story.Bandit",
+      "niche": "Extreme true survival events",
+      "style": "Tall-Tale 3D (tilted canyon camera angles, multi-toon crowds, stylized flames)",
+      "sample_short": "https://www.youtube.com/shorts/spxv201Gxgk",
+      "sample_title": "The Only Way To Outrun A Fire 🔥",
+      "observed_metrics": "17K likes, 64 comments"
+    },
+    {
+      "name": "JohnnyBranco3",
+      "channel_id": "",
+      "handle": "@JohnnyBranco3",
+      "niche": "Ancient inventions & weird science history",
+      "style": "Tall-Tale 3D (royal thrones, glowing artifact close-ups)",
+      "sample_short": "https://www.youtube.com/shorts/YFgDrFLy6Jk",
+      "sample_title": "He Made a Cup That Turned Blood Red",
+      "observed_metrics": "15K likes, 38 comments"
+    },
+    {
+      "name": "PlotTwistHistoryHQ4",
+      "channel_id": "",
+      "handle": "@PlotTwistHistoryHQ4",
+      "niche": "Weird history plots",
+      "style": "Tall-Tale 3D (bold top banner + dual-color highlighted captions — noisier clutter)",
+      "sample_short": "https://www.youtube.com/shorts/gtvFtjecZIU",
+      "sample_title": "When My Friend Said \"Nothing Will ...",
+      "observed_metrics": "14K likes, 65 comments"
+    },
+    {
+      "name": "leapys",
+      "channel_id": "",
+      "handle": "@leapys",
+      "niche": "Bizarre engineering / secret bunkers",
+      "style": "Tall-Tale 3D (overhead crane & vehicle repetition)",
+      "sample_short": "https://www.youtube.com/shorts/9UyZhLWk3io",
+      "sample_title": "Why He Buried 42 School Buses In His ...",
+      "observed_metrics": "8.4K likes, 13 comments"
+    },
+    {
+      "name": "NotSoDumbToons",
+      "channel_id": "",
+      "handle": "@notsodumbtoons",
+      "niche": "Psychology / business / money / weird true stories",
+      "style": "Tall-Tale 3D"
+    },
+    {
+      "name": "StoriesOfKanth",
+      "channel_id": "",
+      "handle": "@StoriesOfKanth",
+      "niche": "Storytelling / explainers",
+      "style": "Tall-Tale 3D"
+    },
+    {
+      "name": "MontraExplains",
+      "channel_id": "",
+      "handle": "@MontraExplains",
+      "niche": "Dark psychology & money explainers",
+      "style": "Tall-Tale 3D"
+    },
+    {
+      "name": "UncleAllandecodes",
+      "channel_id": "",
+      "handle": "@UncleAllandecodes",
+      "niche": "Decodes / explainers",
+      "style": "Tall-Tale 3D"
     }
   ],
   "min_videos_per_channel": 4,
   "min_outlier_multiplier": 2.0,
   "max_duration_seconds": 90,
-  "max_videos_per_channel": 30
+  "max_videos_per_channel": 60
 }

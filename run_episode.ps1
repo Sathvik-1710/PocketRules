@@ -9,7 +9,7 @@ param(
     [switch]$Draft,
     [switch]$Offline,
     [switch]$SkipSfx,
-    [ValidateSet("", "auto", "edge", "kokoro")]
+    [ValidateSet("", "auto", "edge", "kokoro", "gemini")]
     [string]$Tts = ""
 )
 
@@ -109,24 +109,30 @@ Fail-IfBad "tools\check_props.py" $chkProps
 # ---------- 2. AUDIO + WORD TIMINGS (T22 <=3s edge probe + single-engine guarantee) ----------
 Write-Host "=== 2. AUDIO & WORD TIMINGS ===" -ForegroundColor Cyan
 $TTS_RECORD = Join-Path $OUT_DIR "$Name.tts.json"
-$ttsArgs = @("tools\tts_check.py", "--record-out", $TTS_RECORD)
-if ($Offline) { $ttsArgs += @("--tts", "kokoro") }
-elseif ($Tts) { $ttsArgs += @("--tts", $Tts) }
-$ttsChk = Invoke-Native $VENV_PY $ttsArgs
-Write-Host $ttsChk.Text
-Fail-IfBad "tools\tts_check.py" $ttsChk
-$chosenEngine = if ($ttsChk.Text -match "TTS_ENGINE=kokoro") { "kokoro" } else { "edge-tts" }
-if ($chosenEngine -eq "kokoro") {
-    Fail-IfBad "build_timing_kokoro.py" (Invoke-Native $VENV_PY @("manual_run\build_timing_kokoro.py"))
+if ($Tts -eq "gemini") {
+    $gemRes = Invoke-Native $VENV_PY @("manual_run\build_timing_gemini.py")
+    Write-Host $gemRes.Text
+    Fail-IfBad "build_timing_gemini.py" $gemRes
 } else {
-    $ttsRes = Invoke-Native $VENV_PY @("manual_run\build_timing_v2.py")
-    Write-Host $ttsRes.Text
-    if ($ttsRes.Code -ne 0) {
-        if ($Tts -eq "edge") { throw "build_timing_v2.py failed under forced -Tts edge" }
-        Write-Warning "edge-tts failed mid-run (code $($ttsRes.Code)) - restarting full episode in Kokoro so engines never mix..."
-        $fbChk = Invoke-Native $VENV_PY @("tools\tts_check.py", "--tts", "kokoro", "--record-out", $TTS_RECORD)
-        Write-Host $fbChk.Text
+    $ttsArgs = @("tools\tts_check.py", "--record-out", $TTS_RECORD)
+    if ($Offline) { $ttsArgs += @("--tts", "kokoro") }
+    elseif ($Tts) { $ttsArgs += @("--tts", $Tts) }
+    $ttsChk = Invoke-Native $VENV_PY $ttsArgs
+    Write-Host $ttsChk.Text
+    Fail-IfBad "tools\tts_check.py" $ttsChk
+    $chosenEngine = if ($ttsChk.Text -match "TTS_ENGINE=kokoro") { "kokoro" } else { "edge-tts" }
+    if ($chosenEngine -eq "kokoro") {
         Fail-IfBad "build_timing_kokoro.py" (Invoke-Native $VENV_PY @("manual_run\build_timing_kokoro.py"))
+    } else {
+        $ttsRes = Invoke-Native $VENV_PY @("manual_run\build_timing_v2.py")
+        Write-Host $ttsRes.Text
+        if ($ttsRes.Code -ne 0) {
+            if ($Tts -eq "edge") { throw "build_timing_v2.py failed under forced -Tts edge" }
+            Write-Warning "edge-tts failed mid-run (code $($ttsRes.Code)) - restarting full episode in Kokoro so engines never mix..."
+            $fbChk = Invoke-Native $VENV_PY @("tools\tts_check.py", "--tts", "kokoro", "--record-out", $TTS_RECORD)
+            Write-Host $fbChk.Text
+            Fail-IfBad "build_timing_kokoro.py" (Invoke-Native $VENV_PY @("manual_run\build_timing_kokoro.py"))
+        }
     }
 }
 foreach ($f in "data\narration.wav", "data\lines.json", "data\words.json") { if (-not (Test-Path $f)) { throw "missing $f after the audio stage" } }

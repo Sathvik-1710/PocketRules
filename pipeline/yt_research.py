@@ -40,7 +40,7 @@ SECRETS = ROOT / ".secrets"
 CLIENT_SECRET = SECRETS / "client_secret.json"
 TOKEN_FILE = SECRETS / "yt_token.json"
 API_KEY_FILE = SECRETS / "yt_api_key.txt"
-COMPETITORS_FILE = ROOT / "pipeline" / "gate" / "data" / "competitors.json"
+COMPETITORS_FILE = ROOT / "data" / "competitors.json"
 OUT_FILE = ROOT / "data" / "research_brief.json"
 
 SCOPES = [
@@ -314,13 +314,19 @@ def fetch_channel_analytics(token: str, max_videos: int = 20) -> dict:
 
 def fetch_competitor_outliers_raw(cfg: dict, token: str | None, api_key: str | None) -> tuple[list[dict], list[dict]]:
     min_mult = float(cfg.get("min_outlier_multiplier", 2.0))
-    max_sec = int(cfg.get("max_shorts_seconds", 90))
-    per_ch = int(cfg.get("videos_per_channel", 30))
+    max_sec = int(cfg.get("max_duration_seconds", cfg.get("max_shorts_seconds", 90)))
+    per_ch = int(cfg.get("max_videos_per_channel", cfg.get("videos_per_channel", 50)))
+
+    handles = list(cfg.get("channel_handles", []))
+    for item in cfg.get("channels", []):
+        h = (item.get("handle") if isinstance(item, dict) else item) or ""
+        if h and h not in handles:
+            handles.append(h)
 
     outliers = []
     channels_scanned = []
 
-    for handle in cfg.get("channel_handles", []):
+    for handle in handles:
         try:
             c_res = api_get(f"{YT_DATA}/channels", {
                 "part": "snippet,statistics,contentDetails",
@@ -328,52 +334,102 @@ def fetch_competitor_outliers_raw(cfg: dict, token: str | None, api_key: str | N
             }, token=token, api_key=api_key)
             c_items = c_res.get("items") or []
             if not c_items:
+                channels_scanned.append({"handle": handle, "error": "Handle not found"})
                 continue
             ch = c_items[0]
+            ch_snip = ch.get("snippet", {})
+            ch_stat = ch.get("statistics", {})
+            subs = max(1, int(ch_stat.get("subscriberCount", 0)))
+            tot_views = int(ch_stat.get("viewCount", 0))
+            tot_vids = int(ch_stat.get("videoCount", 0))
             uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-            pl_res = api_get(f"{YT_DATA}/playlistItems", {
-                "part": "contentDetails",
-                "playlistId": uploads_pl,
-                "maxResults": min(50, per_ch),
-            }, token=token, api_key=api_key)
-            vids = [it["contentDetails"]["videoId"] for it in pl_res.get("items", [])]
+
+            vids = []
+            next_page = None
+            while len(vids) < min(60, per_ch):
+                pl_params = {"part": "contentDetails", "playlistId": uploads_pl, "maxResults": min(50, min(60, per_ch) - len(vids))}
+                if next_page:
+                    pl_params["pageToken"] = next_page
+                pl_res = api_get(f"{YT_DATA}/playlistItems", pl_params, token=token, api_key=api_key)
+                vids.extend(it["contentDetails"]["videoId"] for it in pl_res.get("items", []))
+                next_page = pl_res.get("nextPageToken")
+                if not next_page:
+                    break
             if not vids:
                 continue
-            v_res = api_get(f"{YT_DATA}/videos", {
-                "part": "snippet,contentDetails,statistics",
-                "id": ",".join(vids),
-            }, token=token, api_key=api_key)
+
+            v_items = []
+            for start in range(0, len(vids), 50):
+                vr = api_get(f"{YT_DATA}/videos", {
+                    "part": "snippet,contentDetails,statistics",
+                    "id": ",".join(vids[start:start + 50]),
+                }, token=token, api_key=api_key)
+                v_items.extend(vr.get("items", []))
 
             shorts = []
-            for v in v_res.get("items", []):
+            for v in v_items:
                 dur = parse_iso_duration(v["contentDetails"].get("duration", ""))
                 if 0 < dur <= max_sec:
-                    views = int(v.get("statistics", {}).get("viewCount", 0))
-                    shorts.append((v, dur, views))
-            if len(shorts) < 3:
+                    st = v.get("statistics", {})
+                    views = int(st.get("viewCount", 0))
+                    likes = int(st.get("likeCount", 0))
+                    comments = int(st.get("commentCount", 0))
+                    shorts.append((v, dur, views, likes, comments))
+            if not shorts:
+                channels_scanned.append({"handle": handle, "title": ch_snip.get("title"), "error": "0 shorts found"})
                 continue
-            med = max(1, statistics.median(s[2] for s in shorts))
-            channels_scanned.append({"handle": handle, "shorts_checked": len(shorts), "median_views": int(med)})
-            for v, dur, views in shorts:
-                mult = views / med
-                if mult >= min_mult:
-                    title = v["snippet"]["title"]
-                    outliers.append({
-                        "channel": handle,
-                        "video_id": v["id"],
-                        "url": f"https://www.youtube.com/watch?v={v['id']}",
-                        "title": title,
-                        "duration_sec": dur,
-                        "duration_tier": duration_tier(dur),
-                        "views": views,
-                        "channel_median_views": int(med),
-                        "outlier_score": round(mult, 2),
-                        "title_patterns": classify_title(title),
-                    })
-        except Exception as ex:
-            channels_scanned.append({"handle": handle, "error": str(ex)[:120]})
 
-    outliers.sort(key=lambda x: x["outlier_score"], reverse=True)
+            med = max(1, statistics.median(s[2] for s in shorts))
+            avg_views = int(statistics.mean(s[2] for s in shorts))
+            avg_v2s = round(statistics.mean(s[2] / subs for s in shorts), 2)
+            all_rows = []
+            for v, dur, views, likes, comments in shorts:
+                mult = views / med
+                v2s = views / subs
+                title = v["snippet"]["title"]
+                row = {
+                    "channel": handle,
+                    "channel_subs": subs,
+                    "video_id": v["id"],
+                    "url": f"https://www.youtube.com/shorts/{v['id']}",
+                    "title": title,
+                    "published_at": v["snippet"].get("publishedAt"),
+                    "duration_sec": dur,
+                    "duration_tier": duration_tier(dur),
+                    "views": views,
+                    "likes": likes,
+                    "comments": comments,
+                    "like_rate_pct": round((likes / max(1, views)) * 100, 2),
+                    "views_to_subs": round(v2s, 2),
+                    "channel_median_views": int(med),
+                    "outlier_score": round(mult, 2),
+                    "title_patterns": classify_title(title),
+                }
+                all_rows.append(row)
+                if mult >= min_mult or v2s >= 5.0:
+                    outliers.append(row)
+
+            all_rows.sort(key=lambda r: r["views"], reverse=True)
+            channels_scanned.append({
+                "handle": handle,
+                "channel_id": ch["id"],
+                "title": ch_snip.get("title"),
+                "country": ch_snip.get("country"),
+                "joined": (ch_snip.get("publishedAt") or "")[:10],
+                "subscribers": int(ch_stat.get("subscriberCount", 0)),
+                "total_views": tot_views,
+                "total_videos": tot_vids,
+                "shorts_checked": len(shorts),
+                "median_short_views": int(med),
+                "avg_short_views": avg_views,
+                "avg_views_to_subs": avg_v2s,
+                "top_3_shorts": [{"title": r["title"], "url": r["url"], "views": r["views"], "likes": r["likes"], "dur": r["duration_sec"], "v2s": r["views_to_subs"]} for r in all_rows[:3]],
+                "bottom_3_shorts": [{"title": r["title"], "views": r["views"], "dur": r["duration_sec"]} for r in all_rows[-3:]],
+            })
+        except Exception as ex:
+            channels_scanned.append({"handle": handle, "error": str(ex)[:160]})
+
+    outliers.sort(key=lambda x: (x["views_to_subs"], x["outlier_score"]), reverse=True)
     return outliers, channels_scanned
 
 

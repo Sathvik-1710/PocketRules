@@ -1,0 +1,19 @@
+[
+  {"beat": "hook",     "offset": 0.01, "sfx": "cash_slam.wav",    "vol": 0.48, "trigger": "frame0_founder_palm_paper_slam"},
+  {"beat": "hook",     "offset": 2.90, "sfx": "wood_scrape.wav",  "vol": 0.36, "trigger": "slide_hot_dog_tray_across_desk"},
+  {"beat": "setup",    "offset": 0.65, "sfx": "sizzle_steam.wav", "vol": 0.36, "trigger": "food_court_steam_gus"},
+  {"beat": "setup",    "offset": 1.65, "sfx": "coins.wav",        "vol": 0.38, "trigger": "maya_pays_coins"},
+  {"beat": "setup",    "offset": 3.05, "sfx": "ka_ching.wav",     "vol": 0.44, "trigger": "menu_board_150_flip"},
+  {"beat": "setup",    "offset": 4.25, "sfx": "tick.wav",         "vol": 0.38, "trigger": "ghost_tag_decade_tick"},
+  {"beat": "mockery",  "offset": 0.25, "sfx": "whoosh_soft.wav",  "vol": 0.34, "trigger": "banner_flip_1985_to_today"},
+  {"beat": "mockery",  "offset": 2.55, "sfx": "truck_horn.wav",   "vol": 0.34, "trigger": "highway_crane_to_rival_138"},
+  {"beat": "escalate", "offset": 0.60, "sfx": "machine_whir.wav", "vol": 0.38, "trigger": "supply_chain_cutaway_conveyor"},
+  {"beat": "escalate", "offset": 2.65, "sfx": "stamp_thud.wav",   "vol": 0.46, "trigger": "own_brand_crate_stamp_thunk"},
+  {"beat": "fakeout",  "offset": 0.05, "sfx": "whip_swish.wav",   "vol": 0.38, "trigger": "whip_back_to_ceo_head_in_hands"},
+  {"beat": "flip",     "offset": 0.50, "sfx": "bell_ding.wav",    "vol": 0.42, "trigger": "invitation_reveal_after_twist_drop"},
+  {"beat": "flip",     "offset": 4.10, "sfx": "crowd_murmur.wav", "vol": 0.34, "trigger": "aisle_150_crowd_bubbles"},
+  {"beat": "flip",     "offset": 7.65, "sfx": "ratchet_spin.wav", "vol": 0.44, "trigger": "combo_odometer_245M_spin"},
+  {"beat": "reveal",   "offset": 5.35, "sfx": "roll.wav",         "vol": 0.38, "trigger": "maya_overflow_cart_wheel_rattle"},
+  {"beat": "payoff",   "offset": 1.65, "sfx": "typing.wav",       "vol": 0.42, "trigger": "receipt_printer_unroll"},
+  {"beat": "payoff",   "offset": 7.20, "sfx": "chime_reveal.wav", "vol": 0.36, "trigger": "exit_back_to_office_loop"}
+]

@@ -1,0 +1,51 @@
+{
+  "version": 4,
+  "source": {
+    "path": "The Ancient Jar That Warned an Empire (1).mp4",
+    "duration": 64.833,
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 30.0
+  },
+  "rounds": [
+    [
+      "overview"
+    ]
+  ],
+  "shots_estimate": {
+    "answer": 18,
+    "range": [
+      16,
+      20
+    ]
+  },
+  "detail": [
+    "kf_01",
+    "kf_02",
+    "kf_03"
+  ],
+  "detail_for": [
+    25,
+    92,
+    103,
+    119,
+    222,
+    405,
+    535,
+    569,
+    677,
+    721,
+    805,
+    892,
+    955,
+    993,
+    1117,
+    1214,
+    1309,
+    1460,
+    1662,
+    1751
+  ]
+}

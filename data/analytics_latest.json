@@ -1,10 +1,1136 @@
 {
   "schema_version": "1.0",
   "mode": "live",
-  "comparable_episode_count": 0,
+  "generated_at_utc": "2026-12-06T08:14:20.701369+00:00",
+  "generated_at_ist": "2026-12-06T13:44:20.701369+05:30",
+  "comparable_episode_count": 5,
   "channel_medians": {
-    "youtube_views": null,
-    "retention_3s": null
+    "youtube_views": 239.0,
+    "retention_3s": 1.1261,
+    "instagram_views": 117.5,
+    "instagram_skip_rate": 44.6
   },
-  "episodes": {}
+  "episodes": {
+    "the_24_option_trap": {
+      "title": "The 24-Option Choice Trap",
+      "format": "E",
+      "hook_type": "question",
+      "setting": "supermarket",
+      "pacing": "slow-then-fast",
+      "outro": "WATCH HOW THIS PLAYS OUT",
+      "duration_sec": null,
+      "experiment_id": null,
+      "variant": null,
+      "is_paid": false,
+      "posted_at_utc": "",
+      "posted_at_ist": "",
+      "age_hours": null,
+      "is_7d_mature": false,
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {},
+      "snapshots": {},
+      "retention": null,
+      "viewed_vs_swiped_pct": null
+    },
+    "q09_free-shipping": {
+      "title": "Why Free Shipping Costs You $18",
+      "format": "D",
+      "hook_type": "bold claim",
+      "setting": "kitchen_table",
+      "pacing": "fast",
+      "outro": "",
+      "duration_sec": 26,
+      "experiment_id": "exp_w1_baseline",
+      "variant": "A",
+      "is_paid": false,
+      "posted_at_utc": "2026-11-30T14:00:00+00:00",
+      "posted_at_ist": "2026-11-30T19:30:00+05:30",
+      "age_hours": 138.24,
+      "is_7d_mature": false,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:12.321974+00:00",
+          "pull_time_ist": "2026-12-06T13:43:12.321974+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 65,
+            "engagedViews": 21,
+            "averageViewDuration": 17,
+            "averageViewPercentage": 68.1,
+            "likes": 3,
+            "shares": 0,
+            "comments": 0,
+            "subscribersGained": 0,
+            "retention_summary": {
+              "retention_1s": 1.35,
+              "retention_3s": 1.3,
+              "retention_end": 0.45,
+              "biggest_drop_sec": 5.5,
+              "biggest_drop_pct": -15.0
+            }
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 118.97,
+            "pull_date": "2026-12-05",
+            "metrics": {
+              "views": 65,
+              "engagedViews": 21,
+              "averageViewDuration": 17,
+              "averageViewPercentage": 68.1,
+              "likes": 3,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.35,
+                "retention_3s": 1.3,
+                "retention_end": 0.45,
+                "biggest_drop_sec": 5.5,
+                "biggest_drop_pct": -15.0
+              }
+            }
+          }
+        }
+      },
+      "retention": {
+        "retention_1s": 1.35,
+        "retention_3s": 1.3,
+        "retention_end": 0.45,
+        "biggest_drop_sec": 5.5,
+        "biggest_drop_pct": -15.0
+      },
+      "viewed_vs_swiped_pct": null
+    },
+    "q10_decoy-pricing": {
+      "title": "The $7 Large Popcorn Trick",
+      "format": "B",
+      "hook_type": "bold claim",
+      "setting": "street_market",
+      "pacing": "fast",
+      "outro": "",
+      "duration_sec": 26,
+      "experiment_id": "exp_w1_baseline",
+      "variant": "A",
+      "is_paid": false,
+      "posted_at_utc": "2026-12-01T14:00:00+00:00",
+      "posted_at_ist": "2026-12-01T19:30:00+05:30",
+      "age_hours": 114.24,
+      "is_7d_mature": false,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:22.610806+00:00",
+          "pull_time_ist": "2026-12-06T13:43:22.610806+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 58,
+            "engagedViews": 20,
+            "averageViewDuration": 17,
+            "averageViewPercentage": 65.59,
+            "likes": 1,
+            "shares": 0,
+            "comments": 0,
+            "subscribersGained": 0,
+            "retention_summary": {
+              "retention_1s": 1.2105,
+              "retention_3s": 1.1579,
+              "retention_end": 0.4211,
+              "biggest_drop_sec": 9.4,
+              "biggest_drop_pct": -10.53
+            }
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 94.97,
+            "pull_date": "2026-12-05",
+            "metrics": {
+              "views": 57,
+              "engagedViews": 19,
+              "averageViewDuration": 17,
+              "averageViewPercentage": 69.04,
+              "likes": 1,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.2105,
+                "retention_3s": 1.1579,
+                "retention_end": 0.4211,
+                "biggest_drop_sec": 9.4,
+                "biggest_drop_pct": -10.53
+              }
+            }
+          }
+        }
+      },
+      "retention": {
+        "retention_1s": 1.2105,
+        "retention_3s": 1.1579,
+        "retention_end": 0.4211,
+        "biggest_drop_sec": 9.4,
+        "biggest_drop_pct": -10.53
+      },
+      "viewed_vs_swiped_pct": null
+    },
+    "q11_free-trial-trap": {
+      "title": "Why a $0 Trial Cost $140",
+      "format": "D",
+      "hook_type": "you do this daily",
+      "setting": "phone_screen",
+      "pacing": "fast",
+      "outro": "",
+      "duration_sec": 28,
+      "experiment_id": "exp_w1_baseline",
+      "variant": "A",
+      "is_paid": false,
+      "posted_at_utc": "2026-12-02T14:00:00+00:00",
+      "posted_at_ist": "2026-12-02T19:30:00+05:30",
+      "age_hours": 90.24,
+      "is_7d_mature": false,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:27.203829+00:00",
+          "pull_time_ist": "2026-12-06T13:43:27.203829+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 36,
+            "engagedViews": 5,
+            "averageViewDuration": 13,
+            "averageViewPercentage": 48.5,
+            "likes": 1,
+            "shares": 0,
+            "comments": 0,
+            "subscribersGained": 0
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 70.97,
+            "pull_date": "2026-12-05",
+            "metrics": {
+              "views": 36,
+              "engagedViews": 5,
+              "averageViewDuration": 13,
+              "averageViewPercentage": 48.5,
+              "likes": 1,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0
+            }
+          }
+        }
+      },
+      "retention": null,
+      "viewed_vs_swiped_pct": null
+    },
+    "q12_left-digit-bias": {
+      "title": "Why $9.99 Beats $10",
+      "format": "E",
+      "hook_type": "question",
+      "setting": "supermarket",
+      "pacing": "medium",
+      "outro": "",
+      "duration_sec": 23,
+      "experiment_id": "exp_w1_baseline",
+      "variant": "A",
+      "is_paid": false,
+      "posted_at_utc": "2026-12-03T14:00:00+00:00",
+      "posted_at_ist": "2026-12-03T19:30:00+05:30",
+      "age_hours": 66.24,
+      "is_7d_mature": false,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:32.230397+00:00",
+          "pull_time_ist": "2026-12-06T13:43:32.230397+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 20,
+            "engagedViews": 9,
+            "averageViewDuration": 27,
+            "averageViewPercentage": 114.9,
+            "likes": 1,
+            "shares": 0,
+            "comments": 0,
+            "subscribersGained": 0
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 66.23,
+            "pull_date": "2026-12-06",
+            "metrics": {
+              "views": 20,
+              "engagedViews": 9,
+              "averageViewDuration": 27,
+              "averageViewPercentage": 114.9,
+              "likes": 1,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0
+            }
+          }
+        }
+      },
+      "retention": null,
+      "viewed_vs_swiped_pct": null
+    },
+    "q13_pain-of-paying": {
+      "title": "Why Card Taps Cost 18% More",
+      "format": "C",
+      "hook_type": "shock fact",
+      "setting": "bank",
+      "pacing": "fast",
+      "outro": "",
+      "duration_sec": 24,
+      "experiment_id": "exp_w1_baseline",
+      "variant": "A",
+      "is_paid": false,
+      "posted_at_utc": "2026-12-04T14:00:00+00:00",
+      "posted_at_ist": "2026-12-04T19:30:00+05:30",
+      "age_hours": 42.24,
+      "is_7d_mature": false,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:32.232273+00:00",
+          "pull_time_ist": "2026-12-06T13:43:32.232273+05:30",
+          "is_mock": false,
+          "metrics": null,
+          "null_reason": "too_new"
+        }
+      },
+      "snapshots": {},
+      "retention": null,
+      "viewed_vs_swiped_pct": null
+    },
+    "q14_default-tip-screen": {
+      "title": "The 25% Tip Screen Trick",
+      "format": "A",
+      "hook_type": "mini story",
+      "setting": "office",
+      "pacing": "medium",
+      "outro": "",
+      "duration_sec": 26,
+      "experiment_id": "exp_w1_baseline",
+      "variant": "A",
+      "is_paid": false,
+      "posted_at_utc": "2026-12-05T14:00:00+00:00",
+      "posted_at_ist": "2026-12-05T19:30:00+05:30",
+      "age_hours": 18.24,
+      "is_7d_mature": false,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-01",
+          "pull_time_utc": "2026-12-01T16:21:12.640734+00:00",
+          "pull_time_ist": "2026-12-01T21:51:12.640734+05:30",
+          "is_mock": false,
+          "metrics": null,
+          "null_reason": "too_new"
+        }
+      },
+      "snapshots": {},
+      "retention": null,
+      "viewed_vs_swiped_pct": null
+    },
+    "q15_anchoring-sale": {
+      "title": "The 50% Off Fake Sale",
+      "format": "F",
+      "hook_type": "bold claim",
+      "setting": "classroom",
+      "pacing": "fast",
+      "outro": "",
+      "duration_sec": 24,
+      "experiment_id": "exp_w1_baseline",
+      "variant": "A",
+      "is_paid": false,
+      "posted_at_utc": "2026-12-06T14:00:00+00:00",
+      "posted_at_ist": "2026-12-06T19:30:00+05:30",
+      "age_hours": -5.76,
+      "is_7d_mature": false,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-01",
+          "pull_time_utc": "2026-12-01T16:21:12.641071+00:00",
+          "pull_time_ist": "2026-12-01T21:51:12.641071+05:30",
+          "is_mock": false,
+          "metrics": null,
+          "null_reason": "too_new"
+        }
+      },
+      "snapshots": {},
+      "retention": null,
+      "viewed_vs_swiped_pct": null
+    },
+    "pre01_countdown_47": {
+      "title": "The $47 Countdown Timer Trick",
+      "format": "legacy",
+      "hook_type": "bold claim",
+      "setting": "office",
+      "pacing": "medium",
+      "outro": "",
+      "duration_sec": 36,
+      "experiment_id": "pre_week1",
+      "variant": "pre",
+      "is_paid": false,
+      "posted_at_utc": "2026-11-23T04:40:23+00:00",
+      "posted_at_ist": "2026-11-23T10:10:23+05:30",
+      "age_hours": 315.57,
+      "is_7d_mature": true,
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:36.979985+00:00",
+          "pull_time_ist": "2026-12-06T13:43:36.979985+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 323,
+            "engagedViews": 125,
+            "averageViewDuration": 15,
+            "averageViewPercentage": 43.36,
+            "likes": 10,
+            "shares": 1,
+            "comments": 2,
+            "subscribersGained": 4,
+            "retention_summary": {
+              "retention_1s": 1.1129,
+              "retention_3s": 1.0645,
+              "retention_end": 0.1129,
+              "biggest_drop_sec": 5.8,
+              "biggest_drop_pct": -8.06
+            }
+          },
+          "null_reason": null
+        },
+        "instagram": {
+          "pull_date": "2026-11-29",
+          "pull_time_utc": "2026-11-29T09:05:49.496197+00:00",
+          "pull_time_ist": "2026-11-29T14:35:49.496197+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 114,
+            "reach": 101,
+            "saved": 0,
+            "shares": 0,
+            "total_interactions": 1,
+            "ig_reels_avg_watch_time": 8557,
+            "reels_skip_rate": 41.2
+          },
+          "null_reason": null
+        },
+        "facebook": {
+          "pull_date": "2026-11-29",
+          "pull_time_utc": "2026-11-29T09:05:52.904664+00:00",
+          "pull_time_ist": "2026-11-29T14:35:52.904664+05:30",
+          "is_mock": false,
+          "metrics": {
+            "blue_reels_play_count": 82,
+            "fb_reels_total_plays": 86,
+            "fb_reels_replay_count": 4
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 148.4,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "views": 310,
+              "engagedViews": 123,
+              "averageViewDuration": 15,
+              "averageViewPercentage": 42.99,
+              "likes": 10,
+              "shares": 1,
+              "comments": 2,
+              "subscribersGained": 4,
+              "retention_summary": {
+                "retention_1s": 1.1066,
+                "retention_3s": 1.0574,
+                "retention_end": 0.1066,
+                "biggest_drop_sec": 5.8,
+                "biggest_drop_pct": -8.19
+              }
+            }
+          },
+          "7d": {
+            "age_hours": 315.55,
+            "pull_date": "2026-12-06",
+            "metrics": {
+              "views": 323,
+              "engagedViews": 125,
+              "averageViewDuration": 15,
+              "averageViewPercentage": 43.36,
+              "likes": 10,
+              "shares": 1,
+              "comments": 2,
+              "subscribersGained": 4,
+              "retention_summary": {
+                "retention_1s": 1.1129,
+                "retention_3s": 1.0645,
+                "retention_end": 0.1129,
+                "biggest_drop_sec": 5.8,
+                "biggest_drop_pct": -8.06
+              }
+            }
+          }
+        },
+        "instagram": {
+          "48h": {
+            "age_hours": 148.42,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "views": 114,
+              "reach": 101,
+              "saved": 0,
+              "shares": 0,
+              "total_interactions": 1,
+              "ig_reels_avg_watch_time": 8557,
+              "reels_skip_rate": 41.2
+            }
+          }
+        },
+        "facebook": {
+          "48h": {
+            "age_hours": 148.42,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "blue_reels_play_count": 82,
+              "fb_reels_total_plays": 86,
+              "fb_reels_replay_count": 4
+            }
+          }
+        }
+      },
+      "retention": {
+        "retention_1s": 1.1129,
+        "retention_3s": 1.0645,
+        "retention_end": 0.1129,
+        "biggest_drop_sec": 5.8,
+        "biggest_drop_pct": -8.06,
+        "hook_leak": true,
+        "channel_median_3s": 1.1261
+      },
+      "viewed_vs_swiped_pct": null
+    },
+    "pre02_patience": {
+      "title": "Patience Feels Like Losing (Why Most Quit Too Early)",
+      "format": "legacy",
+      "hook_type": "statement",
+      "setting": "office",
+      "pacing": "medium",
+      "outro": "",
+      "duration_sec": 22,
+      "experiment_id": "pre_week1",
+      "variant": "pre",
+      "is_paid": false,
+      "posted_at_utc": "2026-11-25T02:26:19+00:00",
+      "posted_at_ist": "2026-11-25T07:56:19+05:30",
+      "age_hours": 269.8,
+      "is_7d_mature": true,
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:46.329756+00:00",
+          "pull_time_ist": "2026-12-06T13:43:46.329756+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 290,
+            "engagedViews": 86,
+            "averageViewDuration": 13,
+            "averageViewPercentage": 60.58,
+            "likes": 3,
+            "shares": 0,
+            "comments": 1,
+            "subscribersGained": 0,
+            "retention_summary": {
+              "retention_1s": 1.2,
+              "retention_3s": 1.1412,
+              "retention_end": 0.2588,
+              "biggest_drop_sec": 4.8,
+              "biggest_drop_pct": -7.06
+            }
+          },
+          "null_reason": null
+        },
+        "instagram": {
+          "pull_date": "2026-11-29",
+          "pull_time_utc": "2026-11-29T09:05:51.102458+00:00",
+          "pull_time_ist": "2026-11-29T14:35:51.102458+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 18,
+            "reach": 15,
+            "saved": 0,
+            "shares": 0,
+            "total_interactions": 0,
+            "ig_reels_avg_watch_time": 5870,
+            "reels_skip_rate": 50
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 102.64,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "views": 289,
+              "engagedViews": 85,
+              "averageViewDuration": 13,
+              "averageViewPercentage": 61.01,
+              "likes": 3,
+              "shares": 0,
+              "comments": 1,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.2024,
+                "retention_3s": 1.1429,
+                "retention_end": 0.2619,
+                "biggest_drop_sec": 4.8,
+                "biggest_drop_pct": -7.14
+              }
+            }
+          },
+          "7d": {
+            "age_hours": 269.79,
+            "pull_date": "2026-12-06",
+            "metrics": {
+              "views": 290,
+              "engagedViews": 86,
+              "averageViewDuration": 13,
+              "averageViewPercentage": 60.58,
+              "likes": 3,
+              "shares": 0,
+              "comments": 1,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.2,
+                "retention_3s": 1.1412,
+                "retention_end": 0.2588,
+                "biggest_drop_sec": 4.8,
+                "biggest_drop_pct": -7.06
+              }
+            }
+          }
+        },
+        "instagram": {
+          "48h": {
+            "age_hours": 102.66,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "views": 18,
+              "reach": 15,
+              "saved": 0,
+              "shares": 0,
+              "total_interactions": 0,
+              "ig_reels_avg_watch_time": 5870,
+              "reels_skip_rate": 50
+            }
+          }
+        }
+      },
+      "retention": {
+        "retention_1s": 1.2,
+        "retention_3s": 1.1412,
+        "retention_end": 0.2588,
+        "biggest_drop_sec": 4.8,
+        "biggest_drop_pct": -7.06,
+        "hook_leak": false,
+        "channel_median_3s": 1.1261
+      },
+      "viewed_vs_swiped_pct": null
+    },
+    "pre03_5000hr_rule": {
+      "title": "Why Throwing Away Refunds Made Him Rich ($5,000/Hr Rule)",
+      "format": "legacy",
+      "hook_type": "question",
+      "setting": "office",
+      "pacing": "medium",
+      "outro": "",
+      "duration_sec": 37,
+      "experiment_id": "pre_week1",
+      "variant": "pre",
+      "is_paid": false,
+      "posted_at_utc": "2026-11-25T06:30:18+00:00",
+      "posted_at_ist": "2026-11-25T12:00:18+05:30",
+      "age_hours": 265.73,
+      "is_7d_mature": true,
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:48.668625+00:00",
+          "pull_time_ist": "2026-12-06T13:43:48.668625+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 188,
+            "engagedViews": 81,
+            "averageViewDuration": 17,
+            "averageViewPercentage": 47.45,
+            "likes": 2,
+            "shares": 0,
+            "comments": 0,
+            "subscribersGained": 0,
+            "retention_summary": {
+              "retention_1s": 1.2099,
+              "retention_3s": 1.1111,
+              "retention_end": 0.2346,
+              "biggest_drop_sec": 7.0,
+              "biggest_drop_pct": -7.41
+            }
+          },
+          "null_reason": null
+        },
+        "instagram": {
+          "pull_date": "2026-11-29",
+          "pull_time_utc": "2026-11-29T09:05:51.681381+00:00",
+          "pull_time_ist": "2026-11-29T14:35:51.681381+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 531,
+            "reach": 395,
+            "saved": 4,
+            "shares": 0,
+            "total_interactions": 8,
+            "ig_reels_avg_watch_time": 15063,
+            "reels_skip_rate": 32.2
+          },
+          "null_reason": null
+        },
+        "facebook": {
+          "pull_date": "2026-11-29",
+          "pull_time_utc": "2026-11-29T09:05:53.352839+00:00",
+          "pull_time_ist": "2026-11-29T14:35:53.352839+05:30",
+          "is_mock": false,
+          "metrics": {
+            "blue_reels_play_count": 197,
+            "fb_reels_total_plays": 217,
+            "fb_reels_replay_count": 20
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "instagram": {
+          "48h": {
+            "age_hours": 98.59,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "views": 531,
+              "reach": 395,
+              "saved": 4,
+              "shares": 0,
+              "total_interactions": 8,
+              "ig_reels_avg_watch_time": 15063,
+              "reels_skip_rate": 32.2
+            }
+          }
+        },
+        "facebook": {
+          "48h": {
+            "age_hours": 98.59,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "blue_reels_play_count": 197,
+              "fb_reels_total_plays": 217,
+              "fb_reels_replay_count": 20
+            }
+          }
+        },
+        "youtube": {
+          "48h": {
+            "age_hours": 153.86,
+            "pull_date": "2026-12-01",
+            "metrics": {
+              "views": 92,
+              "engagedViews": 38,
+              "averageViewDuration": 16,
+              "averageViewPercentage": 44.46,
+              "likes": 1,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.1842,
+                "retention_3s": 1.0789,
+                "retention_end": 0.2105,
+                "biggest_drop_sec": 7.0,
+                "biggest_drop_pct": -10.53
+              }
+            }
+          },
+          "7d": {
+            "age_hours": 265.73,
+            "pull_date": "2026-12-06",
+            "metrics": {
+              "views": 188,
+              "engagedViews": 81,
+              "averageViewDuration": 17,
+              "averageViewPercentage": 47.45,
+              "likes": 2,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.2099,
+                "retention_3s": 1.1111,
+                "retention_end": 0.2346,
+                "biggest_drop_sec": 7.0,
+                "biggest_drop_pct": -7.41
+              }
+            }
+          }
+        }
+      },
+      "retention": {
+        "retention_1s": 1.2099,
+        "retention_3s": 1.1111,
+        "retention_end": 0.2346,
+        "biggest_drop_sec": 7.0,
+        "biggest_drop_pct": -7.41,
+        "hook_leak": false,
+        "channel_median_3s": 1.1261
+      },
+      "viewed_vs_swiped_pct": null
+    },
+    "pre04_black_friday_300": {
+      "title": "She \"Saved\" $300 on Black Friday and Went Broke",
+      "format": "legacy",
+      "hook_type": "mini story",
+      "setting": "office",
+      "pacing": "medium",
+      "outro": "",
+      "duration_sec": 37,
+      "experiment_id": "pre_week1",
+      "variant": "pre",
+      "is_paid": false,
+      "posted_at_utc": "2026-11-26T17:41:28+00:00",
+      "posted_at_ist": "2026-11-26T23:11:28+05:30",
+      "age_hours": 230.55,
+      "is_7d_mature": true,
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:52.070496+00:00",
+          "pull_time_ist": "2026-12-06T13:43:52.070496+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 43,
+            "engagedViews": 17,
+            "averageViewDuration": 18,
+            "averageViewPercentage": 49.79,
+            "likes": 4,
+            "shares": 0,
+            "comments": 0,
+            "subscribersGained": 0,
+            "retention_summary": {
+              "retention_1s": 1.1765,
+              "retention_3s": 1.1765,
+              "retention_end": 0.2353,
+              "biggest_drop_sec": 6.7,
+              "biggest_drop_pct": -11.77
+            }
+          },
+          "null_reason": null
+        },
+        "instagram": {
+          "pull_date": "2026-11-29",
+          "pull_time_utc": "2026-11-29T09:05:52.258428+00:00",
+          "pull_time_ist": "2026-11-29T14:35:52.258428+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 121,
+            "reach": 101,
+            "saved": 0,
+            "shares": 0,
+            "total_interactions": 1,
+            "ig_reels_avg_watch_time": 8015,
+            "reels_skip_rate": 48
+          },
+          "null_reason": null
+        },
+        "facebook": {
+          "pull_date": "2026-11-29",
+          "pull_time_utc": "2026-11-29T09:05:53.902512+00:00",
+          "pull_time_ist": "2026-11-29T14:35:53.902512+05:30",
+          "is_mock": false,
+          "metrics": {
+            "blue_reels_play_count": 239,
+            "fb_reels_total_plays": 264,
+            "fb_reels_replay_count": 25
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 63.38,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "views": 28,
+              "engagedViews": 12,
+              "averageViewDuration": 19,
+              "averageViewPercentage": 53.72,
+              "likes": 4,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.25,
+                "retention_3s": 1.25,
+                "retention_end": 0.3333,
+                "biggest_drop_sec": 6.7,
+                "biggest_drop_pct": -16.67
+              }
+            }
+          },
+          "7d": {
+            "age_hours": 230.54,
+            "pull_date": "2026-12-06",
+            "metrics": {
+              "views": 43,
+              "engagedViews": 17,
+              "averageViewDuration": 18,
+              "averageViewPercentage": 49.79,
+              "likes": 4,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.1765,
+                "retention_3s": 1.1765,
+                "retention_end": 0.2353,
+                "biggest_drop_sec": 6.7,
+                "biggest_drop_pct": -11.77
+              }
+            }
+          }
+        },
+        "instagram": {
+          "48h": {
+            "age_hours": 63.41,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "views": 121,
+              "reach": 101,
+              "saved": 0,
+              "shares": 0,
+              "total_interactions": 1,
+              "ig_reels_avg_watch_time": 8015,
+              "reels_skip_rate": 48
+            }
+          }
+        },
+        "facebook": {
+          "48h": {
+            "age_hours": 63.41,
+            "pull_date": "2026-11-29",
+            "metrics": {
+              "blue_reels_play_count": 239,
+              "fb_reels_total_plays": 264,
+              "fb_reels_replay_count": 25
+            }
+          }
+        }
+      },
+      "retention": {
+        "retention_1s": 1.1765,
+        "retention_3s": 1.1765,
+        "retention_end": 0.2353,
+        "biggest_drop_sec": 6.7,
+        "biggest_drop_pct": -11.77,
+        "hook_leak": false,
+        "channel_median_3s": 1.1261
+      },
+      "viewed_vs_swiped_pct": null
+    },
+    "pre05_want_more_money": {
+      "title": "Why \"I Want More Money\" Keeps You Broke",
+      "format": "legacy",
+      "hook_type": "question",
+      "setting": "office",
+      "pacing": "medium",
+      "outro": "",
+      "duration_sec": 35,
+      "experiment_id": "pre_week1",
+      "variant": "pre",
+      "is_paid": false,
+      "posted_at_utc": "2026-11-27T17:41:38+00:00",
+      "posted_at_ist": "2026-11-27T23:11:38+05:30",
+      "age_hours": 206.55,
+      "is_7d_mature": true,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:55.009616+00:00",
+          "pull_time_ist": "2026-12-06T13:43:55.009616+05:30",
+          "is_mock": false,
+          "metrics": {
+            "views": 278,
+            "engagedViews": 134,
+            "averageViewDuration": 22,
+            "averageViewPercentage": 63.33,
+            "likes": 6,
+            "shares": 0,
+            "comments": 0,
+            "subscribersGained": 0,
+            "retention_summary": {
+              "retention_1s": 1.2836,
+              "retention_3s": 1.1642,
+              "retention_end": 0.3731,
+              "biggest_drop_sec": 6.3,
+              "biggest_drop_pct": -5.97
+            }
+          },
+          "null_reason": null
+        },
+        "instagram": {
+          "pull_date": "2026-11-29",
+          "pull_time_utc": "2026-11-29T09:05:52.260113+00:00",
+          "pull_time_ist": "2026-11-29T14:35:52.260113+05:30",
+          "is_mock": false,
+          "metrics": null,
+          "null_reason": "too_new"
+        },
+        "facebook": {
+          "pull_date": "2026-11-29",
+          "pull_time_utc": "2026-11-29T09:05:53.904062+00:00",
+          "pull_time_ist": "2026-11-29T14:35:53.904062+05:30",
+          "is_mock": false,
+          "metrics": null,
+          "null_reason": "too_new"
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 94.67,
+            "pull_date": "2026-12-01",
+            "metrics": {
+              "views": 236,
+              "engagedViews": 112,
+              "averageViewDuration": 22,
+              "averageViewPercentage": 63.17,
+              "likes": 6,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.2768,
+                "retention_3s": 1.1518,
+                "retention_end": 0.3839,
+                "biggest_drop_sec": 6.7,
+                "biggest_drop_pct": -6.25
+              }
+            }
+          },
+          "7d": {
+            "age_hours": 206.54,
+            "pull_date": "2026-12-06",
+            "metrics": {
+              "views": 278,
+              "engagedViews": 134,
+              "averageViewDuration": 22,
+              "averageViewPercentage": 63.33,
+              "likes": 6,
+              "shares": 0,
+              "comments": 0,
+              "subscribersGained": 0,
+              "retention_summary": {
+                "retention_1s": 1.2836,
+                "retention_3s": 1.1642,
+                "retention_end": 0.3731,
+                "biggest_drop_sec": 6.3,
+                "biggest_drop_pct": -5.97
+              }
+            }
+          }
+        }
+      },
+      "retention": {
+        "retention_1s": 1.2836,
+        "retention_3s": 1.1642,
+        "retention_end": 0.3731,
+        "biggest_drop_sec": 6.3,
+        "biggest_drop_pct": -5.97
+      },
+      "viewed_vs_swiped_pct": null
+    },
+    "06_grand_slam_offer": {
+      "title": "He Sold a $2,000 Shortcut. Only One Person Finished.",
+      "format": "v6_lite_3d",
+      "hook_type": "visual_action_plus_story",
+      "setting": "office_studio_gym",
+      "pacing": "mixed",
+      "outro": "",
+      "duration_sec": 66.9,
+      "experiment_id": "exp_v6_dna_baseline",
+      "variant": "A",
+      "is_paid": false,
+      "posted_at_utc": "2026-12-04T23:18:06.199569+00:00",
+      "posted_at_ist": "2026-12-05T04:48:06.199569+05:30",
+      "age_hours": 32.94,
+      "is_7d_mature": false,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-06",
+          "pull_time_utc": "2026-12-06T08:13:55.011589+00:00",
+          "pull_time_ist": "2026-12-06T13:43:55.011589+05:30",
+          "is_mock": false,
+          "metrics": null,
+          "null_reason": "too_new"
+        }
+      },
+      "snapshots": {},
+      "retention": null,
+      "viewed_vs_swiped_pct": null
+    }
+  }
 }

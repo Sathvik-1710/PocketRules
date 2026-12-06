@@ -1,0 +1,16 @@
+[
+  {"beat": "hook",     "offset": 0.15, "sfx": "heart.wav",         "vol": 0.40, "trigger": "metal_card_tap_humiliation"},
+  {"beat": "hook",     "offset": 1.32, "sfx": "lock.wav",          "vol": 0.48, "trigger": "declined_flash_at_start"},
+  {"beat": "hook",     "offset": 3.85, "sfx": "whoosh_soft.wav",   "vol": 0.34, "trigger": "buffed_card_on_silk_tie"},
+  {"beat": "hook",     "offset": 5.10, "sfx": "slap_impact.wav",   "vol": 0.44, "trigger": "slapped_card_onto_terminal"},
+  {"beat": "setup",    "offset": 0.40, "sfx": "wood_scrape.wav",   "vol": 0.38, "trigger": "rewind_shoving_convertible"},
+  {"beat": "setup",    "offset": 4.35, "sfx": "paper_flip.wav",    "vol": 0.38, "trigger": "valet_fifty_dollar_tip_handoff"},
+  {"beat": "mockery",  "offset": 0.25, "sfx": "bell_shop.wav",     "vol": 0.34, "trigger": "street_contrast_gold_watch"},
+  {"beat": "escalate", "offset": 0.20, "sfx": "roll.wav",          "vol": 0.40, "trigger": "status_upgrades_pedestal"},
+  {"beat": "escalate", "offset": 5.60, "sfx": "riser.wav",         "vol": 0.42, "trigger": "vip_booth_escalation_swell"},
+  {"beat": "fakeout",  "offset": 1.30, "sfx": "lock.wav",          "vol": 0.48, "trigger": "declined_purple_face_rage"},
+  {"beat": "fakeout",  "offset": 3.80, "sfx": "paper_crumple.wav", "vol": 0.40, "trigger": "empty_open_velvet_boxes"},
+  {"beat": "flip",     "offset": 0.15, "sfx": "sparkle.wav",       "vol": 0.44, "trigger": "diderot_trap_3_upgrades_drop"},
+  {"beat": "reveal",   "offset": 0.25, "sfx": "success.wav",       "vol": 0.44, "trigger": "twelve_apartments_deed_paid"},
+  {"beat": "payoff",   "offset": 0.25, "sfx": "bell_ding.wav",     "vol": 0.38, "trigger": "m5_friday_night_diner_loop"}
+]

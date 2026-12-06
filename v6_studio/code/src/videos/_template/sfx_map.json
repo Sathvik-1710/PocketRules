@@ -1,0 +1,8 @@
+[
+  {"beat": "hook",    "offset": 0.12, "sfx": "slap_impact.wav",  "vol": 0.44, "trigger": "opening_prop_action"},
+  {"beat": "setup",   "offset": 0.25, "sfx": "whoosh_soft.wav",  "vol": 0.30, "trigger": "camera_axis_move"},
+  {"beat": "but1",    "offset": 0.20, "sfx": "buzz_wrong.wav",   "vol": 0.38, "trigger": "mockery_or_reversal"},
+  {"beat": "act2",    "offset": 0.20, "sfx": "bell_ding.wav",    "vol": 0.36, "trigger": "counter_milestone"},
+  {"beat": "flip",    "offset": 0.15, "sfx": "chime_reveal.wav", "vol": 0.42, "trigger": "perspective_flip_diagram"},
+  {"beat": "payoff",  "offset": 0.20, "sfx": "cash_slam.wav",    "vol": 0.40, "trigger": "closing_loop_punchline"}
+]
