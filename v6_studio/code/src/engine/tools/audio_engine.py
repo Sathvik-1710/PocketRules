@@ -6,11 +6,17 @@
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
+import os
 import re
 import subprocess
 import sys
+import tempfile
+import urllib.error
+import urllib.request
+import wave
 from pathlib import Path
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -24,6 +30,139 @@ from audio_profiles import (  # noqa: E402
     validate_voice_name,
 )
 from script_gate import BANNED_OPENERS  # noqa: E402
+
+DEFAULT_VOICE_STUDIO_URL = "http://127.0.0.1:8000"
+COMMERCIAL_OK_VOICE_STUDIO_MODELS = {
+    "cosyvoice3",
+    "cosyvoice2",
+    "kokoro-82m",
+    "piper-apache",
+    "chatterbox-mit",
+    "f5-tts-mit",
+}
+
+
+def validate_voice_studio_model(model_name: str) -> str:
+    """Enforce commercial-safe Voice Studio model lock before local synthesis."""
+    clean = (model_name or "").strip()
+    if not clean:
+        raise ValueError(
+            "Voice Studio backend requires a configured commercial-OK model name "
+            "(e.g. cosyvoice3 via --tts-model or episode_meta.json['tts_model'])."
+        )
+    if clean.lower() not in COMMERCIAL_OK_VOICE_STUDIO_MODELS:
+        raise ValueError(
+            f"Voice Studio model {clean!r} is not on the commercial-OK whitelist: "
+            f"{sorted(COMMERCIAL_OK_VOICE_STUDIO_MODELS)}"
+        )
+    return clean
+
+
+def parse_script_speaker_segments(
+    raw_script: str,
+    narrator_profile: str = "narrator",
+    speaker_profiles: dict[str, str] | None = None,
+) -> list[dict[str, str]]:
+    """Parse [beat] and [beat:speaker] tags (e.g. [mockery:doubter], [reveal:hero]) cleanly."""
+    sp_map = speaker_profiles or {}
+    raw_beats = re.findall(r"\[([A-Za-z0-9_]+(?::[A-Za-z0-9_-]+)?)\]\s*([^\[]+)", raw_script.strip())
+    out: list[dict[str, str]] = []
+    for tag, txt in raw_beats:
+        if ":" in tag:
+            beat_name, speaker_tag = tag.split(":", 1)
+        else:
+            beat_name, speaker_tag = tag, narrator_profile
+        profile = sp_map.get(speaker_tag, speaker_tag)
+        out.append({
+            "beat": beat_name.strip(),
+            "speaker": speaker_tag.strip(),
+            "profile": profile.strip(),
+            "text": re.sub(r"\s+", " ", txt).strip(),
+        })
+    return out
+
+
+def synthesize_voice_studio(
+    vid: str,
+    raw_script: str,
+    out_wav: Path,
+    words_json: Path,
+    model_name: str,
+    voice_profile: str = "narrator",
+    speaker_profiles: dict[str, str] | None = None,
+    base_url: str | None = None,
+) -> Path:
+    """Pluggable local Voice Studio HTTP adapter respecting VOICE_STUDIO_URL + commercial-license guard."""
+    validated_model = validate_voice_studio_model(model_name)
+    url = (base_url or os.environ.get("VOICE_STUDIO_URL") or DEFAULT_VOICE_STUDIO_URL).rstrip("/")
+    segments = parse_script_speaker_segments(
+        raw_script, narrator_profile=voice_profile, speaker_profiles=speaker_profiles
+    )
+    if not segments:
+        raise RuntimeError("No [beat] segments found for Voice Studio synthesis.")
+
+    words_out: list[dict] = []
+    cur_t = 0.0
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        seg_wavs: list[Path] = []
+        for idx, seg in enumerate(segments):
+            payload = json.dumps({
+                "text": seg["text"],
+                "speaker": seg["profile"],
+                "speaker_tag": seg["speaker"],
+                "beat": seg["beat"],
+                "model": validated_model,
+                "episode": vid,
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                f"{url}/v1/synthesize",
+                data=payload,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            seg_raw = tmp / f"seg_{idx:02d}_raw.wav"
+            seg_norm = tmp / f"seg_{idx:02d}.wav"
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    ctype = resp.headers.get("Content-Type", "")
+                    body = resp.read()
+                    if "application/json" in ctype:
+                        data = json.loads(body.decode("utf-8"))
+                        wav_src = Path(data["wav_path"])
+                        seg_raw.write_bytes(wav_src.read_bytes())
+                    else:
+                        seg_raw.write_bytes(body)
+            except urllib.error.URLError as exc:
+                raise RuntimeError(f"Voice Studio local API unreachable at {url}/v1/synthesize: {exc}") from exc
+
+            _run_ffmpeg([
+                "-y", "-i", str(seg_raw),
+                "-ar", "48000", "-ac", "1",
+                "-af", "silenceremove=start_periods=1:start_threshold=-42dB:stop_periods=1:stop_threshold=-42dB:stop_duration=0.06",
+                "-c:a", "pcm_s16le", str(seg_norm),
+            ])
+            with wave.open(str(seg_norm), "rb") as wf:
+                seg_dur = wf.getnframes() / float(wf.getframerate())
+            toks = [w for w in seg["text"].split() if w]
+            step = seg_dur / max(1, len(toks))
+            for wi, tok in enumerate(toks):
+                s_w = round(cur_t + wi * step, 3)
+                e_w = round(cur_t + (wi + 1) * step, 3)
+                words_out.append({"w": tok, "s": s_w, "e": e_w, "beat": seg["beat"], "speaker": seg["speaker"]})
+            cur_t += seg_dur
+            seg_wavs.append(seg_norm)
+
+        concat_txt = tmp / "concat.txt"
+        concat_txt.write_text("\n".join(f"file '{p.as_posix()}'" for p in seg_wavs), encoding="utf-8")
+        _run_ffmpeg([
+            "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+            "-af", "loudnorm=I=-14.1:TP=-1.5:LRA=3.2",
+            "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav),
+        ])
+
+    words_json.write_text(json.dumps(words_out, indent=2), encoding="utf-8")
+    return out_wav
 
 
 def _run_ffmpeg(args: list[str], capture: bool = False) -> subprocess.CompletedProcess[str]:
@@ -149,7 +288,16 @@ def run_audio_qc(voice_wav: Path, bed_wav: Path, words_json: Path, has_music: bo
     return len(errs) == 0, errs, metrics
 
 
-def build_bed_and_qc(vid: str, bed_only: bool = False, qc_only: bool = False, provider: str = "edge", arg_voice: str = "", music_name: str = "") -> int:
+def build_bed_and_qc(
+    vid: str,
+    bed_only: bool = False,
+    qc_only: bool = False,
+    provider: str = "edge",
+    arg_voice: str = "",
+    music_name: str = "",
+    tts_model: str = "",
+    voice_profile: str = "",
+) -> int:
     root = Path(__file__).resolve().parents[3]
     repo = root.parents[1]
     vdir = root / "src" / "videos" / vid
@@ -166,10 +314,14 @@ def build_bed_and_qc(vid: str, bed_only: bool = False, qc_only: bool = False, pr
 
     voice = validate_voice_name(arg_voice or str(ep_meta.get("voice") or DEFAULT_VOICE))
     music_name = music_name or str(ep_meta.get("music_track") or "")
+    provider = (provider or str(ep_meta.get("tts_backend") or "edge")).strip().lower()
+    tts_model = tts_model or str(ep_meta.get("tts_model") or os.environ.get("VOICE_STUDIO_MODEL") or "")
+    voice_profile = voice_profile or str(ep_meta.get("voice_profile") or "narrator")
+    speaker_profiles = ep_meta.get("speaker_profiles") if isinstance(ep_meta.get("speaker_profiles"), dict) else {}
 
     scr_path = vdir / "script.txt"
     raw_script = scr_path.read_text(encoding="utf-8").strip()
-    beats = re.findall(r"\[(\w+)\]\s*([^\[]+)", raw_script)
+    beats = re.findall(r"\[([A-Za-z0-9_]+(?::[A-Za-z0-9_-]+)?)\]\s*([^\[]+)", raw_script)
     if not beats or BANNED_OPENERS.search(beats[0][1].strip()):
         raise SystemExit("HOOK GATE FAILED: [hook] must open MID-ACTION (no meta/passive/history openers).")
 
@@ -178,9 +330,22 @@ def build_bed_and_qc(vid: str, bed_only: bool = False, qc_only: bool = False, pr
     words_json = vdir / "words.json"
 
     if not bed_only and not qc_only:
-        if provider != "edge":
-            raise SystemExit(f"Unsupported TTS provider {provider!r}; default locked provider is 'edge' ({DEFAULT_VOICE}).")
-        subprocess.run([sys.executable, str(TOOLS_DIR / "build_voice.py"), vid, voice], check=True)
+        if provider == "edge":
+            subprocess.run([sys.executable, str(TOOLS_DIR / "build_voice.py"), vid, voice], check=True)
+        elif provider == "voice_studio":
+            synthesize_voice_studio(
+                vid,
+                raw_script,
+                voice_wav,
+                words_json,
+                model_name=tts_model,
+                voice_profile=voice_profile,
+                speaker_profiles=speaker_profiles,
+            )
+        else:
+            raise SystemExit(
+                f"Unsupported TTS backend {provider!r}; supported backends are 'edge' ({DEFAULT_VOICE}) and 'voice_studio'."
+            )
 
     if not qc_only:
         tl = (vdir / "timeline.ts").read_text(encoding="utf-8")
@@ -297,18 +462,34 @@ def build_bed_and_qc(vid: str, bed_only: bool = False, qc_only: bool = False, pr
     return 0
 
 
-def main() -> int:
-    bed_only = "--bed-only" in sys.argv[1:]
-    qc_only = "--qc-only" in sys.argv[1:]
-    pos_args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if not pos_args:
-        print("Usage: python audio_engine.py <video_id> [edge] [voice] [music] [--bed-only] [--qc-only]", file=sys.stderr)
-        return 2
-    vid = pos_args[0]
-    provider = pos_args[1] if len(pos_args) > 1 else "edge"
-    voice = pos_args[2] if len(pos_args) > 2 else ""
-    music = pos_args[3] if len(pos_args) > 3 else ""
-    return build_bed_and_qc(vid, bed_only=bed_only, qc_only=qc_only, provider=provider, arg_voice=voice, music_name=music)
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Pocket Rules v2.0 Broadcast Audio Engine + Audio QC")
+    ap.add_argument("video", help="Episode folder name e.g. 09_late_filing_trap")
+    ap.add_argument("legacy_provider", nargs="?", default="", help="Optional positional backend (edge|voice_studio)")
+    ap.add_argument("legacy_voice", nargs="?", default="", help="Optional positional voice name")
+    ap.add_argument("legacy_music", nargs="?", default="", help="Optional positional music track")
+    ap.add_argument("--tts-backend", choices=("edge", "voice_studio"), default=None, help="TTS backend (default: edge)")
+    ap.add_argument("--tts-model", default="", help="Commercial-OK Voice Studio model name (e.g. cosyvoice3)")
+    ap.add_argument("--voice-profile", default="", help="Narrator voice profile for voice_studio backend")
+    ap.add_argument("--voice", default="", help="Edge voice override (default: en-US-AndrewNeural)")
+    ap.add_argument("--music", default="", help="Optional assets/music/ filename")
+    ap.add_argument("--bed-only", action="store_true", help="Rebuild bed + captions + QC without re-synthesizing voice")
+    ap.add_argument("--qc-only", action="store_true", help="Run Audio QC + captions export only")
+    args = ap.parse_args(argv)
+
+    provider = args.tts_backend or args.legacy_provider or "edge"
+    voice = args.voice or args.legacy_voice
+    music = args.music or args.legacy_music
+    return build_bed_and_qc(
+        args.video,
+        bed_only=args.bed_only,
+        qc_only=args.qc_only,
+        provider=provider,
+        arg_voice=voice,
+        music_name=music,
+        tts_model=args.tts_model,
+        voice_profile=args.voice_profile,
+    )
 
 
 if __name__ == "__main__":

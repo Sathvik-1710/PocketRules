@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "mode": "mock",
-  "generated_at_utc": "2026-12-07T06:05:46.764054+00:00",
-  "generated_at_ist": "2026-12-07T11:35:46.764054+05:30",
+  "generated_at_utc": "2026-12-07T07:41:29.981284+00:00",
+  "generated_at_ist": "2026-12-07T13:11:29.981284+05:30",
   "comparable_episode_count": 2,
   "channel_medians": {
     "youtube_views": 1240.0,
@@ -24,15 +24,15 @@
       "is_paid": false,
       "posted_at_utc": "2026-11-20T17:41:00+00:00",
       "posted_at_ist": "2026-11-20T23:11:00+05:30",
-      "age_hours": 396.41,
+      "age_hours": 398.01,
       "is_7d_mature": true,
       "too_new": false,
       "excluded_from_comparisons": false,
       "platforms": {
         "youtube": {
           "pull_date": "2026-12-07",
-          "pull_time_utc": "2026-12-07T06:05:46.733486+00:00",
-          "pull_time_ist": "2026-12-07T11:35:46.733486+05:30",
+          "pull_time_utc": "2026-12-07T07:41:29.943286+00:00",
+          "pull_time_ist": "2026-12-07T13:11:29.943286+05:30",
           "is_mock": true,
           "metrics": {
             "views": 1240,
@@ -55,8 +55,8 @@
         },
         "instagram": {
           "pull_date": "2026-12-07",
-          "pull_time_utc": "2026-12-07T06:05:46.740878+00:00",
-          "pull_time_ist": "2026-12-07T11:35:46.740878+05:30",
+          "pull_time_utc": "2026-12-07T07:41:29.951026+00:00",
+          "pull_time_ist": "2026-12-07T13:11:29.951026+05:30",
           "is_mock": true,
           "metrics": {
             "views": 4320,
@@ -94,7 +94,7 @@
             }
           },
           "7d": {
-            "age_hours": 396.41,
+            "age_hours": 398.01,
             "pull_date": "2026-12-07",
             "metrics": {
               "views": 1240,
@@ -130,7 +130,7 @@
             }
           },
           "7d": {
-            "age_hours": 396.41,
+            "age_hours": 398.01,
             "pull_date": "2026-12-07",
             "metrics": {
               "views": 4320,
@@ -168,15 +168,15 @@
       "is_paid": false,
       "posted_at_utc": "2026-11-21T17:41:00+00:00",
       "posted_at_ist": "2026-11-21T23:11:00+05:30",
-      "age_hours": 372.41,
+      "age_hours": 374.01,
       "is_7d_mature": true,
       "too_new": false,
       "excluded_from_comparisons": false,
       "platforms": {
         "youtube": {
           "pull_date": "2026-12-07",
-          "pull_time_utc": "2026-12-07T06:05:46.734485+00:00",
-          "pull_time_ist": "2026-12-07T11:35:46.734485+05:30",
+          "pull_time_utc": "2026-12-07T07:41:29.944621+00:00",
+          "pull_time_ist": "2026-12-07T13:11:29.944621+05:30",
           "is_mock": true,
           "metrics": {
             "views": 1240,
@@ -199,8 +199,8 @@
         },
         "instagram": {
           "pull_date": "2026-12-07",
-          "pull_time_utc": "2026-12-07T06:05:46.741351+00:00",
-          "pull_time_ist": "2026-12-07T11:35:46.741351+05:30",
+          "pull_time_utc": "2026-12-07T07:41:29.951859+00:00",
+          "pull_time_ist": "2026-12-07T13:11:29.951859+05:30",
           "is_mock": true,
           "metrics": {
             "views": 4320,
@@ -238,7 +238,7 @@
             }
           },
           "7d": {
-            "age_hours": 372.41,
+            "age_hours": 374.01,
             "pull_date": "2026-12-07",
             "metrics": {
               "views": 1240,
@@ -274,7 +274,7 @@
             }
           },
           "7d": {
-            "age_hours": 372.41,
+            "age_hours": 374.01,
             "pull_date": "2026-12-07",
             "metrics": {
               "views": 4320,
@@ -312,23 +312,23 @@
       "is_paid": false,
       "posted_at_utc": "2099-01-01T00:00:00+00:00",
       "posted_at_ist": "2099-01-01T05:30:00+05:30",
-      "age_hours": -631745.9,
+      "age_hours": -631744.31,
       "is_7d_mature": false,
       "too_new": true,
       "excluded_from_comparisons": true,
       "platforms": {
         "youtube": {
           "pull_date": "2026-12-07",
-          "pull_time_utc": "2026-12-07T06:05:46.735678+00:00",
-          "pull_time_ist": "2026-12-07T11:35:46.735678+05:30",
+          "pull_time_utc": "2026-12-07T07:41:29.945924+00:00",
+          "pull_time_ist": "2026-12-07T13:11:29.945924+05:30",
           "is_mock": true,
           "metrics": null,
           "null_reason": "too_new"
         },
         "instagram": {
           "pull_date": "2026-12-07",
-          "pull_time_utc": "2026-12-07T06:05:46.741926+00:00",
-          "pull_time_ist": "2026-12-07T11:35:46.741926+05:30",
+          "pull_time_utc": "2026-12-07T07:41:29.952582+00:00",
+          "pull_time_ist": "2026-12-07T13:11:29.952582+05:30",
           "is_mock": true,
           "metrics": null,
           "null_reason": "too_new"

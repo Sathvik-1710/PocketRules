@@ -27,13 +27,16 @@ def test_required_modules_exist():
         "src/engine/tools/build_voice.py",
         "src/engine/tools/pixel_qc.py",
         "src/engine/tools/write_meta.py",
+        "src/engine/props/Mechanisms.tsx",
+        "src/engine/render/ProgressBadge.tsx",
     ]
     for r in req:
         assert (ROOT / r).exists(), f"Missing engine module: {r}"
 
 def test_no_hardcoded_user_paths_in_code():
     for r in ["pipeline.ps1", "run_v6.ps1", "src/engine/look/materials.ts", "src/engine/core/setBuilder.tsx",
-              "src/engine/props/ActionProps.tsx", "src/engine/tools/ingest_source.py",
+              "src/engine/props/ActionProps.tsx", "src/engine/props/Mechanisms.tsx",
+              "src/engine/render/ProgressBadge.tsx", "src/engine/tools/ingest_source.py",
               "src/engine/tools/script_gate.py", "src/engine/tools/preflight.py",
               "src/engine/tools/audio_engine.py", "src/engine/tools/build_voice.py",
               "src/engine/tools/auto_heal.py", "src/engine/tools/pixel_qc.py",
@@ -217,6 +220,125 @@ def test_phase4_variation_uploader_and_weekly_mock():
     assert body["status"]["containsSyntheticMedia"] is True
     assert "#" not in body["snippet"]["title"]
 
+def test_phase5_viral_scorecard_grading():
+    sys.path.insert(0, str(REPO))
+    sys.path.insert(0, str(REPO / "pipeline" / "analytics"))
+    from pipeline.analytics.weekly_report import grade_viral_scorecard
+
+    green = grade_viral_scorecard({
+        "stayed_to_watch": 87.2,
+        "duration_sec": 52.0,
+        "yt_avg_pct": 82.4,
+        "yt_like_pct": 5.4,
+        "yt_cs_pct": 0.65,
+    })
+    assert green["overall"] == "GREEN" and green["first_failing_metric"] is None, f"Expected GREEN, got {green}"
+
+    tier_mid = grade_viral_scorecard({
+        "stayed_to_watch": 86.0,
+        "duration_sec": 30.0,
+        "yt_avg_pct": 85.0,
+        "yt_like_pct": 5.5,
+        "yt_cs_pct": 0.7,
+    })
+    assert tier_mid["grades"]["apv_tiered"] == "YELLOW" and tier_mid["overall"] == "YELLOW", f"Expected YELLOW on 20-40s APV=85%, got {tier_mid}"
+
+    tier_40_red = grade_viral_scorecard({
+        "stayed_to_watch": 70.0,
+        "duration_sec": 48.0,
+        "yt_avg_pct": 72.0,
+        "yt_like_pct": 2.5,
+        "yt_cs_pct": 0.2,
+    })
+    assert tier_40_red["overall"] == "RED"
+    assert tier_40_red["grades"]["apv_tiered"] == "YELLOW"
+    assert "Viewed vs. Swiped Away" in (tier_40_red["first_failing_metric"] or ""), f"Unexpected failing metric: {tier_40_red}"
+
+def test_phase5_voice_studio_backend_and_guard():
+    import io
+    import json
+    import math
+    import struct
+    import wave
+    from unittest import mock
+    import audio_engine
+
+    segs = audio_engine.parse_script_speaker_segments(
+        "[hook] Envelope waits.\n[mockery:doubter] Nobody notices.\n[reveal:hero] Code charges five percent.",
+        narrator_profile="narrator_main",
+        speaker_profiles={"doubter": "doubter_voice", "hero": "hero_voice"},
+    )
+    assert [s["speaker"] for s in segs] == ["narrator_main", "doubter", "hero"]
+    assert [s["profile"] for s in segs] == ["narrator_main", "doubter_voice", "hero_voice"]
+
+    # Commercial-license guard blocks empty and non-commercial models
+    for bad_model in ("", "xtts-v2", "unapproved-demo"):
+        try:
+            audio_engine.validate_voice_studio_model(bad_model)
+            raise AssertionError(f"Expected ValueError for model {bad_model!r}")
+        except ValueError:
+            pass
+    assert audio_engine.validate_voice_studio_model("cosyvoice3") == "cosyvoice3"
+
+    # End-to-end Voice Studio HTTP adapter routing + loudnorm + words.json generation
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(24000)
+        samples = [int(6000 * math.sin(2 * math.pi * 440 * i / 24000)) for i in range(6000)]
+        wf.writeframes(struct.pack("<" + "h" * len(samples), *samples))
+    wav_bytes = buf.getvalue()
+    seen_urls: list[str] = []
+
+    class _FakeResp:
+        def __init__(self, data: bytes):
+            self._data = data
+            self.headers = {"Content-Type": "audio/wav"}
+        def read(self) -> bytes:
+            return self._data
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return False
+
+    def _fake_urlopen(req, timeout=60):
+        seen_urls.append(req.full_url)
+        return _FakeResp(wav_bytes)
+
+    with tempfile.TemporaryDirectory() as td:
+        tp = Path(td)
+        out_w = tp / "voice.wav"
+        w_json = tp / "words.json"
+        with mock.patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            audio_engine.synthesize_voice_studio(
+                "test_ep",
+                "[hook] Five percent penalty.\n[reveal:hero] Zero dollars works.",
+                out_w,
+                w_json,
+                model_name="cosyvoice3",
+                base_url="http://127.0.0.1:8123",
+            )
+        assert len(seen_urls) == 2 and all(u == "http://127.0.0.1:8123/v1/synthesize" for u in seen_urls)
+        assert out_w.exists() and w_json.exists()
+        w_data = json.loads(w_json.read_text(encoding="utf-8"))
+        assert len(w_data) == 6 and any(w["speaker"] == "hero" for w in w_data)
+
+    # Confirm CLI exposes --tts-backend without breaking edge default
+    ae_txt = (ROOT / "src/engine/tools/audio_engine.py").read_text(encoding="utf-8")
+    assert "--tts-backend" in ae_txt and "VOICE_STUDIO_URL" in ae_txt
+
+def test_phase5_mechanisms_and_progress_badge():
+    mech_txt = (ROOT / "src/engine/props/Mechanisms.tsx").read_text(encoding="utf-8")
+    for comp in ("LabelledBalanceScale", "ClockPenaltyDial", "ShrinkingCashStack", "VaultGearMechanism", "SplitWalletXRay"):
+        assert f"export const {comp}" in mech_txt, f"Missing cutaway prop component: {comp}"
+    assert "clampMatteColor" in mech_txt and "makeSignTexture" in mech_txt
+
+    pb_txt = (ROOT / "src/engine/render/ProgressBadge.tsx").read_text(encoding="utf-8")
+    assert "export const ProgressBadge" in pb_txt and "0.12" in pb_txt and "0.06" in pb_txt
+    v_txt = (ROOT / "src/engine/render/Video.tsx").read_text(encoding="utf-8")
+    assert "ProgressBadge" in v_txt and "STORY_BADGES" in v_txt
+
 if __name__ == "__main__":
     test_required_modules_exist()
     test_no_hardcoded_user_paths_in_code()
@@ -231,4 +353,7 @@ if __name__ == "__main__":
     test_f0_hook_gate_and_build_mode()
     test_phase4_script_meta_audience_and_pixel_qc()
     test_phase4_variation_uploader_and_weekly_mock()
-    print("ALL ENGINE TESTS PASSED (13/13)")
+    test_phase5_viral_scorecard_grading()
+    test_phase5_voice_studio_backend_and_guard()
+    test_phase5_mechanisms_and_progress_badge()
+    print("ALL ENGINE TESTS PASSED (16/16)")

@@ -1,16 +1,14 @@
 # Pocket Rules — Project State (`STATE.md`)
 
-- **Pipeline Version:** v2.0 Upgrade Phases 1–4 implemented (`v6_studio/code/` + `pipeline/` + `tools/`).
+- **Pipeline Version:** `v6-engine-v2` tagged at commit `e5b3e4c`; Phase 5 implemented (pending final Critic review before commit).
 - **Completed:**
-  - Phase 1: Decoupled `Video.tsx`, locked 4 bloom-safe lighting `presets.ts`, auto-fit `makeSignTexture`, acronym/dynamic captions.
-  - Phase 2: Radial glow falloff (`<=0.80`), `gates.ts` raycast occlusion (`OCCL`) + persistent `EDGE_CROP` + `PROFILE_LEG`, `run_v6.ps1 -Mode sheet -SafeZone` (`360x640` + `f0` + beat mid-shots).
-  - Phase 3: Killed billboard spam (`preflight.py` `>=1` sign + action cadence), `F0_HOOK`, `script_gate.py` (`150–185w`, `<=12w` hook, `<=16w` cap, Zero-CTA, fact linter), semantic `audio_engine.py` (`en-US-AndrewNeural`, `-18 dB` CC0 sidechain + `foley_clean` SFX + Audio QC), `-Mode build`.
-  - Phase 4: Calibrated `night_exterior`/`data_stage` presets, `F0_MOTION` + `pixel_qc.py`, tightened Audio QC (`-14.1 ± 0.5 LUFS`, `silencedetect`) + `captions.srt` export, unified YouTube uploader (`upload_both.py` -> `tools/youtube_upload.py` with Title Lock & `containsSyntheticMedia=True`), `data/competitors.json` single source, `write_meta.py`, v6 `variation.py`, `weekly_report.py` (`stayed_to_watch` + `hook_swipe_file.json`), and clean root (`archive/legacy_2d/`).
+  - `v6-engine-v2` (Phases 1–4): Decoupled `Video.tsx`, locked calibrated bloom-safe lighting `presets.ts`, `makeSignTexture`, `OCCL`/`EDGE_CROP`/`PROFILE_LEG`/`F0_HOOK`/`F0_MOTION` gates, `run_v6.ps1 -Mode build` + `-Mode sheet -SafeZone` + `pixel_qc.py`, `script_gate.py`, `-14.1 ± 0.5 LUFS` Audio QC + `.srt` export, unified private uploader (`tools/youtube_upload.py`), `write_meta.py`, v6 `variation.py`.
+  - Phase 5: 6-Metric Viral Territory Scorecard (`pipeline/analytics/weekly_report.py`), 5 X-Ray cutaway props (`src/engine/props/Mechanisms.tsx`), SafeZone `<ProgressBadge>` (`src/engine/render/ProgressBadge.tsx` + `Video.tsx`), pluggable `--tts-backend edge|voice_studio` (`audio_engine.py` + commercial-OK model guard), and root handoff/backup hygiene (`archive/legacy_2d/`).
 - **Active Episode (`09_late_filing_trap`):**
-  - Awaiting Rosh's approval to rewrite `script.txt` (currently flagged by `script_gate.py`: 16w `[hook]` > 12w, two >16w sentences, rhetorical `?` hook) and update Frame 0 staging/camera (`F0_HOOK` flagged `idle` pose + `9.9%` height < 35%).
+  - Awaiting Rosh's approval to rewrite `script.txt` (`16w` hook > `12w`, two >16w sentences, rhetorical `?` hook) and update Frame 0 staging/camera (`F0_HOOK` `idle` pose + `9.9%` height < 35%).
 - **Exact Resume Commands (`v6_studio/code/`):**
   - Tests: `..\..\pipeline\.venv\Scripts\python.exe tests\test_engine.py`
   - Check legacy episode: `.\run_v6.ps1 -Video 03_milk_trap -Mode gates -Look lite`
-  - Pre-render build (once `09` script & Frame 0 approved): `.\run_v6.ps1 -Video 09_late_filing_trap -Mode build -Look lite`
+  - Pre-render build (once `09` approved): `.\run_v6.ps1 -Video 09_late_filing_trap -Mode build -Look lite`
   - Mock analytics (repo root): `.\pipeline\analytics\run_weekly.ps1 --mock`
-- **Next Action:** Architect/Critic final review of Phase 4, then Git commit/tag once approved.
+- **Next Action:** Architect/Critic final review of Phase 5 before committing Phase 5.

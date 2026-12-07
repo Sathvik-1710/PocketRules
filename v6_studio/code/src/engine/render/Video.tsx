@@ -18,6 +18,7 @@ import {Character, setCharTint} from '../chars/rig';
 import {setFaceLight, sunOffset} from '../chars/faceLight';
 import * as TimelineMod from '@story/timeline';
 import * as StoryLook from '@story/look';
+import {ProgressBadge, type ProgressBadgeItem} from './ProgressBadge';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 
 export {TOTAL};
@@ -25,6 +26,7 @@ const plane = new THREE.PlaneGeometry(1, 1);
 
 const WORDS = TimelineMod.WORDS;
 const CAPS = TimelineMod.CAPS;
+const STORY_BADGES: ProgressBadgeItem[] = ((TimelineMod as any).BADGES as ProgressBadgeItem[] | undefined) ?? [];
 const HIGHLIGHT_WORDS: Set<string> = new Set(
   (((TimelineMod as any).HIGHLIGHT_WORDS as string[] | undefined) ?? []).map((w) => w.toLowerCase())
 );
@@ -329,6 +331,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
       <Caption f={f} width={width} height={height} />
+      <ProgressBadge f={f} width={width} height={height} badges={STORY_BADGES} />
     </AbsoluteFill>
   );
 };

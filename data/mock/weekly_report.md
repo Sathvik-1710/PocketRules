@@ -1,6 +1,6 @@
 # Pocket Rules Weekly Report (MOCK)
 
-> Generated: 2026-12-07T11:35:45.943963+05:30 IST (`2026-12-07T06:05:45.943963+00:00` UTC) | Schema v1.0
+> Generated: 2026-12-07T13:11:28.910611+05:30 IST (`2026-12-07T07:41:28.910611+00:00` UTC) | Schema v1.0
 > **Top KPIs:** `stayed_to_watch` median = **58.0%** | `us_avg_sec_per_view` median = **22.5s**
 > **NOTICE: n < 50 videos: directional only** (comparable n = 2, excluded too-new = 1)
 
@@ -11,6 +11,13 @@
 | `ep_full_3platforms` | The 24-Option Choice Trap | 58.0% | 22.5s | Comparable | 1240 | 56.2% | 2.74% | 4320 | 42.0% | disabled/missing | 94% / 81% / 38% / -20.0%@18.0s |
 | `ep_yt_ig_only` | The Free Cookie Trap | 58.0% | 22.5s | Comparable | 1240 | 56.2% | 2.74% | 4320 | 42.0% | disabled/missing | 94% / 81% / 38% / -20.0%@15.3s |
 | `ep_too_new` | Future Too-New Episode (<48h) | N/A | N/A | TOO NEW (<48h) | too_new | N/A | N/A | too_new | N/A | disabled/missing | N/A |
+
+## 1b. 6-Metric Viral Territory Scorecard
+
+| Episode | Overall | Viewed vs Swiped (`>=85%`) | Duration-Tiered APV | Like/View (`>=5%`) | Comments+Shares (`>=0.5%`) | First Failing Metric (1 Lever to Tune) |
+|---|---|---|---|---|---|---|
+| `ep_full_3platforms` | **RED** | RED (58.0%) | RED (56.2% / 40s+ >=80%) | GREEN (7.02%) | GREEN (3.71%) | Viewed vs. Swiped Away [RED: 58.0% vs >=85%] |
+| `ep_yt_ig_only` | **RED** | RED (58.0%) | RED (56.2% / 20-40s >=90%) | GREEN (7.02%) | GREEN (3.71%) | Viewed vs. Swiped Away [RED: 58.0% vs >=85%] |
 
 ### Videos Flagged `too new` (< 48h — excluded from comparisons)
 - `ep_too_new` (Future Too-New Episode (<48h)) — posted 2099-01-01T05:30:00+05:30

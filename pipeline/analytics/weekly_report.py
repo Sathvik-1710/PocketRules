@@ -110,10 +110,18 @@ def _extract_episode_stats(ep_id: str, ep: dict[str, Any], pub_entry: dict[str, 
     pub = pub_entry or {}
 
     yt_views = yt.get("views")
+    yt_likes = yt.get("likes")
+    yt_comments = yt.get("comments")
     yt_shares = yt.get("shares")
     yt_avg_pct = yt.get("averageViewPercentage")
     yt_subs = yt.get("subscribersGained")
     yt_spv = _safe_div(yt_shares, yt_views)
+    yt_like_pct = (_safe_div(yt_likes, yt_views) * 100.0) if (yt_likes is not None and yt_views) else None
+    yt_cs_pct = (
+        _safe_div((yt_comments or 0) + (yt_shares or 0), yt_views) * 100.0
+        if (yt_views and (yt_comments is not None or yt_shares is not None))
+        else None
+    )
     yt_subs_per_1k = (_safe_div(yt_subs, yt_views) * 1000.0) if (yt_subs is not None and yt_views) else None
 
     ig_views = ig.get("views")
@@ -164,6 +172,11 @@ def _extract_episode_stats(ep_id: str, ep: dict[str, Any], pub_entry: dict[str, 
         "pacing": ep.get("pacing") or "(unset)",
         "outro": ep.get("outro") or "(unset)",
         "yt_views": yt_views,
+        "yt_likes": yt_likes,
+        "yt_comments": yt_comments,
+        "yt_shares": yt_shares,
+        "yt_like_pct": yt_like_pct,
+        "yt_cs_pct": yt_cs_pct,
         "yt_avg_pct": yt_avg_pct,
         "yt_subs": yt_subs,
         "yt_subs_per_1k": yt_subs_per_1k,
@@ -178,6 +191,98 @@ def _extract_episode_stats(ep_id: str, ep: dict[str, Any], pub_entry: dict[str, 
         "primary_spv": primary_spv,
         "primary_views": primary_views,
         "retention": ret,
+    }
+
+
+def grade_viral_scorecard(row: dict[str, Any]) -> dict[str, Any]:
+    """Grade an episode against Rosh's 6-Metric Viral Territory targets (GREEN / YELLOW / RED)."""
+    stw = row.get("stayed_to_watch")
+    apv = row.get("yt_avg_pct")
+    dur = row.get("duration_sec")
+    like_pct = row.get("yt_like_pct")
+    cs_pct = row.get("yt_cs_pct")
+
+    if stw is None:
+        g_stw = "N/A"
+    elif float(stw) >= 85.0:
+        g_stw = "GREEN"
+    elif float(stw) >= 75.0:
+        g_stw = "YELLOW"
+    else:
+        g_stw = "RED"
+
+    if dur is not None and float(dur) < 20.0:
+        apv_green, apv_yellow, apv_tier = 100.0, 90.0, "<20s >=100%"
+    elif dur is not None and float(dur) < 40.0:
+        apv_green, apv_yellow, apv_tier = 90.0, 80.0, "20-40s >=90%"
+    else:
+        apv_green, apv_yellow, apv_tier = 80.0, 70.0, "40s+ >=80%"
+
+    if apv is None:
+        g_apv = "N/A"
+    elif float(apv) >= apv_green:
+        g_apv = "GREEN"
+    elif float(apv) >= apv_yellow:
+        g_apv = "YELLOW"
+    else:
+        g_apv = "RED"
+
+    if like_pct is None:
+        g_like = "N/A"
+    elif float(like_pct) >= 5.0:
+        g_like = "GREEN"
+    elif float(like_pct) >= 3.0:
+        g_like = "YELLOW"
+    else:
+        g_like = "RED"
+
+    if cs_pct is None:
+        g_cs = "N/A"
+    elif float(cs_pct) >= 0.5:
+        g_cs = "GREEN"
+    elif float(cs_pct) >= 0.25:
+        g_cs = "YELLOW"
+    else:
+        g_cs = "RED"
+
+    checks = [
+        ("Viewed vs. Swiped Away", g_stw, f"{float(stw):.1f}% vs >=85%" if stw is not None else "N/A", "Tighten Frame-0 visual hook & mid-action opener"),
+        ("Duration-Tiered APV", g_apv, f"{float(apv):.1f}% vs {apv_tier}" if apv is not None else "N/A", "Speed beat cadence & sharpen X-ray cutaway reveal"),
+        ("Like-to-View Ratio", g_like, f"{float(like_pct):.2f}% vs >=5.0%" if like_pct is not None else "N/A", "Strengthen emotional payoff & irony twist"),
+        ("Comments+Shares Combined", g_cs, f"{float(cs_pct):.2f}% vs >=0.50%" if cs_pct is not None else "N/A", "Add stronger rule paradox / debate-worthy stakes"),
+    ]
+    grades_list = [g for _, g, _, _ in checks if g != "N/A"]
+    if not grades_list:
+        overall = "N/A"
+    elif "RED" in grades_list:
+        overall = "RED"
+    elif "YELLOW" in grades_list:
+        overall = "YELLOW"
+    else:
+        overall = "GREEN"
+
+    first_fail = None
+    next_lever = None
+    for rank_target in ("RED", "YELLOW"):
+        for label, g, detail, lever in checks:
+            if g == rank_target:
+                first_fail = f"{label} [{g}: {detail}]"
+                next_lever = lever
+                break
+        if first_fail:
+            break
+
+    return {
+        "overall": overall,
+        "apv_tier": apv_tier,
+        "grades": {
+            "stayed_to_watch": g_stw,
+            "apv_tiered": g_apv,
+            "like_to_view": g_like,
+            "comments_shares": g_cs,
+        },
+        "first_failing_metric": first_fail,
+        "next_lever": next_lever,
     }
 
 
@@ -656,6 +761,26 @@ def generate_weekly_report(
 
             title_esc = str(r["title"]).replace("|", "\\|")
             lines.append(f"| `{r['episode_id']}` | {title_esc} | {stw_s} | {uss_s} | {status} | {yt_v} | {yt_p} | {yt_s} | {ig_v} | {ig_k} | {fb_v} | {ret_str} |")
+        lines.append("")
+
+    # 1b. 6-Metric Viral Territory Scorecard (comparable episodes)
+    lines.append("## 1b. 6-Metric Viral Territory Scorecard")
+    lines.append("")
+    if not comparable:
+        lines.append("_No comparable episodes yet (`n = 0`)._")
+        lines.append("")
+    else:
+        lines.append("| Episode | Overall | Viewed vs Swiped (`>=85%`) | Duration-Tiered APV | Like/View (`>=5%`) | Comments+Shares (`>=0.5%`) | First Failing Metric (1 Lever to Tune) |")
+        lines.append("|---|---|---|---|---|---|---|")
+        for r in comparable:
+            sc = grade_viral_scorecard(r)
+            g = sc["grades"]
+            stw_cell = f"{g['stayed_to_watch']} ({_fmt_num(r.get('stayed_to_watch'), 1, '%')})"
+            apv_cell = f"{g['apv_tiered']} ({_fmt_num(r.get('yt_avg_pct'), 1, '%')} / {sc['apv_tier']})"
+            like_cell = f"{g['like_to_view']} ({_fmt_num(r.get('yt_like_pct'), 2, '%')})"
+            cs_cell = f"{g['comments_shares']} ({_fmt_num(r.get('yt_cs_pct'), 2, '%')})"
+            fail_cell = sc["first_failing_metric"] or "ALL GREEN — scale winner"
+            lines.append(f"| `{r['episode_id']}` | **{sc['overall']}** | {stw_cell} | {apv_cell} | {like_cell} | {cs_cell} | {fail_cell} |")
         lines.append("")
 
     # 2. Too-new notice
