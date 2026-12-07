@@ -1,0 +1,9 @@
+[
+  {"beat": "hook", "offset": 0.08, "sfx": "ka_ching.wav", "vol": 0.20},
+  {"beat": "hook", "offset": 1.15, "sfx": "tick.wav", "vol": 0.22},
+  {"beat": "flip", "offset": 0.08, "sfx": "cash_slam.wav", "vol": 0.22},
+  {"beat": "flip", "offset": 0.90, "sfx": "riser.wav", "vol": 0.22},
+  {"beat": "reveal", "offset": 0.08, "sfx": "coins.wav", "vol": 0.22},
+  {"beat": "reveal", "offset": 1.10, "sfx": "chime_reveal.wav", "vol": 0.22},
+  {"beat": "loop", "offset": 0.08, "sfx": "whoosh_soft.wav", "vol": 0.22}
+]

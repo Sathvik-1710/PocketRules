@@ -166,8 +166,10 @@ def synthesize_voice_studio(
 
 
 def _run_ffmpeg(args: list[str], capture: bool = False) -> subprocess.CompletedProcess[str]:
+    cmd_str = subprocess.list2cmdline(["ffmpeg", "-loglevel", "error", *args])
     return subprocess.run(
-        ["cmd", "/c", "ffmpeg", "-loglevel", "error", *args],
+        f'cmd /d /s /c "{cmd_str}"',
+        shell=False,
         check=(not capture),
         capture_output=capture,
         text=True,
@@ -388,7 +390,7 @@ def build_bed_and_qc(
                     f"dynaudnorm=f=200:g=11:p=0.85,volume=-18dB,afade=t=in:d=0.4,afade=t=out:st={max(0,dur-0.8):.2f}:d=0.8[mraw]"
                 )
                 filters.append(f"[{v_sc_idx}:a]aresample=48000,aformat=channel_layouts=mono[vsc]")
-                filters.append("[mraw][vsc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=220[m0]")
+                filters.append("[mraw][vsc]sidechaincompress=threshold=0.08:ratio=2.0:attack=15:release=220[m0]")
             else:
                 filters.append(
                     f"[{music_idx}:a]atrim=0:{dur:.2f},aresample=48000,aformat=channel_layouts=mono,"
@@ -420,7 +422,7 @@ def build_bed_and_qc(
                 vol = min(0.50, base_vol + 0.04) if (t_esc <= t_abs < t_flip and "vol" not in item) else base_vol
                 ms = max(0, int(t_abs * 1000))
                 inputs += ["-i", str(sf)]
-                filters.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=mono,volume={vol:.2f},adelay={ms}|{ms}[s{idx}]")
+                filters.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=mono,volume={vol:.2f},adelay={ms}[s{idx}]")
                 labels.append(f"[s{idx}]")
                 idx += 1
                 sfx_cues += 1
@@ -432,7 +434,7 @@ def build_bed_and_qc(
                 if sf.exists() and t_abs < dur - 0.1:
                     inputs += ["-i", str(sf)]
                     ms = max(0, int(t_abs * 1000))
-                    filters.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=mono,volume={base_vol:.2f},adelay={ms}|{ms}[s{idx}]")
+                    filters.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=mono,volume={base_vol:.2f},adelay={ms}[s{idx}]")
                     labels.append(f"[s{idx}]")
                     idx += 1
                     sfx_cues += 1

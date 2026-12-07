@@ -1,0 +1,12 @@
+{
+  "episode_id": "10_assets_liabilities",
+  "title": "Assets vs Liabilities in 10 Seconds",
+  "hook_type": "visual_contradiction",
+  "archetype": "paradox_flip",
+  "outcome": "system_decoded",
+  "setting": "auto_curb_xray_scale",
+  "voice": "en-US-AndrewNeural",
+  "narration_style": "nolan_thriller",
+  "music_track": "Kevin MacLeod - Monkeys Spinning Monkeys.mp3",
+  "affiliate_keys": []
+}

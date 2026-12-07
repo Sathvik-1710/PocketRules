@@ -87,7 +87,7 @@ def write_episode_meta(vid: str, f0_hero_pct: float | None = None) -> Path:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Write v6 episode closed-loop meta.json manifest")
     ap.add_argument("video", help="Episode folder name e.g. 09_late_filing_trap")
-    ap.add_argument("--f0-hero-pct", type=float, default=None, help="Optional measured Frame 0 vertical hero %")
+    ap.add_argument("--f0-hero-pct", type=float, default=None, help="Optional measured Frame 0 vertical hero %%")
     args = ap.parse_args()
     out = write_episode_meta(args.video, f0_hero_pct=args.f0_hero_pct)
     print(f"META SAVED: {out}")

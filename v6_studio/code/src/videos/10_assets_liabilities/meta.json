@@ -1,0 +1,13 @@
+{
+  "slug": "10_assets_liabilities",
+  "word_count": 32,
+  "duration_s": 9.31,
+  "hook_text": "He bragged his shiny coupe made him rich.",
+  "hook_type": "visual_contradiction",
+  "lighting_preset": "data_stage",
+  "shot_cadence_s": 1.16,
+  "f0_hero_pct": null,
+  "title": "Assets vs Liabilities in 10 Seconds",
+  "srt_path": "v6_studio/code/public/10_assets_liabilities/captions.srt",
+  "affiliate_keys": []
+}
