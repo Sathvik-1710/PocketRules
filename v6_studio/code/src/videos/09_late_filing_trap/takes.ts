@@ -2,84 +2,86 @@ import {K, type Take, type Kick, type Whip, type Flash, type Props} from '../../
 import {SHOT_REAL as R, END_REAL} from './timeline';
 
 export const PROPS: Props = {
-  hook_penalty_arch: [[0.0, 2.35, 0.9], [1.45, 0.55, 0.25]],
+  hook_curb_sign:    [[-1.95, 1.55, 2.25], [0.95, 0.45, 0.15]],
   z1_dropbox:        [[1.55, 0.95, 2.05], [0.45, 0.65, 0.45]],
-  april_clock_face:  [[-2.4, 2.2, 1.4], [0.55, 0.55, 0.35]],
-  scale_balance:     [[12.0, 1.55, -10.8], [1.15, 0.80, 0.60]],
-  xray_dual_clocks:  [[-12.0, 1.65, -12.0], [1.75, 1.15, 0.85]],
+  april_clock_face:  [[-2.8, 2.4, 0.85], [0.48, 0.48, 0.25]],
+  street_vehicles:   [[-2.5, 1.1, 5.4], [5.8, 0.9, 1.6]],
+  scale_balance:     [[12.0, 1.65, -10.8], [1.20, 0.85, 0.60]],
+  xray_dual_clocks:  [[-12.0, 2.75, -13.14], [1.80, 0.95, 0.25]],
+  xray_bars:         [[-12.0, 1.15, -11.4], [2.20, 1.10, 0.65]],
 };
 
 export const TAKES: Take[] = [
   {
     name: 'hook',
-    why: 'Curb midnight contradiction: 5% vs 0.5% sign + Maya staring at dropbox',
+    why: 'Unobstructed Frame 0 & hook: Maya, Clerk, bolted curb tax sign & dropbox inside clean Post facade',
     keys: [
-      K(R.hook, ['youngwoman', 'prop:z1_dropbox'], 'FS', 0, 8, 42, {arc: 0, smooth: 0, track: 0, push: 1.0}),
-      K(R.hook + 1.8, 'prop:hook_penalty_arch', 'MCU', 0, 4, 38, {arc: 0, smooth: 0, push: 1.06}),
-      K(R.hook + 4.0, 'youngwoman', 'MS', -14, 6, 40, {push: 1.04}),
+      K(R.hook, ['youngwoman', 'youngman', 'prop:hook_curb_sign', 'prop:z1_dropbox'], 'FS', 0, 8, 46, {arc: 0, smooth: 0, track: 0, push: 1.0}),
+      K(R.hook + 2.0, 'prop:hook_curb_sign', 'MCU', -16, 4, 32, {arc: 0, smooth: 0, push: 1.05}),
+      K(R.hook + 4.1, 'youngwoman', 'MS', 4, 6, 40, {push: 1.04}),
     ],
   },
   {
     name: 'setup',
-    why: 'Establish geography: sidewalk scale, glowing post office, neighbors rushing packets',
+    why: 'Establish architectural streetscape: Post Office doors, MAIL EXPRESS truck, coupe & curb cast',
     keys: [
-      K(R.setup, ['youngwoman', 'prop:z1_dropbox'], 'WS', 14, 10, 46, {push: 1.0}),
-      K(R.setup + 2.6, 'prop:april_clock_face', 'MCU', 8, 6, 38, {push: 1.05}),
-      K(R.setup + 5.2, 'youngwoman', 'MS', -10, 5, 40, {push: 1.04}),
+      K(R.setup, ['youngwoman', 'youngman', 'prop:z1_dropbox', 'prop:hook_curb_sign'], 'FS', 6, 10, 46, {push: 1.0}),
+      K(R.setup + 2.2, ['youngwoman', 'prop:street_vehicles'], 'WS', 12, 10, 48, {push: 1.02, sx: -0.04, sy: 0.06}),
+      K(R.setup + 5.2, 'youngwoman', 'MS', -8, 6, 40, {push: 1.04}),
     ],
   },
   {
     name: 'mockery',
-    why: 'Maya tosses packet near coupe dashboard while clock approaches midnight',
+    why: 'Maya in clean front-3/4 view beside dropbox & midnight clock',
     keys: [
-      K(R.mockery, 'youngwoman', 'MS', 18, 6, 42, {push: 1.03}),
-      K(R.mockery + 2.5, 'prop:z1_dropbox', 'MCU', -12, 8, 38, {push: 1.05}),
-      K(R.mockery + 4.4, ['youngwoman', 'prop:april_clock_face'], 'FS', 12, 8, 44, {push: 1.02}),
+      K(R.mockery, 'youngwoman', 'MS', 8, 6, 40, {push: 1.03}),
+      K(R.mockery + 2.4, ['youngman', 'prop:z1_dropbox'], 'MS', 0, 8, 42, {push: 1.02, sx: -0.14}),
+      K(R.mockery + 4.4, ['youngwoman', 'prop:april_clock_face'], 'FS', 8, 8, 44, {push: 1.02}),
     ],
   },
   {
     name: 'escalate',
-    why: 'Inside marble hall: 5% -> 25% weight slams Bronze Balance Scale down',
+    why: 'Inside paneled marble hall: Maya & Guard cleanly inside frame beside 10x Bronze Scale',
     keys: [
-      K(R.escalate, 'prop:scale_balance', 'FS', 12, 10, 44, {push: 1.04}),
-      K(R.escalate + 2.4, 'prop:scale_balance', 'MCU', 0, 6, 38, {push: 1.08}),
-      K(R.escalate + 4.8, 'youngwoman', 'MS', -16, 6, 40, {push: 1.06}),
+      K(R.escalate, ['youngwoman', 'cop', 'prop:scale_balance'], 'FS', 0, 8, 46, {push: 1.03}),
+      K(R.escalate + 2.4, 'prop:scale_balance', 'CU', 0, 5, 32, {push: 1.06, dur: 0.22, smooth: 1}),
+      K(R.escalate + 4.8, 'youngwoman', 'MS', -8, 6, 40, {push: 1.05, dur: 0.22, smooth: 1}),
     ],
   },
   {
     name: 'fakeout',
-    why: 'Cool workshop light tense beat before peak: sealed envelope illusion',
+    why: 'Maya confident before flip drops; both courthouse actors framed cleanly',
     keys: [
-      K(R.fakeout, ['youngwoman', 'prop:scale_balance'], 'FS', -14, 8, 42, {push: 1.02}),
-      K(R.fakeout + 2.2, 'youngwoman', 'MCU', 12, 5, 38, {push: 1.05}),
-      K(R.fakeout + 4.4, 'prop:scale_balance', 'MS', 6, 8, 40, {push: 1.04}),
+      K(R.fakeout, ['youngwoman', 'cop', 'prop:scale_balance'], 'FS', -6, 8, 46, {push: 1.02}),
+      K(R.fakeout + 2.2, 'youngwoman', 'MCU', 8, 5, 38, {push: 1.05, sx: -0.06}),
+      K(R.fakeout + 4.4, ['youngwoman', 'cop', 'prop:scale_balance'], 'FS', 4, 8, 46, {push: 1.03}),
     ],
   },
   {
     name: 'flip',
-    why: 'PEAK: IRS §6651 X-ray dual clocks showing 10x divergence',
+    why: 'PEAK: Unblocked IRS §6651 board high above twin comparison columns',
     keys: [
-      K(R.flip, 'prop:xray_dual_clocks', 'FS', 0, 14, 44, {push: 1.05}),
-      K(R.flip + 2.2, 'prop:xray_dual_clocks', 'MCU', -6, 10, 38, {push: 1.08}),
-      K(R.flip + 4.8, 'youngwoman', 'MS', 14, 6, 40, {push: 1.04}),
+      K(R.flip, 'prop:xray_dual_clocks', 'MCU', 0, 4, 36, {push: 1.04}),
+      K(R.flip + 2.4, ['youngwoman', 'prop:xray_dual_clocks', 'prop:xray_bars'], 'FS', 0, 10, 46, {push: 0.88, sx: -0.06, sy: 0.18}),
+      K(R.flip + 4.8, 'youngwoman', 'MS', 6, 6, 40, {push: 1.04}),
     ],
   },
   {
     name: 'reveal',
-    why: '90% of penalty freezes when the return is mailed even empty',
+    why: 'Maya centered cleanly clear of right 15% Shorts UI safe zone between 25% vs 2.5% towers',
     keys: [
-      K(R.reveal, ['youngwoman', 'prop:xray_dual_clocks'], 'FS', 10, 10, 42, {push: 1.04}),
-      K(R.reveal + 2.6, 'prop:xray_dual_clocks', 'MCU', 4, 8, 38, {push: 1.06}),
-      K(R.reveal + 5.2, 'youngwoman', 'MS', -10, 6, 40, {push: 1.03}),
+      K(R.reveal, 'prop:xray_dual_clocks', 'MCU', 0, 4, 36, {push: 1.04, sy: 0.08}),
+      K(R.reveal + 2.2, ['youngwoman', 'prop:xray_dual_clocks', 'prop:xray_bars'], 'FS', 0, 10, 46, {push: 0.88, sx: -0.06, sy: 0.18}),
+      K(R.reveal + 5.2, 'youngwoman', 'MS', -6, 6, 40, {push: 1.03}),
     ],
   },
   {
     name: 'payoff',
-    why: 'Golden hour resolution back at dropbox, seamless match cut into Frame 0',
+    why: 'Return to curb match-cut onto Frame 0 exact pose, unobstructed view & framing',
     keys: [
-      K(R.payoff, ['youngwoman', 'prop:z1_dropbox'], 'FS', 8, 8, 42, {push: 1.03}),
-      K(R.payoff + 2.8, 'prop:hook_penalty_arch', 'MCU', 0, 5, 38, {push: 1.04}),
-      K(END_REAL - 0.8, ['youngwoman', 'prop:z1_dropbox'], 'FS', 0, 8, 42, {arc: 0, smooth: 0, track: 0, push: 1.0}),
+      K(R.payoff, ['youngwoman', 'youngman', 'prop:hook_curb_sign', 'prop:z1_dropbox'], 'FS', 0, 8, 46, {push: 1.02}),
+      K(R.payoff + 2.8, 'prop:hook_curb_sign', 'MCU', -16, 4, 32, {push: 1.04}),
+      K(END_REAL - 0.8, ['youngwoman', 'youngman', 'prop:hook_curb_sign', 'prop:z1_dropbox'], 'FS', 0, 8, 46, {arc: 0, smooth: 0, track: 0, push: 1.0}),
     ],
   },
 ];

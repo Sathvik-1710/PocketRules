@@ -39,15 +39,38 @@ from common import (
 
 DEFAULT_WEEKLY_MD = ROOT / "data" / "weekly_report.md"
 DEFAULT_LEARNINGS = ROOT / "data" / "learnings.json"
+DEFAULT_HOOK_SWIPE = ROOT / "data" / "hook_swipe_file.json"
+DEFAULT_PUBLISHED = ROOT / "data" / "published.json"
 DEFAULT_OUTLIERS_MD = ROOT / "data" / "competitor_outliers.md"
 DEFAULT_EXPERIMENTS = Path(__file__).resolve().parent / "config" / "experiments.json"
 DEFAULT_VERDICTS_DIR = Path(__file__).resolve().parent / "verdicts"
 
 MOCK_WEEKLY_MD = ROOT / "data" / "mock" / "weekly_report.md"
 MOCK_LEARNINGS = ROOT / "data" / "mock" / "learnings.json"
+MOCK_HOOK_SWIPE = ROOT / "data" / "mock" / "hook_swipe_file.json"
+MOCK_PUBLISHED = ROOT / "pipeline" / "analytics" / "tests" / "fixtures" / "published_mock.json"
 MOCK_VERDICTS_DIR = ROOT / "data" / "mock" / "verdicts"
 
-VARIABLES = ("format", "hook_type", "setting", "pacing", "outro")
+VARIABLES = ("format", "hook_type", "lighting_preset", "setting", "pacing")
+
+
+def _load_v6_meta(ep_id: str) -> dict[str, Any]:
+    meta_p = ROOT / "v6_studio" / "code" / "src" / "videos" / ep_id / "meta.json"
+    if not meta_p.exists():
+        return {}
+    try:
+        return json.loads(meta_p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _load_published_map(pub_path: Path) -> dict[str, Any]:
+    if not pub_path.exists():
+        return {}
+    try:
+        return json.loads(pub_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
 
 
 def _safe_div(num: float | int | None, den: float | int | None) -> float | None:
@@ -77,12 +100,14 @@ def _fmt_skip(val: float | None, digits: int = 1) -> str:
     return f"{pct:.{digits}f}%"
 
 
-def _extract_episode_stats(ep_id: str, ep: dict[str, Any]) -> dict[str, Any]:
-    """Extract normalized per-episode metrics across available platforms safely."""
+def _extract_episode_stats(ep_id: str, ep: dict[str, Any], pub_entry: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Extract normalized per-episode metrics across available platforms + v6 meta.json safely."""
     plats = ep.get("platforms") or {}
     yt = (plats.get("youtube") or {}).get("metrics") or {}
     ig = (plats.get("instagram") or {}).get("metrics") or {}
     fb = (plats.get("facebook") or {}).get("metrics") or {}
+    v6_meta = _load_v6_meta(ep_id)
+    pub = pub_entry or {}
 
     yt_views = yt.get("views")
     yt_shares = yt.get("shares")
@@ -98,26 +123,43 @@ def _extract_episode_stats(ep_id: str, ep: dict[str, Any]) -> dict[str, Any]:
 
     fb_views = fb.get("blue_reels_play_count") or fb.get("total_video_views")
 
-    # Best cross-platform shares_per_view for unified ranking (prefer YT when present, else IG)
     primary_spv = yt_spv if yt_spv is not None else ig_spv
     primary_views = yt_views if yt_views is not None else (ig_views if ig_views is not None else fb_views)
 
     ret = ep.get("retention") or yt.get("retention_summary") or {}
+    stayed_to_watch = ep.get("viewed_vs_swiped_pct")
+    if stayed_to_watch is None:
+        stayed_to_watch = ret.get("viewed_vs_swiped_pct")
+    if stayed_to_watch is None:
+        stayed_to_watch = yt.get("viewed_vs_swiped_pct")
+    if stayed_to_watch is None and ig_skip is not None:
+        skip_pct = float(ig_skip) * 100.0 if 0.0 <= float(ig_skip) <= 1.0 else float(ig_skip)
+        stayed_to_watch = round(max(0.0, 100.0 - skip_pct), 2)
+
+    us_avg_sec = yt.get("us_avg_sec_per_view")
+    if us_avg_sec is None:
+        us_avg_sec = yt.get("averageViewDuration")
 
     return {
         "episode_id": ep_id,
-        "title": ep.get("title") or ep_id,
+        "title": v6_meta.get("title") or ep.get("title") or pub.get("title") or ep_id,
         "excluded": bool(ep.get("excluded_from_comparisons") or ep.get("too_new")),
-        "posted_at_ist": ep.get("posted_at_ist") or "unknown",
-        "duration_sec": ep.get("duration_sec"),
+        "posted_at_ist": ep.get("posted_at_ist") or pub.get("posted_at_ist") or "unknown",
+        "duration_sec": v6_meta.get("duration_s") or ep.get("duration_sec"),
         "experiment_id": ep.get("experiment_id"),
         "variant": ep.get("variant"),
         "is_paid": bool(ep.get("is_paid", False)),
         "is_7d_mature": bool(ep.get("is_7d_mature", False)),
         "snapshots": ep.get("snapshots") or {},
         "viewed_vs_swiped_pct": ep.get("viewed_vs_swiped_pct"),
+        "stayed_to_watch": stayed_to_watch,
+        "us_avg_sec_per_view": us_avg_sec,
+        "hook_text": v6_meta.get("hook_text") or ep.get("hook_text") or pub.get("hook") or "",
+        "hook_type": v6_meta.get("hook_type") or ep.get("hook_type") or "(unset)",
+        "lighting_preset": v6_meta.get("lighting_preset") or ep.get("lighting_preset") or "(unset)",
+        "shot_cadence_s": v6_meta.get("shot_cadence_s"),
+        "f0_hero_pct": v6_meta.get("f0_hero_pct"),
         "format": ep.get("format") or "(unset)",
-        "hook_type": ep.get("hook_type") or "(unset)",
         "setting": ep.get("setting") or "(unset)",
         "pacing": ep.get("pacing") or "(unset)",
         "outro": ep.get("outro") or "(unset)",
@@ -485,6 +527,36 @@ def _format_experiment_section(exp_res: dict[str, Any]) -> tuple[list[str], str]
     return lines, verdict_md
 
 
+def build_hook_swipe_file(rows: list[dict[str, Any]], ts_utc: str, is_mock: bool) -> dict[str, Any]:
+    """Assemble closed-loop hook_swipe_file.json ranked by stayed_to_watch descending."""
+    ranked = sorted(
+        rows,
+        key=lambda r: (
+            r.get("stayed_to_watch") is None,
+            -(float(r["stayed_to_watch"]) if r.get("stayed_to_watch") is not None else -1.0),
+            -(float(r["primary_views"]) if r.get("primary_views") is not None else -1.0),
+            r["episode_id"],
+        ),
+    )
+    entries = [
+        {
+            "episode_id": r["episode_id"],
+            "title": r["title"],
+            "hook_text": r.get("hook_text") or "",
+            "hook_type": r.get("hook_type"),
+            "lighting_preset": r.get("lighting_preset"),
+            "f0_hero_pct": r.get("f0_hero_pct"),
+            "shot_cadence_s": r.get("shot_cadence_s"),
+            "stayed_to_watch": r.get("stayed_to_watch"),
+            "us_avg_sec_per_view": r.get("us_avg_sec_per_view"),
+            "views": r.get("primary_views"),
+            "excluded_too_new": r["excluded"],
+        }
+        for r in ranked
+    ]
+    return {"schema_version": SCHEMA_VERSION, "mode": "mock" if is_mock else "live", "generated_at_utc": ts_utc, "hooks": entries}
+
+
 def generate_weekly_report(
     latest_path: Path = DEFAULT_ANALYTICS_LATEST,
     out_md_path: Path = DEFAULT_WEEKLY_MD,
@@ -494,16 +566,21 @@ def generate_weekly_report(
     log_dir: Path = DEFAULT_LOG_DIR,
     experiments_path: Path = DEFAULT_EXPERIMENTS,
     verdicts_dir: Path | None = None,
+    out_hook_swipe_path: Path | None = None,
+    published_path: Path | None = None,
 ) -> tuple[str, list[dict[str, Any]]]:
-    """Build weekly_report.md + learnings.json deterministically from analytics_latest.json."""
+    """Build weekly_report.md + learnings.json + hook_swipe_file.json deterministically."""
     ts_utc, ts_ist = format_timestamps()
     if latest_path.exists():
         data = json.loads(latest_path.read_text(encoding="utf-8"))
     else:
         data = {"schema_version": SCHEMA_VERSION, "mode": "mock" if is_mock else "live", "episodes": {}}
 
+    pub_p = published_path or (MOCK_PUBLISHED if is_mock else DEFAULT_PUBLISHED)
+    pub_map = _load_published_map(pub_p)
+
     raw_episodes = data.get("episodes") or {}
-    rows = [_extract_episode_stats(ep_id, ep) for ep_id, ep in sorted(raw_episodes.items())]
+    rows = [_extract_episode_stats(ep_id, ep, pub_map.get(ep_id)) for ep_id, ep in sorted(raw_episodes.items())]
 
     # Enforce mock isolation defensively if live mode encounters mock-tagged platform rows
     if not is_mock and raw_episodes:
@@ -515,14 +592,27 @@ def generate_weekly_report(
             filtered_rows.append(r)
         rows = filtered_rows
 
+    # Sort primarily by stayed_to_watch descending (None values last, then episode_id)
+    rows.sort(
+        key=lambda r: (
+            r.get("stayed_to_watch") is None,
+            -(float(r["stayed_to_watch"]) if r.get("stayed_to_watch") is not None else -1.0),
+            r["episode_id"],
+        )
+    )
+
     comparable = [r for r in rows if not r["excluded"]]
     too_new_list = [r for r in rows if r["excluded"]]
     n_comp = len(comparable)
+
+    med_stw = _median_or_none([r.get("stayed_to_watch") for r in comparable])
+    med_us_sec = _median_or_none([r.get("us_avg_sec_per_view") for r in comparable])
 
     lines: list[str] = [
         f"# Pocket Rules Weekly Report ({'MOCK' if is_mock else 'LIVE'})",
         "",
         f"> Generated: {ts_ist} IST (`{ts_utc}` UTC) | Schema v{data.get('schema_version', SCHEMA_VERSION)}",
+        f"> **Top KPIs:** `stayed_to_watch` median = **{_fmt_num(med_stw, 1, '%')}** | `us_avg_sec_per_view` median = **{_fmt_num(med_us_sec, 1, 's')}**",
     ]
     if n_comp < 50:
         lines.append(f"> **NOTICE: n < 50 videos: directional only** (comparable n = {n_comp}, excluded too-new = {len(too_new_list)})")
@@ -537,16 +627,17 @@ def generate_weekly_report(
         lines.append("_No episode analytics recorded yet (`n = 0`). Publish & run weekly collector to populate._")
         lines.append("")
     else:
-        lines.append("| Episode | Title | Status | YT Views | YT Avg% | YT Shares/View | IG Views | IG Shares/View | IG Skip% | FB Plays | Retention (1s / 3s / End / Drop) |")
-        lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
+        lines.append("| Episode | Title | Stayed to Watch | US Avg s/View | Status | YT Views | YT Avg% | YT Shares/View | IG Views | IG Skip% | FB Plays | Retention (1s / 3s / End / Drop) |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in rows:
             status = "TOO NEW (<48h)" if r["excluded"] else "Comparable"
+            stw_s = _fmt_num(r.get("stayed_to_watch"), 1, "%")
+            uss_s = _fmt_num(r.get("us_avg_sec_per_view"), 1, "s")
             yt_v = _fmt_num(r["yt_views"], 0) if r["yt_views"] is not None else (r["yt_null"] or "missing")
             yt_p = _fmt_num(r["yt_avg_pct"], 1, "%") if r["yt_avg_pct"] is not None else "N/A"
             yt_s = _fmt_pct(r["yt_spv"], 2) if r["yt_spv"] is not None else "N/A"
 
             ig_v = _fmt_num(r["ig_views"], 0) if r["ig_views"] is not None else (r["ig_null"] or "missing")
-            ig_s = _fmt_pct(r["ig_spv"], 2) if r["ig_spv"] is not None else "N/A"
             ig_k = _fmt_skip(r["ig_skip_rate"], 1) if r["ig_skip_rate"] is not None else "N/A"
 
             fb_v = _fmt_num(r["fb_views"], 0) if r["fb_views"] is not None else (r["fb_null"] or "disabled/missing")
@@ -564,7 +655,7 @@ def generate_weekly_report(
                 ret_str = "N/A"
 
             title_esc = str(r["title"]).replace("|", "\\|")
-            lines.append(f"| `{r['episode_id']}` | {title_esc} | {status} | {yt_v} | {yt_p} | {yt_s} | {ig_v} | {ig_s} | {ig_k} | {fb_v} | {ret_str} |")
+            lines.append(f"| `{r['episode_id']}` | {title_esc} | {stw_s} | {uss_s} | {status} | {yt_v} | {yt_p} | {yt_s} | {ig_v} | {ig_k} | {fb_v} | {ret_str} |")
         lines.append("")
 
     # 2. Too-new notice
@@ -665,7 +756,12 @@ def generate_weekly_report(
     out_learnings_path.parent.mkdir(parents=True, exist_ok=True)
     out_learnings_path.write_text(json.dumps(learnings, indent=2) + "\n", encoding="utf-8")
 
-    log_msg(f"[weekly_report] Wrote {out_md_path} and {out_learnings_path} (n={n_comp}, proposals={len(learnings)}).", log_dir=log_dir)
+    swipe_path = out_hook_swipe_path or (MOCK_HOOK_SWIPE if is_mock else DEFAULT_HOOK_SWIPE)
+    swipe_payload = build_hook_swipe_file(rows, ts_utc=ts_utc, is_mock=is_mock)
+    swipe_path.parent.mkdir(parents=True, exist_ok=True)
+    swipe_path.write_text(json.dumps(swipe_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    log_msg(f"[weekly_report] Wrote {out_md_path}, {out_learnings_path}, and {swipe_path} (n={n_comp}, proposals={len(learnings)}).", log_dir=log_dir)
     return report_md, learnings
 
 
@@ -675,6 +771,7 @@ def main() -> int:
     ap.add_argument("--input", type=Path, default=None)
     ap.add_argument("--out-md", type=Path, default=None)
     ap.add_argument("--out-learnings", type=Path, default=None)
+    ap.add_argument("--out-hook-swipe", type=Path, default=None)
     ap.add_argument("--print", dest="print_stdout", action="store_true", help="Print generated markdown report")
     args = ap.parse_args()
 
@@ -682,12 +779,14 @@ def main() -> int:
         inp = args.input or MOCK_ANALYTICS_LATEST
         out_md = args.out_md or MOCK_WEEKLY_MD
         out_lrn = args.out_learnings or MOCK_LEARNINGS
+        out_hs = args.out_hook_swipe or MOCK_HOOK_SWIPE
         outliers_md = MOCK_OUTLIERS_MD
         verdicts_dir = MOCK_VERDICTS_DIR
     else:
         inp = args.input or DEFAULT_ANALYTICS_LATEST
         out_md = args.out_md or DEFAULT_WEEKLY_MD
         out_lrn = args.out_learnings or DEFAULT_LEARNINGS
+        out_hs = args.out_hook_swipe or DEFAULT_HOOK_SWIPE
         outliers_md = DEFAULT_OUTLIERS_MD
         verdicts_dir = DEFAULT_VERDICTS_DIR
 
@@ -698,6 +797,7 @@ def main() -> int:
         outliers_md_path=outliers_md,
         is_mock=args.mock,
         verdicts_dir=verdicts_dir,
+        out_hook_swipe_path=out_hs,
     )
     if args.print_stdout:
         print(md_text)

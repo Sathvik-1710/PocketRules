@@ -17,6 +17,8 @@ export type PersonP = {
   lf?: number;                                         // frames since `act` started (pop-in gestures)
   talk?: boolean; view?: View | 'auto'; dir?: 1 | -1; look?: number; turn?: number; pace?: number; seed?: number; costume?: Partial<Look>;
   basket?: boolean; sweat?: boolean; pointUp?: boolean;
+  /** optional lightweight prop held in right hand ('envelope' | 'card' | 'bill') */
+  prop?: 'envelope' | 'card' | 'bill';
   /** seated on a chair (front: thighs foreshortened; side: thighs forward), hip at ~0.5 m */
   sit?: boolean;
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
@@ -96,7 +98,7 @@ function idle(c: Ctx): Pose {
   const la = Math.sin((TAU * t) / 3.3 + s - 0.7);           // arms follow the breath with a lag
   p.aL = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0]; p.aR = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0];
   p.lL = [0.035, 0, 0, 0.035 * pos(ws)]; p.lR = [0.035, 0, 0, 0.035 * pos(-ws)];
-  if (c.view === 'side') { p.lL = [0.06, -0.06, 0, 0]; p.lR = [-0.05 + 0.02 * ws, -0.04, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18, 0]; }
+  if (c.view === 'side') { p.lL = [0.11, -0.05, 0, 0]; p.lR = [-0.09 + 0.02 * ws, -0.02, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18, 0]; }
   const g = Math.floor((c.f + s * 40) / 70); p.look = (hash(g + s) - 0.5) * 0.8 * (hash(g * 3 + s) > 0.5 ? 1 : 0);   // occasional glances
   p.blink = blinkAt(c.f, s);
   return p;
@@ -381,7 +383,33 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
 const SEAT_HIP = 0.5;   // chair seat (street.tsx: top at 0.47) + cushion of the body sack
 
 // ---------- rendering ----------
+const propMatCache = new Map<string, THREE.MeshBasicMaterial>();
+function heldPropMat(kind: 'envelope' | 'card' | 'bill') {
+  const hit = propMatCache.get(kind);
+  if (hit) return hit;
+  const col = kind === 'card' ? '#243a5c' : kind === 'bill' ? '#b7d4a8' : '#f4ecd8';
+  const m = new THREE.MeshBasicMaterial({color: col, side: THREE.DoubleSide});
+  if (typeof document !== 'undefined') {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 96;
+    const g = c.getContext('2d')!;
+    g.fillStyle = col; g.fillRect(0, 0, 128, 96);
+    g.strokeStyle = '#241726'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 90);
+    if (kind === 'envelope') {
+      g.beginPath(); g.moveTo(6, 6); g.lineTo(64, 52); g.lineTo(122, 6); g.stroke();
+      g.fillStyle = '#c43a2e'; g.fillRect(42, 46, 44, 14);
+    } else if (kind === 'bill') {
+      g.fillStyle = '#2c5a34'; g.font = '900 42px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$', 64, 50);
+    } else {
+      g.fillStyle = '#e6bc3a'; g.fillRect(14, 24, 26, 20);
+    }
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    m.map = tx; m.color.set('#ffffff');
+  }
+  propMatCache.set(kind, m);
+  return m;
+}
 const NOINK = 3;
+const propGeo = new THREE.PlaneGeometry(0.22, 0.15);
 const unit = new THREE.PlaneGeometry(1, 1);
 const blobGeo = new THREE.CircleGeometry(1, 28);
 const blobMat = new THREE.MeshBasicMaterial({color: '#000', transparent: true, opacity: 0.26, depthWrite: false});
@@ -442,7 +470,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
         <group position={[0, -SK.S, 0]} rotation={[0, 0, -s * (l[0] + l[1]) + s * l[2]]}><IF t={foot} far={far} z={0.0002} /></group>
       </group>
     </group>);
-  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean) => {
+  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, held?: 'envelope' | 'card' | 'bill') => {
     const ht = handTex(hand, big, FACE), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
@@ -452,6 +480,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           <group position={[0, -SK.FA * st, 0]} rotation={[0, 0, s * a[2]]}>
             <IF t={ht} far={far} z={0.0004} />
             {basket && <group rotation={[0, 0, comp + p.swing]}><Part p={basketTex()} z={-0.0012} far={far} /></group>}
+            {held && <mesh geometry={propGeo} material={heldPropMat(held)} position={[0.04, -0.02, 0.004]} rotation={[0, 0, comp + 0.15]} layers={NOINK} />}
           </group>
         </group>
       </group>);
@@ -478,7 +507,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
             <Part p={bodyTex(c.who, view, c.costume, turn)} z={Z.body} sy={p.tsy} />
             {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false)}
-            {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket)}
+            {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket, c.prop)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]} scale={[p.face === 'purple' || p.face === 'red' ? 1.05 : 1, p.face === 'purple' || p.face === 'red' ? 1.05 : 1, 1]}>
                 <Part p={headTex(c.who, view, c.costume, p.face)} />

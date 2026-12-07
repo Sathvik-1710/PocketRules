@@ -1,5 +1,6 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
+import {clampMatteColor, makeSignTexture} from '../../props/signTexture';
 
 export type ModernCarProps = {
   pos: [number, number, number];
@@ -188,24 +189,33 @@ export const ModernCar: React.FC<ModernCarProps> = ({
 
 function makeTruckLogoTex(text: string, bg: string, accent: string): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null;
+  const safeBg = clampMatteColor(bg, 0.78);
+  const safeAccent = clampMatteColor(accent, 0.78);
+  const signMat = makeSignTexture({
+    lines: [text],
+    bg: safeBg,
+    border: safeBg,
+    textColor: '#1f2630',
+    width: 512,
+    height: 170,
+    padX: 0.12,
+    padY: 0.16,
+  });
   const c = document.createElement('canvas');
   c.width = 512; c.height = 256;
   const g = c.getContext('2d');
   if (!g) return null;
-  g.fillStyle = bg;
+  g.fillStyle = safeBg;
   g.fillRect(0, 0, 512, 256);
-  g.fillStyle = accent;
+  const signImg = signMat.map?.image as CanvasImageSource | undefined;
+  if (signImg) g.drawImage(signImg, 0, 14, 512, 170);
+  g.fillStyle = safeAccent;
   g.fillRect(0, 186, 512, 34);
-  g.strokeStyle = 'rgba(0,0,0,0.18)';
+  g.strokeStyle = 'rgba(0,0,0,0.16)';
   g.lineWidth = 6;
   for (let x = 24; x < 512; x += 48) {
     g.beginPath(); g.moveTo(x, 12); g.lineTo(x, 244); g.stroke();
   }
-  g.fillStyle = '#1f2630';
-  g.font = '900 54px "Arial Black", Impact, sans-serif';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillText(text, 256, 108);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;

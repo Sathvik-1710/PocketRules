@@ -10,3 +10,4 @@ export const END_REAL = 57.82;
 export const VOICE_END = 57.818;
 export const WARP: [number, number][] = [[0, 0], [57.818, 57.818]];
 export const warp = (t: number) => t;
+export const HIGHLIGHT_WORDS: string[] = ['unfiled', 'penalty', 'filing', 'deadline', 'freeze', 'irs'];

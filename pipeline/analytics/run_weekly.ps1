@@ -54,8 +54,8 @@ if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: weekly_report.py exited $LASTEXI
 
 Write-Host ""
 if ($mode -eq "--mock") {
-    Write-Host "=== Complete (MOCK ONLY). Files: data\mock\analytics.jsonl | data\mock\analytics_latest.json | data\mock\competitor_outliers.md | data\mock\weekly_report.md | data\mock\learnings.json ==="
+    Write-Host "=== Complete (MOCK ONLY). Files: data\mock\analytics.jsonl | data\mock\analytics_latest.json | data\mock\competitor_outliers.md | data\mock\weekly_report.md | data\mock\learnings.json | data\mock\hook_swipe_file.json ==="
 } else {
-    Write-Host "=== Complete (LIVE). Files: data\analytics.jsonl | data\analytics_latest.json | data\competitor_outliers.md | data\weekly_report.md | data\learnings.json ==="
+    Write-Host "=== Complete (LIVE). Files: data\analytics.jsonl | data\analytics_latest.json | data\competitor_outliers.md | data\weekly_report.md | data\learnings.json | data\hook_swipe_file.json ==="
 }
 exit 0

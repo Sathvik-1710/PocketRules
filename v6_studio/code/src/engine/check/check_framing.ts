@@ -21,12 +21,12 @@ type Box = [number, number, number, number, number, number, string]; // x0 x1 y0
 const B = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, n: string): Box => [x0, x1, y0, y1, z0, z1, n];
 // solid set geometry the camera must not enter / that hides subjects (story: '@story/solids')
 const SET: Box[] = SOLIDS;
-const cartBoxOf = (c: {p: V3; ry?: number; sc?: number}): Box => { const r = c.ry ?? 0, k = (c.sc ?? 1) * CART_K, hx = k * (Math.abs(0.33 * Math.cos(r)) + Math.abs(0.24 * Math.sin(r))), hz = k * (Math.abs(0.33 * Math.sin(r)) + Math.abs(0.24 * Math.cos(r)));
+export const cartBoxOf = (c: {p: V3; ry?: number; sc?: number}): Box => { const r = c.ry ?? 0, k = (c.sc ?? 1) * CART_K, hx = k * (Math.abs(0.33 * Math.cos(r)) + Math.abs(0.24 * Math.sin(r))), hz = k * (Math.abs(0.33 * Math.sin(r)) + Math.abs(0.24 * Math.cos(r)));
   return [c.p[0] - hx, c.p[0] + hx, 0, 1.05 * k, c.p[2] - hz, c.p[2] + hz, 'cart']; };
 const V3v = (p: V3) => new THREE.Vector3(p[0], 1.0, p[2]);
-const inside = (p: THREE.Vector3, b: Box, m = 0.04) => p.x > b[0] - m && p.x < b[1] + m && p.y > b[2] - m && p.y < b[3] + m && p.z > b[4] - m && p.z < b[5] + m;
+export const inside = (p: THREE.Vector3, b: Box, m = 0.04) => p.x > b[0] - m && p.x < b[1] + m && p.y > b[2] - m && p.y < b[3] + m && p.z > b[4] - m && p.z < b[5] + m;
 /** does segment a->b hit the box (ignoring the last `tail` metres near b)? slab test */
-function segHits(a: THREE.Vector3, b: THREE.Vector3, bx: Box, tail = 0.05) {
+export function segHits(a: THREE.Vector3, b: THREE.Vector3, bx: Box, tail = 0.05) {
   const d = b.clone().sub(a), L = d.length(); let t0 = 0, t1 = 1 - tail / Math.max(L, 1e-6);
   const A = [a.x, a.y, a.z], D = [d.x, d.y, d.z], lo = [bx[0], bx[2], bx[4]], hi = [bx[1], bx[3], bx[5]];
   for (let i = 0; i < 3; i++) {
@@ -108,7 +108,7 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
         const [pp, h] = propBox(k, arg);
         const ctr = new THREE.Vector3(...pp), pn = P(ctr); if (!isIn(pn, 0.05)) add('CROP', `${sub} centre out`);
         for (const d of [[h[0], 0, 0], [-h[0], 0, 0], [0, h[1], 0], [0, -h[1], 0]]) grow(P(ctr.clone().add(new THREE.Vector3(d[0], d[1], d[2]))));
-        for (const sb of [...SET, ...CARS.filter((b) => !inside(ctr, b, 0.3))]) if (segHits(c.p, ctr, sb, 0.3)) { add('OCCL', `${sub} behind ${sb[6]}`); break; }
+        for (const sb of [...SET, ...CARS.filter((b) => !inside(ctr, b, 0.3))]) if (sb[6] !== arg && !inside(ctr, sb, 0.05) && segHits(c.p, ctr, sb, 0.3)) { add('OCCL', `${sub} behind ${sb[6]}`); break; }
       }
     }
     // text signs (ads / plaques) must not compete with the subject: flag a sign inside the frame that is nearly sharp
@@ -126,7 +126,7 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
       st.people.forEach((o, j) => { if (subjChars.has(j)) return; const r = charPts(o, f, c.p, vel[j]); const dz = r.head.clone().sub(c.p).dot(fw); if (dz < 0.1) return;
         const pts = [r.top, r.chin, r.cheekL, r.cheekR].map(P), nin = pts.filter((n) => isIn(n)).length;
         const still = !vel[j] || Math.hypot(vel[j]!.x, vel[j]!.z) < 0.004;   // walkers entering / leaving the frame are fine
-        if (still && nin > 0 && nin < 4 && dz < subjD * 1.6) add('EDGE', `${o.who} face cut by the frame edge`);
+        if (still && nin > 0 && nin < 4 && dz < subjD * 1.6) add('EDGE', `${o.who}${o.bg ? ' (bg)' : ''} face cut by the frame edge`);
         if (dz < subjD - 0.3 && !(o.bg && dz > 8)) { const ys = [r.top, r.feet].map(P), xs = [r.cheekL, r.cheekR].map(P); const x0 = Math.max(-1, Math.min(xs[0].x, xs[1].x)), x1 = Math.min(1, Math.max(xs[0].x, xs[1].x)), y0 = Math.max(-1, ys[1].y), y1 = Math.min(1, ys[0].y);
           const area = Math.max(0, x1 - x0) * Math.max(0, y1 - y0) / 4, an = P(c.anchor), covers = an.x > x0 && an.x < x1 && an.y > y0 && an.y < y1;
           if (area > 0.12 && covers) add('FGBLOCK', `${o.who} in the foreground covers the subject (${(area * 100).toFixed(0)}% of the frame)`); } }); }

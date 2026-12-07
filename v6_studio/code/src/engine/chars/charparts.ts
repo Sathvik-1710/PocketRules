@@ -335,16 +335,18 @@ export const lookKey = (who: Who, ov?: Partial<Look>): string => ov ? `${who}:${
 
 /** Script-driven dynamic role presets mapped onto valid LOOKS + costume overrides (silhouette-first casting) */
 export const ROLES: Record<string, {who: Who; costume: Partial<Look>}> = {
-  founder: {who: 'youngman', costume: {hat: 'none', outfit: 'vest', main: '#2f6f73', second: '#f4ead6', accent: '#f2b234'}},
+  founder: {who: 'youngman', costume: {hat: 'none', outfit: 'vest', main: '#2f6f73', second: '#f4ead6', accent: '#f2b234', pants: '#2e3440'}},
   scientist: {who: 'magee', costume: {hat: 'none', outfit: 'suit', main: '#f4f6f8', second: '#dce6ef', accent: '#2f6f73', pants: '#344054', glasses: true}},
   locksmith: {who: 'man', costume: {hat: 'cap', hatCol: '#2e3c62', outfit: 'overalls', main: '#4f7fa0', second: '#2c3449', accent: '#f2b234'}},
-  chef: {who: 'goldman', costume: {hat: 'none', outfit: 'suit', main: '#f8f6f0', second: '#e8e2d4', accent: '#d0532f', apron: true, mustache: true}},
-  waiter: {who: 'youngman', costume: {hat: 'none', outfit: 'vest', main: '#24262e', second: '#f8f6f0', accent: '#b2391f', apron: true}},
-  king: {who: 'goldman', costume: {hat: 'boater', hatCol: '#f2b234', hatBand: '#b2391f', outfit: 'suit', main: '#8b2932', second: '#f4ead6', accent: '#f2b234', mustache: true}},
-  guard: {who: 'cop', costume: {hat: 'cap', hatCol: '#3a3a48', outfit: 'suit', main: '#42485c', second: '#2c3449', accent: '#d8b040', wide: 1.12}},
+  chef: {who: 'goldman', costume: {hat: 'none', outfit: 'suit', main: '#f8f6f0', second: '#e8e2d4', accent: '#d0532f', pants: '#2c3449', apron: true, mustache: true}},
+  waiter: {who: 'youngman', costume: {hat: 'none', outfit: 'vest', main: '#24262e', second: '#f8f6f0', accent: '#b2391f', pants: '#20242c', apron: true}},
+  king: {who: 'goldman', costume: {hat: 'boater', hatCol: '#f2b234', hatBand: '#b2391f', outfit: 'suit', main: '#8b2932', second: '#f4ead6', accent: '#f2b234', pants: '#302428', mustache: true}},
+  guard: {who: 'cop', costume: {hat: 'cap', hatCol: '#3a3a48', outfit: 'suit', main: '#42485c', second: '#2c3449', accent: '#d8b040', pants: '#26324e', wide: 1.12}},
   monk: {who: 'preacher', costume: {hat: 'none', outfit: 'dress', main: '#9b4a26', second: '#f2d9b8', accent: '#5a2a14'}},
   beggar: {who: 'shopper2', costume: {hat: 'none', outfit: 'overalls', main: '#7a7066', second: '#b6aa9c', accent: '#5a5046', hair: '#4a403a'}},
   student: {who: 'kid', costume: {hat: 'cap', hatCol: '#3f9a8c', outfit: 'kid', main: '#4f7fa0', second: '#f4ead6', accent: '#f2b234'}},
+  youngwoman: {who: 'youngwoman', costume: {hat: 'none', outfit: 'dress', main: '#387d7a', second: '#f4ead6', accent: '#c48e1a', shoe: '#5a2a1a'}},
+  citizen_woman: {who: 'woman', costume: {hat: 'none', outfit: 'dress', main: '#c85038', second: '#f4ead6', accent: '#2f6f73', shoe: '#4a2418'}},
 };
 export const roleLook = (role: keyof typeof ROLES, extra?: Partial<Look>): {who: Who; costume: Partial<Look>} => {
   const baseRole = ROLES[role] ?? ROLES.founder;
@@ -385,7 +387,7 @@ export function bodyTex(who: Who, view: View, ov?: Partial<Look>, wrapTurn = 0):
     const lineP = (pts: [number, number][], w = thin, col = INK) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
     const band = (y0: number, y1: number, col: string) => { g.fillStyle = col; g.fillRect(-0.5, y0, 1, y1 - y0); lineP([[-0.5, y0], [0.5, y0]]); };
     if (L.outfit === 'suit') {
-      band(bot - 0.085, bot + 0.1, L.pants!);
+      band(bot - 0.085, bot + 0.1, L.pants ?? '#2c3449');
       if (!side && !back) lineP([[0, bot - 0.08], [0, bot]], 0.005, 'rgba(36,23,38,.5)');
       if (L.apron) { // grocer's apron over the suit
         if (back) { lineP([[-0.3, -0.2], [0.3, -0.2]], 0.02, '#efe4cc'); lineP([[-0.04, -0.2], [-0.07, -0.12]], 0.014, '#efe4cc'); lineP([[0.04, -0.2], [0.07, -0.12]], 0.014, '#efe4cc'); }
@@ -415,7 +417,7 @@ export function bodyTex(who: Who, view: View, ov?: Partial<Look>, wrapTurn = 0):
     } else if (L.outfit === 'vest') {
       // cream shirt, mustard sweater vest, bow tie, trousers
       g.fillStyle = L.second; g.fillRect(-0.5, top - 0.1, 1, 0.8);
-      band(-0.075, bot + 0.1, L.pants!);
+      band(-0.075, bot + 0.1, L.pants ?? '#2e3440');
       g.beginPath();
       if (back) { g.rect(-0.5, top + 0.06, 1, -0.075 - top - 0.06); }
       else if (side) { g.moveTo(-0.5, top + 0.06); g.lineTo(0.06, top + 0.05); g.lineTo(0.13, top + 0.2); g.lineTo(0.5, top + 0.2); g.lineTo(0.5, -0.075); g.lineTo(-0.5, -0.075); g.closePath(); }

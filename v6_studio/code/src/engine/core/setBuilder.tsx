@@ -15,7 +15,22 @@ export type SolidDef = {
   ry?: number;
   solid?: boolean;
   shape?: 'box' | 'cyl';
+  tag?: 'sign' | 'vehicle' | 'prop' | string;
+  render?: boolean;
 };
+
+export type TaggedSign = {
+  id: string;
+  p: [number, number, number];
+  s: [number, number, number];
+  ry: number;
+};
+
+export function toTaggedSigns(defs: SolidDef[]): TaggedSign[] {
+  return defs
+    .filter((d) => d.tag === 'sign')
+    .map((d) => ({id: d.id, p: d.p, s: d.s, ry: d.ry ?? 0}));
+}
 
 export function toSolids(defs: SolidDef[]): Box[] {
   return defs
@@ -53,24 +68,32 @@ export const BespokeSet: React.FC<{
   floorSize?: [number, number];
 }> = ({defs, floorColor = '#5a534a', floorMat = 'wood', floorSize = [24, 24]}) => {
   const {floorM, itemM, trimM, signs} = useMemo(() => {
-    const fm = getMaterial(floorMat, floorColor, [8, 8]);
+    const flRep: [number, number] = [
+      Math.max(4, Math.round(floorSize[0] / 3.2)),
+      Math.max(4, Math.round(floorSize[1] / 3.2)),
+    ];
+    const fm = getMaterial(floorMat, floorColor, flRep);
     const im = new Map<string, THREE.MeshToonMaterial>();
     const tm = new Map<string, THREE.MeshToonMaterial>();
     const sg = new Map<string, THREE.MeshBasicMaterial>();
     for (const d of defs) {
-      im.set(d.id, getMaterial(d.mat ?? 'flat', d.color, d.repeat ?? [2, 2]));
-      if (d.trimColor) tm.set(d.id, getMaterial('wood', d.trimColor, [2, 1]));
+      const autoRep: [number, number] = [
+        Math.max(1, Math.round(d.s[0] / 1.35)),
+        Math.max(1, Math.round(d.s[1] / 1.15)),
+      ];
+      im.set(d.id, getMaterial(d.mat ?? 'flat', d.color, d.repeat ?? autoRep));
+      if (d.trimColor) tm.set(d.id, getMaterial('wood', d.trimColor, [Math.max(1, Math.round(d.s[0] / 1.6)), 1]));
       if (d.label) sg.set(d.id, makeSignMat(d.label, d.color));
     }
     return {floorM: fm, itemM: im, trimM: tm, signs: sg};
-  }, [defs, floorColor, floorMat]);
+  }, [defs, floorColor, floorMat, floorSize[0], floorSize[1]]);
 
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} material={floorM} receiveShadow>
         <planeGeometry args={floorSize} />
       </mesh>
-      {defs.map((d) => (
+      {defs.filter((d) => d.render !== false && !d.tag).map((d) => (
         <group key={d.id} position={d.p} rotation={[0, d.ry ?? 0, 0]}>
           <mesh material={itemM.get(d.id)} castShadow receiveShadow>
             {d.shape === 'cyl' ? (

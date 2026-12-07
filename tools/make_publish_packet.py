@@ -68,10 +68,11 @@ def extract_frame0(mp4_path: Path, out_jpg: Path) -> tuple[int, int]:
     return int(dims[0]), int(dims[1])
 
 
-def clean_title(raw: str | None, max_len: int = 100) -> str:
+def clean_title(raw: str | None, max_len: int = 50) -> str:
     if not raw or not str(raw).strip():
         return "not found"
-    s = re.sub(r"\s+", " ", str(raw)).strip()
+    s = re.sub(r"\s*#\S+", "", str(raw))
+    s = re.sub(r"\s+", " ", s).strip()
     if s.upper() == s and any(c.isalpha() for c in s):
         s = s.title()
     if len(s) <= max_len:

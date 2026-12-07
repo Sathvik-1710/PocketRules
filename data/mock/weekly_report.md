@@ -1,15 +1,16 @@
 # Pocket Rules Weekly Report (MOCK)
 
-> Generated: 2026-11-29T13:12:16.263077+05:30 IST (`2026-11-29T07:42:16.263077+00:00` UTC) | Schema v1.0
+> Generated: 2026-12-07T11:35:45.943963+05:30 IST (`2026-12-07T06:05:45.943963+00:00` UTC) | Schema v1.0
+> **Top KPIs:** `stayed_to_watch` median = **58.0%** | `us_avg_sec_per_view` median = **22.5s**
 > **NOTICE: n < 50 videos: directional only** (comparable n = 2, excluded too-new = 1)
 
 ## 1. Per-Episode Platform Summary
 
-| Episode | Title | Status | YT Views | YT Avg% | YT Shares/View | IG Views | IG Shares/View | IG Skip% | FB Plays | Retention (1s / 3s / End / Drop) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `ep_full_3platforms` | The 24-Option Choice Trap | Comparable | 1240 | 56.2% | 2.74% | 4320 | 2.04% | 42.0% | disabled/missing | 94% / 81% / 38% / -20.0%@18.0s |
-| `ep_too_new` | Future Too-New Episode (<48h) | TOO NEW (<48h) | too_new | N/A | N/A | too_new | N/A | N/A | disabled/missing | N/A |
-| `ep_yt_ig_only` | The Free Cookie Trap | Comparable | 1240 | 56.2% | 2.74% | 4320 | 2.04% | 42.0% | disabled/missing | 94% / 81% / 38% / -20.0%@15.3s |
+| Episode | Title | Stayed to Watch | US Avg s/View | Status | YT Views | YT Avg% | YT Shares/View | IG Views | IG Skip% | FB Plays | Retention (1s / 3s / End / Drop) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ep_full_3platforms` | The 24-Option Choice Trap | 58.0% | 22.5s | Comparable | 1240 | 56.2% | 2.74% | 4320 | 42.0% | disabled/missing | 94% / 81% / 38% / -20.0%@18.0s |
+| `ep_yt_ig_only` | The Free Cookie Trap | 58.0% | 22.5s | Comparable | 1240 | 56.2% | 2.74% | 4320 | 42.0% | disabled/missing | 94% / 81% / 38% / -20.0%@15.3s |
+| `ep_too_new` | Future Too-New Episode (<48h) | N/A | N/A | TOO NEW (<48h) | too_new | N/A | N/A | too_new | N/A | disabled/missing | N/A |
 
 ### Videos Flagged `too new` (< 48h — excluded from comparisons)
 - `ep_too_new` (Future Too-New Episode (<48h)) — posted 2099-01-01T05:30:00+05:30
@@ -32,12 +33,11 @@
 | `format` | E | n=1 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
 | `hook_type` | question | n=1 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
 | `hook_type` | result_first | n=1 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
+| `lighting_preset` | (unset) | n=2 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
 | `setting` | bakery | n=1 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
 | `setting` | supermarket | n=1 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
 | `pacing` | fast | n=1 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
 | `pacing` | slow-then-fast | n=1 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
-| `outro` | FOLLOW FOR NEXT RULE | n=1 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
-| `outro` | WATCH HOW THIS PLAYS OUT | n=1 | 1240 / 1240 | 56.2% / 56.2% | 2.74% / 2.74% |
 
 ## 4. Competitor Outliers Reference
 - Source: `competitor_outliers.md` (1 outliers >= 2.0x)

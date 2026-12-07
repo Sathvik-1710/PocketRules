@@ -5,9 +5,9 @@ Uses ONLY YouTube Data API v3 resumable `videos.insert` via `requests` + OAuth2
 (`https://www.googleapis.com/auth/youtube.upload`), zero third-party SDK installs.
 
 - Always sets `status.privacyStatus = "private"` (never uploads public automatically).
-- Sets `status.selfDeclaredMadeForKids = False` and `status.containsSyntheticMedia = False`.
-- Supports `--schedule-from-analytics` / `--publish-at` (in private scheduled mode).
-- Supports resumable upload checkpoints (`.secrets/yt_resume_<episode>.json`).
+- Sets `status.selfDeclaredMadeForKids = False` and `status.containsSyntheticMedia = True`.
+- Enforces Title Lock (rejects/strips `#hashtags`, warns if > 50 chars) & optional `.srt` captions upload.
+- Uses `.secrets/` exclusively for OAuth credentials & upload resume state.
 - Checks `data/published.json` to block duplicate uploads unless `--force`.
 - Calls `tools/mark_published.py` (T21) automatically after a successful real upload.
 """
@@ -19,6 +19,7 @@ import hashlib
 import http.server
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -50,6 +51,7 @@ SCOPE_UPLOAD = "https://www.googleapis.com/auth/youtube.upload"
 OAUTH_AUTH = "https://accounts.google.com/o/oauth2/v2/auth"
 OAUTH_TOKEN = "https://oauth2.googleapis.com/token"
 YT_UPLOAD_INIT = "https://www.googleapis.com/upload/youtube/v3/videos"
+YT_CAPTIONS_UPLOAD = "https://www.googleapis.com/upload/youtube/v3/captions"
 
 IST = timezone(timedelta(hours=5, minutes=30))
 CHUNK_BYTES = 5 * 1024 * 1024  # 5 MiB (multiple of 256 KiB required by YouTube resumable upload)
@@ -239,6 +241,19 @@ def recommend_publish_at_from_analytics(
     return cand.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"), src_note
 
 
+def sanitize_yt_title(raw_title: str | None) -> tuple[str, list[str]]:
+    """Strip #hashtags from YouTube titles cleanly and warn if > 50 chars or hashtags removed."""
+    raw = str(raw_title or "").strip()
+    warns: list[str] = []
+    if re.search(r"#\S+", raw):
+        warns.append(f"Title hashtags stripped (hashtags belong in description/tags only): {raw!r}")
+    cleaned = re.sub(r"\s*#\S+", "", raw)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" -|:,")
+    if len(cleaned) > 50:
+        warns.append(f"Title length {len(cleaned)} > 50 chars (trim for mobile Shorts readability): {cleaned!r}")
+    return cleaned[:100], warns
+
+
 def extract_tags_from_packet(pkt: dict) -> list[str]:
     yt = pkt.get("youtube") or {}
     explicit = yt.get("tags") if isinstance(yt.get("tags"), list) else []
@@ -265,7 +280,12 @@ def build_insert_body(
     audio_language: str = "en-US",
 ) -> dict:
     yt = pkt.get("youtube") or {}
-    title = (title_override or yt.get("title") or pkt.get("episode") or "Pocket Rules Short")[:100]
+    raw_title = title_override or yt.get("title") or pkt.get("episode") or "Pocket Rules Short"
+    title, title_warns = sanitize_yt_title(raw_title)
+    for tw in title_warns:
+        print(f"TITLE LOCK WARN: {tw}", file=sys.stderr)
+    if not title:
+        title = str(pkt.get("episode") or "Pocket Rules Short")[:50]
     desc = yt.get("description") or "Animated dramatization for education, not financial advice."
     snippet = {
         "title": title,
@@ -281,12 +301,46 @@ def build_insert_body(
         "status": {
             "privacyStatus": "private",  # HARD RULE: never public automatically
             "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": False,
+            "containsSyntheticMedia": True,
         },
     }
     if publish_at_utc:
         body["status"]["publishAt"] = publish_at_utc
     return body
+
+
+def upload_caption_srt(video_id: str, srt_path: Path, token: str, language: str = "en-US") -> bool:
+    """Upload timed .srt transcript via YouTube Captions API v3."""
+    if not srt_path.exists():
+        return False
+    meta = json.dumps({
+        "snippet": {
+            "videoId": video_id,
+            "language": language,
+            "name": "English Captions",
+            "isDraft": False,
+        }
+    }).encode("utf-8")
+    srt_bytes = srt_path.read_bytes()
+    boundary = "pocketrules_srt_boundary"
+    payload = (
+        f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n".encode("utf-8")
+        + meta
+        + f"\r\n--{boundary}\r\nContent-Type: application/octet-stream\r\n\r\n".encode("utf-8")
+        + srt_bytes
+        + f"\r\n--{boundary}--\r\n".encode("utf-8")
+    )
+    r = requests.post(
+        YT_CAPTIONS_UPLOAD,
+        params={"uploadType": "multipart", "part": "snippet"},
+        headers={"Authorization": f"Bearer {token}", "Content-Type": f"multipart/related; boundary={boundary}"},
+        data=payload,
+        timeout=60,
+    )
+    if r.status_code >= 400:
+        print(f"CAPTION UPLOAD WARN ({r.status_code}): {r.text[:220]}", file=sys.stderr)
+        return False
+    return True
 
 
 def resumable_upload(mp4_path: Path, body: dict, token: str, resume_path: Path) -> tuple[dict, str]:
@@ -434,7 +488,8 @@ def main() -> int:
     ap.add_argument("--schedule-from-analytics", action="store_true", help="Compute publishAt slot from analytics_latest.json")
     ap.add_argument("--tier1", action="store_true", help="Target Tier-1 US/UK/CA/AU prime window (22:00 UTC / 03:30 IST)")
     ap.add_argument("--audio-language", default="en-US", help="Default audio language tag (default: en-US)")
-    ap.add_argument("--title-override", default=None, help="Optional title override (max 100 chars)")
+    ap.add_argument("--title-override", default=None, help="Optional title override (hashtags stripped; warns > 50 chars)")
+    ap.add_argument("--srt", type=Path, default=None, help="Optional captions .srt file path to attach after upload")
     ap.add_argument("--dry-run", action="store_true", help="Print exact upload request without sending")
     ap.add_argument("--verified-elements", action="store_true", help="Step 2 sign-off: confirm element-by-element inspection of review/<ep>_sheet.jpg and --dry-run SEO payload")
     ap.add_argument("--force", action="store_true", help="Upload even if youtube_id already exists in published.json")
@@ -460,6 +515,8 @@ def main() -> int:
             return 2
 
     pkt = json.loads(pkt_path.read_text(encoding="utf-8"))
+    default_v6_srt = ROOT / "v6_studio" / "code" / "public" / ep / "captions.srt"
+    srt_path = args.srt if args.srt is not None else (default_v6_srt if default_v6_srt.exists() else None)
     pub_at = args.publish_at
     sched_note = "none (immediate private draft)"
     if (args.schedule_from_analytics or args.tier1) and not pub_at:
@@ -474,6 +531,7 @@ def main() -> int:
         print(f"  Endpoint : {YT_UPLOAD_INIT}?uploadType=resumable&part=snippet,status")
         print(f"  Scope    : {SCOPE_UPLOAD}")
         print(f"  MP4      : {mp4_path} ({mp4_path.stat().st_size} bytes)")
+        print(f"  SRT      : {srt_path if srt_path and srt_path.exists() else 'none'}")
         print(f"  ClientOK : {CLIENT_SECRET.exists()} | TokenOK : {UPLOAD_TOKEN.exists()}")
         print(f"  Schedule : {sched_note}")
         print(f"  Step1Gate: {'PASS' if step1_ok else 'FAIL'} | Sheet: {step1_info['sheet']} ({step1_info['sheet_bytes']} B) | Tags: {step1_info['tags']} | AdviceHits: {step1_info['advice_hits']}")
@@ -517,6 +575,9 @@ def main() -> int:
     ret_status = resp.get("status") or {}
     print(f"UPLOAD COMPLETE (PRIVATE): video_id={vid}")
     print(f"  API returned status: {json.dumps(ret_status)}")
+    if vid and srt_path and srt_path.exists():
+        if upload_caption_srt(vid, srt_path, token, language=args.audio_language):
+            print(f"  CAPTIONS ATTACHED: {srt_path}")
 
     if vid and not args.no_mark_published:
         mark_cmd = [str(PY), str(MARK_PUBLISHED), "--episode", ep, f"--youtube={vid}", "--published", str(args.published)]

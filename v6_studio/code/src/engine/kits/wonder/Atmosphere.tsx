@@ -7,7 +7,8 @@ function makeCloudShadowTex(): THREE.CanvasTexture | null {
   c.width = 256; c.height = 256;
   const g = c.getContext('2d');
   if (!g) return null;
-  const grad = g.createRadialGradient(128, 128, 14, 128, 128, 118);
+  g.clearRect(0, 0, 256, 256);
+  const grad = g.createRadialGradient(128, 128, 12, 128, 128, 102);
   grad.addColorStop(0, 'rgba(18, 22, 36, 0.22)');
   grad.addColorStop(0.55, 'rgba(18, 22, 36, 0.12)');
   grad.addColorStop(1, 'rgba(18, 22, 36, 0.0)');
@@ -58,8 +59,25 @@ export const DriftingCloudShadows: React.FC<{
   );
 };
 
+function makeMoteTex(): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const g = c.getContext('2d')!;
+  g.clearRect(0, 0, 64, 64);
+  const grad = g.createRadialGradient(32, 32, 2, 32, 32, 25);
+  grad.addColorStop(0, 'rgba(255, 240, 198, 0.75)');
+  grad.addColorStop(0.5, 'rgba(255, 232, 180, 0.25)');
+  grad.addColorStop(1, 'rgba(255, 232, 180, 0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 /**
- * Subtle warm floating motes inside sunlight or practical spotlight beams.
+ * Subtle warm floating dust motes inside sunlight or practical spotlight beams.
  */
 export const FloatingDustMotes: React.FC<{
   f: number;
@@ -67,11 +85,18 @@ export const FloatingDustMotes: React.FC<{
   spread?: [number, number, number];
   count?: number;
   color?: string;
-}> = ({f, origin, spread = [4, 2.5, 4], count = 14, color = '#ffe8b8'}) => {
-  const mat = useMemo(
-    () => new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0.45, depthWrite: false}),
-    [color]
-  );
+}> = ({f, origin, spread = [4, 2.5, 4], count = 12, color = '#ffe8b8'}) => {
+  const mat = useMemo(() => {
+    const tex = makeMoteTex();
+    return new THREE.MeshBasicMaterial({
+      map: tex ?? undefined,
+      color,
+      transparent: true,
+      opacity: tex ? 0.35 : 0.18,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+  }, [color]);
   return (
     <group position={origin}>
       {Array.from({length: count}, (_, i) => {
@@ -82,7 +107,7 @@ export const FloatingDustMotes: React.FC<{
         const dy = Math.cos(f * 0.025 + i * 0.7) * 0.12;
         return (
           <mesh key={i} position={[rx * spread[0] + dx, ry * spread[1] + dy, rz * spread[2]]} material={mat}>
-            <sphereGeometry args={[0.018, 6, 5]} />
+            <planeGeometry args={[0.075, 0.075]} />
           </mesh>
         );
       })}

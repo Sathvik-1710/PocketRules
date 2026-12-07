@@ -2,13 +2,15 @@ import React from 'react';
 import * as THREE from 'three';
 import type {Tod} from '../../engine/look/look';
 import {BespokeSet} from '../../engine/core/setBuilder';
-import {BalanceScale, LightShaft, MarbleColumn} from '../../engine/props/ActionProps';
+import {BalanceScale, BankerLamp, LightShaft, MarbleColumn} from '../../engine/props/ActionProps';
+import {makeSignTexture} from '../../engine/props/signTexture';
 import {StreetClock} from '../../engine/kits/downtown/town';
 import {
   ModernCar, ModernDeliveryTruck, TexturedArchitectureBlock,
   DriftingCloudShadows, FloatingDustMotes,
+  StorefrontFacade, BoltedSidewalkSign, HallInteriorBay,
 } from '../../engine/kits/wonder';
-import {ROOM_DEFS} from './solids';
+import {ROOM_DEFS, TRUCK_POS, CAR_RED_POS, CAR_BLUE_POS} from './solids';
 import type {Stage} from './stage';
 
 export const AUDIO: {voice: string | null; bed: string | null} = {
@@ -20,91 +22,59 @@ export const useSetData = () => ({});
 
 type Props = {d: any; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
 
-const CARD_CACHE = new Map<string, THREE.MeshBasicMaterial>();
-function cardMat(key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void): THREE.MeshBasicMaterial {
-  const hit = CARD_CACHE.get(key);
-  if (hit) return hit;
-  if (typeof document === 'undefined') {
-    const m = new THREE.MeshBasicMaterial({color: '#d8d2c6'});
-    CARD_CACHE.set(key, m);
-    return m;
-  }
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  draw(c.getContext('2d')!, w, h);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.MeshBasicMaterial({map: t});
-  CARD_CACHE.set(key, m);
-  return m;
-}
-
-const matPenaltyArch = () => cardMat('pen_arch', 640, 240, (g, w, h) => {
-  g.fillStyle = '#141e2e'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#e6bc3a'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20);
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#dfd8ca'; g.font = '900 32px "Arial Black", sans-serif';
-  g.fillText('APRIL 15 TAX CLOCK', w / 2, 54);
-  g.fillStyle = '#d9483b'; g.font = '900 40px "Arial Black", sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('UNFILED 5%  VS  0.5%', w / 2, 150);
-});
-
-const matPostLogo = () => cardMat('post_logo', 512, 160, (g, w, h) => {
-  g.fillStyle = '#1f3654'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#d4c8b4'; g.lineWidth = 8; g.strokeRect(8, 8, w - 16, h - 16);
-  g.fillStyle = '#f2ead8'; g.font = '900 44px "Arial Black", sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('24H TAX DROP POST', w / 2, h / 2);
-});
-
-const matDualVaultBoard = (monthIdx: number) => cardMat(`vault_b_${monthIdx}`, 640, 380, (g, w, h) => {
-  g.fillStyle = '#102133'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#3ec2e0'; g.lineWidth = 8; g.strokeRect(12, 12, w - 24, h - 24);
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#3ec2e0'; g.font = '900 32px "Arial Black", sans-serif';
-  g.fillText('IRS CODE §6651 — TWO CLOCKS', w / 2, 54);
+const matDualVaultBoard = (monthIdx: number) => {
   const fPct = Math.min(25, (monthIdx + 1) * 5);
   const pPct = ((monthIdx + 1) * 0.5).toFixed(1);
-  g.fillStyle = '#e0483a'; g.font = '900 46px "Arial Black", sans-serif';
-  g.fillText(`NO RETURN: ${fPct}%`, w / 2, 152);
-  g.fillStyle = '#e6bc3a'; g.font = '900 40px "Arial Black", sans-serif';
-  g.fillText(`UNPAID ONLY: ${pPct}%`, w / 2, 238);
-  g.fillStyle = '#d8d2c6'; g.font = '900 28px "Arial Black", sans-serif';
-  g.fillText('10x PENALTY SPREAD', w / 2, 318);
-});
+  return makeSignTexture({
+    lines: [
+      'IRS CODE §6651 — TWO CLOCKS',
+      `UNFILED FORM: ${fPct}%`,
+      `UNPAID ONLY: ${pPct}%`,
+      '10X MONTHLY PENALTY RATE',
+    ],
+    bg: '#142436',
+    border: '#349ab8',
+    lineColors: ['#44b6d4', '#cc483c', '#c8a232', '#beb8aa'],
+    width: 720,
+    height: 320,
+    padX: 0.12,
+    padY: 0.14,
+  });
+};
 
-const matEnvelope = () => cardMat('tax_env', 256, 160, (g, w, h) => {
-  g.fillStyle = '#e8dfd0'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = '#241726'; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12);
-  g.fillStyle = '#b82d24'; g.font = '900 36px "Arial Black", sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('FORM 1040', w / 2, 56);
-  g.fillStyle = '#241726'; g.font = '900 26px "Arial Black", sans-serif';
-  g.fillText('DUE APR 15', w / 2, 112);
-});
+const matEnvelope = () =>
+  makeSignTexture({
+    lines: ['FORM 1040', 'DUE APR 15'],
+    bg: '#cfc6b4',
+    border: '#241726',
+    lineColors: ['#a82e24', '#241726'],
+    width: 256,
+    height: 160,
+    padX: 0.12,
+    padY: 0.14,
+  });
 
-const brassMat = new THREE.MeshToonMaterial({color: '#b08423'});
-const goldMat  = new THREE.MeshToonMaterial({color: '#e6bc3a'});
-const redMat   = new THREE.MeshToonMaterial({color: '#c8422c'});
-const blueMat  = new THREE.MeshToonMaterial({color: '#3ec2e0'});
-const steelMat = new THREE.MeshToonMaterial({color: '#34404e'});
-const lampGlow = new THREE.MeshBasicMaterial({color: '#ffe5a8'});
-const wireBlue = new THREE.MeshBasicMaterial({color: '#3ec2e0', transparent: true, opacity: 0.34, depthWrite: false});
+const brassMat = new THREE.MeshToonMaterial({color: '#a87e22'});
+const goldMat  = new THREE.MeshToonMaterial({color: '#c8a232'});
+const redMat   = new THREE.MeshToonMaterial({color: '#b83c2a'});
+const blueMat  = new THREE.MeshToonMaterial({color: '#349ab8'});
+const steelMat = new THREE.MeshToonMaterial({color: '#2c3846'});
+const mailBlue = new THREE.MeshToonMaterial({color: '#244b7a'});
+const lampGlow = new THREE.MeshBasicMaterial({color: '#cbb384'});
 
 export const SetBefore: React.FC<Props> = ({f, st}) => {
   const t = f / 30;
   const monthStep = t < 20 ? 0 : t < 23 ? 1 : t < 26 ? 2 : t < 29 ? 3 : 4;
-  const tiltScale = Math.min(0.42, Math.max(0, (t - 19.5) * 0.14));
+  const tiltScale = Math.min(0.42, Math.max(0, (t - 19.8) * 0.14));
+  const colH = 0.25 + (monthStep + 1) * 0.30;
 
   return (
     <group>
-      <BespokeSet defs={ROOM_DEFS} floorColor="#555e6a" floorMat="asphalt" floorSize={[70, 60]} />
-      <DriftingCloudShadows f={f} center={[2, 3]} spanX={32} count={4} />
-      <LightShaft pos={[1.55, 3.0, 2.05]} w={1.4} len={3.4} opacity={0.22} />
-      <FloatingDustMotes f={f} origin={[12.0, 1.4, -9.5]} spread={[5, 2.2, 4]} count={16} />
+      <BespokeSet defs={ROOM_DEFS.filter((d) => d.id !== 'post_facade')} floorColor="#4e5662" floorMat="asphalt" floorSize={[70, 60]} />
+      <DriftingCloudShadows f={f} center={[1, 2]} spanX={32} count={4} opacity={0.55} />
+      <LightShaft pos={[3.35, 2.86, 2.1]} w={1.1} len={2.8} opacity={0.14} color="#cbb384" />
+      <FloatingDustMotes f={f} origin={[12.0, 1.5, -9.8]} spread={[4.5, 2.0, 3.5]} count={10} color="#cbb384" />
 
-      {/* Outer skyline depth silhouettes (cleanly >26m back, never blocking cameras) */}
       {[[-10, 4.8], [0, 5.4], [10, 4.4], [20, 5.2]].map(([bx, bh], i) => (
         <TexturedArchitectureBlock
           key={i}
@@ -115,40 +85,43 @@ export const SetBefore: React.FC<Props> = ({f, st}) => {
         />
       ))}
 
-      {/* ===== Z1 MIDNIGHT POST OFFICE CURB + MODERN VEHICLES ===== */}
-      <mesh position={[0.0, 3.95, -2.95]} material={matPostLogo()} castShadow>
-        <boxGeometry args={[3.4, 0.85, 0.12]} />
-      </mesh>
-      <mesh position={[-0.25, 2.15, 0.9]} material={matPenaltyArch()} castShadow>
-        <boxGeometry args={[2.5, 0.92, 0.10]} />
-      </mesh>
-      <mesh position={[1.55, 1.40, 2.05]} material={goldMat}>
-        <boxGeometry args={[0.52, 0.08, 0.54]} />
-      </mesh>
-      {/* Animated glowing envelope dropping in */}
-      <mesh position={[1.55, 1.48 + Math.abs(Math.sin(t * 2.1)) * 0.16, 2.38]} rotation={[-0.2, 0, 0.1]} material={matEnvelope()} castShadow>
-        <boxGeometry args={[0.42, 0.26, 0.03]} />
-      </mesh>
-      <group position={[-2.4, 0, 1.4]}>
+      {/* Z1 Post Office Exterior */}
+      <StorefrontFacade pos={[0.0, 0.0, -3.2]} w={9.8} h={5.2} trimColor="#beb6a4" lintelText="24H POST OFFICE" />
+      <BoltedSidewalkSign
+        pos={[-1.95, 0, 2.25]}
+        title="APRIL 15 TAX CLOCK"
+        subtitle="UNFILED 5% VS 0.5%"
+        bg="#cfc6b4"
+        subCol="#a82e24"
+      />
+      <group position={[1.55, 0, 2.05]}>
+        <mesh position={[0, 0.68, 0]} material={mailBlue} castShadow><boxGeometry args={[0.64, 1.36, 0.64]} /></mesh>
+        <mesh position={[0, 1.40, 0]} material={goldMat}><boxGeometry args={[0.68, 0.08, 0.68]} /></mesh>
+        <mesh position={[0, 1.50 + Math.abs(Math.sin(t * 2.1)) * 0.14, 0.30]} rotation={[-0.18, 0, 0.08]} material={matEnvelope()} castShadow>
+          <boxGeometry args={[0.42, 0.26, 0.03]} />
+        </mesh>
+      </group>
+      <group position={[-2.8, 0, 0.8]}>
         <StreetClock hours={st.clock} />
       </group>
-      {/* Upgraded Modern Coupe & Delivery Truck */}
-      <ModernCar pos={[3.5, 0, 5.1]} ry={Math.PI * 0.92} color="#9e3430" variant="coupe" />
-      <ModernCar pos={[-4.2, 0, 5.6]} ry={0.12} color="#345a7e" variant="suv" />
+      <ModernCar pos={CAR_RED_POS} ry={Math.PI * 0.92} color="#963430" variant="coupe" />
+      <ModernCar pos={CAR_BLUE_POS} ry={0.12} color="#345a7e" variant="suv" />
       <ModernDeliveryTruck
-        pos={[-4.4, 0, 9.2]}
-        ry={Math.PI}
+        pos={TRUCK_POS}
+        ry={0}
         cabColor="#244b7a"
-        cargoColor="#d8d2c6"
-        brandText="US MAIL EXPRESS"
-        brandAccent="#b82d24"
+        cargoColor="#c8c2b6"
+        brandText="MAIL EXPRESS"
+        brandAccent="#a82e24"
       />
 
-      {/* ===== Z2 MARBLE COURT LEDGER ATRIUM ===== */}
-      <MarbleColumn pos={[10.3, 0, -12.4]} h={4.6} />
-      <MarbleColumn pos={[13.7, 0, -12.4]} h={4.6} />
-      <MarbleColumn pos={[8.2, 0, -6.2]} h={4.6} />
-      <MarbleColumn pos={[15.8, 0, -6.2]} h={4.6} />
+      {/* Z2 Courthouse Ledger Atrium */}
+      <HallInteriorBay pos={[12.0, 0, -14.2]} w={10.8} h={5.4} />
+      <MarbleColumn pos={[10.3, 0, -12.4]} h={4.6} color="#bfb6a4" trim="#a87e22" />
+      <MarbleColumn pos={[13.7, 0, -12.4]} h={4.6} color="#bfb6a4" trim="#a87e22" />
+      <MarbleColumn pos={[8.2, 0, -6.2]} h={4.6} color="#bfb6a4" trim="#a87e22" />
+      <MarbleColumn pos={[15.8, 0, -6.2]} h={4.6} color="#bfb6a4" trim="#a87e22" />
+      <BankerLamp pos={[10.95, 1.12, -10.8]} sc={1.2} />
       <group position={[12.0, 1.12, -10.8]}>
         <BalanceScale pos={[0, 0, 0]} sc={2.2} tilt={tiltScale} />
         <mesh position={[-0.72, 0.85 - tiltScale * 0.7, 0]} material={redMat} castShadow>
@@ -159,46 +132,40 @@ export const SetBefore: React.FC<Props> = ({f, st}) => {
         </mesh>
       </group>
 
-      {/* ===== Z3 IRS DUAL-CLOCK X-RAY VAULT ===== */}
-      <group position={[-12.0, 0, -12.0]}>
-        <mesh position={[0, 2.25, -2.5]} material={matDualVaultBoard(monthStep)} castShadow>
-          <boxGeometry args={[3.4, 1.95, 0.12]} />
+      {/* Z3 IRS Dual-Clock Data Stage */}
+      <HallInteriorBay pos={[-12.0, 0, -15.2]} w={10.8} h={5.4} upperColor="#142336" woodColor="#243140" />
+      <group position={[-12.0, 0, 0]}>
+        <mesh position={[0, 2.75, -13.2]} material={brassMat} castShadow>
+          <boxGeometry args={[3.72, 1.72, 0.10]} />
         </mesh>
-        {/* 5% compounding crimson tower vs 0.5% flat sliver */}
-        <mesh position={[-1.0, 0.1 + (monthStep + 1) * 0.28, 0.4]} material={redMat} castShadow>
-          <boxGeometry args={[0.75, 0.2 + (monthStep + 1) * 0.56, 0.75]} />
+        <mesh position={[0, 2.75, -13.14]} material={matDualVaultBoard(monthStep)}>
+          <planeGeometry args={[3.56, 1.56]} />
         </mesh>
-        <mesh position={[1.0, 0.16, 0.4]} material={blueMat} castShadow>
-          <boxGeometry args={[0.75, 0.24, 0.75]} />
+        <mesh position={[0, 0.12, -11.4]} material={steelMat} receiveShadow>
+          <boxGeometry args={[4.4, 0.24, 1.8]} />
         </mesh>
-        <mesh position={[0, 1.2, 0.4]} material={wireBlue}>
-          <boxGeometry args={[3.6, 2.4, 1.6]} />
+        <mesh position={[-1.2, 0.24 + colH / 2, -11.4]} material={redMat} castShadow>
+          <boxGeometry args={[0.85, colH, 0.85]} />
         </mesh>
-        <mesh position={[0, 0.04, 0.4]} material={steelMat}>
-          <boxGeometry args={[4.0, 0.08, 2.0]} />
+        <mesh position={[1.2, 0.36, -11.4]} material={blueMat} castShadow>
+          <boxGeometry args={[0.85, 0.24, 0.85]} />
         </mesh>
       </group>
     </group>
   );
 };
 
-export const SetAfter: React.FC<Props> = ({f}) => {
-  const t = f / 30;
-  return (
-    <group>
-      <pointLight position={[1.55, 2.6, 2.4]} color="#ffd594" intensity={2.0} distance={9} decay={2} />
-      {t >= 18.0 && t < 34.5 && (
-        <pointLight position={[12.0, 3.2, -9.2]} color="#9ec8f0" intensity={2.2} distance={14} decay={2} />
-      )}
-      {t >= 32.0 && t < 50.0 && (
-        <pointLight position={[-12.0, 2.8, -10.5]} color="#68d2f0" intensity={2.2} distance={13} decay={2} />
-      )}
-      <mesh position={[1.55, 2.8, 2.05]} material={lampGlow}>
-        <sphereGeometry args={[0.09, 10, 8]} />
-      </mesh>
-      <mesh position={[12.0, 4.2, -10.8]} material={brassMat}>
-        <cylinderGeometry args={[0.25, 0.35, 0.12, 12]} />
-      </mesh>
+export const SetAfter: React.FC<Props> = () => (
+  <group>
+    {/* Grounded iron streetlamp post right of curb (replaces floating mid-air sphere) */}
+    <group position={[3.35, 0, 2.1]}>
+      <mesh position={[0, 0.14, 0]} material={steelMat} castShadow><cylinderGeometry args={[0.14, 0.18, 0.28, 12]} /></mesh>
+      <mesh position={[0, 1.55, 0]} material={steelMat} castShadow><cylinderGeometry args={[0.045, 0.06, 2.75, 10]} /></mesh>
+      <mesh position={[0, 2.95, 0]} material={brassMat}><cylinderGeometry args={[0.16, 0.12, 0.10, 12]} /></mesh>
+      <mesh position={[0, 2.86, 0]} material={lampGlow}><sphereGeometry args={[0.11, 10, 8]} /></mesh>
     </group>
-  );
-};
+    <mesh position={[12.0, 4.2, -10.8]} material={brassMat}>
+      <cylinderGeometry args={[0.25, 0.35, 0.12, 12]} />
+    </mesh>
+  </group>
+);
