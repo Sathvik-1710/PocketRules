@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0",
+  "ftc_disclosure": "As an Amazon Associate I earn from qualifying purchases.",
+  "rotation_order": [1, 2, 3, 4],
+  "pillars": {
+    "1": {
+      "id": 1,
+      "name": "Books",
+      "description": "Any high-impact finance, wealth-building, negotiation, or behavioral psychology book story or counterintuitive concept.",
+      "theme_guidance": "Pick any true, filmable human story or vivid experiment from a standout finance, economics, negotiation, or behavioral psychology book (no hardcoded book cap). Lead with a real person, a strange physical act, and a concrete dollar/number.",
+      "example_angles": [
+        "Rich Dad Poor Dad — Nine-year-old Robert dusts cans for $0.00/hr and builds a $9.50/wk comic-book rental room",
+        "The Psychology of Money — Vermont janitor Ronald Read pins his frayed coat and leaves behind $8,000,000",
+        "Never Split the Difference — Buyer writes $37,893 on a sticky note instead of $38,000 to halt dealer anchoring",
+        "The Millionaire Next Door — Scrap-metal owner worth $4,200,000 buys a $399 off-the-rack suit"
+      ],
+      "default_companion_book": {
+        "title": "The Psychology of Money",
+        "author": "Morgan Housel",
+        "asin": "0857197681"
+      },
+      "default_sets": ["store_counter", "street_storefront", "outdoor_yard", "office_desk"],
+      "preferred_mood": "morning_sun"
+    },
+    "2": {
+      "id": 2,
+      "name": "Podcasts",
+      "description": "Any viral real-world story or counterintuitive money/psychology lesson from top founder, investor, or behavioral podcasts + best relevant companion book.",
+      "theme_guidance": "Pick any memorable, true, concrete-number story shared on a top founder, investor, or behavioral science podcast (e.g., Founders, Acquired, Huberman Lab, My First Million, Tim Ferriss, Modern Wisdom, Invest Like the Best) and pair it with the best matching Amazon companion book.",
+      "example_angles": [
+        "Costco's $1.50 hot dog loss-leader and Jim Sinegal's famous warning over raising the price",
+        "Charlie Munger's inversion rule on avoiding $100,000 stupidity traps before chasing brilliance",
+        "Sam Walton walking competitors' aisles with a yellow legal pad and tape recorder",
+        "Sara Blakely cutting the feet off pantyhose with $5,000 in savings"
+      ],
+      "default_companion_book": {
+        "title": "Poor Charlie's Almanack",
+        "author": "Peter D. Kaufman",
+        "asin": "1953953239"
+      },
+      "default_sets": ["office_desk", "store_counter", "street_storefront", "outdoor_yard"],
+      "preferred_mood": "golden_hour"
+    },
+    "3": {
+      "id": 3,
+      "name": "Research Studies",
+      "description": "Any classic or modern behavioral economics, cognitive bias, or pricing psychology experiment + the researcher's or top companion book.",
+      "theme_guidance": "Pick any peer-reviewed or classic behavioral economics, pricing, or decision-science experiment (Ariely, Kahneman, Cialdini, Thaler, Iyengar, Milgram, Festinger) with a concrete dollar/number and bizarre human behavior, paired with the researcher's or top companion book.",
+      "example_angles": [
+        "Dan Ariely's $125 Print-Only decoy subscription shifting 84% of MIT students to the bundle",
+        "Sheena Iyengar's 24-jam vs 6-jam tasting booth where fewer choices multiplied sales 10x",
+        "Cialdini's clerk misreading '1/2' and doubling turquoise ring prices so the whole case sold out",
+        "Richard Thaler's $10 lost theater ticket vs $10 lost cash mental-accounting experiment"
+      ],
+      "default_companion_book": {
+        "title": "Predictably Irrational",
+        "author": "Dan Ariely",
+        "asin": "0061353248"
+      },
+      "default_sets": ["store_counter", "street_storefront", "office_desk", "cutaway_studio"],
+      "preferred_mood": "warm_interior"
+    },
+    "4": {
+      "id": 4,
+      "name": "Ancient Wisdom",
+      "description": "Any timeless historical parable, Stoic, Eastern, or classical strategy on wealth, leverage, or human nature + classic companion edition.",
+      "theme_guidance": "Pick any vivid historical parable or classical strategy from Stoicism, Sun Tzu, Chanakya, Aesop, Marcus Aurelius, Seneca, Diogenes, or ancient merchant lore that reveals a sharp money/leverage rule today, paired with a classic companion book edition.",
+      "example_angles": [
+        "Thales of Miletus quietly locking up every olive press deposit for pennies before a bumper harvest",
+        "Seneca's two-week poverty rehearsal eating hard bread in rough wool to kill fear of losing $0",
+        "The chess-board wheat doubling parable where the king's treasury ran dry by square 32",
+        "Diogenes tossing away his wooden cup after watching a boy drink water with bare hands"
+      ],
+      "default_companion_book": {
+        "title": "Letters from a Stoic",
+        "author": "Seneca",
+        "asin": "0140442103"
+      },
+      "default_sets": ["outdoor_yard", "street_storefront", "office_desk", "cutaway_studio"],
+      "preferred_mood": "golden_hour"
+    }
+  }
+}

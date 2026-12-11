@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "generated_at_utc": "2026-12-07T12:48:02.687048+00:00",
+  "hooks": [
+    {
+      "episode_id": "ep_full_3platforms",
+      "title": "The 24-Option Choice Trap",
+      "hook_text": "",
+      "hook_type": "question",
+      "lighting_preset": "(unset)",
+      "f0_hero_pct": null,
+      "shot_cadence_s": null,
+      "stayed_to_watch": 58.0,
+      "us_avg_sec_per_view": 22.5,
+      "views": 1240,
+      "excluded_too_new": false
+    },
+    {
+      "episode_id": "ep_yt_ig_only",
+      "title": "The Free Cookie Trap",
+      "hook_text": "",
+      "hook_type": "result_first",
+      "lighting_preset": "(unset)",
+      "f0_hero_pct": null,
+      "shot_cadence_s": null,
+      "stayed_to_watch": 58.0,
+      "us_avg_sec_per_view": 22.5,
+      "views": 1240,
+      "excluded_too_new": false
+    },
+    {
+      "episode_id": "ep_too_new",
+      "title": "Future Too-New Episode (<48h)",
+      "hook_text": "",
+      "hook_type": "shock_fact",
+      "lighting_preset": "(unset)",
+      "f0_hero_pct": null,
+      "shot_cadence_s": null,
+      "stayed_to_watch": null,
+      "us_avg_sec_per_view": null,
+      "views": null,
+      "excluded_too_new": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "mode": "local_eevee",
+  "total_frames": 144,
+  "rendered": 48,
+  "skipped": 0,
+  "view_settings": {
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.1599999964237213
+  },
+  "clip_reports": {
+    "store_counter": {
+      "intersections": 0,
+      "furniture_count": 106,
+      "adjustments": []
+    },
+    "cutaway_studio": {
+      "intersections": 0,
+      "furniture_count": 1,
+      "adjustments": []
+    }
+  },
+  "impact_shakes": [
+    10
+  ],
+  "sync_events": [
+    {
+      "shot_id": "s01",
+      "action": "slam_on_surface",
+      "word": "slaps",
+      "word_time_s": 0.395,
+      "impact_frame": 10
+    }
+  ]
+}

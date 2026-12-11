@@ -1,0 +1,17 @@
+{
+  "mp4": "D:\\Roshan\\PocketRules\\v7_blender\\episodes\\_e2e_smoke\\final_short.mp4",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 24.0,
+  "pix_fmt": "yuv420p",
+  "video_duration_s": 4.0,
+  "audio_duration_s": 4.0,
+  "av_diff_s": 0.0,
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -10.1,
+  "freeze_events_gt_2_5s": [],
+  "gate3_status": "PASS",
+  "failures": [],
+  "bgm_used": "D:\\Roshan\\PocketRules\\assets\\music\\Kevin MacLeod - Sneaky Snitch.mp3",
+  "sfx_count": 5
+}

@@ -1,0 +1,299 @@
+{
+  "episode_id": "ep_v72b_master",
+  "title": "Why Paying Fifty Dollars For Eighteen Seconds Was A Bargain",
+  "format": "short",
+  "topic_slug": "v72b-master-lockpick-bargain",
+  "mood": "warm_day",
+  "bgm_cue": "sneaky",
+  "voices": {
+    "narrator": "The Documentarian",
+    "character_a": "The Neighbor",
+    "character_b": "The Storyteller"
+  },
+  "cast": [
+    {
+      "id": "buyer",
+      "role": "everyday_man",
+      "overrides": {}
+    },
+    {
+      "id": "clerk",
+      "role": "woman_casual",
+      "overrides": {}
+    }
+  ],
+  "world_dressing": {
+    "store_counter": {
+      "mood": "warm_day",
+      "shelf_style": "grocery",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "cash_wad",
+          "kind": "cash_stack",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.0,
+              0.0,
+              0.025
+            ]
+          }
+        },
+        {
+          "id": "pass_ticket",
+          "kind": "ticket",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.95,
+              0.05,
+              0.015
+            ]
+          }
+        }
+      ],
+      "theme": "hardware_shop"
+    },
+    "cutaway_studio": {
+      "mood": "dramatic_reveal",
+      "shelf_style": "office",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "lock_receipt",
+          "kind": "receipt_card",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "LOCK & KEY SERVICES",
+            "lines": [
+              [
+                "Service Callout",
+                "$0.00"
+              ],
+              [
+                "18-Sec Lock Pick",
+                "$50.00"
+              ],
+              [
+                "Drilled Cylinder",
+                "$0.00"
+              ]
+            ],
+            "total": "$50.00",
+            "accent_color": "#1b4d89"
+          }
+        }
+      ]
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "type": "hook",
+      "summary": "Marcus slams green $50 cash onto wooden counter on 'slaps' while clerk reacts."
+    },
+    {
+      "id": "b2",
+      "type": "contrast",
+      "summary": "Clerk questions why he happily paid $50 for eighteen seconds."
+    },
+    {
+      "id": "b3",
+      "type": "fakehead",
+      "summary": "Receipt breakdown looks bizarre until itemized lines reveal the twist."
+    },
+    {
+      "id": "b4",
+      "type": "pivot",
+      "summary": "Turns out zero went to hardware and fifty went to spotless speed."
+    },
+    {
+      "id": "b5",
+      "type": "proof",
+      "summary": "Drilling the core would have cost $220 for a new cylinder."
+    },
+    {
+      "id": "b6",
+      "type": "payoff",
+      "summary": "Masters charge for disasters prevented, not slow hours spent."
+    },
+    {
+      "id": "b7",
+      "type": "loop_bridge",
+      "summary": "Seamless grammatical return into opening word."
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "beat": "hook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Marcus slaps crisp green fifty-dollar bills onto the scarred walnut hardware counter while the stunned clerk standing across from him freezes completely still beside the warm register.",
+      "pause_after_s": 0.35,
+      "sfx_cue": "cash_slap_wood"
+    },
+    {
+      "id": "l02",
+      "beat": "contrast",
+      "speaker": "clerk",
+      "is_dialogue": true,
+      "text": "Wait\u2014you just slapped down fifty full dollars for eighteen quick seconds?",
+      "pause_after_s": 0.4,
+      "sfx_cue": "brass_bell"
+    },
+    {
+      "id": "l03",
+      "beat": "fakehead",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Right across the polished counter sat the freshly stamped Lock and Key Services invoice showing service callout at zero dollars, drilled cylinder at zero dollars, and one clean eighteen-second pick at fifty.",
+      "pause_after_s": 0.35,
+      "sfx_cue": "paper_slide"
+    },
+    {
+      "id": "l04",
+      "beat": "pivot",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Turns out that fifty-dollar invoice paid strictly for quiet skill preserving every original brass pin intact without tearing into the wooden frame.",
+      "pause_after_s": 0.4,
+      "sfx_cue": "brass_bell"
+    },
+    {
+      "id": "l05",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Drilling through the hardened deadbolt meant buying a two hundred twenty dollar custom replacement lockset plus ruined mahogany doorway woodwork.",
+      "pause_after_s": 0.3,
+      "sfx_cue": "coin_drop"
+    },
+    {
+      "id": "l06",
+      "beat": "payoff",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Inexperienced amateurs always bill you for slow sweating hours while true seasoned craftspeople earn every cent purely for expensive disasters they silently help you prevent.",
+      "pause_after_s": 0.3,
+      "sfx_cue": ""
+    },
+    {
+      "id": "l07",
+      "beat": "loop_bridge",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "And spotting that hidden invoice value on sight is the reason",
+      "pause_after_s": 0.2,
+      "sfx_cue": ""
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.0,
+      "move": "push_in",
+      "actors": [
+        "buyer",
+        "clerk"
+      ],
+      "action_note": "Marcus (left, 3/4 right) slams $50 bills forward onto walnut counter on 'slaps' while clerk watches.",
+      "expr_map": {
+        "buyer": "proud",
+        "clerk": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "buyer",
+          "type": "slam_on_surface",
+          "target_prop": "cash_wad",
+          "sync_word": "slaps",
+          "start_pct": 0.0,
+          "end_pct": 0.7,
+          "params": {
+            "side": "R"
+          }
+        }
+      ],
+      "line_ids": [
+        "l01",
+        "l02"
+      ]
+    },
+    {
+      "id": "s02",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.0,
+      "move": "snap_zoom",
+      "actors": [],
+      "action_note": "Macro snap_zoom punches onto exact Lock & Key Services $50.00 itemized receipt.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "receipt",
+        "title": "LOCK & KEY SERVICES",
+        "lines": [
+          [
+            "Service Callout",
+            "$0.00"
+          ],
+          [
+            "18-Sec Lock Pick",
+            "$50.00"
+          ],
+          [
+            "Drilled Cylinder",
+            "$0.00"
+          ]
+        ],
+        "total": "$50.00",
+        "accent_color": "#1b4d89"
+      },
+      "line_ids": [
+        "l03",
+        "l04"
+      ]
+    },
+    {
+      "id": "s03",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.0,
+      "move": "whip_pan",
+      "actors": [
+        "clerk",
+        "buyer"
+      ],
+      "action_note": "Whip-pan lands on clerk close-up reaction looking left toward Marcus & bills.",
+      "expr_map": {
+        "clerk": "surprised",
+        "buyer": "smirk"
+      },
+      "actions": [
+        {
+          "actor": "buyer",
+          "type": "point_at",
+          "target_prop": "cash_wad",
+          "start_pct": 0.0,
+          "end_pct": 0.95
+        },
+        {
+          "actor": "clerk",
+          "type": "double_take",
+          "start_pct": 0.15,
+          "end_pct": 0.9
+        }
+      ],
+      "line_ids": [
+        "l05",
+        "l06",
+        "l07"
+      ]
+    }
+  ],
+  "pinned_comment_dilemma": "Would you happily pay $50 for an 18-second pick, or complain about the time?"
+}

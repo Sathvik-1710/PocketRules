@@ -1,0 +1,64 @@
+# secrets - NEVER commit
+.secrets/
+*.env
+.env
+token.json
+client_secret*.json
+
+# python / env
+.venv/
+__pycache__/
+*.pyc
+
+# legacy / junk dirs
+tall_tale_episodes/
+.tmp/
+archive/
+v6_studio/
+style3d/
+node_modules/
+models/
+assets/
+renders/
+frames/
+**/audio/
+**/frames/
+**/_jobs_*.json
+
+# heavy media / 3d / model files
+*.blend
+*.blend1
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.zip
+*.7z
+*.rar
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.exr
+*.hdr
+*.glb
+*.gltf
+*.bin
+*.onnx
+*.gguf
+*.safetensors
+*.pt
+*.npy
+*.psd
+
+# misc
+*.log
+.DS_Store
+Thumbs.db
+*.bak
+**/_tmp_*/

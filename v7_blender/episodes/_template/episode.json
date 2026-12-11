@@ -1,0 +1,204 @@
+{
+  "_doc": {
+    "format_options": ["short (150-230 words, 48-68s, 9:16)", "long (700-1000 words, 4.0-5.8 min, 16:9, >=3 rehooks)"],
+    "beat_types": ["hook", "contrast", "rehook", "fakehead", "pivot", "proof", "payoff", "loop_bridge"],
+    "cam_types": ["ESTABLISH", "MEDIUM_2SHOT", "CLOSEUP_REACT", "MACRO_INSERT"],
+    "voices_available": ["The Documentarian", "The Neighbor", "The Storyteller"],
+    "hero_prop_kinds": ["car_wheel", "rag", "cash_stack", "gold_coins", "ticket", "receipt_card", "price_sign", "comparison_board"],
+    "action_types": ["walk_to", "crouch_and_work", "reach_and_grab", "hold_and_show", "hand_over", "slam_on_surface", "point_at", "double_take", "shrug", "slump_defeat", "celebrate_hop", "wipe_reveal", "toss", "cascade"]
+  },
+  "episode_id": "ep00_template_example",
+  "title": "Why He Handed Over Three Hundred Dollars For Rusty Salt",
+  "format": "short",
+  "topic_slug": "rusty-salt-negotiation-example",
+  "voices": {
+    "narrator": "The Documentarian",
+    "character_a": "The Neighbor",
+    "character_b": "The Storyteller"
+  },
+  "cast": [
+    {
+      "id": "buyer",
+      "role": "everyday_man",
+      "overrides": {
+        "glasses": false
+      }
+    },
+    {
+      "id": "clerk",
+      "role": "worker_tech",
+      "overrides": {
+        "hat": "beanie"
+      }
+    },
+    {
+      "id": "onlooker",
+      "role": "woman_casual",
+      "overrides": {}
+    }
+  ],
+  "world_dressing": {
+    "store_counter": {
+      "mood": "warm_day",
+      "shelf_style": "grocery",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "cash_wad",
+          "kind": "cash_stack",
+          "anchor": "PROP_HERO",
+          "params": {"offset": [-0.15, 0.0, 0.25]}
+        },
+        {
+          "id": "rusty_ticket",
+          "kind": "ticket",
+          "anchor": "PROP_HERO",
+          "params": {"offset": [0.18, 0.0, 0.12]}
+        },
+        {
+          "id": "payout_coins",
+          "kind": "gold_coins",
+          "anchor": "PROP_HERO",
+          "params": {"count": 5}
+        }
+      ]
+    },
+    "cutaway_studio": {
+      "mood": "dramatic_reveal",
+      "shelf_style": "office",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "foundry_receipt",
+          "kind": "receipt_card",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "RAIL FOUNDRY ARCHIVE",
+            "lines": [["1914 Bucket Stamp", "VERIFIED"], ["Payout Offer", "$1,200.00"]],
+            "total": "$1,200.00",
+            "accent_color": "#1b4d89"
+          }
+        }
+      ]
+    }
+  },
+  "beats": [
+    {"id": "b1", "type": "hook", "summary": "Marcus slams three crisp hundred-dollar bills onto the counter for a rusted bucket."},
+    {"id": "b2", "type": "contrast", "summary": "Brand-new chrome bucket beside it costs twelve dollars flat."},
+    {"id": "b3", "type": "rehook", "summary": "Marcus insists on inspecting the base under the shop lamp."},
+    {"id": "b4", "type": "fakehead", "summary": "An onlooker assumes Marcus made a terrible math error."},
+    {"id": "b5", "type": "pivot", "summary": "Turns out he wasn't buying a bucket—he spotted the 1914 rail foundry stamp."},
+    {"id": "b6", "type": "proof", "summary": "Archive pays $1,200 per verified piece, netting $900 profit."},
+    {"id": "b7", "type": "payoff", "summary": "Cosmetic flaws scare casual shoppers while provenance multiplies value."},
+    {"id": "b8", "type": "loop_bridge", "summary": "Flows seamlessly back into opening word."}
+  ],
+  "lines": [
+    {"id": "l01", "beat": "hook", "speaker": "narrator", "is_dialogue": false, "text": "Marcus drops three crisp hundred-dollar bills onto a scarred hardware counter and points straight at the rusted bucket.", "pause_after_s": 0.4, "sfx_cue": "cash_slap_wood"},
+    {"id": "l02", "beat": "contrast", "speaker": "narrator", "is_dialogue": false, "text": "Right beside it sits a spotless chrome bucket marked twelve dollars flat with the factory sticker still gleaming.", "pause_after_s": 0.3, "sfx_cue": "metallic_clink"},
+    {"id": "l03", "beat": "contrast", "speaker": "clerk", "is_dialogue": true, "text": "You want the dented scrap one instead of the brand new bucket?", "pause_after_s": 0.4, "sfx_cue": ""},
+    {"id": "l04", "beat": "rehook", "speaker": "narrator", "is_dialogue": false, "text": "Marcus doesn't blink. He lifts the rusted handle, tilts the base carefully under the warm shop lamp, and nods twice.", "pause_after_s": 0.35, "sfx_cue": "tin_creak"},
+    {"id": "l05", "beat": "fakehead", "speaker": "onlooker", "is_dialogue": true, "text": "He literally paid twenty-five times sticker price for rusted junk.", "pause_after_s": 0.45, "sfx_cue": "crowd_murmur"},
+    {"id": "l06", "beat": "fakehead", "speaker": "narrator", "is_dialogue": false, "text": "From three steps back across the aisle it looks like the worst math mistake in neighborhood hardware history.", "pause_after_s": 0.35, "sfx_cue": ""},
+    {"id": "l07", "beat": "pivot", "speaker": "narrator", "is_dialogue": false, "text": "Turns out Marcus wasn't shopping for a bucket at all today.", "pause_after_s": 0.45, "sfx_cue": "pivot_chime_low"},
+    {"id": "l08", "beat": "proof", "speaker": "narrator", "is_dialogue": false, "text": "Under three layers of barn dust sat a stamped 1914 foundry crest from a long-closed rail yard.", "pause_after_s": 0.3, "sfx_cue": "brush_dust"},
+    {"id": "l09", "beat": "proof", "speaker": "narrator", "is_dialogue": false, "text": "An industrial museum archive pays twelve hundred dollars per verified piece—leaving Marcus nine hundred ahead before dinner.", "pause_after_s": 0.4, "sfx_cue": "register_ding"},
+    {"id": "l10", "beat": "payoff", "speaker": "narrator", "is_dialogue": false, "text": "Cosmetic flaws scare casual shoppers away while hidden provenance silently multiplies what a piece is actually worth.", "pause_after_s": 0.3, "sfx_cue": ""},
+    {"id": "l11", "beat": "loop_bridge", "speaker": "narrator", "is_dialogue": false, "text": "And spotting that buried value on sight is the reason", "pause_after_s": 0.2, "sfx_cue": ""}
+  ],
+  "shots": [
+    {
+      "id": "s01", "set": "store_counter", "cam_type": "MEDIUM_2SHOT", "duration_s": 3.2,
+      "actors": ["buyer", "clerk"],
+      "action_note": "Marcus slams cash bills onto counter beside rusted bucket.",
+      "expr_map": {"buyer": "proud", "clerk": "surprised"},
+      "actions": [{"actor": "buyer", "type": "slam_on_surface", "target_prop": "cash_wad", "start_pct": 0.0, "end_pct": 0.75, "params": {"side": "R"}}],
+      "line_ids": ["l01"]
+    },
+    {
+      "id": "s02", "set": "store_counter", "cam_type": "MACRO_INSERT", "duration_s": 2.4,
+      "actors": [],
+      "action_note": "Price comparison macro sign highlights $12 shiny vs rusted bucket.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {"kind": "price_sign", "header": "CHROME BUCKET", "price": "$12", "subtext": "Brand New — Factory Sealed"},
+      "line_ids": ["l02"]
+    },
+    {
+      "id": "s03", "set": "store_counter", "cam_type": "CLOSEUP_REACT", "duration_s": 2.8,
+      "actors": ["clerk"],
+      "action_note": "Clerk shrugs in disbelief asking Marcus directly.",
+      "expr_map": {"clerk": "worried"},
+      "actions": [{"actor": "clerk", "type": "shrug", "start_pct": 0.1, "end_pct": 0.9}],
+      "line_ids": ["l03"]
+    },
+    {
+      "id": "s04", "set": "store_counter", "cam_type": "MEDIUM_2SHOT", "duration_s": 3.4,
+      "actors": ["buyer", "clerk"],
+      "action_note": "Clerk passes ticket while Marcus inspects base.",
+      "expr_map": {"buyer": "neutral", "clerk": "tired"},
+      "actions": [{"actor": "clerk", "type": "hand_over", "target_actor": "buyer", "target_prop": "rusty_ticket", "start_pct": 0.1, "end_pct": 0.9}],
+      "line_ids": ["l04"]
+    },
+    {
+      "id": "s05", "set": "store_counter", "cam_type": "CLOSEUP_REACT", "duration_s": 2.6,
+      "actors": ["onlooker"],
+      "action_note": "Onlooker reacts in shock whispering in disbelief.",
+      "expr_map": {"onlooker": "shock"},
+      "actions": [{"actor": "onlooker", "type": "double_take", "start_pct": 0.0, "end_pct": 0.8}],
+      "line_ids": ["l05"]
+    },
+    {
+      "id": "s06", "set": "store_counter", "cam_type": "ESTABLISH", "duration_s": 2.9,
+      "actors": ["buyer", "clerk", "onlooker"],
+      "action_note": "Onlooker slumps while Marcus celebrates quietly.",
+      "expr_map": {"buyer": "smirk", "clerk": "worried", "onlooker": "sad"},
+      "actions": [{"actor": "onlooker", "type": "slump_defeat", "start_pct": 0.1, "end_pct": 0.9}],
+      "line_ids": ["l06"]
+    },
+    {
+      "id": "s07", "set": "store_counter", "cam_type": "CLOSEUP_REACT", "duration_s": 2.5,
+      "actors": ["buyer"],
+      "action_note": "Marcus breaks into a calm half-smirk and points to the base.",
+      "expr_map": {"buyer": "smirk"},
+      "actions": [{"actor": "buyer", "type": "hold_and_show", "target_prop": "rusty_ticket", "start_pct": 0.1, "end_pct": 0.9}],
+      "line_ids": ["l07"]
+    },
+    {
+      "id": "s08", "set": "cutaway_studio", "cam_type": "MACRO_INSERT", "duration_s": 3.0,
+      "actors": [],
+      "action_note": "Macro receipt shows $1,200 archive valuation.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {"kind": "receipt", "title": "RAIL FOUNDRY ARCHIVE", "lines": [["1914 Stamp", "VERIFIED"], ["Cost Paid", "-$300.00"]], "total": "$1,200.00", "accent_color": "#1b4d89"},
+      "line_ids": ["l08"]
+    },
+    {
+      "id": "s09", "set": "store_counter", "cam_type": "MEDIUM_2SHOT", "duration_s": 3.2,
+      "actors": ["buyer", "clerk"],
+      "action_note": "Gold coins cascade across counter while clerk does double_take.",
+      "expr_map": {"buyer": "happy", "clerk": "surprised"},
+      "actions": [
+        {"actor": "buyer", "type": "cascade", "target_prop": "payout_coins", "start_pct": 0.1, "end_pct": 0.85},
+        {"actor": "clerk", "type": "double_take", "start_pct": 0.25, "end_pct": 0.95}
+      ],
+      "line_ids": ["l09"]
+    },
+    {
+      "id": "s10", "set": "store_counter", "cam_type": "CLOSEUP_REACT", "duration_s": 3.4,
+      "actors": ["buyer"],
+      "action_note": "Marcus celebrates with a gentle hop as takeaway lands.",
+      "expr_map": {"buyer": "proud"},
+      "actions": [{"actor": "buyer", "type": "celebrate_hop", "start_pct": 0.1, "end_pct": 0.85}],
+      "line_ids": ["l10"]
+    },
+    {
+      "id": "s11", "set": "store_counter", "cam_type": "ESTABLISH", "duration_s": 2.2,
+      "actors": ["buyer", "clerk"],
+      "action_note": "Snap cut back toward counter setup to bridge seamlessly into Shot 1.",
+      "expr_map": {"buyer": "neutral", "clerk": "surprised"},
+      "actions": [{"actor": "buyer", "type": "walk_to", "start_pct": 0.0, "end_pct": 0.85, "params": {"dx": 0.2}}],
+      "line_ids": ["l11"]
+    }
+  ],
+  "pinned_comment_dilemma": "Would you have trusted your eye and paid $300 on the spot, or walked out with the $12 bucket?"
+}

@@ -1,0 +1,87 @@
+{
+  "bags": {
+    "format": [
+      "F",
+      "B",
+      "A",
+      "C"
+    ],
+    "hook_type": [
+      "shock fact",
+      "bold claim",
+      "mini story"
+    ],
+    "layout_set": [
+      2,
+      3
+    ],
+    "pose_set": [
+      2,
+      1
+    ],
+    "zoom_style": [
+      2,
+      1
+    ],
+    "prop_zone": [
+      "dynamic",
+      "low_center"
+    ],
+    "pacing": [
+      "fast",
+      "medium"
+    ],
+    "outro_line": [
+      "FOLLOW FOR THE NEXT RULE",
+      "NEXT RULE DROPS TOMORROW"
+    ],
+    "signature_beat": [
+      2,
+      4,
+      1
+    ],
+    "tell_beat": [
+      4,
+      3
+    ]
+  },
+  "history": [
+    {
+      "timestamp": "2026-11-26T20:30:27",
+      "slug": "the_24_option_trap",
+      "format": "E",
+      "hook_type": "question",
+      "layout_set": 1,
+      "pose_set": 3,
+      "zoom_style": 0,
+      "prop_zone": "high",
+      "pacing": "slow-then-fast",
+      "outro_line": "WATCH HOW THIS PLAYS OUT",
+      "noise": {
+        "voice_speed_delta": 0.025,
+        "cue_timing_delta": -0.013,
+        "prop_offset_px": 1
+      }
+    },
+    {
+      "timestamp": "2026-11-28T12:49:55",
+      "slug": "t6_quirk_test",
+      "format": "D",
+      "hook_type": "you do this daily",
+      "layout_set": 0,
+      "pose_set": 0,
+      "zoom_style": 0,
+      "prop_zone": "opposite",
+      "pacing": "slow-then-fast",
+      "signature_beat": 3,
+      "tell_beat": 2,
+      "outro_line": "SAVE THIS FOR LATER",
+      "signature_line": "I get what you want.",
+      "noise": {
+        "voice_speed_delta": -0.019,
+        "cue_timing_delta": -0.025,
+        "prop_offset_px": -4
+      }
+    }
+  ]
+}

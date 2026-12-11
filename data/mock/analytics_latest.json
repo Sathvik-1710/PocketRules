@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.0",
+  "mode": "mock",
+  "generated_at_utc": "2026-12-07T12:48:02.208376+00:00",
+  "generated_at_ist": "2026-12-07T18:18:02.208376+05:30",
+  "comparable_episode_count": 2,
+  "channel_medians": {
+    "youtube_views": 1240.0,
+    "retention_3s": 0.81,
+    "instagram_views": 4320.0,
+    "instagram_skip_rate": 0.42
+  },
+  "episodes": {
+    "ep_full_3platforms": {
+      "title": "The 24-Option Choice Trap",
+      "format": "E",
+      "hook_type": "question",
+      "setting": "supermarket",
+      "pacing": "slow-then-fast",
+      "outro": "WATCH HOW THIS PLAYS OUT",
+      "duration_sec": 40,
+      "experiment_id": null,
+      "variant": null,
+      "is_paid": false,
+      "posted_at_utc": "2026-11-20T17:41:00+00:00",
+      "posted_at_ist": "2026-11-20T23:11:00+05:30",
+      "age_hours": 403.12,
+      "is_7d_mature": true,
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-07",
+          "pull_time_utc": "2026-12-07T12:48:01.706419+00:00",
+          "pull_time_ist": "2026-12-07T18:18:01.706419+05:30",
+          "is_mock": true,
+          "metrics": {
+            "views": 1240,
+            "engagedViews": 910,
+            "averageViewDuration": 22.5,
+            "averageViewPercentage": 56.2,
+            "likes": 87,
+            "shares": 34,
+            "comments": 12,
+            "subscribersGained": 23,
+            "retention_summary": {
+              "retention_1s": 0.94,
+              "retention_3s": 0.81,
+              "retention_end": 0.38,
+              "biggest_drop_sec": 18.0,
+              "biggest_drop_pct": -20.0
+            }
+          },
+          "null_reason": null
+        },
+        "instagram": {
+          "pull_date": "2026-12-07",
+          "pull_time_utc": "2026-12-07T07:41:29.951026+00:00",
+          "pull_time_ist": "2026-12-07T13:11:29.951026+05:30",
+          "is_mock": true,
+          "metrics": {
+            "views": 4320,
+            "reach": 3980,
+            "saved": 210,
+            "shares": 88,
+            "total_interactions": 310,
+            "ig_reels_avg_watch_time": 14200,
+            "reels_skip_rate": 0.42
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 191.79,
+            "pull_date": "2026-11-28",
+            "metrics": {
+              "views": 1240,
+              "engagedViews": 910,
+              "averageViewDuration": 22.5,
+              "averageViewPercentage": 56.2,
+              "likes": 87,
+              "shares": 34,
+              "comments": 12,
+              "subscribersGained": 23,
+              "retention_summary": {
+                "retention_1s": 0.94,
+                "retention_3s": 0.81,
+                "retention_end": 0.38,
+                "biggest_drop_sec": 18.0,
+                "biggest_drop_pct": -20.0
+              }
+            }
+          },
+          "7d": {
+            "age_hours": 403.12,
+            "pull_date": "2026-12-07",
+            "metrics": {
+              "views": 1240,
+              "engagedViews": 910,
+              "averageViewDuration": 22.5,
+              "averageViewPercentage": 56.2,
+              "likes": 87,
+              "shares": 34,
+              "comments": 12,
+              "subscribersGained": 23,
+              "retention_summary": {
+                "retention_1s": 0.94,
+                "retention_3s": 0.81,
+                "retention_end": 0.38,
+                "biggest_drop_sec": 18.0,
+                "biggest_drop_pct": -20.0
+              }
+            }
+          }
+        },
+        "instagram": {
+          "48h": {
+            "age_hours": 191.79,
+            "pull_date": "2026-11-28",
+            "metrics": {
+              "views": 4320,
+              "reach": 3980,
+              "saved": 210,
+              "shares": 88,
+              "total_interactions": 310,
+              "ig_reels_avg_watch_time": 14200,
+              "reels_skip_rate": 0.42
+            }
+          },
+          "7d": {
+            "age_hours": 398.01,
+            "pull_date": "2026-12-07",
+            "metrics": {
+              "views": 4320,
+              "reach": 3980,
+              "saved": 210,
+              "shares": 88,
+              "total_interactions": 310,
+              "ig_reels_avg_watch_time": 14200,
+              "reels_skip_rate": 0.42
+            }
+          }
+        }
+      },
+      "retention": {
+        "retention_1s": 0.94,
+        "retention_3s": 0.81,
+        "retention_end": 0.38,
+        "biggest_drop_sec": 18.0,
+        "biggest_drop_pct": -20.0,
+        "hook_leak": false,
+        "channel_median_3s": 0.81
+      },
+      "viewed_vs_swiped_pct": null
+    },
+    "ep_yt_ig_only": {
+      "title": "The Free Cookie Trap",
+      "format": "D",
+      "hook_type": "result_first",
+      "setting": "bakery",
+      "pacing": "fast",
+      "outro": "FOLLOW FOR NEXT RULE",
+      "duration_sec": 34,
+      "experiment_id": null,
+      "variant": null,
+      "is_paid": false,
+      "posted_at_utc": "2026-11-21T17:41:00+00:00",
+      "posted_at_ist": "2026-11-21T23:11:00+05:30",
+      "age_hours": 379.12,
+      "is_7d_mature": true,
+      "too_new": false,
+      "excluded_from_comparisons": false,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-07",
+          "pull_time_utc": "2026-12-07T12:48:01.708121+00:00",
+          "pull_time_ist": "2026-12-07T18:18:01.708121+05:30",
+          "is_mock": true,
+          "metrics": {
+            "views": 1240,
+            "engagedViews": 910,
+            "averageViewDuration": 22.5,
+            "averageViewPercentage": 56.2,
+            "likes": 87,
+            "shares": 34,
+            "comments": 12,
+            "subscribersGained": 23,
+            "retention_summary": {
+              "retention_1s": 0.94,
+              "retention_3s": 0.81,
+              "retention_end": 0.38,
+              "biggest_drop_sec": 15.3,
+              "biggest_drop_pct": -20.0
+            }
+          },
+          "null_reason": null
+        },
+        "instagram": {
+          "pull_date": "2026-12-07",
+          "pull_time_utc": "2026-12-07T07:41:29.951859+00:00",
+          "pull_time_ist": "2026-12-07T13:11:29.951859+05:30",
+          "is_mock": true,
+          "metrics": {
+            "views": 4320,
+            "reach": 3980,
+            "saved": 210,
+            "shares": 88,
+            "total_interactions": 310,
+            "ig_reels_avg_watch_time": 14200,
+            "reels_skip_rate": 0.42
+          },
+          "null_reason": null
+        }
+      },
+      "snapshots": {
+        "youtube": {
+          "48h": {
+            "age_hours": 167.79,
+            "pull_date": "2026-11-28",
+            "metrics": {
+              "views": 1240,
+              "engagedViews": 910,
+              "averageViewDuration": 22.5,
+              "averageViewPercentage": 56.2,
+              "likes": 87,
+              "shares": 34,
+              "comments": 12,
+              "subscribersGained": 23,
+              "retention_summary": {
+                "retention_1s": 0.94,
+                "retention_3s": 0.81,
+                "retention_end": 0.38,
+                "biggest_drop_sec": 15.3,
+                "biggest_drop_pct": -20.0
+              }
+            }
+          },
+          "7d": {
+            "age_hours": 379.12,
+            "pull_date": "2026-12-07",
+            "metrics": {
+              "views": 1240,
+              "engagedViews": 910,
+              "averageViewDuration": 22.5,
+              "averageViewPercentage": 56.2,
+              "likes": 87,
+              "shares": 34,
+              "comments": 12,
+              "subscribersGained": 23,
+              "retention_summary": {
+                "retention_1s": 0.94,
+                "retention_3s": 0.81,
+                "retention_end": 0.38,
+                "biggest_drop_sec": 15.3,
+                "biggest_drop_pct": -20.0
+              }
+            }
+          }
+        },
+        "instagram": {
+          "48h": {
+            "age_hours": 167.79,
+            "pull_date": "2026-11-28",
+            "metrics": {
+              "views": 4320,
+              "reach": 3980,
+              "saved": 210,
+              "shares": 88,
+              "total_interactions": 310,
+              "ig_reels_avg_watch_time": 14200,
+              "reels_skip_rate": 0.42
+            }
+          },
+          "7d": {
+            "age_hours": 374.01,
+            "pull_date": "2026-12-07",
+            "metrics": {
+              "views": 4320,
+              "reach": 3980,
+              "saved": 210,
+              "shares": 88,
+              "total_interactions": 310,
+              "ig_reels_avg_watch_time": 14200,
+              "reels_skip_rate": 0.42
+            }
+          }
+        }
+      },
+      "retention": {
+        "retention_1s": 0.94,
+        "retention_3s": 0.81,
+        "retention_end": 0.38,
+        "biggest_drop_sec": 15.3,
+        "biggest_drop_pct": -20.0,
+        "hook_leak": false,
+        "channel_median_3s": 0.81
+      },
+      "viewed_vs_swiped_pct": null
+    },
+    "ep_too_new": {
+      "title": "Future Too-New Episode (<48h)",
+      "format": "A",
+      "hook_type": "shock_fact",
+      "setting": "office",
+      "pacing": "steady",
+      "outro": "LOOP",
+      "duration_sec": 32,
+      "experiment_id": null,
+      "variant": null,
+      "is_paid": false,
+      "posted_at_utc": "2099-01-01T00:00:00+00:00",
+      "posted_at_ist": "2099-01-01T05:30:00+05:30",
+      "age_hours": -631739.2,
+      "is_7d_mature": false,
+      "too_new": true,
+      "excluded_from_comparisons": true,
+      "platforms": {
+        "youtube": {
+          "pull_date": "2026-12-07",
+          "pull_time_utc": "2026-12-07T12:48:01.709214+00:00",
+          "pull_time_ist": "2026-12-07T18:18:01.709214+05:30",
+          "is_mock": true,
+          "metrics": null,
+          "null_reason": "too_new"
+        },
+        "instagram": {
+          "pull_date": "2026-12-07",
+          "pull_time_utc": "2026-12-07T07:41:29.952582+00:00",
+          "pull_time_ist": "2026-12-07T13:11:29.952582+05:30",
+          "is_mock": true,
+          "metrics": null,
+          "null_reason": "too_new"
+        }
+      },
+      "snapshots": {},
+      "retention": null,
+      "viewed_vs_swiped_pct": null
+    }
+  }
+}

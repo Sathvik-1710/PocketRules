@@ -1,0 +1,3301 @@
+{
+  "episode_id": "psychology_of_money_wealth",
+  "title": "The Janitor Who Left $8 Million Behind",
+  "format": "long",
+  "topic_slug": "janitor-wealth-psychology-money",
+  "mood": "morning_sun",
+  "bgm_cue": "sneaky",
+  "voices": {
+    "narrator": "The Documentarian",
+    "character_a": "The Neighbor",
+    "character_b": "The Storyteller"
+  },
+  "pillar_id": 1,
+  "companion_book": {
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "asin": "0385539746"
+  },
+  "affiliate_book": "The Psychology of Money — Morgan Housel",
+  "related_video_slug": "08_costco_hot_dog",
+  "dopamine_loop": {
+    "stakes": "A janitor dies with eight million dollars while elite investors go bankrupt.",
+    "big_question": "How did a man earning minimum wage amass a fortune?",
+    "planted_callback": "A frayed wool coat pinned together with a safety pin.",
+    "head_fake": "Everyone assumed he inherited a secret family trust.",
+    "cascading_rehook": "Four true stories on wealth building, compounding, and behavioral patience."
+  },
+  "bespoke_visual_brief": {
+    "setting_type": "store_counter",
+    "theme": "bank_teller",
+    "time_of_day": "morning_sun",
+    "signature_foreground_prop": "A weathered wool coat with a shiny safety pin",
+    "custom_sign_text": "WEALTH IS WHAT YOU DON'T SEE"
+  },
+  "cast": [
+    {
+      "id": "lead",
+      "role": "everyday_man",
+      "overrides": {}
+    },
+    {
+      "id": "rival",
+      "role": "suit_exec",
+      "overrides": {}
+    }
+  ],
+  "world_dressing": {
+    "store_counter": {
+      "mood": "warm_day",
+      "shelf_style": "grocery",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "prop_a",
+          "kind": "cash_stack",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.0,
+              0.0,
+              0.025
+            ]
+          }
+        },
+        {
+          "id": "prop_b",
+          "kind": "price_tag",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.85,
+              0.05,
+              0.015
+            ]
+          }
+        },
+        {
+          "id": "prop_c",
+          "kind": "hardcover_book",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "The Psychology of Money",
+            "author": "Morgan Housel"
+          }
+        }
+      ]
+    },
+    "office_desk": {
+      "mood": "warm_day",
+      "shelf_style": "office",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "ledger",
+          "kind": "ledger_chart",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.0,
+              0.0,
+              0.01
+            ]
+          }
+        },
+        {
+          "id": "brief",
+          "kind": "briefcase",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.5,
+              0.0,
+              0.01
+            ]
+          }
+        },
+        {
+          "id": "book_prop",
+          "kind": "hardcover_book",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "The Psychology of Money",
+            "author": "Morgan Housel"
+          }
+        }
+      ]
+    },
+    "street_storefront": {
+      "mood": "golden_hour",
+      "shelf_style": "luxury_boutique",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "watch",
+          "kind": "luxury_watch",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.0,
+              0.0,
+              0.02
+            ]
+          }
+        },
+        {
+          "id": "pos",
+          "kind": "credit_card_pos",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.4,
+              0.0,
+              0.02
+            ]
+          }
+        },
+        {
+          "id": "book_prop2",
+          "kind": "hardcover_book",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "The Psychology of Money",
+            "author": "Morgan Housel"
+          }
+        }
+      ]
+    },
+    "cutaway_studio": {
+      "mood": "dramatic_reveal",
+      "shelf_style": "office",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "proof_card",
+          "kind": "receipt_card",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "SUMMARY",
+            "lines": [
+              [
+                "Sticker",
+                "$1,200"
+              ],
+              [
+                "Lost Growth",
+                "$20,000"
+              ]
+            ],
+            "total": "-$20,000",
+            "accent_color": "#1b4d89"
+          }
+        },
+        {
+          "id": "book_prop3",
+          "kind": "hardcover_book",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "The Psychology of Money",
+            "author": "Morgan Housel"
+          }
+        },
+        {
+          "id": "board",
+          "kind": "comparison_board",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "NET WORTH",
+            "lines": [
+              [
+                "Spent",
+                "$400"
+              ],
+              [
+                "Saved",
+                "$8,000,000"
+              ]
+            ],
+            "total": "$8M"
+          }
+        }
+      ]
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "type": "hook",
+      "summary": "Ronald Read pins his frayed coat."
+    },
+    {
+      "id": "b2",
+      "type": "contrast",
+      "summary": "A janitor accumulates millions."
+    },
+    {
+      "id": "b3",
+      "type": "rehook",
+      "summary": "First escalation on compounding."
+    },
+    {
+      "id": "b4",
+      "type": "fakehead",
+      "summary": "Assumed an inheritance saved him."
+    },
+    {
+      "id": "b5",
+      "type": "rehook",
+      "summary": "Second story escalation on savings rate."
+    },
+    {
+      "id": "b6",
+      "type": "pivot",
+      "summary": "You see, wealth is what you do not spend."
+    },
+    {
+      "id": "b7",
+      "type": "rehook",
+      "summary": "Third story escalation on patience."
+    },
+    {
+      "id": "b8",
+      "type": "proof",
+      "summary": "Comparison board proves hidden compounding."
+    },
+    {
+      "id": "b9",
+      "type": "payoff",
+      "summary": "Master the pocket rule of unseen wealth."
+    },
+    {
+      "id": "b10",
+      "type": "loop_bridge",
+      "summary": "Ronald Read pins his frayed coat to start loop."
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "beat": "hook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Ronald Read pins his frayed wool coat together with a safety pin and walks into the bank with eight million dollars.",
+      "pause_after_s": 0.35,
+      "sfx_cue": "cash_slap_wood"
+    },
+    {
+      "id": "l02",
+      "beat": "contrast",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "For decades, neighbors assumed the quiet Vermont gas station attendant lived a life of quiet desperation.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l03",
+      "beat": "contrast",
+      "speaker": "character_a",
+      "is_dialogue": true,
+      "text": "Nobody noticed him buying blue chip stocks.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l04",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "He never owned fancy cars or luxury items, choosing instead to clip coupons and collect steady dividend checks.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l05",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "While Harvard graduates bought mansions on margin, Ronald quietly stacked blue chip dividend shares year after year.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l06",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "His entire financial strategy relied on an invisible engine of extreme frugality and uninterrupted compounding over decades.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l07",
+      "beat": "fakehead",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Financial analysts initially assumed he must have inherited a massive family fortune from an obscure offshore trust.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l08",
+      "beat": "fakehead",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Every local expert guessed that working-class wages could never generate millions without a lottery win.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l09",
+      "beat": "fakehead",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "They looked at his worn-out jacket and assumed he was simply hoarding spare change under his floorboards.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l10",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "In a second classic case, Richard Fuscone leveraged his MBA and rose to become a top executive at Merrill Lynch.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l11",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "He built an eleven thousand square foot mansion with eleven bathrooms and a massive multi-car heated garage.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l12",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "His staggering lifestyle costs reached over ninety thousand dollars every single month just to maintain appearances.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l13",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "When the financial crisis struck in two thousand eight, his massive debt obligations completely wiped out his portfolio.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l14",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "His Greenwich estate went into foreclosure while the former executive scrambled to pay basic monthly living expenses.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l15",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "The contrast between the gas station attendant and the Wall Street titan teaches a brutal lesson about modern status.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l16",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Moving to a third historical example, a man named Jesse in nineteen fifty-six worked as a factory machinist.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l17",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "He never earned more than three dollars per hour yet managed to retire with a portfolio worth over two million dollars.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l18",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "His secret weapon was treating every single dollar as an independent worker deployed into reliable index funds.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l19",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "While his coworkers bought new trucks every three years, Jesse drove the same rusted sedan until the doors fell off.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l20",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "He understood that spending money on visible status symbols directly trades away your future freedom and independence.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l21",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "A fourth modern study tracked lottery winners who suddenly received one million dollars in cash deposited into accounts.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l22",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Within five years, a shocking number of those instant winners declared bankruptcy due to runaway lifestyle inflation.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l23",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Having money in your bank account is entirely different from possessing the deep psychological skill to keep it there.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l24",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Most people confuse getting wealthy with staying wealthy, failing to realize they require two completely different mindsets.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l25",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Getting money requires taking risks, optimism, and putting yourself out there in high stakes commercial environments.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l26",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Staying wealthy requires the exact opposite trait, demanding humility, paranoia, and obsessive frugality combined.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l27",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Compounding interest does not care about your academic pedigree, your job title, or your expensive silk suits.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l28",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "It rewards the patient observer who lets assets multiply untouched across decades of boring economic stability.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l29",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": " Morgan Housel highlights in his definitive book that true financial success is mostly about soft behavioral skills.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l30",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Technical intelligence matters far less than your ability to control emotional impulses when markets turn volatile.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l31",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "People often chase high yields while ignoring the silent killer known as unnecessary monthly recurring overhead.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l32",
+      "beat": "pivot",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "You see, wealth is simply what you do not spend, meaning every dollar unspent becomes unbuilt future freedom.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l33",
+      "beat": "pivot",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "When you buy a luxury car, you have fewer dollars left to purchase assets that compound silently in the background.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l34",
+      "beat": "pivot",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "That subtle shift in perspective transforms how you view every single consumer purchase in your daily routine.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l35",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Consider the math of saving just ten dollars a day invested into a standard index fund returning eight percent.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l36",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Over forty years, that small daily habit explodes into over six hundred thousand dollars of compounding capital.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l37",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "The ledger chart confirms that time in the market beats timing the market every single calendar year.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l38",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Compound interest acts like a giant snowball rolling down a very long hill covered in fresh sticky snow.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l39",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Most of the total mass is accumulated during the final years rather than the initial starting phase.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l40",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "That is why quitting too early destroys the exponential curve just before the biggest gains materialize.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l41",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Warren Buffett accumulated ninety-nine percent of his legendary fortune after his fiftieth birthday anniversary.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l42",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "His skill was investing, but his secret superpower was simply living long enough for compounding to work wonders.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l43",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Survival is the single most important metric in personal finance because you cannot compound if you go broke.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l44",
+      "beat": "payoff",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "The golden pocket rule states that true wealth is hidden behind the things you refuse to buy to impress strangers.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l45",
+      "beat": "payoff",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Keep your overhead low, protect your downside at all costs, and let time build your financial fortress.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l46",
+      "beat": "loop_bridge",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Ronald Read pins his frayed wool coat together with a safety pin and walks into the bank with eight million dollars.",
+      "pause_after_s": 0.35,
+      "sfx_cue": "cash_slap_wood"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Ronald Read pins his coat and enters.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "prop_a",
+          "sync_word": "pins",
+          "start_pct": 0.0,
+          "end_pct": 0.75,
+          "params": {
+            "side": "R"
+          }
+        }
+      ],
+      "line_ids": [
+        "l01"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s02",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Ronald Read pins his coat and enters.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "prop_a",
+          "sync_word": "pins",
+          "start_pct": 0.0,
+          "end_pct": 0.75,
+          "params": {
+            "side": "R"
+          }
+        }
+      ],
+      "line_ids": [
+        "l01"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s03",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Ronald Read pins his coat and enters.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "prop_a",
+          "sync_word": "pins",
+          "start_pct": 0.0,
+          "end_pct": 0.75,
+          "params": {
+            "side": "R"
+          }
+        }
+      ],
+      "line_ids": [
+        "l01"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s04",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Neighbors observe the modest attendant.",
+      "expr_map": {
+        "lead": "neutral",
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "shrug",
+          "target_prop": "prop_b",
+          "sync_word": "quiet",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l02",
+        "l03"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s05",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Neighbors observe the modest attendant.",
+      "expr_map": {
+        "lead": "neutral",
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "shrug",
+          "target_prop": "prop_b",
+          "sync_word": "quiet",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l02",
+        "l03"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s06",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Neighbors observe the modest attendant.",
+      "expr_map": {
+        "lead": "neutral",
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "shrug",
+          "target_prop": "prop_b",
+          "sync_word": "quiet",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l02",
+        "l03"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s07",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Close-up on coupon clipping and saving.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "prop_b",
+          "sync_word": "coupon",
+          "start_pct": 0.2,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l04"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s08",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Close-up on coupon clipping and saving.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "prop_b",
+          "sync_word": "coupon",
+          "start_pct": 0.2,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l04"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s09",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Close-up on coupon clipping and saving.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "prop_b",
+          "sync_word": "coupon",
+          "start_pct": 0.2,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l04"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s10",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Elite executives stacking shares on margin.",
+      "expr_map": {
+        "lead": "smug",
+        "rival": "neutral"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "hand_over",
+          "target_prop": "ledger",
+          "sync_word": "harvard",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l05"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s11",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Elite executives stacking shares on margin.",
+      "expr_map": {
+        "lead": "smug",
+        "rival": "neutral"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "hand_over",
+          "target_prop": "ledger",
+          "sync_word": "harvard",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l05"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s12",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Elite executives stacking shares on margin.",
+      "expr_map": {
+        "lead": "smug",
+        "rival": "neutral"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "hand_over",
+          "target_prop": "ledger",
+          "sync_word": "harvard",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l05"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s13",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Frugality engine compounding over decades.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "point_at",
+          "target_prop": "book_prop",
+          "sync_word": "engine",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l06"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s14",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Frugality engine compounding over decades.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "point_at",
+          "target_prop": "book_prop",
+          "sync_word": "engine",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l06"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s15",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Frugality engine compounding over decades.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "point_at",
+          "target_prop": "book_prop",
+          "sync_word": "engine",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l06"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s16",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [],
+      "action_note": "Close-up of inheritance assumptions vs reality.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "INHERITANCE MYTH",
+        "lines": [
+          [
+            "Assumed",
+            "Trust Fund"
+          ],
+          [
+            "Actual",
+            "Frugal Savings"
+          ]
+        ],
+        "total": "$0"
+      },
+      "line_ids": [
+        "l07",
+        "l08"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s17",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [],
+      "action_note": "Close-up of inheritance assumptions vs reality.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "INHERITANCE MYTH",
+        "lines": [
+          [
+            "Assumed",
+            "Trust Fund"
+          ],
+          [
+            "Actual",
+            "Frugal Savings"
+          ]
+        ],
+        "total": "$0"
+      },
+      "line_ids": [
+        "l07",
+        "l08"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s18",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [],
+      "action_note": "Close-up of inheritance assumptions vs reality.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "INHERITANCE MYTH",
+        "lines": [
+          [
+            "Assumed",
+            "Trust Fund"
+          ],
+          [
+            "Actual",
+            "Frugal Savings"
+          ]
+        ],
+        "total": "$0"
+      },
+      "line_ids": [
+        "l07",
+        "l08"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s19",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Worn-out jacket and spare change.",
+      "expr_map": {
+        "lead": "tired"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slump_defeat",
+          "target_prop": "prop_a",
+          "sync_word": "jacket",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l09"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s20",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Worn-out jacket and spare change.",
+      "expr_map": {
+        "lead": "tired"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slump_defeat",
+          "target_prop": "prop_a",
+          "sync_word": "jacket",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l09"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s21",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Worn-out jacket and spare change.",
+      "expr_map": {
+        "lead": "tired"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slump_defeat",
+          "target_prop": "prop_a",
+          "sync_word": "jacket",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l09"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s22",
+      "set": "street_storefront",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Executive Richard Fuscone buying a mansion.",
+      "expr_map": {
+        "rival": "smug"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "walk_to",
+          "target_prop": "watch",
+          "sync_word": "richard",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l10",
+        "l11"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s23",
+      "set": "street_storefront",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Executive Richard Fuscone buying a mansion.",
+      "expr_map": {
+        "rival": "smug"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "walk_to",
+          "target_prop": "watch",
+          "sync_word": "richard",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l10",
+        "l11"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s24",
+      "set": "street_storefront",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Executive Richard Fuscone buying a mansion.",
+      "expr_map": {
+        "rival": "smug"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "walk_to",
+          "target_prop": "watch",
+          "sync_word": "richard",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l10",
+        "l11"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s25",
+      "set": "street_storefront",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Staggering monthly lifestyle maintenance costs.",
+      "expr_map": {
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "double_take",
+          "target_prop": "pos",
+          "sync_word": "ninety",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l12"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s26",
+      "set": "street_storefront",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Staggering monthly lifestyle maintenance costs.",
+      "expr_map": {
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "double_take",
+          "target_prop": "pos",
+          "sync_word": "ninety",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l12"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s27",
+      "set": "street_storefront",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Staggering monthly lifestyle maintenance costs.",
+      "expr_map": {
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "double_take",
+          "target_prop": "pos",
+          "sync_word": "ninety",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l12"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s28",
+      "set": "street_storefront",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "2008 financial crisis foreclosure.",
+      "expr_map": {
+        "rival": "shock"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "slump_defeat",
+          "target_prop": "pos",
+          "sync_word": "crisis",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l13",
+        "l14"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s29",
+      "set": "street_storefront",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "2008 financial crisis foreclosure.",
+      "expr_map": {
+        "rival": "shock"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "slump_defeat",
+          "target_prop": "pos",
+          "sync_word": "crisis",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l13",
+        "l14"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s30",
+      "set": "street_storefront",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "2008 financial crisis foreclosure.",
+      "expr_map": {
+        "rival": "shock"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "slump_defeat",
+          "target_prop": "pos",
+          "sync_word": "crisis",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l13",
+        "l14"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s31",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Contrasting the attendant and the titan.",
+      "expr_map": {
+        "lead": "neutral",
+        "rival": "neutral"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "shrug",
+          "target_prop": "prop_a",
+          "sync_word": "contrast",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l15"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s32",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Contrasting the attendant and the titan.",
+      "expr_map": {
+        "lead": "neutral",
+        "rival": "neutral"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "shrug",
+          "target_prop": "prop_a",
+          "sync_word": "contrast",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l15"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s33",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Contrasting the attendant and the titan.",
+      "expr_map": {
+        "lead": "neutral",
+        "rival": "neutral"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "shrug",
+          "target_prop": "prop_a",
+          "sync_word": "contrast",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l15"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s34",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Factory machinist Jesse in 1956.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "crouch_and_work",
+          "target_prop": "ledger",
+          "sync_word": "jesse",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l16",
+        "l17"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s35",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Factory machinist Jesse in 1956.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "crouch_and_work",
+          "target_prop": "ledger",
+          "sync_word": "jesse",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l16",
+        "l17"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s36",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Factory machinist Jesse in 1956.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "crouch_and_work",
+          "target_prop": "ledger",
+          "sync_word": "jesse",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l16",
+        "l17"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s37",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Treating every dollar as an independent worker.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "brief",
+          "sync_word": "worker",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l18"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s38",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Treating every dollar as an independent worker.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "brief",
+          "sync_word": "worker",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l18"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s39",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Treating every dollar as an independent worker.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "brief",
+          "sync_word": "worker",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l18"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s40",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Driving the same rusted sedan.",
+      "expr_map": {
+        "lead": "smug"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "prop_b",
+          "sync_word": "sedan",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l19",
+        "l20"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s41",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Driving the same rusted sedan.",
+      "expr_map": {
+        "lead": "smug"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "prop_b",
+          "sync_word": "sedan",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l19",
+        "l20"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s42",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Driving the same rusted sedan.",
+      "expr_map": {
+        "lead": "smug"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "prop_b",
+          "sync_word": "sedan",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l19",
+        "l20"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s43",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [],
+      "action_note": "Lottery winner bankruptcy statistics.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "LOTTERY STUDY",
+        "lines": [
+          [
+            "Received",
+            "$1,000,000"
+          ],
+          [
+            "Bankrupt",
+            "Within 5Y"
+          ]
+        ],
+        "total": "0%"
+      },
+      "line_ids": [
+        "l21",
+        "l22"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s44",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [],
+      "action_note": "Lottery winner bankruptcy statistics.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "LOTTERY STUDY",
+        "lines": [
+          [
+            "Received",
+            "$1,000,000"
+          ],
+          [
+            "Bankrupt",
+            "Within 5Y"
+          ]
+        ],
+        "total": "0%"
+      },
+      "line_ids": [
+        "l21",
+        "l22"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s45",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [],
+      "action_note": "Lottery winner bankruptcy statistics.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "LOTTERY STUDY",
+        "lines": [
+          [
+            "Received",
+            "$1,000,000"
+          ],
+          [
+            "Bankrupt",
+            "Within 5Y"
+          ]
+        ],
+        "total": "0%"
+      },
+      "line_ids": [
+        "l21",
+        "l22"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s46",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Bank accounts versus psychological skill.",
+      "expr_map": {
+        "lead": "worried",
+        "rival": "neutral"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "point_at",
+          "target_prop": "prop_a",
+          "sync_word": "account",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l23",
+        "l24"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s47",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Bank accounts versus psychological skill.",
+      "expr_map": {
+        "lead": "worried",
+        "rival": "neutral"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "point_at",
+          "target_prop": "prop_a",
+          "sync_word": "account",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l23",
+        "l24"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s48",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Bank accounts versus psychological skill.",
+      "expr_map": {
+        "lead": "worried",
+        "rival": "neutral"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "point_at",
+          "target_prop": "prop_a",
+          "sync_word": "account",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l23",
+        "l24"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s49",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Getting wealthy versus staying wealthy.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "ledger",
+          "sync_word": "getting",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {
+            "side": "L"
+          }
+        }
+      ],
+      "line_ids": [
+        "l25",
+        "l26"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s50",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Getting wealthy versus staying wealthy.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "ledger",
+          "sync_word": "getting",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {
+            "side": "L"
+          }
+        }
+      ],
+      "line_ids": [
+        "l25",
+        "l26"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s51",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Getting wealthy versus staying wealthy.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "ledger",
+          "sync_word": "getting",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {
+            "side": "L"
+          }
+        }
+      ],
+      "line_ids": [
+        "l25",
+        "l26"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s52",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Compounding interest ignores your pedigree.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "celebrate_hop",
+          "target_prop": "prop_c",
+          "sync_word": "compounding",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l27",
+        "l28"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s53",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Compounding interest ignores your pedigree.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "celebrate_hop",
+          "target_prop": "prop_c",
+          "sync_word": "compounding",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l27",
+        "l28"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s54",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Compounding interest ignores your pedigree.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "celebrate_hop",
+          "target_prop": "prop_c",
+          "sync_word": "compounding",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l27",
+        "l28"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s55",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Morgan Housel insights on soft behavioral skills.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "book_prop",
+          "sync_word": "morgan",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l29",
+        "l30"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s56",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Morgan Housel insights on soft behavioral skills.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "book_prop",
+          "sync_word": "morgan",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l29",
+        "l30"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s57",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Morgan Housel insights on soft behavioral skills.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "book_prop",
+          "sync_word": "morgan",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l29",
+        "l30"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s58",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Ignoring silent killer overhead.",
+      "expr_map": {
+        "lead": "worried",
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "shrug",
+          "target_prop": "prop_b",
+          "sync_word": "overhead",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l31"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s59",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Ignoring silent killer overhead.",
+      "expr_map": {
+        "lead": "worried",
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "shrug",
+          "target_prop": "prop_b",
+          "sync_word": "overhead",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l31"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s60",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Ignoring silent killer overhead.",
+      "expr_map": {
+        "lead": "worried",
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "shrug",
+          "target_prop": "prop_b",
+          "sync_word": "overhead",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l31"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s61",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [],
+      "action_note": "Pivot reveal: wealth is what you do not spend.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "THE PIVOT",
+        "lines": [
+          [
+            "Spent",
+            "$0"
+          ],
+          [
+            "Unspent",
+            "Freedom"
+          ]
+        ],
+        "total": "WIN"
+      },
+      "line_ids": [
+        "l32",
+        "l33",
+        "l34"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s62",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [],
+      "action_note": "Pivot reveal: wealth is what you do not spend.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "THE PIVOT",
+        "lines": [
+          [
+            "Spent",
+            "$0"
+          ],
+          [
+            "Unspent",
+            "Freedom"
+          ]
+        ],
+        "total": "WIN"
+      },
+      "line_ids": [
+        "l32",
+        "l33",
+        "l34"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s63",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [],
+      "action_note": "Pivot reveal: wealth is what you do not spend.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "THE PIVOT",
+        "lines": [
+          [
+            "Spent",
+            "$0"
+          ],
+          [
+            "Unspent",
+            "Freedom"
+          ]
+        ],
+        "total": "WIN"
+      },
+      "line_ids": [
+        "l32",
+        "l33",
+        "l34"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s64",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Math of saving ten dollars a day.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "prop_a",
+          "sync_word": "math",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l35",
+        "l36"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s65",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Math of saving ten dollars a day.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "prop_a",
+          "sync_word": "math",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l35",
+        "l36"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s66",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Math of saving ten dollars a day.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "prop_a",
+          "sync_word": "math",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l35",
+        "l36"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s67",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [],
+      "action_note": "Ledger chart confirming market time.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "ledger_chart",
+        "title": "COMPOUND CURVE",
+        "lines": [
+          [
+            "Year 1",
+            "$3,600"
+          ],
+          [
+            "Year 40",
+            "$600,000"
+          ]
+        ],
+        "total": "600K"
+      },
+      "line_ids": [
+        "l37",
+        "l38"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s68",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [],
+      "action_note": "Ledger chart confirming market time.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "ledger_chart",
+        "title": "COMPOUND CURVE",
+        "lines": [
+          [
+            "Year 1",
+            "$3,600"
+          ],
+          [
+            "Year 40",
+            "$600,000"
+          ]
+        ],
+        "total": "600K"
+      },
+      "line_ids": [
+        "l37",
+        "l38"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s69",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [],
+      "action_note": "Ledger chart confirming market time.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "ledger_chart",
+        "title": "COMPOUND CURVE",
+        "lines": [
+          [
+            "Year 1",
+            "$3,600"
+          ],
+          [
+            "Year 40",
+            "$600,000"
+          ]
+        ],
+        "total": "600K"
+      },
+      "line_ids": [
+        "l37",
+        "l38"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s70",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Accumulating mass in final years.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "point_at",
+          "target_prop": "prop_c",
+          "sync_word": "accumulated",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l39",
+        "l40"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s71",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Accumulating mass in final years.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "point_at",
+          "target_prop": "prop_c",
+          "sync_word": "accumulated",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l39",
+        "l40"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s72",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Accumulating mass in final years.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "point_at",
+          "target_prop": "prop_c",
+          "sync_word": "accumulated",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l39",
+        "l40"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s73",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Warren Buffett fortune after fifty.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "celebrate_hop",
+          "target_prop": "book_prop",
+          "sync_word": "buffett",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l41",
+        "l42"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s74",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "snap_zoom",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Warren Buffett fortune after fifty.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "celebrate_hop",
+          "target_prop": "book_prop",
+          "sync_word": "buffett",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l41",
+        "l42"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s75",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Warren Buffett fortune after fifty.",
+      "expr_map": {
+        "lead": "happy"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "celebrate_hop",
+          "target_prop": "book_prop",
+          "sync_word": "buffett",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l41",
+        "l42"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s76",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Survival as the ultimate metric.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "prop_c",
+          "sync_word": "survival",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l43"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s77",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "pull_out",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Survival as the ultimate metric.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "prop_c",
+          "sync_word": "survival",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l43"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s78",
+      "set": "store_counter",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Survival as the ultimate metric.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "prop_c",
+          "sync_word": "survival",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l43"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s79",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "push_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Golden pocket rule payoff.",
+      "expr_map": {
+        "lead": "happy",
+        "rival": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hand_over",
+          "target_prop": "prop_a",
+          "sync_word": "golden",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l44",
+        "l45"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s80",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "arc_drift",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Golden pocket rule payoff.",
+      "expr_map": {
+        "lead": "happy",
+        "rival": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hand_over",
+          "target_prop": "prop_a",
+          "sync_word": "golden",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l44",
+        "l45"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s81",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Golden pocket rule payoff.",
+      "expr_map": {
+        "lead": "happy",
+        "rival": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hand_over",
+          "target_prop": "prop_a",
+          "sync_word": "golden",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l44",
+        "l45"
+      ],
+      "angle": "high"
+    },
+    {
+      "id": "s82",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Seamless loop bridge back to start.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "prop_a",
+          "sync_word": "pins",
+          "start_pct": 0.0,
+          "end_pct": 0.75,
+          "params": {
+            "side": "R"
+          }
+        }
+      ],
+      "line_ids": [
+        "l46"
+      ],
+      "angle": "eye"
+    },
+    {
+      "id": "s83",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "punch_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Seamless loop bridge back to start.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "prop_a",
+          "sync_word": "pins",
+          "start_pct": 0.0,
+          "end_pct": 0.75,
+          "params": {
+            "side": "R"
+          }
+        }
+      ],
+      "line_ids": [
+        "l46"
+      ],
+      "angle": "low"
+    },
+    {
+      "id": "s84",
+      "set": "store_counter",
+      "cam_type": "ESTABLISH",
+      "duration_s": 2.99,
+      "move": "whip_pan",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Seamless loop bridge back to start.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "prop_a",
+          "sync_word": "pins",
+          "start_pct": 0.0,
+          "end_pct": 0.75,
+          "params": {
+            "side": "R"
+          }
+        }
+      ],
+      "line_ids": [
+        "l46"
+      ],
+      "angle": "high"
+    }
+  ],
+  "pinned_comment_dilemma": "Would you rather live large today or quietly stack millions for tomorrow? Drop your thoughts below.",
+  "publish_metadata": {
+    "seo_summary": "Discover how a quiet janitor amassed eight million dollars through behavioral patience and extreme frugality, based on Morgan Housel's bestselling book The Psychology of Money.",
+    "hashtags": [
+      "#psychologyofmoney",
+      "#wealthbuilding",
+      "#financialfreedom",
+      "#pocketrules"
+    ],
+    "ig_caption_hook": "He earned minimum wage and left behind $8,000,000.",
+    "fb_caption_hook": "How a Vermont janitor quietly out-invested Wall Street elites.",
+    "title": "The Janitor Who Left $8 Million Behind",
+    "pillar_id": 1,
+    "pillar_name": "Books",
+    "book_title": "The Psychology of Money",
+    "book_author": "Morgan Housel",
+    "related_video_slug": "08_costco_hot_dog",
+    "pinned_comment_dilemma": "Would you rather live large today or quietly stack millions for tomorrow? Drop your thoughts below.",
+    "affiliate_links": {
+      "US": "https://www.amazon.com/dp/0385539746?tag=pocketrules-20",
+      "global": "https://www.amazon.com/dp/0385539746?tag=pocketrules-20",
+      "use_onelink": true,
+      "ftc_disclosure": "As an Amazon Associate I earn from qualifying purchases."
+    },
+    "ftc_disclosure": "As an Amazon Associate I earn from qualifying purchases.",
+    "description": "Ronald Read pins his frayed wool coat together with a safety pin and walks into the bank with eight million dollars.\n\nDiscover how a quiet janitor amassed eight million dollars through behavioral patience and extreme frugality, based on Morgan Housel's bestselling book The Psychology of Money.\n\nFeatured Book: The Psychology of Money by Morgan Housel\n  Amazon (OneLink Global): https://www.amazon.com/dp/0385539746?tag=pocketrules-20\n\nAs an Amazon Associate I earn from qualifying purchases.\n\nAnimated dramatization for education, not financial advice."
+  }
+}

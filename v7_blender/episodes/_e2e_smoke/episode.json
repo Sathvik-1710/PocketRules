@@ -1,0 +1,339 @@
+{
+  "episode_id": "ep_e2e_smoke",
+  "title": "Why An Unsealed Locksmith Invoice Earned Triple Profit",
+  "format": "short",
+  "topic_slug": "unsealed-invoice-audit-smoke",
+  "mood": "warm_day",
+  "bgm_cue": "sneaky",
+  "voices": {
+    "narrator": "The Documentarian",
+    "character_a": "The Neighbor",
+    "character_b": "The Storyteller"
+  },
+  "cast": [
+    {
+      "id": "buyer",
+      "role": "everyday_man",
+      "overrides": {}
+    },
+    {
+      "id": "clerk",
+      "role": "woman_casual",
+      "overrides": {}
+    }
+  ],
+  "world_dressing": {
+    "store_counter": {
+      "mood": "warm_day",
+      "shelf_style": "grocery",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "cash_wad",
+          "kind": "cash_stack",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              -0.15,
+              0.0,
+              0.25
+            ]
+          }
+        },
+        {
+          "id": "pass_ticket",
+          "kind": "ticket",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.16,
+              0.0,
+              0.14
+            ]
+          }
+        },
+        {
+          "id": "payout_coins",
+          "kind": "gold_coins",
+          "anchor": "PROP_HERO",
+          "params": {
+            "count": 5
+          }
+        }
+      ]
+    },
+    "cutaway_studio": {
+      "mood": "dramatic_reveal",
+      "shelf_style": "office",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "lock_receipt",
+          "kind": "receipt_card",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "LOCK & KEY SERVICES",
+            "lines": [
+              [
+                "Service Callout",
+                "$0.00"
+              ],
+              [
+                "18-Sec Lock Pick",
+                "$50.00"
+              ]
+            ],
+            "total": "$50.00",
+            "accent_color": "#1b4d89"
+          }
+        }
+      ]
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "type": "hook",
+      "summary": "Marcus slams $50 cash onto counter over an unsigned invoice."
+    },
+    {
+      "id": "b2",
+      "type": "contrast",
+      "summary": "Clerk expects a discount fight over the quick repair."
+    },
+    {
+      "id": "b3",
+      "type": "rehook",
+      "summary": "Clerk hands back the itemized slip expecting a signature dispute."
+    },
+    {
+      "id": "b4",
+      "type": "fakehead",
+      "summary": "Shoppers think Marcus tipped triple by mistake."
+    },
+    {
+      "id": "b5",
+      "type": "pivot",
+      "summary": "Turns out the $50 bought years of training instead of eighteen seconds."
+    },
+    {
+      "id": "b6",
+      "type": "proof",
+      "summary": "Macro $50 invoice proves zero hardware replacement cost."
+    },
+    {
+      "id": "b7",
+      "type": "payoff",
+      "summary": "Speed lowers friction only when expertise eliminates risk."
+    },
+    {
+      "id": "b8",
+      "type": "loop_bridge",
+      "summary": "Flows cleanly back to word 1."
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "beat": "hook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Marcus slaps crisp green fifty-dollar bills onto the scarred hardware shop counter while every customer standing behind him freezes in complete disbelief.",
+      "pause_after_s": 0.4,
+      "sfx_cue": "cash_slap_wood"
+    },
+    {
+      "id": "l02",
+      "beat": "contrast",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "The quick emergency repair had taken less than eighteen seconds from start to finish with zero replaced cylinders and zero damaged paint left anywhere on the lock.",
+      "pause_after_s": 0.3,
+      "sfx_cue": "brass_bell"
+    },
+    {
+      "id": "l03",
+      "beat": "rehook",
+      "speaker": "clerk",
+      "is_dialogue": true,
+      "text": "Wait\u2014why are you happily paying fifty full dollars for just eighteen seconds of simple picking?",
+      "pause_after_s": 0.45,
+      "sfx_cue": "paper_slide"
+    },
+    {
+      "id": "l04",
+      "beat": "fakehead",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Standing right beside the brass register it looks like the fastest polite overpayment in neighborhood service history today as customers stare silently.",
+      "pause_after_s": 0.35,
+      "sfx_cue": ""
+    },
+    {
+      "id": "l05",
+      "beat": "pivot",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Turns out Marcus never paid fifty hard-earned bucks for eighteen brief seconds of casual hand motion on brass.",
+      "pause_after_s": 0.45,
+      "sfx_cue": "brass_bell"
+    },
+    {
+      "id": "l06",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Drilling the lock meant a two hundred twenty dollar custom cylinder replacement whereas silent mastery kept the original security door completely spotless today.",
+      "pause_after_s": 0.35,
+      "sfx_cue": "coin_drop"
+    },
+    {
+      "id": "l07",
+      "beat": "payoff",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "You always pay nervous amateurs for slow hours spent sweating while seasoned masters earn every dollar purely for the costly damage they prevent.",
+      "pause_after_s": 0.3,
+      "sfx_cue": ""
+    },
+    {
+      "id": "l08",
+      "beat": "loop_bridge",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "And understanding that hidden invoice math is literally the exact reason",
+      "pause_after_s": 0.2,
+      "sfx_cue": ""
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 3.0,
+      "actors": [
+        "buyer",
+        "clerk"
+      ],
+      "action_note": "Marcus slams green cash stack onto wooden counter.",
+      "expr_map": {
+        "buyer": "proud",
+        "clerk": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "buyer",
+          "type": "slam_on_surface",
+          "target_prop": "cash_wad",
+          "start_pct": 0.0,
+          "end_pct": 0.85,
+          "params": {
+            "side": "R"
+          }
+        }
+      ],
+      "line_ids": [
+        "l01"
+      ]
+    },
+    {
+      "id": "s02",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 3.0,
+      "actors": [
+        "buyer",
+        "clerk"
+      ],
+      "action_note": "Marcus passes itemized ticket across counter to clerk.",
+      "expr_map": {
+        "buyer": "smirk",
+        "clerk": "worried"
+      },
+      "actions": [
+        {
+          "actor": "buyer",
+          "type": "hand_over",
+          "target_actor": "clerk",
+          "target_prop": "pass_ticket",
+          "start_pct": 0.05,
+          "end_pct": 0.9
+        }
+      ],
+      "line_ids": [
+        "l02",
+        "l03"
+      ]
+    },
+    {
+      "id": "s03",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.8,
+      "actors": [],
+      "action_note": "Macro closeup reveals crisp $50 Lock & Key receipt.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "receipt",
+        "title": "LOCK & KEY SERVICES",
+        "lines": [
+          [
+            "Service Callout",
+            "$0.00"
+          ],
+          [
+            "18-Sec Lock Pick",
+            "$50.00"
+          ],
+          [
+            "Drilled Cylinder",
+            "$0.00"
+          ]
+        ],
+        "total": "$50.00",
+        "accent_color": "#1b4d89"
+      },
+      "line_ids": [
+        "l05",
+        "l06"
+      ]
+    },
+    {
+      "id": "s04",
+      "set": "store_counter",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 3.2,
+      "actors": [
+        "buyer",
+        "clerk"
+      ],
+      "action_note": "Gold coins cascade across counter while clerk does surprised double_take.",
+      "expr_map": {
+        "buyer": "happy",
+        "clerk": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "buyer",
+          "type": "cascade",
+          "target_prop": "payout_coins",
+          "start_pct": 0.05,
+          "end_pct": 0.85
+        },
+        {
+          "actor": "clerk",
+          "type": "double_take",
+          "start_pct": 0.25,
+          "end_pct": 0.95
+        }
+      ],
+      "line_ids": [
+        "l07",
+        "l08"
+      ]
+    }
+  ],
+  "pinned_comment_dilemma": "Would you tip extra when an expert solves a mess in 18 seconds, or feel overcharged?"
+}

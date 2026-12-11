@@ -1,0 +1,807 @@
+{
+  "episode_id": "psychology_money_ronald_read",
+  "title": "The Janitor With An $8,000,000 Secret",
+  "format": "short",
+  "topic_slug": "ronald-read-janitor-secret",
+  "mood": "morning_sun",
+  "bgm_cue": "sneaky",
+  "voices": {
+    "narrator": "The Documentarian",
+    "character_a": "The Neighbor",
+    "character_b": "The Storyteller"
+  },
+  "pillar_id": 1,
+  "companion_book": {
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "asin": "0857197681"
+  },
+  "affiliate_book": "The Psychology of Money — Morgan Housel",
+  "related_video_slug": "08_costco_hot_dog",
+  "dopamine_loop": {
+    "stakes": "A small-town janitor living in apparent poverty shocks lawyers with millions in secret assets.",
+    "big_question": "How did a man earning minimum wage accumulate more wealth than Wall Street executives?",
+    "planted_callback": "The safety pin on his coat, teased in beat one, proves true wealth is what you refuse to spend.",
+    "head_fake": "Townspeople assume he hit a lucky lottery ticket or discovered buried oil on his property.",
+    "cascading_rehook": "When his will unseals six million dollars for charity, everyone scrambles to uncover his secret."
+  },
+  "bespoke_visual_brief": {
+    "setting_type": "street_storefront",
+    "theme": "hardware_shop",
+    "time_of_day": "morning_sun",
+    "signature_foreground_prop": "A rusted safety pin fastening a weathered chore coat",
+    "custom_sign_text": "READ REPAIRS"
+  },
+  "cast": [
+    {
+      "id": "lead",
+      "role": "senior_founder",
+      "overrides": {}
+    },
+    {
+      "id": "rival",
+      "role": "woman_casual",
+      "overrides": {}
+    }
+  ],
+  "world_dressing": {
+    "street_storefront": {
+      "mood": "warm_day",
+      "shelf_style": "grocery",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "prop_pin",
+          "kind": "price_tag",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.0,
+              0.0,
+              0.02
+            ]
+          }
+        },
+        {
+          "id": "prop_can",
+          "kind": "cash_stack",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.3,
+              -0.1,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "office_desk": {
+      "mood": "dramatic_reveal",
+      "shelf_style": "office",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "prop_envelope",
+          "kind": "envelope",
+          "anchor": "PROP_HERO",
+          "params": {
+            "offset": [
+              0.0,
+              0.05,
+              0.02
+            ]
+          }
+        }
+      ]
+    },
+    "cutaway_studio": {
+      "mood": "dramatic_reveal",
+      "shelf_style": "office",
+      "weather_fx": "none",
+      "hero_props": [
+        {
+          "id": "proof_chart",
+          "kind": "comparison_board",
+          "anchor": "PROP_HERO",
+          "params": {
+            "title": "COMPOUND WEALTH",
+            "lines": [
+              [
+                "Lifetime Wages",
+                "$380,000"
+              ],
+              [
+                "Final Portfolio",
+                "$8,000,000"
+              ]
+            ],
+            "total": "$8,000,000",
+            "accent_color": "#1b4d89"
+          }
+        }
+      ]
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "type": "hook",
+      "summary": "Ronald fastens his ripped coat with a safety pin instead of buying new clothes."
+    },
+    {
+      "id": "b2",
+      "type": "contrast",
+      "summary": "Neighbors assume the elderly gas station janitor is completely broke."
+    },
+    {
+      "id": "b3",
+      "type": "rehook",
+      "summary": "His passing reveals an astounding multi-million dollar estate left behind."
+    },
+    {
+      "id": "b4",
+      "type": "fakehead",
+      "summary": "Locals assume he inherited an oil fortune or hit an impossible lottery prize."
+    },
+    {
+      "id": "b5",
+      "type": "pivot",
+      "summary": "Ronald never won money; he simply invested surplus pennies into dividend stocks."
+    },
+    {
+      "id": "b6",
+      "type": "proof",
+      "summary": "Fifty years of uninterrupted compound growth quietly crushed flashy high earners."
+    },
+    {
+      "id": "b7",
+      "type": "payoff",
+      "summary": "Wealth is what you keep, not the flashy toys you show off."
+    },
+    {
+      "id": "b8",
+      "type": "loop_bridge",
+      "summary": "His discipline loops seamlessly into the opening winter coat hook."
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "beat": "hook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Ronald slams an old five-cent safety pin through his torn coat instead of buying new clothes.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "cash_slap_wood"
+    },
+    {
+      "id": "l02",
+      "beat": "contrast",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Neighbors assumed the quiet Vermont gas station attendant could barely afford his weekly groceries.",
+      "pause_after_s": 0.2,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l03",
+      "beat": "contrast",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "He drove a rusted pickup and swept floors with broken broomsticks for forty years.",
+      "pause_after_s": 0.2,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l04",
+      "beat": "contrast",
+      "speaker": "rival",
+      "is_dialogue": true,
+      "text": "That poor janitor will die without a single dime to his name.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l05",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "When Ronald passed away at ninety-two, the local hospital received a shocking legal envelope.",
+      "pause_after_s": 0.2,
+      "sfx_cue": "paper_shuffle"
+    },
+    {
+      "id": "l06",
+      "beat": "rehook",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Lawyers unsealed his hidden estate and found six million dollars earmarked for local charity.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l07",
+      "beat": "fakehead",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Everyone assumed he secretly won a state lottery jackpot or inherited family oil wealth.",
+      "pause_after_s": 0.2,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l08",
+      "beat": "fakehead",
+      "speaker": "rival",
+      "is_dialogue": true,
+      "text": "He must have discovered buried gold under that gas station!",
+      "pause_after_s": 0.25,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l09",
+      "beat": "pivot",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "You see, Ronald never won a contest or earned more than minimum wage.",
+      "pause_after_s": 0.2,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l10",
+      "beat": "pivot",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Instead, he took tiny surplus cash and bought blue-chip dividend shares every month.",
+      "pause_after_s": 0.2,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l11",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "He never panicked during crashes, letting compound growth quietly snowball for fifty uninterrupted years.",
+      "pause_after_s": 0.2,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l12",
+      "beat": "proof",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Tiny compound gains beat high salaries whenever ego gets stripped completely out of spending.",
+      "pause_after_s": 0.25,
+      "sfx_cue": "stamp_impact"
+    },
+    {
+      "id": "l13",
+      "beat": "payoff",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "Wealth is what you keep, not the flashy toys you show the world.",
+      "pause_after_s": 0.2,
+      "sfx_cue": "none"
+    },
+    {
+      "id": "l14",
+      "beat": "loop_bridge",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "text": "And that quiet discipline explains why every single winter,",
+      "pause_after_s": 0.15,
+      "sfx_cue": "none"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01",
+      "set": "street_storefront",
+      "cam_type": "ESTABLISH",
+      "duration_s": 3.0,
+      "move": "push_in",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Ronald stands outside pinning his frayed coat as neighbor watches skeptically.",
+      "expr_map": {
+        "lead": "neutral",
+        "rival": "smirk"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "slam_on_surface",
+          "target_prop": "prop_pin",
+          "sync_word": "slams",
+          "start_pct": 0.05,
+          "end_pct": 0.65,
+          "params": {
+            "side": "R"
+          }
+        }
+      ],
+      "line_ids": [
+        "l01"
+      ]
+    },
+    {
+      "id": "s02",
+      "set": "street_storefront",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.8,
+      "move": "snap_zoom",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Close reaction of Ronald calmly adjusting his pinned lapel.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "prop_pin",
+          "sync_word": "coat",
+          "start_pct": 0.1,
+          "end_pct": 0.7,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l01"
+      ]
+    },
+    {
+      "id": "s03",
+      "set": "street_storefront",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 3.1,
+      "move": "arc_drift",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Rival looks at Ronald with pity while checking her groceries.",
+      "expr_map": {
+        "lead": "neutral",
+        "rival": "worried"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "point_at",
+          "target_prop": "prop_pin",
+          "sync_word": "barely",
+          "start_pct": 0.2,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l02"
+      ]
+    },
+    {
+      "id": "s04",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.9,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Ronald sweeping the back room with an old wooden broom.",
+      "expr_map": {
+        "lead": "tired"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "crouch_and_work",
+          "target_prop": "prop_can",
+          "sync_word": "swept",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l03"
+      ]
+    },
+    {
+      "id": "s05",
+      "set": "office_desk",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.8,
+      "move": "punch_in",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Rival gossips dismissively with a scoff.",
+      "expr_map": {
+        "rival": "smug"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "shrug",
+          "target_prop": "",
+          "sync_word": "dime",
+          "start_pct": 0.1,
+          "end_pct": 0.7,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l04"
+      ]
+    },
+    {
+      "id": "s06",
+      "set": "office_desk",
+      "cam_type": "ESTABLISH",
+      "duration_s": 3.2,
+      "move": "arc_drift",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "A formal lawyer desk with an official sealed trust envelope.",
+      "expr_map": {
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "reach_and_grab",
+          "target_prop": "prop_envelope",
+          "sync_word": "hospital",
+          "start_pct": 0.15,
+          "end_pct": 0.75,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l05"
+      ]
+    },
+    {
+      "id": "s07",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 2.9,
+      "move": "snap_zoom",
+      "actors": [],
+      "action_note": "Close-up of the opened legal bequest document showing six million dollars.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "envelope",
+        "title": "BEQUEST",
+        "lines": [
+          [
+            "Hospital Endowment",
+            "$4,800,000"
+          ],
+          [
+            "Local Library",
+            "$1,200,000"
+          ]
+        ],
+        "total": "$6,000,000"
+      },
+      "line_ids": [
+        "l06"
+      ]
+    },
+    {
+      "id": "s08",
+      "set": "office_desk",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.8,
+      "move": "whip_pan",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Rival gasps in disbelief upon hearing the total figure.",
+      "expr_map": {
+        "rival": "shock"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "double_take",
+          "target_prop": "prop_envelope",
+          "sync_word": "dollars",
+          "start_pct": 0.1,
+          "end_pct": 0.7,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l06"
+      ]
+    },
+    {
+      "id": "s09",
+      "set": "street_storefront",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 3.0,
+      "move": "push_in",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Town gossip spreads frantic rumors about lottery luck.",
+      "expr_map": {
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "point_at",
+          "target_prop": "",
+          "sync_word": "lottery",
+          "start_pct": 0.15,
+          "end_pct": 0.75,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l07"
+      ]
+    },
+    {
+      "id": "s10",
+      "set": "street_storefront",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.8,
+      "move": "punch_in",
+      "actors": [
+        "rival"
+      ],
+      "action_note": "Rival makes wild hand gestures guessing buried gold.",
+      "expr_map": {
+        "rival": "shock"
+      },
+      "actions": [
+        {
+          "actor": "rival",
+          "type": "shrug",
+          "target_prop": "",
+          "sync_word": "gold",
+          "start_pct": 0.1,
+          "end_pct": 0.65,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l08"
+      ]
+    },
+    {
+      "id": "s11",
+      "set": "office_desk",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 3.1,
+      "move": "arc_drift",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Ronald sitting calmly reviewing simple share certificates.",
+      "expr_map": {
+        "lead": "smirk"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "hold_and_show",
+          "target_prop": "prop_envelope",
+          "sync_word": "earned",
+          "start_pct": 0.15,
+          "end_pct": 0.75,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l09"
+      ]
+    },
+    {
+      "id": "s12",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 3.0,
+      "move": "snap_zoom",
+      "actors": [],
+      "action_note": "Macro insert of steady recurring dividend ledger entries.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "ledger_chart",
+        "title": "DIVIDEND REINVESTMENT",
+        "lines": [
+          [
+            "Monthly Buy",
+            "$50.00"
+          ],
+          [
+            "Dividend Yield",
+            "$1,450.00"
+          ]
+        ],
+        "total": "COMPOUNDING"
+      },
+      "line_ids": [
+        "l10"
+      ]
+    },
+    {
+      "id": "s13",
+      "set": "street_storefront",
+      "cam_type": "ESTABLISH",
+      "duration_s": 3.1,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Ronald walks steadily through market volatility unbothered.",
+      "expr_map": {
+        "lead": "proud"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "walk_to",
+          "target_prop": "prop_can",
+          "sync_word": "snowball",
+          "start_pct": 0.1,
+          "end_pct": 0.8,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l11"
+      ]
+    },
+    {
+      "id": "s14",
+      "set": "cutaway_studio",
+      "cam_type": "MACRO_INSERT",
+      "duration_s": 3.0,
+      "move": "snap_zoom",
+      "actors": [],
+      "action_note": "Visual board comparing salary vs savings rate outcomes.",
+      "expr_map": {},
+      "actions": [],
+      "macro_prop": {
+        "kind": "comparison_board",
+        "title": "THE REAL EQUATION",
+        "lines": [
+          [
+            "High Income Spent",
+            "$0 Saved"
+          ],
+          [
+            "Low Income Compounded",
+            "$8,000,000"
+          ]
+        ],
+        "total": "PATIENCE WINS"
+      },
+      "line_ids": [
+        "l12"
+      ]
+    },
+    {
+      "id": "s15",
+      "set": "office_desk",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.9,
+      "move": "punch_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Ronald smiles knowingly, untouched by consumer pressure.",
+      "expr_map": {
+        "lead": "grin"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "celebrate_hop",
+          "target_prop": "",
+          "sync_word": "Wealth",
+          "start_pct": 0.1,
+          "end_pct": 0.7,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l13"
+      ]
+    },
+    {
+      "id": "s16",
+      "set": "street_storefront",
+      "cam_type": "MEDIUM_2SHOT",
+      "duration_s": 2.8,
+      "move": "arc_drift",
+      "actors": [
+        "lead",
+        "rival"
+      ],
+      "action_note": "Ronald turns back to his humble morning routine.",
+      "expr_map": {
+        "lead": "proud",
+        "rival": "surprised"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "wipe_reveal",
+          "target_prop": "prop_pin",
+          "sync_word": "world",
+          "start_pct": 0.1,
+          "end_pct": 0.7,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l13"
+      ]
+    },
+    {
+      "id": "s17",
+      "set": "street_storefront",
+      "cam_type": "CLOSEUP_REACT",
+      "duration_s": 2.6,
+      "move": "push_in",
+      "actors": [
+        "lead"
+      ],
+      "action_note": "Ronald grasps his coat pin right before the seamless cut.",
+      "expr_map": {
+        "lead": "smirk"
+      },
+      "actions": [
+        {
+          "actor": "lead",
+          "type": "reach_and_grab",
+          "target_prop": "prop_pin",
+          "sync_word": "winter",
+          "start_pct": 0.1,
+          "end_pct": 0.65,
+          "params": {}
+        }
+      ],
+      "line_ids": [
+        "l14"
+      ]
+    }
+  ],
+  "pinned_comment_dilemma": "Would you rather earn $300,000 a year but spend all of it, or earn minimum wage and quietly retire with millions?",
+  "publish_metadata": {
+    "seo_summary": "Ronald Read was a quiet Vermont janitor who shocked the world by leaving behind an $8,000,000 fortune built purely through decades of patient compound investing.",
+    "hashtags": [
+      "#thepsychologyofmoney",
+      "#wealthbuilding",
+      "#compoundinterest",
+      "#pocketrules"
+    ],
+    "ig_caption_hook": "He pinned his coat with safety pins while holding millions in blue-chip shares.",
+    "fb_caption_hook": "Why this humble gas station janitor died richer than Wall Street bankers.",
+    "title": "The Janitor With An $8,000,000 Secret",
+    "pillar_id": 1,
+    "pillar_name": "Books",
+    "book_title": "The Psychology of Money",
+    "book_author": "Morgan Housel",
+    "related_video_slug": "08_costco_hot_dog",
+    "pinned_comment_dilemma": "Would you rather earn $300,000 a year but spend all of it, or earn minimum wage and quietly retire with millions?",
+    "affiliate_links": {},
+    "ftc_disclosure": "",
+    "description": "Ronald slams an old five-cent safety pin through his torn coat instead of buying new clothes.\n\nRonald Read was a quiet Vermont janitor who shocked the world by leaving behind an $8,000,000 fortune built purely through decades of patient compound investing.\n\nInspired by: The Psychology of Money by Morgan Housel\n\nAnimated dramatization for education, not financial advice."
+  }
+}

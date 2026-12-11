@@ -1,0 +1,117 @@
+{
+  "version": "1.2",
+  "default_character": "bill",
+  "characters": {
+    "bill": {
+      "id": "bill",
+      "name": "Bill",
+      "role": "host",
+      "voice": "en-US-AndrewNeural",
+      "voice_kokoro": "am_adam",
+      "height_px": 850,
+      "sprite_size": [440, 690],
+      "spine_x": 220,
+      "fallback_sprite": "assets/brand/stickman.png",
+      "poses": {
+        "hip": "assets/brand/poses/hip.png",
+        "shrug": "assets/brand/poses/shrug.png",
+        "point_up": "assets/brand/poses/point_up.png",
+        "hands_up": "assets/brand/poses/hands_up.png",
+        "rub_hands_side": "assets/brand/poses/rub_hands_side.png",
+        "arms_cross": "assets/brand/poses/arms_cross.png",
+        "think": "assets/brand/poses/think.png",
+        "facepalm": "assets/brand/poses/facepalm.png"
+      },
+      "face_anchor": {
+        "rect": [125, 5, 190, 284],
+        "cx": 220,
+        "left_eye": [219, 115],
+        "right_eye": [257, 118],
+        "left_brow": [217, 92],
+        "right_brow": [257, 94],
+        "mouth": [238, 170],
+        "corner": [294, 38],
+        "sweat_x": 282,
+        "sweat_y": 66
+      },
+      "pose_anchors": {
+        "hip":            { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "shrug":          { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "point_up":       { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "hands_up":       { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "rub_hands_side": { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "arms_cross":     { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66 },
+        "think":          { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [294, 38], "sweat_x": 282, "sweat_y": 66, "chin_touch": [206, 261, 86, 28] },
+        "facepalm":       { "rect": [125, 5, 190, 284], "cx": 220, "left_eye": [219, 115], "right_eye": [257, 118], "left_brow": [217, 92], "right_brow": [257, 94], "mouth": [238, 170], "corner": [146, 38], "sweat_x": 152, "sweat_y": 66, "hand_occlusion": [224, 112, 108, 176] }
+      },
+      "emotions": ["neutral", "shock", "smug", "sweat", "rage", "grief"],
+      "quirk": {
+        "tell_name": "tie_straighten",
+        "tell_phrase": "Trust me",
+        "signature_line": "I get what you want.",
+        "allowed_tell_beats": [
+          "climax_hook", "context", "trigger", "internal_shift",
+          "chain_reaction", "no_return", "peak_tension",
+          "hook", "stakes", "escalation"
+        ],
+        "forbidden_tell_beats": [
+          "turning_point", "resolution", "punchline_loop", "payoff", "loop", "outro"
+        ]
+      }
+    },
+    "creddy": {
+      "id": "creddy",
+      "name": "Creddy",
+      "role": "guest",
+      "card_theme": "blue_photo_v1_1",
+      "height_px": 850,
+      "sprite_size": [440, 690],
+      "card_size": [294, 470],
+      "spine_x": 220,
+      "poses": {
+        "neutral": "assets/brand/poses_creddy/neutral.png",
+        "glasses_slid": "assets/brand/poses_creddy/glasses_slid.png",
+        "shock": "assets/brand/poses_creddy/shock.png"
+      },
+      "face_anchor": {
+        "rect": [73, 14, 294, 470],
+        "cx": 220,
+        "eyes_y": 118,
+        "mouth_y": 160
+      },
+      "rules": {
+        "max_guests_per_video": 1,
+        "allowed_topics": ["credit", "debt", "buy_now_pay_later", "bnpl", "card", "apr", "interest"],
+        "catchphrase": "Swipe now, think later.",
+        "max_catchphrase_per_video": 1,
+        "no_bank_logos": true
+      }
+    },
+    "penny": {
+      "id": "penny",
+      "name": "Penny",
+      "role": "partner",
+      "voice": "en-US-AvaNeural",
+      "voice_kokoro": "af_heart",
+      "height_px": 340,
+      "height_ratio_vs_bill": 0.4,
+      "sprite_size": [440, 690],
+      "spine_x": 220,
+      "fill_color": "#C77D3A",
+      "dialogue_enabled": false,
+      "no_dialogue": false,
+      "spin_frames": 15,
+      "rules": {
+        "role_in_dialogue": "skeptic_curious_viewer",
+        "max_lines_per_video": 4
+      },
+      "poses": {
+        "neutral": "assets/brand/poses_penny/neutral.png",
+        "worried": "assets/brand/poses_penny/worried.png",
+        "question": "assets/brand/poses_penny/question.png",
+        "arms_cross": "assets/brand/poses_penny/arms_cross.png",
+        "relieved": "assets/brand/poses_penny/relieved.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "duration": 27.565,
+ "voice": "af_heart",
+ "speed": 0.97,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Ever notice how a countdown clock makes you want to buy something right now?",
+   "start": 0.45,
+   "end": 4.394
+  },
+  {
+   "i": 1,
+   "text": "That \"only three hours left\" banner is no accident.",
+   "start": 4.714,
+   "end": 7.525
+  },
+  {
+   "i": 2,
+   "text": "It's a brain trick called scarcity.",
+   "start": 7.845,
+   "end": 9.564
+  },
+  {
+   "i": 3,
+   "text": "When something feels rare or expiring, your mind treats it as more valuable.",
+   "start": 9.884,
+   "end": 14.255
+  },
+  {
+   "i": 4,
+   "text": "But the product didn't change \u2014 only the deadline did.",
+   "start": 14.575,
+   "end": 17.496
+  },
+  {
+   "i": 5,
+   "text": "That rush isn't desire. It's fear of missing out.",
+   "start": 17.816,
+   "end": 20.493
+  },
+  {
+   "i": 6,
+   "text": "So wait ten minutes, then ask if you'd still buy it at full price.",
+   "start": 20.813,
+   "end": 24.451
+  },
+  {
+   "i": 7,
+   "text": "Most of the time, you won't.",
+   "start": 24.771,
+   "end": 26.345
+  }
+ ]
+}

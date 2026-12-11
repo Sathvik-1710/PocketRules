@@ -1,0 +1,50 @@
+[
+  {
+    "hypothesis": "Episodes trailing channel 3s retention median have weaker Frame-0 visual/line hooks.",
+    "evidence": "1/5 comparable episodes flagged hook_leak (ep04_hook_leak_tie).",
+    "n": 5,
+    "confidence": "low",
+    "proposed_change": "Review first-3s hook framing on next single script (do not batch-edit existing queue).",
+    "status": "proposed"
+  },
+  {
+    "hypothesis": "Testing format='E' outperforms 'A' on median views (60900 vs 0).",
+    "evidence": "format 'E' (n=2, median_views=60900) vs 'A' (n=1, median_views=0).",
+    "n": 5,
+    "confidence": "low",
+    "proposed_change": "One-variable test: prioritize format='E' in next batch (Rosh approves in SYNC.md).",
+    "status": "proposed"
+  },
+  {
+    "hypothesis": "Testing hook_type='question' outperforms 'mini story' on median views (60900 vs 0).",
+    "evidence": "hook_type 'question' (n=2, median_views=60900) vs 'mini story' (n=1, median_views=0).",
+    "n": 5,
+    "confidence": "low",
+    "proposed_change": "One-variable test: prioritize hook_type='question' in next batch (Rosh approves in SYNC.md).",
+    "status": "proposed"
+  },
+  {
+    "hypothesis": "Testing setting='office' outperforms 'bank' on median views (60600 vs 0).",
+    "evidence": "setting 'office' (n=2, median_views=60600) vs 'bank' (n=1, median_views=0).",
+    "n": 5,
+    "confidence": "low",
+    "proposed_change": "One-variable test: prioritize setting='office' in next batch (Rosh approves in SYNC.md).",
+    "status": "proposed"
+  },
+  {
+    "hypothesis": "Testing pacing='slow-then-fast' outperforms 'fast' on median views (60900 vs 600).",
+    "evidence": "pacing 'slow-then-fast' (n=2, median_views=60900) vs 'fast' (n=2, median_views=600).",
+    "n": 5,
+    "confidence": "low",
+    "proposed_change": "One-variable test: prioritize pacing='slow-then-fast' in next batch (Rosh approves in SYNC.md).",
+    "status": "proposed"
+  },
+  {
+    "hypothesis": "Testing outro='WATCH HOW THIS PLAYS OUT' outperforms 'FOLLOW FOR THE NEXT RULE' on median views (60900 vs 600).",
+    "evidence": "outro 'WATCH HOW THIS PLAYS OUT' (n=2, median_views=60900) vs 'FOLLOW FOR THE NEXT RULE' (n=2, median_views=600).",
+    "n": 5,
+    "confidence": "low",
+    "proposed_change": "One-variable test: prioritize outro='WATCH HOW THIS PLAYS OUT' in next batch (Rosh approves in SYNC.md).",
+    "status": "proposed"
+  }
+]

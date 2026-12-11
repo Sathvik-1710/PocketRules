@@ -1,0 +1,44 @@
+{
+  "items": {
+    "q09_free-shipping": {
+      "episode": "q09_free-shipping",
+      "platform": "instagram",
+      "publish_at_utc": "2026-11-30T14:00:00Z",
+      "publish_at_ist": "2026-11-30T19:30:00+05:30",
+      "verified_elements": true,
+      "status": "published",
+      "instagram_media_id": "18081333065773604",
+      "published_at_utc": "2026-11-30T15:03:59.297507Z"
+    },
+    "q10_decoy-pricing": {
+      "episode": "q10_decoy-pricing",
+      "platform": "instagram",
+      "publish_at_utc": "2026-12-01T14:00:00Z",
+      "publish_at_ist": "2026-12-01T19:30:00+05:30",
+      "verified_elements": true,
+      "status": "published",
+      "instagram_media_id": "17991215906881660",
+      "published_at_utc": "2026-12-01T14:24:03.389373Z"
+    },
+    "07_looking_rich_broke": {
+      "episode": "07_looking_rich_broke",
+      "platform": "instagram",
+      "publish_at_utc": "2026-12-07T06:30:00Z",
+      "publish_at_ist": "2026-12-07T12:00:00+05:30",
+      "verified_elements": true,
+      "status": "published",
+      "instagram_media_id": "17895184017457383",
+      "published_at_utc": "2026-12-07T08:24:05.399720Z"
+    },
+    "08_costco_hot_dog": {
+      "episode": "08_costco_hot_dog",
+      "platform": "instagram",
+      "publish_at_utc": "2026-12-09T06:30:00Z",
+      "publish_at_ist": "2026-12-09T12:00:00+05:30",
+      "verified_elements": true,
+      "status": "published",
+      "instagram_media_id": "18664142464014100",
+      "published_at_utc": "2026-12-09T17:24:04.456065Z"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "tts_engine": "edge-tts",
+  "tts_voice": "en-US-AndrewNeural",
+  "voices": [
+    "en-US-AndrewNeural"
+  ],
+  "mode": "auto",
+  "default_mode": "auto",
+  "reason": "auto probe ok (0.30s)",
+  "probe_sec": 0.295,
+  "voice_changed": true,
+  "checked_at_ist": "2026-11-28T19:07:37+05:30"
+}
